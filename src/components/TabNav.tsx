@@ -314,6 +314,14 @@ export default function TabNav({ children }: { children: ReactNode }) {
   const [gescrold, setGescrold] = useState(false);
   const [donker, setDonker] = useState(false);
   const [allesOpen, setAllesOpen] = useState(false);
+  // Open door hover in plaats van een klik: dan geen scrollslot en geen focus
+  // naar het paneel, want de bezoeker kijkt alleen even.
+  const [allesViaHover, setAllesViaHover] = useState(false);
+  const allesOpenRef = useRef(false);
+  allesOpenRef.current = allesOpen;
+  const allesViaHoverRef = useRef(false);
+  allesViaHoverRef.current = allesViaHover;
+  const allesTimer = useRef(0);
   const [mobielOpen, setMobielOpen] = useState(false);
   const [dienstenOpen, setDienstenOpen] = useState(false);
   const [voorbeeld, setVoorbeeld] = useState<{
@@ -413,7 +421,7 @@ export default function TabNav({ children }: { children: ReactNode }) {
   }, []);
 
   // Menu of overzicht open: de pagina eronder scrolt niet mee.
-  const vergrendeld = allesOpen || mobielOpen;
+  const vergrendeld = (allesOpen && !allesViaHover) || mobielOpen;
   useEffect(() => {
     const html = document.documentElement;
     html.classList.toggle("tn-vast", vergrendeld);
@@ -446,14 +454,39 @@ export default function TabNav({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    if (!allesOpen) return;
+    if (!allesOpen || allesViaHover) return;
     const t = window.setTimeout(
       () =>
         allesRef.current?.querySelector("a")?.focus({ preventScroll: true }),
       60,
     );
     return () => window.clearTimeout(t);
-  }, [allesOpen]);
+  }, [allesOpen, allesViaHover]);
+
+  // ── Overzicht "Meer" bij hover ──────────────────────────────────────────
+  // Zelfde vertraging als bij Diensten: kort wachten bij binnenkomst, zodat
+  // overvliegen niets opent, en iets langer bij weggaan, zodat de muis de
+  // ruimte tussen knop en paneel kan oversteken.
+  const meerBinnen = (e: React.PointerEvent) => {
+    if (e.pointerType !== "mouse") return;
+    window.clearTimeout(allesTimer.current);
+    if (allesOpenRef.current) return;
+    allesTimer.current = window.setTimeout(() => {
+      setDienstenOpen(false);
+      verbergVoorbeeld();
+      setAllesViaHover(true);
+      setAllesOpen(true);
+    }, 140);
+  };
+  const meerWeg = (e: React.PointerEvent) => {
+    if (e.pointerType !== "mouse") return;
+    window.clearTimeout(allesTimer.current);
+    allesTimer.current = window.setTimeout(() => {
+      // Alleen een hover-opening sluit vanzelf; na een klik blijft het open.
+      if (allesViaHoverRef.current) setAllesOpen(false);
+    }, 200);
+  };
+  useEffect(() => () => window.clearTimeout(allesTimer.current), []);
 
   // ── Donkere secties ─────────────────────────────────────────────────────
   // Een sensorband van 1px over het midden van de balk. Secties melden zich aan
@@ -794,9 +827,18 @@ export default function TabNav({ children }: { children: ReactNode }) {
               className="tn-meer"
               aria-controls="tn-alle-paginas"
               aria-expanded={allesOpen}
+              onPointerEnter={meerBinnen}
+              onPointerLeave={meerWeg}
               onClick={() => {
+                window.clearTimeout(allesTimer.current);
                 setDienstenOpen(false);
                 verbergVoorbeeld();
+                // Al open door hover: de klik zet het vast in plaats van dicht.
+                if (allesOpen && allesViaHover) {
+                  setAllesViaHover(false);
+                  return;
+                }
+                setAllesViaHover(false);
                 setAllesOpen((o) => !o);
               }}
             >
@@ -832,6 +874,10 @@ export default function TabNav({ children }: { children: ReactNode }) {
         ref={allesRef}
         id="tn-alle-paginas"
         className={cx("tn-alles", allesOpen && "open")}
+        onPointerEnter={(e) => {
+          if (e.pointerType === "mouse") window.clearTimeout(allesTimer.current);
+        }}
+        onPointerLeave={meerWeg}
         role="dialog"
         aria-label="Alle pagina's"
         aria-hidden={!allesOpen}
