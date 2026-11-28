@@ -2,74 +2,25 @@ import { REVIEWS } from "@/config/business";
 import { faqPage } from "@/lib/structured-data";
 import { algemeneFaqParen } from "@/data/algemeneFaq";
 import { SITE_URL } from "@/config/site";
-import { lazy, Suspense, useRef } from "react";
+import { lazy, Suspense } from "react";
 import { Link } from "@/lib/router-compat";
 import Footer from "@/components/Footer";
 import FAQSection from "@/components/FAQSection";
 import SEOHead from "@/components/SEOHead";
+import LandingHero from "@/components/LandingHero";
 import { AnimatedButton } from "@/components/ui/animated-button";
-import { Linkedin } from "lucide-react";
-import heroTeamImage from "@/assets/justin-job-compressed.webp";
-import justinImage from "@/assets/justin-slok.webp";
-import { motion, useReducedMotion, useInView } from "framer-motion";
-import { easings } from "@/lib/motion";
+import { Sectie, SectieKop, Stappen } from "@/components/dienst/DienstBlokken";
+import { BlokKop, BlokLijst, BlokTekst } from "@/components/dienst/BeeldBlok";
 import { companyInfo } from "@/config/company";
-import { cn } from "@/lib/utils";
+import justinFoto from "@/assets/team/justin.webp?w=800&format=webp";
+import justinSet from "@/assets/team/justin.webp?w=400;600;800;1200&format=webp&as=srcset";
+import jobFoto from "@/assets/team/job.webp?w=800&format=webp";
+import jobSet from "@/assets/team/job.webp?w=400;600;800;1200&format=webp&as=srcset";
 
 const GoogleReviewMuur = lazy(() => import("@/components/GoogleReviewMuur"));
 
-const AnimatedSection = ({
-  children,
-  className = "",
-  delay = 0,
-}: {
-  children: React.ReactNode;
-  className?: string;
-  delay?: number;
-}) => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-50px" });
-  const shouldReduceMotion = useReducedMotion();
-  return (
-    <motion.div
-      ref={ref}
-      className={className}
-      initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 60 }}
-      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: shouldReduceMotion ? 0 : 60 }}
-      transition={{ duration: shouldReduceMotion ? 0.2 : 0.6, delay: shouldReduceMotion ? 0 : delay, ease: [0.25, 0.1, 0.25, 1] }}
-    >
-      {children}
-    </motion.div>
-  );
-};
-
-const AnimatedText = ({
-  children,
-  className = "",
-  delay = 0,
-  as: Component = "div",
-}: {
-  children: React.ReactNode;
-  className?: string;
-  delay?: number;
-  as?: "div" | "p" | "h1" | "h2" | "h3" | "span";
-}) => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-30px" });
-  const shouldReduceMotion = useReducedMotion();
-  const MotionComponent = motion[Component];
-  return (
-    <MotionComponent
-      ref={ref}
-      className={className}
-      initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 40 }}
-      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: shouldReduceMotion ? 0 : 40 }}
-      transition={{ duration: shouldReduceMotion ? 0.2 : 0.5, delay: shouldReduceMotion ? 0 : delay, ease: [0.25, 0.1, 0.25, 1] }}
-    >
-      {children}
-    </MotionComponent>
-  );
-};
+const RAND = "hsl(var(--sw-rule) / 0.14)";
+const INKT_75 = "hsl(var(--sw-ink) / 0.75)";
 
 const stats = [
   { value: "80+", label: "Projecten opgeleverd" },
@@ -80,22 +31,18 @@ const stats = [
 
 const steps = [
   {
-    number: "01",
     title: "Kennismaken",
     description: "We starten met een vrijblijvend gesprek. We leren jouw bedrijf, doelen en publiek kennen. Geen standaard formuliertje, gewoon een echt gesprek.",
   },
   {
-    number: "02",
     title: "Strategie & concept",
     description: "Op basis van jouw verhaal werken we een strategie en visueel concept uit. Design dat niet alleen mooi is, maar ook een doel dient.",
   },
   {
-    number: "03",
     title: "Design & development",
     description: "Jouw website wordt pixel-perfect gebouwd. Snel, toegankelijk en geoptimaliseerd voor zoekmachines. Jij houdt controle via regelmatige updates.",
   },
   {
-    number: "04",
     title: "Lanceren & doorgroeien",
     description: "Na de lancering staan we achter je. We monitoren, optimaliseren en helpen je verder groeien. Het werk stopt niet bij oplevering.",
   },
@@ -103,16 +50,16 @@ const steps = [
 
 const values = [
   {
-    title: "Eerlijk & transparant",
-    description: "Geen verrassingen op de rekening, geen vage beloftes. Je weet altijd waar je aan toe bent, van offerte tot oplevering.",
+    h3: "Eerlijk & transparant",
+    text: "Geen verrassingen op de rekening, geen vage beloftes. Je weet altijd waar je aan toe bent, van offerte tot oplevering.",
   },
   {
-    title: "Resultaatgericht",
-    description: "Mooi design is een middel, niet het doel. Elk keuze die we maken is gericht op meer bezoekers, meer leads en meer omzet voor jou.",
+    h3: "Resultaatgericht",
+    text: "Mooi design is een middel, niet het doel. Elk keuze die we maken is gericht op meer bezoekers, meer leads en meer omzet voor jou.",
   },
   {
-    title: "Lokaal & persoonlijk",
-    description: "We zijn een klein bureau uit Enkhuizen. Geen accountmanager die je doorverbindt, je praat altijd direct met de mensen die je website bouwen.",
+    h3: "Lokaal & persoonlijk",
+    text: "We zijn een klein bureau uit Enkhuizen. Geen accountmanager die je doorverbindt, je praat altijd direct met de mensen die je website bouwen.",
   },
 ];
 
@@ -129,10 +76,50 @@ const structuredData = {
   },
 };
 
-const About = () => {
-  // Two dark bands (testimonials + CTA) — each needs its own ref.
-  const shouldReduceMotion = useReducedMotion();
+/**
+ * Portret uit de fotoshoot. De witte studioachtergrond valt met multiply weg in een
+ * licht groengrijs vlak, zodat beide foto's precies dezelfde ondergrond hebben. Geen
+ * kaart of schaduw, wel dezelfde ronding als de andere beelden op de site.
+ */
+const PORTRETVLAK = "hsl(150 12% 93%)";
 
+const Portret = ({
+  src,
+  srcSet,
+  alt,
+  naam,
+  className = "",
+  children,
+}: {
+  src: string;
+  srcSet: string;
+  alt: string;
+  naam: string;
+  className?: string;
+  children?: React.ReactNode;
+}) => (
+  <figure className={className}>
+    <div className="isolate overflow-hidden rounded-2xl" style={{ background: PORTRETVLAK }}>
+      <img
+        src={src}
+        srcSet={srcSet}
+        sizes="(min-width: 1024px) 22vw, 45vw"
+        width="1200"
+        height="1800"
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+        className="block aspect-[2/3] h-auto w-full object-cover object-top mix-blend-multiply"
+      />
+    </div>
+    <figcaption className="mt-4 flex items-baseline justify-between gap-3">
+      <span className="text-lg font-semibold sw-ink">{naam}</span>
+      {children}
+    </figcaption>
+  </figure>
+);
+
+const About = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEOHead
@@ -147,216 +134,119 @@ const About = () => {
         ]}
       />
 
-      {/* ── HERO ─────────────────────────────────────────────────────── */}
-      <section className="relative pt-header overflow-hidden bg-background">
-        {/* Vertical lines */}
-        <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-[0.4]">
-          <div className="container mx-auto h-full flex justify-between px-4 sm:px-6">
-            {[...Array(6)].map((_, i) => (
-              <div key={i} className="w-[1px] h-full bg-border" />
-            ))}
-          </div>
-        </div>
+      <main>
+        {/* Dezelfde hero als de stads- en dienstpagina's: kop in het groene verloop,
+            Justin en Job rechts en de balk met reviews en diensten eronder. */}
+        <LandingHero
+          h1="Het bureau achter jouw digitale groei"
+          subtitle={
+            <>
+              Wij zijn Justin en Job, twee gedreven{" "}
+              <Link to="/website-laten-maken-enkhuizen" className="stille-link">ontwerpers en developers uit Enkhuizen</Link>{" "}
+              die geloven dat een goede website het verschil maakt tussen opgemerkt worden of onzichtbaar blijven.
+            </>
+          }
+          knoppen={
+            <>
+              <AnimatedButton to="/contact" className="h-12 w-full sm:w-auto">
+                Samenwerken
+              </AnimatedButton>
+              <AnimatedButton to="/portfolio" variant="outline" className="h-12 w-full sm:w-auto">
+                Ons werk
+              </AnimatedButton>
+            </>
+          }
+        />
 
-        <div className="container mx-auto px-4 sm:px-6 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-0 min-h-[85vh] items-center">
-
-            {/* Left: text */}
-            <div className="lg:col-span-6 flex flex-col justify-center py-16 lg:py-24 text-center lg:text-left">
-
-              <motion.h1
-                className="text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-black leading-[1.05] tracking-tight mb-6"
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, ease: easings.easeOutExpo }}
-              >
-                Het bureau<br />
-                <span>achter jouw</span><br />
-                digitale groei
-              </motion.h1>
-
-              <motion.p
-                className="text-base sm:text-lg text-muted-foreground font-light leading-relaxed max-w-md mb-8 mx-auto lg:mx-0"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.5, delay: 0.3, ease: easings.easeOutExpo }}
-              >
-                Wij zijn Justin en Job, twee gedreven{" "}
-                <Link to="/website-laten-maken-enkhuizen" className="stille-link">ontwerpers en developers uit Enkhuizen</Link>{" "}
-                die geloven dat een goede website het verschil maakt tussen opgemerkt worden of onzichtbaar blijven.
-              </motion.p>
-
-              <motion.div
-                className="flex flex-row gap-3 sm:gap-4 items-center justify-center lg:justify-start"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.5, ease: easings.easeOutExpo }}
-              >
-                <AnimatedButton to="/contact" size="lg">
-                  Samenwerken
-                </AnimatedButton>
-                <AnimatedButton to="/portfolio" size="lg" variant="outline">
-                  Ons werk
-                </AnimatedButton>
-              </motion.div>
-            </div>
-
-            {/* Right: team photo */}
-            <div className="lg:col-span-6 flex items-end justify-center lg:justify-end">
-              <motion.div
-                className="relative w-full max-w-[480px] lg:max-w-none lg:w-[110%] lg:-mr-[10%]"
-                initial={{ opacity: 0, x: 40 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.8, delay: 0.2, ease: [0.25, 0.1, 0.25, 1] }}
-              >
-                <img
-                  src={heroTeamImage}
-                  alt="Justin & Job - Nieuwblik team"
-                  className="w-full h-auto object-contain"
-                  style={{ filter: "drop-shadow(0 20px 50px rgba(0,0,0,0.08))" }}
-                />
-              </motion.div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── STATS STRIP ──────────────────────────────────────────────── */}
-      <section className="bg-secondary border-y border-border">
-        <div className="container mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-border">
-            {stats.map((stat, i) => (
-              <AnimatedSection key={stat.label} delay={i * 0.08} className="py-10 px-6 text-center">
-                <div className="text-3xl sm:text-4xl font-black text-foreground mb-1">{stat.value}</div>
-                <div className="text-sm text-muted-foreground font-light">{stat.label}</div>
-              </AnimatedSection>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── TEAM ─────────────────────────────────────────────────────── */}
-      <section className="py-20 md:py-32">
-        <div className="container mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-
-            {/* Justin photo */}
-            <AnimatedSection className="order-2 lg:order-1">
-              <div className="relative rounded-2xl overflow-hidden bg-secondary aspect-[4/5] max-w-sm mx-auto lg:mx-0">
-                <img
-                  src={justinImage}
-                  alt="Justin Slok - oprichter Nieuwblik"
-                  className="w-full h-full object-cover object-top"
-                />
-                <div className="absolute bottom-0 left-0 right-0 p-5 bg-gradient-to-t from-black/60 to-transparent">
+        {/* Het team: twee portretten, licht verspringend, met het verhaal ernaast. */}
+        <section className="bg-background py-20 md:py-28">
+          <div className="container mx-auto px-4 sm:px-6">
+            <div className="grid grid-cols-1 items-start gap-14 lg:grid-cols-12 lg:gap-16">
+              <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:col-span-6">
+                <Portret src={justinFoto} srcSet={justinSet} alt="Justin Slok, oprichter van Nieuwblik" naam="Justin">
                   <a
                     href={companyInfo.social.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-white text-sm font-medium hover:text-accent transition-colors"
+                    className="text-sm transition-colors hover:text-[hsl(var(--sw-green))]"
+                    style={{ color: "hsl(var(--sw-ink) / 0.62)" }}
                   >
-                    <Linkedin className="w-4 h-4" />
                     LinkedIn
                   </a>
-                </div>
+                </Portret>
+                <Portret src={jobFoto} srcSet={jobSet} alt="Job van Nieuwblik" naam="Job" className="mt-12 sm:mt-20" />
               </div>
-            </AnimatedSection>
 
-            {/* Text */}
-            <div className="order-1 lg:order-2 text-center lg:text-left">
-              <AnimatedText as="h2" className="text-3xl sm:text-4xl md:text-5xl font-black leading-tight tracking-tight mb-6" delay={0.05}>
-                Justin & Job
-              </AnimatedText>
-              <AnimatedText as="p" className="text-lg text-muted-foreground font-light leading-relaxed mb-5" delay={0.1}>
-                Nieuwblik is geboren uit een simpele maar krachtige overtuiging: elk bedrijf verdient een digitale aanwezigheid die hun unieke verhaal vertelt en klanten inspireert tot actie.
-              </AnimatedText>
-              <AnimatedText as="p" className="text-base text-muted-foreground font-light leading-relaxed mb-5" delay={0.15}>
-                Wat begon als een passie voor design, groeide uit tot een missie om bedrijven te helpen succesvol te zijn online. We zagen te vaak dat mooie websites en sterke merken het verschil maken tussen groeien en stilstaan.
-              </AnimatedText>
-              <AnimatedText as="p" className="text-base text-muted-foreground font-light leading-relaxed mb-8" delay={0.2}>
-                Vandaag de dag zijn we trots op de relaties die we hebben opgebouwd en de successen die we hebben gerealiseerd. Elke tevreden klant, elk goed lopend project, dat is waar we het voor doen.
-              </AnimatedText>
-              <AnimatedSection delay={0.25}>
-                <div className="flex flex-row gap-4 items-center justify-center lg:justify-start">
-                  <AnimatedButton to="/contact" size="lg">
+              <div className="max-lg:order-first lg:col-span-6 lg:pt-6">
+                <BlokKop>Justin & Job</BlokKop>
+                <p className="mt-6 text-xl font-light leading-relaxed sw-ink md:text-2xl md:leading-snug">
+                  Nieuwblik is geboren uit een simpele maar krachtige overtuiging: elk bedrijf verdient een digitale aanwezigheid die hun unieke verhaal vertelt en klanten inspireert tot actie.
+                </p>
+                <BlokTekst>
+                  <p>
+                    Wat begon als een passie voor design, groeide uit tot een missie om bedrijven te helpen succesvol te zijn online. We zagen te vaak dat mooie websites en sterke merken het verschil maken tussen groeien en stilstaan.
+                  </p>
+                  <p>
+                    Vandaag de dag zijn we trots op de relaties die we hebben opgebouwd en de successen die we hebben gerealiseerd. Elke tevreden klant, elk goed lopend project, dat is waar we het voor doen.
+                  </p>
+                </BlokTekst>
+                <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:[&>*]:shrink-0">
+                  <AnimatedButton to="/contact" className="h-12 w-full sm:w-auto">
                     Kennismaken
                   </AnimatedButton>
-                  <AnimatedButton to="/contact" size="lg" variant="outline">
+                  <AnimatedButton to="/contact" variant="outline" className="h-12 w-full sm:w-auto">
                     Contact
                   </AnimatedButton>
                 </div>
-              </AnimatedSection>
+              </div>
             </div>
-          </div>
-        </div>
-      </section>
 
-      {/* ── WERKWIJZE ────────────────────────────────────────────────── */}
-      <section className="py-20 md:py-32 bg-secondary">
-        <div className="container mx-auto px-4 sm:px-6">
-          <div className="text-center mb-16">
-            <AnimatedText as="h2" className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight mb-4" delay={0.05}>
-              Van eerste gesprek<br />tot live website
-            </AnimatedText>
-            <AnimatedText as="p" className="text-base sm:text-lg text-muted-foreground font-light max-w-xl mx-auto" delay={0.1}>
-              Een duidelijk proces zonder verrassingen. Jij weet altijd wat er wanneer gebeurt.
-            </AnimatedText>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-0 border border-border rounded-2xl overflow-hidden">
-            {steps.map((step, i) => (
-              <AnimatedSection key={step.number} delay={i * 0.1}>
-                <div className={cn(
-                  "p-8 h-full border-border",
-                  i < steps.length - 1 && "border-b sm:border-b-0 sm:border-r lg:border-r",
-                  i === 1 && "sm:border-b lg:border-b-0",
-                  i === 2 && "sm:border-b-0 sm:border-r-0 lg:border-r",
-                )}>
-                  <div className="text-4xl font-black text-accent/20 mb-4">{step.number}</div>
-                  <h3 className="text-lg font-bold mb-3">{step.title}</h3>
-                  <p className="text-sm text-muted-foreground font-light leading-relaxed">{step.description}</p>
+            {/* Kerncijfers tussen twee haarlijnen, zoals op de analysepagina. */}
+            <dl className="mt-20 grid grid-cols-2 border-y lg:mt-28 lg:grid-cols-4" style={{ borderColor: RAND }}>
+              {stats.map((stat) => (
+                <div key={stat.label} className="flex flex-col-reverse items-center px-3 py-10 text-center lg:py-14">
+                  <dt className="mt-3 text-sm leading-snug md:text-base" style={{ color: INKT_75 }}>
+                    {stat.label}
+                  </dt>
+                  <dd className="text-[2rem] font-normal leading-none sw-ink md:text-5xl" style={{ letterSpacing: "-0.03em" }}>
+                    {stat.value}
+                  </dd>
                 </div>
-              </AnimatedSection>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── WAARDEN ──────────────────────────────────────────────────── */}
-      <section className="py-20 md:py-32">
-        <div className="container mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
-
-            {/* Sticky header left */}
-            <div className="lg:col-span-4 text-center lg:text-left">
-              <AnimatedText as="h2" className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight leading-tight" delay={0.05}>
-                Waar we<br />voor staan
-              </AnimatedText>
-            </div>
-
-            {/* Values list right */}
-            <div className="lg:col-span-8 flex flex-col divide-y divide-border">
-              {values.map((value, i) => (
-                <AnimatedSection key={value.title} delay={i * 0.1} className="py-8 first:pt-0 last:pb-0">
-                  <h3 className="text-xl font-bold mb-2">{value.title}</h3>
-                  <p className="text-base text-muted-foreground font-light leading-relaxed">{value.description}</p>
-                </AnimatedSection>
               ))}
+            </dl>
+          </div>
+        </section>
+
+        {/* Werkwijze: dezelfde strook als de stappen op de dienstpagina's. */}
+        <Sectie papier>
+          <SectieKop
+            titel="Van eerste gesprek tot live website"
+            intro="Een duidelijk proces zonder verrassingen. Jij weet altijd wat er wanneer gebeurt."
+          />
+          <Stappen items={steps} />
+        </Sectie>
+
+        {/* Waarden: statementkop links, de punten met haarlijnen rechts. */}
+        <section className="bg-background py-20 md:py-28">
+          <div className="container mx-auto grid grid-cols-1 gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-5">
+              <BlokKop>Waar we voor staan</BlokKop>
+            </div>
+            <div className="lg:col-span-7 lg:-mt-8">
+              <BlokLijst items={values} />
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ── TESTIMONIALS ─────────────────────────────────────────────── */}
-      <Suspense fallback={<div className="min-h-[100svh]" />}>
-        <GoogleReviewMuur
-          kop="Wat klanten zeggen"
-          intro="Niet wij, maar onze klanten vertellen het beste wie we zijn."
-        />
-      </Suspense>
+        <Suspense fallback={<div className="min-h-[100svh]" />}>
+          <GoogleReviewMuur
+            kop="Wat klanten zeggen"
+            intro="Niet wij, maar onze klanten vertellen het beste wie we zijn."
+          />
+        </Suspense>
 
-      {/* ── FAQ ──────────────────────────────────────────────────────── */}
-      <FAQSection />
+        <FAQSection />
+      </main>
 
       <Footer />
     </div>

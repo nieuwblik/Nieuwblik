@@ -93,9 +93,11 @@ if (!window.gaLoaded) {
 
 // Cloudflare Web Analytics: zonder cookies, dus geen toestemming nodig. Net als
 // Google Analytics niet bij binnenkomen op het portaal, om dezelfde reden. De
-// vlag voorkomt dat een routewissel het script een tweede keer toevoegt.
+// vlag voorkomt dat een routewissel het script een tweede keer toevoegt. Alleen op
+// het echte domein: de token hoort bij nieuwblik.com, elders (localhost, de
+// Lovable-preview) weigert Cloudflare de metingen met een CORS-fout.
 const CF_SCRIPT = `
-if (!window.cfBeaconGeladen && !/^\\/admin(\\/|$)/.test(location.pathname)) {
+if (!window.cfBeaconGeladen && /(^|\\.)nieuwblik\\.com$/.test(location.hostname) && !/^\\/admin(\\/|$)/.test(location.pathname)) {
   window.cfBeaconGeladen = true;
   var cf = document.createElement('script');
   cf.type = 'module';
