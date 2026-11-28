@@ -10,8 +10,7 @@ import SEOHead from "@/components/SEOHead";
 import LandingHero from "@/components/LandingHero";
 import { AnimatedButton } from "@/components/ui/animated-button";
 import { Sectie, SectieKop, Stappen } from "@/components/dienst/DienstBlokken";
-import { BlokKop, BlokLijst, BlokTekst } from "@/components/dienst/BeeldBlok";
-import { companyInfo } from "@/config/company";
+import { BlokKop, BlokLijst } from "@/components/dienst/BeeldBlok";
 import justinFoto from "@/assets/team/justin.webp?w=800&format=webp";
 import justinSet from "@/assets/team/justin.webp?w=400;600;800;1200&format=webp&as=srcset";
 import jobFoto from "@/assets/team/job.webp?w=800&format=webp";
@@ -88,22 +87,18 @@ const Portret = ({
   srcSet,
   alt,
   naam,
-  className = "",
-  children,
 }: {
   src: string;
   srcSet: string;
   alt: string;
   naam: string;
-  className?: string;
-  children?: React.ReactNode;
 }) => (
-  <figure className={className}>
+  <figure>
     <div className="isolate overflow-hidden rounded-2xl" style={{ background: PORTRETVLAK }}>
       <img
         src={src}
         srcSet={srcSet}
-        sizes="(min-width: 1024px) 22vw, 45vw"
+        sizes="(min-width: 1024px) 28vw, 45vw"
         width="1200"
         height="1800"
         alt={alt}
@@ -112,10 +107,7 @@ const Portret = ({
         className="block aspect-[2/3] h-auto w-full object-cover object-top mix-blend-multiply"
       />
     </div>
-    <figcaption className="mt-4 flex items-baseline justify-between gap-3">
-      <span className="text-lg font-semibold sw-ink">{naam}</span>
-      {children}
-    </figcaption>
+    <figcaption className="mt-4 text-lg font-semibold sw-ink">{naam}</figcaption>
   </figure>
 );
 
@@ -158,38 +150,35 @@ const About = () => {
           }
         />
 
-        {/* Het team: twee portretten, licht verspringend, met het verhaal ernaast. */}
+        {/* Het team in twee rijen op dezelfde kolommen: de kop boven de portretten en de
+            openingszin boven de rest van het verhaal, dat onderaan uitlijnt met de foto's. */}
         <section className="bg-background py-20 md:py-28">
           <div className="container mx-auto px-4 sm:px-6">
-            <div className="grid grid-cols-1 items-start gap-14 lg:grid-cols-12 lg:gap-16">
-              <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:col-span-6">
-                <Portret src={justinFoto} srcSet={justinSet} alt="Justin Slok, oprichter van Nieuwblik" naam="Justin">
-                  <a
-                    href={companyInfo.social.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm transition-colors hover:text-[hsl(var(--sw-green))]"
-                    style={{ color: "hsl(var(--sw-ink) / 0.62)" }}
-                  >
-                    LinkedIn
-                  </a>
-                </Portret>
-                <Portret src={jobFoto} srcSet={jobSet} alt="Job van Nieuwblik" naam="Job" className="mt-12 sm:mt-20" />
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-16">
+              <div className="lg:col-span-7">
+                <BlokKop>Justin & Job</BlokKop>
+              </div>
+              <p className="max-w-[40rem] text-xl font-light leading-relaxed sw-ink md:text-2xl md:leading-snug lg:col-span-5 lg:pt-2">
+                Nieuwblik is geboren uit een simpele maar krachtige overtuiging: elk bedrijf verdient een digitale aanwezigheid die hun unieke verhaal vertelt en klanten inspireert tot actie.
+              </p>
+            </div>
+
+            <div className="mt-12 grid grid-cols-1 gap-12 md:mt-16 lg:grid-cols-12 lg:gap-16">
+              <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:col-span-7">
+                <Portret src={justinFoto} srcSet={justinSet} alt="Justin Slok, oprichter van Nieuwblik" naam="Justin" />
+                <Portret src={jobFoto} srcSet={jobSet} alt="Job van Nieuwblik" naam="Job" />
               </div>
 
-              <div className="max-lg:order-first lg:col-span-6 lg:pt-6">
-                <BlokKop>Justin & Job</BlokKop>
-                <p className="mt-6 text-xl font-light leading-relaxed sw-ink md:text-2xl md:leading-snug">
-                  Nieuwblik is geboren uit een simpele maar krachtige overtuiging: elk bedrijf verdient een digitale aanwezigheid die hun unieke verhaal vertelt en klanten inspireert tot actie.
-                </p>
-                <BlokTekst>
+              {/* Onderaan uitgelijnd met de foto's (zonder het onderschrift). */}
+              <div className="flex flex-col justify-end lg:col-span-5 lg:pb-12">
+                <div className="max-w-[36rem] space-y-5 text-lg font-light leading-relaxed" style={{ color: "hsl(var(--sw-ink) / 0.65)" }}>
                   <p>
                     Wat begon als een passie voor design, groeide uit tot een missie om bedrijven te helpen succesvol te zijn online. We zagen te vaak dat mooie websites en sterke merken het verschil maken tussen groeien en stilstaan.
                   </p>
                   <p>
                     Vandaag de dag zijn we trots op de relaties die we hebben opgebouwd en de successen die we hebben gerealiseerd. Elke tevreden klant, elk goed lopend project, dat is waar we het voor doen.
                   </p>
-                </BlokTekst>
+                </div>
                 <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:[&>*]:shrink-0">
                   <AnimatedButton to="/contact" className="h-12 w-full sm:w-auto">
                     Kennismaken
