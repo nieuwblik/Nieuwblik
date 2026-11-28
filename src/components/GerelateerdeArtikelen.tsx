@@ -110,10 +110,7 @@ export default function GerelateerdeArtikelen({ slug }: { slug: string }) {
                 >
                   {fmtDate(post.date)} · {post.readingTime} min
                 </span>
-                <ArrowRight
-                  className="h-5 w-5 justify-self-end transition-transform group-hover:translate-x-1"
-                  style={{ color: INK45 }}
-                />
+                <ArrowRight className="h-5 w-5 justify-self-end transition-[translate,color] duration-300 group-hover:translate-x-1 text-[hsl(var(--sw-ink))] group-hover:text-[hsl(var(--sw-green))]" />
               </Link>
             ))}
           </div>

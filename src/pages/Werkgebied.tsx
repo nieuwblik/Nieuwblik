@@ -31,9 +31,8 @@ const Plaatsen = ({ items, pad, kolommen }: { items: Region[]; pad: (r: Region) 
             </span>
           </span>
           <ArrowUpRight
-            className="h-5 w-5 shrink-0 transition-[translate,color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[hsl(var(--sw-green))]"
-            style={{ color: "hsl(var(--sw-ink) / 0.4)" }}
-            strokeWidth={1.75}
+            className="h-5 w-5 shrink-0 transition-[translate,color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 text-[hsl(var(--sw-ink))] group-hover:text-[hsl(var(--sw-green))]"
+            strokeWidth={2}
             aria-hidden="true"
           />
         </Link>

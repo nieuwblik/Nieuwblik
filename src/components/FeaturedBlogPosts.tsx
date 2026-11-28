@@ -115,7 +115,7 @@ const FeaturedBlogPosts = () => {
                 <span className="sw-mono hidden md:block" style={{ color: INK45 }}>
                   {fmtDate(post.date)} · {post.readingTime} min
                 </span>
-                <ArrowRight className="w-5 h-5 justify-self-end transition-transform group-hover:translate-x-1" style={{ color: INK45 }} />
+                <ArrowRight className="w-5 h-5 justify-self-end transition-[translate,color] duration-300 group-hover:translate-x-1 text-[hsl(var(--sw-ink))] group-hover:text-[hsl(var(--sw-green))]" />
               </Link>
             </motion.div>
           ))}

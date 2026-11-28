@@ -252,7 +252,7 @@ const RegionalHub = () => {
               >
                 <span className="flex items-center justify-between gap-3">
                   <span className="text-lg font-semibold text-foreground transition-colors group-hover:text-accent">{c.name}</span>
-                  <ArrowRight className="h-4 w-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-accent" />
+                  <ArrowRight className="h-4 w-4 transition-[translate,color] duration-300 group-hover:translate-x-0.5 text-[hsl(var(--sw-ink))] group-hover:text-[hsl(var(--sw-green))]" />
                 </span>
                 <span className="mt-1 block text-sm text-muted-foreground">{c.note}</span>
               </Link>
