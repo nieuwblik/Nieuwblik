@@ -11,6 +11,41 @@ instellingen staan hier, zodat elke nieuwe case er precies zo uitziet.
 | Natuur | bureau (monitor voor raam met groen, warm zonlicht) | `bank`: plat op een groen bankje in de zon | Een Bundel Geluk |
 | Avond | werkplek (monitor, warme lamp erachter, GSAP-aanzet) | `schoot`: in twee handen op schoot, groene kleding (magenta sleutel) | VV Madjoe |
 | Zwart-wit | studiomonitor (schuin, zilveren voet, grijze studio) + voor en na in de blauwe kamer | `binnen`: hand met iPhone recht van voren, wazig warm interieur | Esveld Installatie |
+| Eigen scène | per case een eigen ruimte, toestel en telefoon (zie hieronder) | per case | alle andere cases |
+
+## Eigen scène per case (scenes.json)
+
+Sinds november 2026 krijgt elke case een eigen hero-scène en telefoonfoto die bij de
+branche past. Gereedschap:
+
+1. In Higgsfield (`gpt_image_2_5`, 4k, high): een liggende foto (16:9) met het toestel
+   en een egaal groen scherm (#00FF00), daarna de staande (9:16) met de liggende als
+   referentie, en een telefoonfoto (9:16). Korte, nuchtere, fotografische prompts
+   ("documentary photo, 35mm, natural window light, real lived-in, not staged"); lange
+   sfeerprompts met "premium/luxury/cinematic" geven AI-slop (afgekeurd bij Interieur
+   Studio Laan, RRS Royal en Erica van Dijk). Wissel de hoek af: niet elke hero recht van
+   voren, niet elke telefoon recht (voorbeeld: de schuin gedraaide Taxi-telefoon).
+2. `node scripts/mockups/nieuw-toestel.mjs <slug> <liggend.png> <staand.png> --weergave monitor|laptop|tablet`
+   meet het scherm op (ook schuin), maakt het zwart, schrijft de foto's en maskers naar
+   `src/assets/mockup/case-<slug>-*` en zet alles in `scenes.json`, waaruit
+   `src/data/toestellenCases.ts` wordt gegenereerd.
+3. `node scripts/mockups/nieuwe-telefoon.mjs <slug> <telefoon.png> --glans studio|warm|zon`
+   meet de telefoon op en drukt een te lang scherm terug naar 2,17.
+4. `node scripts/mockups/nieuwe-case.mjs <slug> <url> --toestel <slug> --telefoon <slug> --verberg "<css>" --schrijf`
+   maakt de screenshots en zet de regels direct in `src/data/caseMockups.ts`.
+   - `--max-hoogte 5000`: hero-screenshot afkappen (bijv. waar een vastgepinde
+     scroll-sectie begint, zoals bij Puur in Harmonie).
+   - `--css "<css>"`: extra CSS vlak voor de opname.
+   - De screenshot maakt inhoud die alleen met een scroll-animatie inloopt zelf zichtbaar
+     (opacity 0, half doorzichtige JS-animaties en Elementor `.elementor-invisible`).
+   - Zwevende knoppen opsporen: kijk welke `position: fixed`-elementen er staan
+     (WhatsApp, chat, reCAPTCHA-badge, "Beheer toestemming") en zet ze in `--verberg`.
+5. Portfoliokaart: `node scripts/mockups/kaartfoto.mjs <url> src/assets/<naam>.webp` (hero op
+   1600×1000). `proef-screenshot.mjs` maakt een losse proef zonder iets te schrijven.
+
+Sites achter een Cloudflare-controle (Pride Mobility) kunnen niet automatisch: daar
+zijn screenshots van de klant of een DevTools-opname nodig (desktop 1440 breed full-page,
+mobiel 402×820 @3x). Die controle nooit omzeilen.
 
 ## Nieuwe case in drie stappen
 
