@@ -85,9 +85,10 @@ const structuredData = {
  * licht groengrijs vlak, zodat beide foto's precies dezelfde ondergrond hebben. Geen
  * kaart of schaduw, wel dezelfde ronding als de andere beelden op de site.
  *
- * Aanwijzen: de foto zoomt rustig iets in en de naam schuift linksboven, op de lege
- * achtergrond boven het hoofd, van boven uit een masker in; bij weggaan gaat het terug. Alleen op apparaten met hover: op een
- * touchscherm staat de naam er gewoon, anders zou je hem nooit zien.
+ * Aanwijzen: de foto zoomt rustig iets in en de naam komt als klein donker label
+ * linksonder in beeld, met een korte beweging omhoog; bij weggaan gaat het terug. Een
+ * label hoort bij de foto, losse tekst erop zweefde. Alleen op apparaten met hover:
+ * op een touchscherm staat het label er gewoon, anders zou je de naam nooit zien.
  */
 const PORTRETVLAK = "hsl(150 12% 93%)";
 const UITLOOP = "ease-[cubic-bezier(0.22,1,0.36,1)]";
@@ -118,12 +119,11 @@ const Portret = ({
       decoding="async"
       className={`block aspect-[2/3] h-auto w-full object-cover object-top mix-blend-multiply transition-[scale] duration-[1100ms] ${UITLOOP} group-hover:scale-[1.045] motion-reduce:transition-none motion-reduce:group-hover:scale-100`}
     />
-    <figcaption className="absolute inset-x-0 top-0 overflow-hidden px-4 pb-2 pt-4 sm:px-6 sm:pt-5">
-      <span
-        className={`block text-lg font-semibold leading-tight sw-ink sm:text-xl [@media(hover:hover)]:-translate-y-[120%] [@media(hover:hover)]:opacity-0 transition-[translate,opacity] duration-500 ${UITLOOP} group-hover:translate-y-0 group-hover:opacity-100 group-hover:delay-150 motion-reduce:transition-none`}
-      >
-        {naam}
-      </span>
+    <figcaption
+      className={`absolute bottom-3 left-3 rounded-full px-3.5 py-1.5 text-sm font-medium leading-none sm:bottom-4 sm:left-4 sm:px-4 sm:py-2 [@media(hover:hover)]:translate-y-2 [@media(hover:hover)]:opacity-0 transition-[translate,opacity] duration-500 ${UITLOOP} group-hover:translate-y-0 group-hover:opacity-100 group-hover:delay-100 motion-reduce:transition-none`}
+      style={{ background: "hsl(var(--sw-ink))", color: "hsl(var(--sw-paper))" }}
+    >
+      {naam}
     </figcaption>
   </figure>
 );
