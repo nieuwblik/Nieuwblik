@@ -139,16 +139,17 @@ export const caseToestellen = {
     achtergrond: "rgb(185, 175, 170)",
     licht: "radial-gradient(ellipse 85% 80% at 50% 48%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.09) 100%)",
   },
-  /* Gebruikte laptop op een plank over werkbokken in een woning midden in de renovatie, half betegelde badkamer, stof en daglicht (RRS Royal). */
+  /* Nieuwe MacBook Pro op een lichtgrijs stenen blad in een afgewerkte moderne luxe badkamer met donkere tegels, zwart vrijstaand bad en warme ledstrips (RRS Royal). */
   "rrs-royal": {
     naam: "laptop",
     src: cRrsRoyalLiggend,
     srcSet: cRrsRoyalLiggendSet,
     srcSetStaand: cRrsRoyalStaandSet,
-    liggend: { masker: cRrsRoyalMaskerLiggend, ar: 1.77778, hoeken: [[0.21938,0.33418],[0.39311,0.31783],[0.41413,0.51048],[0.23867,0.55515]], verhouding: 1.48719, radius: 0.0009 },
-    staand: { masker: cRrsRoyalMaskerStaand, ar: 0.5625, hoeken: [[0.16861,0.35748],[0.6118,0.34421],[0.65726,0.5018],[0.21253,0.53179]], verhouding: 1.49416, radius: 0 },
-    achtergrond: "rgb(133, 128, 122)",
+    liggend: { masker: cRrsRoyalMaskerLiggend, ar: 1.77778, hoeken: [[0.49249,0.35576],[0.76853,0.35188],[0.76169,0.68673],[0.48001,0.64467]], verhouding: 1.58969, radius: 0.0045 },
+    staand: { masker: cRrsRoyalMaskerStaand, ar: 0.5625, hoeken: [[0.17244,0.40651],[0.82695,0.40651],[0.83521,0.6376],[0.16376,0.63733]], verhouding: 1.6144, radius: 0.00421 },
+    achtergrond: "rgb(118, 108, 101)",
     licht: "radial-gradient(ellipse 85% 80% at 50% 48%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.09) 100%)",
+    donker: true,
   },
   /* Een witte monitor op een wit bureau in een licht, rustig kantoor van een revalidatiekliniek met grote ramen en zacht koel daglicht. */
   "quantum-rehab-europe": {
@@ -205,17 +206,16 @@ export const caseToestellen = {
     achtergrond: "rgb(188, 161, 136)",
     licht: "radial-gradient(ellipse 85% 80% at 50% 48%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.09) 100%)",
   },
-  /* Laptop op een doorleefde eikenhouten tafel bij het raam in een kantoor in een oud pand, notitieboek, koffie en leesbril, zacht middaglicht (Erica van Dijk). */
+  /* Nieuwe MacBook Pro op een eikenhouten tafel bij het raam in een kantoor in een oud grachtenpand, alleen een rood notitieboek en koffie, zacht middaglicht (Erica van Dijk). */
   "erica-van-dijk": {
     naam: "laptop",
     src: cEricaVanDijkLiggend,
     srcSet: cEricaVanDijkLiggendSet,
     srcSetStaand: cEricaVanDijkStaandSet,
-    liggend: { masker: cEricaVanDijkMaskerLiggend, ar: 1.77778, hoeken: [[0.12363,0.30593],[0.40057,0.27653],[0.41977,0.57813],[0.1461,0.64883]], verhouding: 1.51811, radius: 0.00227 },
-    staand: { masker: cEricaVanDijkMaskerStaand, ar: 0.5625, hoeken: [[0.21234,0.31911],[0.78222,0.31855],[0.78445,0.51124],[0.21359,0.51202]], verhouding: 1.66406, radius: 0.00049 },
-    achtergrond: "rgb(126, 106, 92)",
+    liggend: { masker: cEricaVanDijkMaskerLiggend, ar: 1.77778, hoeken: [[0.19067,0.25911],[0.48024,0.24626],[0.50023,0.56913],[0.20711,0.60954]], verhouding: 1.53391, radius: 0.00108 },
+    staand: { masker: cEricaVanDijkMaskerStaand, ar: 0.5625, hoeken: [[0.15538,0.37188],[0.74734,0.37188],[0.7483,0.5737],[0.15426,0.5737]], verhouding: 1.65274, radius: 0 },
+    achtergrond: "rgb(141, 117, 101)",
     licht: "radial-gradient(ellipse 85% 80% at 50% 48%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.09) 100%)",
-    donker: true,
   },
   /* Dunne monitor op een zwart houten bureau in een donkere minimalistische ruimte, warm zijlicht van een messing lamp tegen donker hout en zwarte muren. Camera: driekwart van links op ooghoogte, dramatisch warm lamplicht. */
   "bushido-shop": {

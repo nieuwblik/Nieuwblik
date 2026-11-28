@@ -155,10 +155,10 @@ export const caseMockups: Record<string, MockupScherm> = {
   "bushido-shop": { src: bushidoShop, srcSet: bushidoShopSet, breedte: 1800, hoogte: 15236, toestel: "bushido-shop" },
   "carbon6": { src: carbon6, srcSet: carbon6Set, breedte: 1800, hoogte: 6466, toestel: "carbon6" },
   "danique-kwakman": { src: daniqueKwakman, srcSet: daniqueKwakmanSet, breedte: 1800, hoogte: 15643, toestel: "danique-kwakman" },
-  "rrs-royal": { src: rrsRoyal, srcSet: rrsRoyalSet, breedte: 1800, hoogte: 7495, toestel: "rrs-royal" },
   "pride-mobility-europe": { src: prideMobilityEurope, srcSet: prideMobilityEuropeSet, breedte: 1800, hoogte: 14159, toestel: "pride-mobility-europe" },
-  "erica-van-dijk": { src: ericaVanDijk, srcSet: ericaVanDijkSet, breedte: 1800, hoogte: 11175, toestel: "erica-van-dijk" },
   "interieur-studio-laan": { src: interieurStudioLaan, srcSet: interieurStudioLaanSet, breedte: 1800, hoogte: 13807, toestel: "interieur-studio-laan" },
+  "erica-van-dijk": { src: ericaVanDijk, srcSet: ericaVanDijkSet, breedte: 1800, hoogte: 11163, toestel: "erica-van-dijk" },
+  "rrs-royal": { src: rrsRoyal, srcSet: rrsRoyalSet, breedte: 1800, hoogte: 7425, toestel: "rrs-royal" },
 };
 
 export interface TelefoonFoto {
@@ -252,9 +252,9 @@ export const caseTelefoons: Record<string, TelefoonFoto> = {
   "carbon6": { src: carbon6Telefoon, srcSet: carbon6TelefoonSet, breedte: 2160, hoogte: 3840, midden: 0.464, telefoonHoogte: 0.423 },
   "danique-kwakman": { src: daniqueKwakmanTelefoon, srcSet: daniqueKwakmanTelefoonSet, breedte: 2160, hoogte: 3840, midden: 0.442, telefoonHoogte: 0.447 },
   "casper-nieskens-pt": { src: casperNieskensPtTelefoon, srcSet: casperNieskensPtTelefoonSet, breedte: 2160, hoogte: 3840, midden: 0.419, telefoonHoogte: 0.442 },
-  "rrs-royal": { src: rrsRoyalTelefoon, srcSet: rrsRoyalTelefoonSet, breedte: 2160, hoogte: 3840, midden: 0.449, telefoonHoogte: 0.411 },
   "erica-van-dijk": { src: ericaVanDijkTelefoon, srcSet: ericaVanDijkTelefoonSet, breedte: 2160, hoogte: 3840, midden: 0.428, telefoonHoogte: 0.569 },
   "interieur-studio-laan": { src: interieurStudioLaanTelefoon, srcSet: interieurStudioLaanTelefoonSet, breedte: 2160, hoogte: 3840, midden: 0.474, telefoonHoogte: 0.438 },
+  "rrs-royal": { src: rrsRoyalTelefoon, srcSet: rrsRoyalTelefoonSet, breedte: 2160, hoogte: 3840, midden: 0.449, telefoonHoogte: 0.411 },
 };
 
 /**

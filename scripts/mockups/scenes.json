@@ -229,60 +229,60 @@
       }
     },
     "rrs-royal": {
-      "omschrijving": "Gebruikte laptop op een plank over werkbokken in een woning midden in de renovatie, half betegelde badkamer, stof en daglicht (RRS Royal).",
+      "omschrijving": "Nieuwe MacBook Pro op een lichtgrijs stenen blad in een afgewerkte moderne luxe badkamer met donkere tegels, zwart vrijstaand bad en warme ledstrips (RRS Royal).",
       "weergave": "laptop",
       "liggend": {
         "ar": 1.7777777777777777,
         "hoeken": [
           [
-            0.21938317663120624,
-            0.3341840607339742
+            0.4924911988013373,
+            0.3557567835372853
           ],
           [
-            0.3931073136738029,
-            0.31783041478269
+            0.7685337075523838,
+            0.35187759125220947
           ],
           [
-            0.4141317621665052,
-            0.5104768104799291
+            0.7616915241287459,
+            0.6867300438105143
           ],
           [
-            0.23866898957182706,
-            0.5551493293748786
+            0.48000776662572325,
+            0.6446658864740354
           ]
         ],
-        "verhouding": 1.487185071108149,
-        "radius": 0.0008950238887224959
+        "verhouding": 1.5896910058538696,
+        "radius": 0.004500957118382192
       },
       "staand": {
         "ar": 0.5625,
         "hoeken": [
           [
-            0.16861141404726648,
-            0.3574817647957444
+            0.17244304202876917,
+            0.40651041666666665
           ],
           [
-            0.611796900465835,
-            0.34420697272659867
+            0.8269534409948919,
+            0.40651041666666665
           ],
           [
-            0.6572625883134875,
-            0.501795154808249
+            0.8352079503810497,
+            0.6375966609529815
           ],
           [
-            0.21253482878721058,
-            0.53179447585909
+            0.16375551433633892,
+            0.6373253791301293
           ]
         ],
-        "verhouding": 1.4941598966702097,
-        "radius": 0
+        "verhouding": 1.6144045041400568,
+        "radius": 0.004214640442981512
       },
-      "achtergrond": "rgb(133, 128, 122)",
+      "achtergrond": "rgb(118, 108, 101)",
       "licht": "radial-gradient(ellipse 85% 80% at 50% 48%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.09) 100%)",
-      "donker": false,
+      "donker": true,
       "venster": {
         "breedte": 1440,
-        "hoogte": 968
+        "hoogte": 906
       }
     },
     "quantum-rehab-europe": {
@@ -571,60 +571,60 @@
       }
     },
     "erica-van-dijk": {
-      "omschrijving": "Laptop op een doorleefde eikenhouten tafel bij het raam in een kantoor in een oud pand, notitieboek, koffie en leesbril, zacht middaglicht (Erica van Dijk).",
+      "omschrijving": "Nieuwe MacBook Pro op een eikenhouten tafel bij het raam in een kantoor in een oud grachtenpand, alleen een rood notitieboek en koffie, zacht middaglicht (Erica van Dijk).",
       "weergave": "laptop",
       "liggend": {
         "ar": 1.7777777777777777,
         "hoeken": [
           [
-            0.12363068679719941,
-            0.3059346354941542
+            0.19066807845678752,
+            0.25911233604979783
           ],
           [
-            0.4005723117231848,
-            0.27653046266864595
+            0.48024144309845573,
+            0.24626423171405323
           ],
           [
-            0.4197748547140892,
-            0.5781325565450008
+            0.5002309491608083,
+            0.5691290640427712
           ],
           [
-            0.14609590939221548,
-            0.6488332671987671
+            0.20710656959776944,
+            0.6095428779027319
           ]
         ],
-        "verhouding": 1.5181141223823833,
-        "radius": 0.0022697277104755994
+        "verhouding": 1.5339112706392273,
+        "radius": 0.0010771557572613788
       },
       "staand": {
         "ar": 0.5625,
         "hoeken": [
           [
-            0.21234047582898302,
-            0.319111957091869
+            0.15537933858743888,
+            0.371875
           ],
           [
-            0.7822207702665123,
-            0.3185512032322205
+            0.7473413118329844,
+            0.371875
           ],
           [
-            0.7844524788217047,
-            0.5112448132685176
+            0.7482984550891102,
+            0.5736979166666667
           ],
           [
-            0.21359261067308352,
-            0.5120169465539568
+            0.15425880138048204,
+            0.5736979166666667
           ]
         ],
-        "verhouding": 1.6640589905902057,
-        "radius": 0.0004898963977019915
+        "verhouding": 1.652743683997567,
+        "radius": 0
       },
-      "achtergrond": "rgb(126, 106, 92)",
+      "achtergrond": "rgb(141, 117, 101)",
       "licht": "radial-gradient(ellipse 85% 80% at 50% 48%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.09) 100%)",
-      "donker": true,
+      "donker": false,
       "venster": {
         "breedte": 1440,
-        "hoogte": 949
+        "hoogte": 939
       }
     },
     "bushido-shop": {
