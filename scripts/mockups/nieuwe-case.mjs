@@ -64,6 +64,10 @@ const css = optie("--css") ?? "";
 const alleen = optie("--alleen");
 // --max-hoogte: hero-screenshot afkappen (px op 1800 breed), bijv. waar een vastgepinde scroll-sectie begint.
 const maxHoogte = Number(optie("--max-hoogte") ?? 0);
+// --hero-bestand / --telefoon-bestand: een eigen screenshot gebruiken (bijv. van een site achter een
+// botcontrole, met de hand gemaakt) in plaats van er zelf een te maken.
+const heroBestand = optie("--hero-bestand");
+const telefoonBestand = optie("--telefoon-bestand");
 const toestel = optie("--toestel") ?? "monitor";
 const telefoonSoort = optie("--telefoon") ?? "warm";
 // Desktop-variant met gespiegelde telefoonfoto (scherm naar de tekst rechts); de site zelf blijft leesbaar.
@@ -88,7 +92,7 @@ let heroMaat;
 
 if (alleen !== "telefoon") {
   console.log(`Hero (${toestel}): full-page screenshot van ${url}`);
-  const png = await maakScreenshot({ url, ...HERO, volledig: true, verberg, css });
+  const png = heroBestand ? readFileSync(heroBestand) : await maakScreenshot({ url, ...HERO, volledig: true, verberg, css });
   let beeld = sharp(png).resize(HERO.uitBreedte);
   const { info } = await beeld.clone().raw().toBuffer({ resolveWithObject: true });
   const grens = Math.min(WEBP_MAX, maxHoogte || WEBP_MAX);
@@ -104,7 +108,7 @@ if (alleen !== "telefoon") {
 let telefoonMaat;
 if (alleen !== "hero") {
   console.log(`Telefoon: mobiele screenshot van ${url}`);
-  const png = await maakScreenshot({ url, ...MOBIEL, mobiel: true, verberg, css });
+  const png = telefoonBestand ? await sharp(readFileSync(telefoonBestand)).resize(MOBIEL.breedte * MOBIEL.dpr).png().toBuffer() : await maakScreenshot({ url, ...MOBIEL, mobiel: true, verberg, css });
   const scherm = await metStatusbalk(png);
   const foto = await inTelefoon(TELEFOON.basis, scherm, TELEFOON.glans, TELEFOON.sleutel ?? "groen");
   const res = await sharp(foto).webp({ quality: MOBIEL.kwaliteit }).toFile(join(UIT, `${slug}-telefoon.webp`));

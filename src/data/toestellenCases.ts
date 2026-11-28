@@ -139,15 +139,15 @@ export const caseToestellen = {
     achtergrond: "rgb(185, 175, 170)",
     licht: "radial-gradient(ellipse 85% 80% at 50% 48%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.09) 100%)",
   },
-  /* Open laptop op een multiplex tafel in een bouwkeet met grote ramen, waarachter een bouwplaats met steigers vaag zichtbaar is in daglicht. Camera: van linksboven: camera schuin links van de laptop, neerkijkend (ca. 25 graden opzij, 30 graden omlaag). */
+  /* Gebruikte laptop op een plank over werkbokken in een woning midden in de renovatie, half betegelde badkamer, stof en daglicht (RRS Royal). */
   "rrs-royal": {
     naam: "laptop",
     src: cRrsRoyalLiggend,
     srcSet: cRrsRoyalLiggendSet,
     srcSetStaand: cRrsRoyalStaandSet,
-    liggend: { masker: cRrsRoyalMaskerLiggend, ar: 1.77778, hoeken: [[0.30978,0.21856],[0.60263,0.18506],[0.62317,0.52969],[0.33068,0.59766]], verhouding: 1.43801, radius: 0.00214 },
-    staand: { masker: cRrsRoyalMaskerStaand, ar: 0.5625, hoeken: [[0.12104,0.36376],[0.6109,0.34528],[0.65811,0.53671],[0.16758,0.57526]], verhouding: 1.36515, radius: 0 },
-    achtergrond: "rgb(194, 176, 164)",
+    liggend: { masker: cRrsRoyalMaskerLiggend, ar: 1.77778, hoeken: [[0.21938,0.33418],[0.39311,0.31783],[0.41413,0.51048],[0.23867,0.55515]], verhouding: 1.48719, radius: 0.0009 },
+    staand: { masker: cRrsRoyalMaskerStaand, ar: 0.5625, hoeken: [[0.16861,0.35748],[0.6118,0.34421],[0.65726,0.5018],[0.21253,0.53179]], verhouding: 1.49416, radius: 0 },
+    achtergrond: "rgb(133, 128, 122)",
     licht: "radial-gradient(ellipse 85% 80% at 50% 48%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.09) 100%)",
   },
   /* Een witte monitor op een wit bureau in een licht, rustig kantoor van een revalidatiekliniek met grote ramen en zacht koel daglicht. */
@@ -205,16 +205,17 @@ export const caseToestellen = {
     achtergrond: "rgb(188, 161, 136)",
     licht: "radial-gradient(ellipse 85% 80% at 50% 48%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.09) 100%)",
   },
-  /* Open laptop op een lange lichte vergadertafel in een glazen vergaderruimte met bewolkt daglicht en lichtgrijze stoelen vaag op de achtergrond. Camera: laag langs de vergadertafel, schuin van rechts; tafel loopt in perspectief weg. */
+  /* Laptop op een doorleefde eikenhouten tafel bij het raam in een kantoor in een oud pand, notitieboek, koffie en leesbril, zacht middaglicht (Erica van Dijk). */
   "erica-van-dijk": {
     naam: "laptop",
     src: cEricaVanDijkLiggend,
     srcSet: cEricaVanDijkLiggendSet,
     srcSetStaand: cEricaVanDijkStaandSet,
-    liggend: { masker: cEricaVanDijkMaskerLiggend, ar: 1.77778, hoeken: [[0.40632,0.24811],[0.69295,0.23352],[0.68784,0.62477],[0.38898,0.59651]], verhouding: 1.40576, radius: 0.00215 },
-    staand: { masker: cEricaVanDijkMaskerStaand, ar: 0.5625, hoeken: [[0.26838,0.34599],[0.84336,0.34616],[0.83833,0.57653],[0.24094,0.56246]], verhouding: 1.47461, radius: 0 },
-    achtergrond: "rgb(187, 188, 189)",
+    liggend: { masker: cEricaVanDijkMaskerLiggend, ar: 1.77778, hoeken: [[0.12363,0.30593],[0.40057,0.27653],[0.41977,0.57813],[0.1461,0.64883]], verhouding: 1.51811, radius: 0.00227 },
+    staand: { masker: cEricaVanDijkMaskerStaand, ar: 0.5625, hoeken: [[0.21234,0.31911],[0.78222,0.31855],[0.78445,0.51124],[0.21359,0.51202]], verhouding: 1.66406, radius: 0.00049 },
+    achtergrond: "rgb(126, 106, 92)",
     licht: "radial-gradient(ellipse 85% 80% at 50% 48%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.09) 100%)",
+    donker: true,
   },
   /* Dunne monitor op een zwart houten bureau in een donkere minimalistische ruimte, warm zijlicht van een messing lamp tegen donker hout en zwarte muren. Camera: driekwart van links op ooghoogte, dramatisch warm lamplicht. */
   "bushido-shop": {
@@ -262,16 +263,17 @@ export const caseToestellen = {
     achtergrond: "rgb(173, 145, 126)",
     licht: "radial-gradient(ellipse 85% 80% at 50% 48%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.09) 100%)",
   },
-  /* Dunne monitor op een eikenhouten werktafel in een lichte ontwerpstudio, met stofstalen, houtmonsters en natuursteentegels ernaast in zacht daglicht. Camera: driekwart van links, ca. 30 graden van bovenaf neerkijkend op de stalen. */
+  /* Apple Pro Display recht van voren op een oude eikenhouten tafel voor een kalkmuur, alleen een kleurwaaier en een kop thee, bewolkt daglicht (Interieur Studio Laan). */
   "interieur-studio-laan": {
     naam: "monitor",
     src: cInterieurStudioLaanLiggend,
     srcSet: cInterieurStudioLaanLiggendSet,
     srcSetStaand: cInterieurStudioLaanStaandSet,
-    liggend: { masker: cInterieurStudioLaanMaskerLiggend, ar: 1.77778, hoeken: [[0.31614,0.1424],[0.68395,0.19856],[0.68009,0.5838],[0.32279,0.48919]], verhouding: 1.77323, radius: 0.00301 },
-    staand: { masker: cInterieurStudioLaanMaskerStaand, ar: 0.5625, hoeken: [[0.174,0.28772],[0.87488,0.33347],[0.86612,0.5688],[0.18137,0.50529]], verhouding: 1.73789, radius: 0 },
-    achtergrond: "rgb(190, 165, 145)",
+    liggend: { masker: cInterieurStudioLaanMaskerLiggend, ar: 1.77778, hoeken: [[0.31412,0.21818],[0.66401,0.21726],[0.6634,0.53663],[0.31477,0.53843]], verhouding: 1.94147, radius: 0.00135 },
+    staand: { masker: cInterieurStudioLaanMaskerStaand, ar: 0.5625, hoeken: [[0.12031,0.35807],[0.87949,0.35807],[0.87763,0.58359],[0.12283,0.58359]], verhouding: 1.88808, radius: 0 },
+    achtergrond: "rgb(120, 95, 70)",
     licht: "radial-gradient(ellipse 85% 80% at 50% 48%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.09) 100%)",
+    donker: true,
   },
   /* Open laptop op een lage houten bank langs de rand van een lichte, traditionele dojo met houten vloer, witte muren met houten balken en daglicht door hoge ramen. Camera: van links opzij (ca. 35 graden) op bankhoogte, houten vloer en ramen lopen in perspectief weg. */
   "karate-school-cor-slok": {

@@ -96,6 +96,8 @@ import kyodaiOriginals from "@/assets/cases/kyodai-originals-scherm.webp";
 import kyodaiOriginalsSet from "@/assets/cases/kyodai-originals-scherm.webp?w=720;1440;1800&format=webp&as=srcset";
 import kyodaiOriginalsTelefoon from "@/assets/cases/kyodai-originals-telefoon.webp";
 import kyodaiOriginalsTelefoonSet from "@/assets/cases/kyodai-originals-telefoon.webp?w=800;1200;1600;2160&format=webp&as=srcset";
+import prideMobilityEurope from "@/assets/cases/pride-mobility-europe-scherm.webp";
+import prideMobilityEuropeSet from "@/assets/cases/pride-mobility-europe-scherm.webp?w=720;1440;1800&format=webp&as=srcset";
 
 /**
  * Full-page screenshots per case voor de mockup in de hero (sleutel = slug
@@ -147,15 +149,16 @@ export const caseMockups: Record<string, MockupScherm> = {
   "mhb-techniek": { src: mhbTechniek, srcSet: mhbTechniekSet, breedte: 1800, hoogte: 8135, toestel: "mhb-techniek" },
   "feitsma-dakwerken": { src: feitsmaDakwerken, srcSet: feitsmaDakwerkenSet, breedte: 1800, hoogte: 9318, toestel: "feitsma-dakwerken" },
   "casper-nieskens-pt": { src: casperNieskensPt, srcSet: casperNieskensPtSet, breedte: 1800, hoogte: 8785, toestel: "casper-nieskens-pt" },
-  "interieur-studio-laan": { src: interieurStudioLaan, srcSet: interieurStudioLaanSet, breedte: 1800, hoogte: 14059, toestel: "interieur-studio-laan" },
   "karate-school-cor-slok": { src: karateSchoolCorSlok, srcSet: karateSchoolCorSlokSet, breedte: 1800, hoogte: 11694, toestel: "karate-school-cor-slok" },
-  "rrs-royal": { src: rrsRoyal, srcSet: rrsRoyalSet, breedte: 1800, hoogte: 7531, toestel: "rrs-royal" },
   "aardingsbedrijf-west-friesland": { src: aardingsbedrijfWestFriesland, srcSet: aardingsbedrijfWestFrieslandSet, breedte: 1800, hoogte: 7350, toestel: "aardingsbedrijf-west-friesland" },
   "puur-in-harmonie": { src: puurInHarmonie, srcSet: puurInHarmonieSet, breedte: 1800, hoogte: 5000, toestel: "puur-in-harmonie" },
-  "erica-van-dijk": { src: ericaVanDijk, srcSet: ericaVanDijkSet, breedte: 1800, hoogte: 11269, toestel: "erica-van-dijk" },
   "bushido-shop": { src: bushidoShop, srcSet: bushidoShopSet, breedte: 1800, hoogte: 15236, toestel: "bushido-shop" },
   "carbon6": { src: carbon6, srcSet: carbon6Set, breedte: 1800, hoogte: 6466, toestel: "carbon6" },
   "danique-kwakman": { src: daniqueKwakman, srcSet: daniqueKwakmanSet, breedte: 1800, hoogte: 15643, toestel: "danique-kwakman" },
+  "rrs-royal": { src: rrsRoyal, srcSet: rrsRoyalSet, breedte: 1800, hoogte: 7495, toestel: "rrs-royal" },
+  "pride-mobility-europe": { src: prideMobilityEurope, srcSet: prideMobilityEuropeSet, breedte: 1800, hoogte: 14159, toestel: "pride-mobility-europe" },
+  "erica-van-dijk": { src: ericaVanDijk, srcSet: ericaVanDijkSet, breedte: 1800, hoogte: 11175, toestel: "erica-van-dijk" },
+  "interieur-studio-laan": { src: interieurStudioLaan, srcSet: interieurStudioLaanSet, breedte: 1800, hoogte: 13807, toestel: "interieur-studio-laan" },
 };
 
 export interface TelefoonFoto {
@@ -238,9 +241,7 @@ export const caseTelefoons: Record<string, TelefoonFoto> = {
   "aardingsbedrijf-west-friesland": { src: aardingsbedrijfWestFrieslandTelefoon, srcSet: aardingsbedrijfWestFrieslandTelefoonSet, breedte: 2160, hoogte: 3840, midden: 0.439, telefoonHoogte: 0.463 },
   "feitsma-dakwerken": { src: feitsmaDakwerkenTelefoon, srcSet: feitsmaDakwerkenTelefoonSet, breedte: 2160, hoogte: 3840, midden: 0.45, telefoonHoogte: 0.501 },
   "puur-in-harmonie": { src: puurInHarmonieTelefoon, srcSet: puurInHarmonieTelefoonSet, breedte: 2160, hoogte: 3840, midden: 0.43, telefoonHoogte: 0.471 },
-  "erica-van-dijk": { src: ericaVanDijkTelefoon, srcSet: ericaVanDijkTelefoonSet, breedte: 2160, hoogte: 3840, midden: 0.423, telefoonHoogte: 0.417 },
   "bushido-shop": { src: bushidoShopTelefoon, srcSet: bushidoShopTelefoonSet, breedte: 2160, hoogte: 3840, midden: 0.457, telefoonHoogte: 0.436 },
-  "interieur-studio-laan": { src: interieurStudioLaanTelefoon, srcSet: interieurStudioLaanTelefoonSet, breedte: 2160, hoogte: 3840, midden: 0.446, telefoonHoogte: 0.478 },
   "karate-school-cor-slok": { src: karateSchoolCorSlokTelefoon, srcSet: karateSchoolCorSlokTelefoonSet, breedte: 2160, hoogte: 3840, midden: 0.401, telefoonHoogte: 0.486 },
   "mhb-techniek": { src: mhbTechniekTelefoon, srcSet: mhbTechniekTelefoonSet, breedte: 2160, hoogte: 3840, midden: 0.444, telefoonHoogte: 0.495 },
   "quantum-rehab-europe": { src: quantumRehabEuropeTelefoon, srcSet: quantumRehabEuropeTelefoonSet, breedte: 2160, hoogte: 3840, midden: 0.443, telefoonHoogte: 0.438 },
@@ -248,10 +249,12 @@ export const caseTelefoons: Record<string, TelefoonFoto> = {
   "edventure-boats": { src: edventureBoatsTelefoon, srcSet: edventureBoatsTelefoonSet, breedte: 2160, hoogte: 3840, midden: 0.452, telefoonHoogte: 0.462 },
   "green-profit": { src: greenProfitTelefoon, srcSet: greenProfitTelefoonSet, breedte: 2160, hoogte: 3840, midden: 0.45, telefoonHoogte: 0.467 },
   "kyodai-originals": { src: kyodaiOriginalsTelefoon, srcSet: kyodaiOriginalsTelefoonSet, breedte: 2160, hoogte: 3840, midden: 0.429, telefoonHoogte: 0.47 },
-  "rrs-royal": { src: rrsRoyalTelefoon, srcSet: rrsRoyalTelefoonSet, breedte: 2160, hoogte: 3840, midden: 0.455, telefoonHoogte: 0.457 },
   "carbon6": { src: carbon6Telefoon, srcSet: carbon6TelefoonSet, breedte: 2160, hoogte: 3840, midden: 0.464, telefoonHoogte: 0.423 },
   "danique-kwakman": { src: daniqueKwakmanTelefoon, srcSet: daniqueKwakmanTelefoonSet, breedte: 2160, hoogte: 3840, midden: 0.442, telefoonHoogte: 0.447 },
   "casper-nieskens-pt": { src: casperNieskensPtTelefoon, srcSet: casperNieskensPtTelefoonSet, breedte: 2160, hoogte: 3840, midden: 0.419, telefoonHoogte: 0.442 },
+  "rrs-royal": { src: rrsRoyalTelefoon, srcSet: rrsRoyalTelefoonSet, breedte: 2160, hoogte: 3840, midden: 0.449, telefoonHoogte: 0.411 },
+  "erica-van-dijk": { src: ericaVanDijkTelefoon, srcSet: ericaVanDijkTelefoonSet, breedte: 2160, hoogte: 3840, midden: 0.428, telefoonHoogte: 0.569 },
+  "interieur-studio-laan": { src: interieurStudioLaanTelefoon, srcSet: interieurStudioLaanTelefoonSet, breedte: 2160, hoogte: 3840, midden: 0.474, telefoonHoogte: 0.438 },
 };
 
 /**

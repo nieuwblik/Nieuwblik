@@ -229,60 +229,60 @@
       }
     },
     "rrs-royal": {
-      "omschrijving": "Open laptop op een multiplex tafel in een bouwkeet met grote ramen, waarachter een bouwplaats met steigers vaag zichtbaar is in daglicht. Camera: van linksboven: camera schuin links van de laptop, neerkijkend (ca. 25 graden opzij, 30 graden omlaag).",
+      "omschrijving": "Gebruikte laptop op een plank over werkbokken in een woning midden in de renovatie, half betegelde badkamer, stof en daglicht (RRS Royal).",
       "weergave": "laptop",
       "liggend": {
         "ar": 1.7777777777777777,
         "hoeken": [
           [
-            0.30977635623228833,
-            0.21856113577660713
+            0.21938317663120624,
+            0.3341840607339742
           ],
           [
-            0.602630607933483,
-            0.1850635273978466
+            0.3931073136738029,
+            0.31783041478269
           ],
           [
-            0.623165715955121,
-            0.5296896199351935
+            0.4141317621665052,
+            0.5104768104799291
           ],
           [
-            0.3306795334716061,
-            0.5976594120727662
+            0.23866898957182706,
+            0.5551493293748786
           ]
         ],
-        "verhouding": 1.438005545446259,
-        "radius": 0.0021368621945971767
+        "verhouding": 1.487185071108149,
+        "radius": 0.0008950238887224959
       },
       "staand": {
         "ar": 0.5625,
         "hoeken": [
           [
-            0.12103665475038673,
-            0.36375546722639596
+            0.16861141404726648,
+            0.3574817647957444
           ],
           [
-            0.6108996045314645,
-            0.3452830662373646
+            0.611796900465835,
+            0.34420697272659867
           ],
           [
-            0.6581067767566401,
-            0.5367109028732345
+            0.6572625883134875,
+            0.501795154808249
           ],
           [
-            0.16758069989942698,
-            0.5752588713639389
+            0.21253482878721058,
+            0.53179447585909
           ]
         ],
-        "verhouding": 1.3651486904243002,
+        "verhouding": 1.4941598966702097,
         "radius": 0
       },
-      "achtergrond": "rgb(194, 176, 164)",
+      "achtergrond": "rgb(133, 128, 122)",
       "licht": "radial-gradient(ellipse 85% 80% at 50% 48%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.09) 100%)",
       "donker": false,
       "venster": {
         "breedte": 1440,
-        "hoogte": 1001
+        "hoogte": 968
       }
     },
     "quantum-rehab-europe": {
@@ -571,60 +571,60 @@
       }
     },
     "erica-van-dijk": {
-      "omschrijving": "Open laptop op een lange lichte vergadertafel in een glazen vergaderruimte met bewolkt daglicht en lichtgrijze stoelen vaag op de achtergrond. Camera: laag langs de vergadertafel, schuin van rechts; tafel loopt in perspectief weg.",
+      "omschrijving": "Laptop op een doorleefde eikenhouten tafel bij het raam in een kantoor in een oud pand, notitieboek, koffie en leesbril, zacht middaglicht (Erica van Dijk).",
       "weergave": "laptop",
       "liggend": {
         "ar": 1.7777777777777777,
         "hoeken": [
           [
-            0.40632424090165303,
-            0.2481119064540689
+            0.12363068679719941,
+            0.3059346354941542
           ],
           [
-            0.6929519231011079,
-            0.2335248156757077
+            0.4005723117231848,
+            0.27653046266864595
           ],
           [
-            0.6878350167645314,
-            0.6247731133215443
+            0.4197748547140892,
+            0.5781325565450008
           ],
           [
-            0.3889773009322324,
-            0.5965057504644281
+            0.14609590939221548,
+            0.6488332671987671
           ]
         ],
-        "verhouding": 1.405760215370938,
-        "radius": 0.002145645358854236
+        "verhouding": 1.5181141223823833,
+        "radius": 0.0022697277104755994
       },
       "staand": {
         "ar": 0.5625,
         "hoeken": [
           [
-            0.26838106204012124,
-            0.3459857541340237
+            0.21234047582898302,
+            0.319111957091869
           ],
           [
-            0.8433626232638367,
-            0.34616339902825305
+            0.7822207702665123,
+            0.3185512032322205
           ],
           [
-            0.8383284480881991,
-            0.5765341019374932
+            0.7844524788217047,
+            0.5112448132685176
           ],
           [
-            0.2409371059816288,
-            0.5624571017407303
+            0.21359261067308352,
+            0.5120169465539568
           ]
         ],
-        "verhouding": 1.474611033680369,
-        "radius": 0
+        "verhouding": 1.6640589905902057,
+        "radius": 0.0004898963977019915
       },
-      "achtergrond": "rgb(187, 188, 189)",
+      "achtergrond": "rgb(126, 106, 92)",
       "licht": "radial-gradient(ellipse 85% 80% at 50% 48%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.09) 100%)",
-      "donker": false,
+      "donker": true,
       "venster": {
         "breedte": 1440,
-        "hoogte": 1024
+        "hoogte": 949
       }
     },
     "bushido-shop": {
@@ -856,60 +856,60 @@
       }
     },
     "interieur-studio-laan": {
-      "omschrijving": "Dunne monitor op een eikenhouten werktafel in een lichte ontwerpstudio, met stofstalen, houtmonsters en natuursteentegels ernaast in zacht daglicht. Camera: driekwart van links, ca. 30 graden van bovenaf neerkijkend op de stalen.",
+      "omschrijving": "Apple Pro Display recht van voren op een oude eikenhouten tafel voor een kalkmuur, alleen een kleurwaaier en een kop thee, bewolkt daglicht (Interieur Studio Laan).",
       "weergave": "monitor",
       "liggend": {
         "ar": 1.7777777777777777,
         "hoeken": [
           [
-            0.31613716492857746,
-            0.14240363347976043
+            0.3141187165527991,
+            0.2181779994872653
           ],
           [
-            0.6839516472413973,
-            0.19855693006999914
+            0.664007961454237,
+            0.21726137959964936
           ],
           [
-            0.6800913293374337,
-            0.5837966986806907
+            0.6634037467666486,
+            0.5366319423138257
           ],
           [
-            0.32278899920062615,
-            0.4891854165648434
+            0.31476799032619207,
+            0.5384348066676644
           ]
         ],
-        "verhouding": 1.7732329730699257,
-        "radius": 0.0030126209368943222
+        "verhouding": 1.9414709798669187,
+        "radius": 0.00135005857611836
       },
       "staand": {
         "ar": 0.5625,
         "hoeken": [
           [
-            0.17400296247834393,
-            0.28771859730228205
+            0.12030659590640398,
+            0.3580729166666667
           ],
           [
-            0.8748788650089979,
-            0.3334686467161757
+            0.8794944254662462,
+            0.3580729166666667
           ],
           [
-            0.8661230927365385,
-            0.5688033393525298
+            0.8776293167731029,
+            0.58359375
           ],
           [
-            0.18136695022799856,
-            0.505292923525834
+            0.12283200402994207,
+            0.58359375
           ]
         ],
-        "verhouding": 1.7378910328868373,
+        "verhouding": 1.8880818580224392,
         "radius": 0
       },
-      "achtergrond": "rgb(190, 165, 145)",
+      "achtergrond": "rgb(120, 95, 70)",
       "licht": "radial-gradient(ellipse 85% 80% at 50% 48%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.09) 100%)",
-      "donker": false,
+      "donker": true,
       "venster": {
         "breedte": 1440,
-        "hoogte": 812
+        "hoogte": 742
       }
     },
     "karate-school-cor-slok": {
@@ -1058,8 +1058,8 @@
     },
     "rrs-royal": {
       "basis": "basis/telefoon-case-rrs-royal-9x16.webp",
-      "midden": 0.455,
-      "telefoonHoogte": 0.457,
+      "midden": 0.449,
+      "telefoonHoogte": 0.411,
       "glans": "studio",
       "sleutel": "groen"
     },
@@ -1100,9 +1100,9 @@
     },
     "erica-van-dijk": {
       "basis": "basis/telefoon-case-erica-van-dijk-9x16.webp",
-      "midden": 0.423,
-      "telefoonHoogte": 0.417,
-      "glans": "studio",
+      "midden": 0.428,
+      "telefoonHoogte": 0.569,
+      "glans": "warm",
       "sleutel": "groen"
     },
     "bushido-shop": {
@@ -1135,8 +1135,8 @@
     },
     "interieur-studio-laan": {
       "basis": "basis/telefoon-case-interieur-studio-laan-9x16.webp",
-      "midden": 0.446,
-      "telefoonHoogte": 0.478,
+      "midden": 0.474,
+      "telefoonHoogte": 0.438,
       "glans": "studio",
       "sleutel": "groen"
     },
