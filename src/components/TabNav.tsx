@@ -28,10 +28,9 @@ import {
   Tag,
   TrendingUp,
   Users,
-  X,
   ArrowRight,
 } from "lucide-react";
-import { Link, useLocation, useNavigate } from "@/lib/router-compat";
+import { Link, useLocation } from "@/lib/router-compat";
 import { companyInfo } from "@/config/company";
 import { SITE_URL } from "@/config/site";
 import logoSrc from "@/assets/logo.webp";
@@ -45,8 +44,7 @@ import puurDuim from "@/assets/puurinharmonie.webp?w=96&format=webp";
 
 /**
  * Tabblad-navigatie. Links het logo, daarnaast vaste tabbladen (Home, Portfolio,
- * Diensten met uitklapmenu, Prijzen). Ben je op een andere pagina, dan staat die
- * als tijdelijk tabblad ernaast; ga je weg, dan verdwijnt het weer. Het plusje
+ * Diensten met uitklapmenu, Prijzen). "Meer"
  * opent een overzicht van alle pagina's per categorie; op mobiel doet de knop
  * met de vier vakjes rechtsboven dat.
  *
@@ -112,7 +110,6 @@ const VAST: (Pagina & { menu?: boolean })[] = [
   },
   { pad: "/prijzen", titel: "Prijzen", Icoon: Tag, ic: "prijzen" },
 ];
-const VAST_PADEN = new Set(VAST.map((p) => p.pad));
 
 const DIENSTEN: Pagina[] = [
   {
@@ -224,29 +221,11 @@ function icoonVoor(pad: string): Icoon {
   return FileText;
 }
 
-// ── Tijdelijk tabblad ─────────────────────────────────────────────────────
-/** De huidige pagina, als die niet bij de vaste vier hoort. Er wordt niets onthouden. */
+/** Een pagina zonder eigen icoon (bijvoorbeeld uit het overzicht), voor het voorbeeldkaartje. */
 interface Extra {
   pad: string;
   titel: string;
   beeld?: string | undefined;
-}
-
-/** Waar je heen gaat als je het tijdelijke tabblad sluit. */
-function ouderVan(pad: string): string {
-  if (pad.startsWith("/portfolio/")) return "/portfolio";
-  if (pad.startsWith("/diensten/")) return "/diensten";
-  return "/";
-}
-
-/** Titel uit de <title>: het deel voor de eerste " | " of " - Nieuwblik". */
-function titelUitDocument(): string {
-  return (
-    document.title
-      .split(" | ")[0]!
-      .replace(/\s+[-–]\s+Nieuwblik.*$/, "")
-      .trim() || "Pagina"
-  );
 }
 
 // ── Donkere secties ───────────────────────────────────────────────────────
@@ -304,13 +283,11 @@ function Duim({
 
 export default function TabNav({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
-  const navigate = useNavigate();
 
   const kopRef = useRef<HTMLElement>(null);
   const tabsRef = useRef<HTMLElement>(null);
   const allesRef = useRef<HTMLDivElement>(null);
 
-  const [huidig, setHuidig] = useState<Extra | null>(null);
   const [gescrold, setGescrold] = useState(false);
   const [donker, setDonker] = useState(false);
   const [allesOpen, setAllesOpen] = useState(false);
@@ -339,7 +316,7 @@ export default function TabNav({ children }: { children: ReactNode }) {
     setVoorbeeld(null);
   }, []);
 
-  // Navigatie: alles dicht, icoon laten bewegen en een nieuwe pagina als tabblad toevoegen.
+  // Navigatie: alles dicht en het icoon van de nieuwe pagina laten bewegen.
   useEffect(() => {
     setAllesOpen(false);
     setMobielOpen(false);
@@ -347,70 +324,8 @@ export default function TabNav({ children }: { children: ReactNode }) {
     verbergVoorbeeld();
     if (vorigPad.current !== null && vorigPad.current !== pathname)
       setSpeel(pathname);
-    // Bij de eerste weergave staat de <head> al goed (server-side gerenderd).
-    const eerste = vorigPad.current === null;
     vorigPad.current = pathname;
-    // Het tabblad van de vorige pagina verdwijnt meteen.
-    setHuidig(null);
-    if (VAST_PADEN.has(pathname)) return;
-
-    // De <title> en robots-meta van de nieuwe pagina staan er pas als de route
-    // gerenderd is. Wacht tot de <head> verandert (of uiterlijk 8 s), en houd het
-    // tabblad daarna bij zolang je op deze pagina bent.
-    const beginTitel = document.title;
-    const bekend = BEKEND.get(pathname);
-    const zet = () => {
-      // Een 404 of bedankpagina (noindex) krijgt geen tabblad.
-      if (document.querySelector('meta[name="robots"][content*="noindex"]')) {
-        setHuidig(null);
-        return;
-      }
-      const titel = bekend?.titel ?? titelUitDocument();
-      setHuidig((h) =>
-        h?.pad === pathname && h.titel === titel ? h : { pad: pathname, titel },
-      );
-    };
-    const klaar = () => document.title !== beginTitel;
-    if (bekend || eerste || klaar()) zet();
-    const mo = new MutationObserver(() => {
-      if (klaar()) zet();
-    });
-    mo.observe(document.head, {
-      childList: true,
-      subtree: true,
-      characterData: true,
-      attributes: true,
-    });
-    const t = window.setTimeout(zet, 8000);
-    return () => {
-      mo.disconnect();
-      window.clearTimeout(t);
-    };
   }, [pathname, verbergVoorbeeld]);
-
-  // Beelden van cases komen uit de projectdata; die laadt de casepagina toch al.
-  const [caseBeelden, setCaseBeelden] = useState<Record<string, string>>({});
-  const heeftCase =
-    !!huidig && huidig.pad.startsWith("/portfolio/") && !BEKEND.has(huidig.pad);
-  useEffect(() => {
-    if (!heeftCase) return;
-    let weg = false;
-    import("@/data/projects").then((m) => {
-      if (!weg)
-        setCaseBeelden(
-          Object.fromEntries(
-            m.projects.map((pr) => [`/portfolio/${pr.slug}`, pr.image]),
-          ),
-        );
-    });
-    return () => {
-      weg = true;
-    };
-  }, [heeftCase]);
-  const tabblad: Extra | null = huidig && {
-    ...huidig,
-    beeld: BEKEND.get(huidig.pad)?.beeld ?? caseBeelden[huidig.pad],
-  };
 
   // Glas in de balk zodra de pagina eronder schuift.
   useEffect(() => {
@@ -660,7 +575,10 @@ export default function TabNav({ children }: { children: ReactNode }) {
 
           <nav ref={tabsRef} className="tn-tabs" aria-label="Hoofdnavigatie">
             {VAST.map((v) => {
-              const actief = v.pad === pathname;
+              // Ook actief op een pagina eronder, zoals een case onder Portfolio.
+              const actief =
+                v.pad === pathname ||
+                (v.pad !== "/" && pathname.startsWith(`${v.pad}/`));
               const kern = (
                 <Link
                   to={v.pad}
@@ -772,55 +690,6 @@ export default function TabNav({ children }: { children: ReactNode }) {
                 </div>
               );
             })}
-
-            {tabblad && (
-              <>
-                <span className="tn-scheiding" aria-hidden="true" />
-                <div className="tn-tab extra actief">
-                  <Link
-                    to={tabblad.pad}
-                    className="tn-link"
-                    draggable={false}
-                    aria-current="page"
-                  >
-                    {tabblad.beeld && tabblad.pad.startsWith("/portfolio/") ? (
-                      <img
-                        className={cx(
-                          "tn-duim",
-                          speel === tabblad.pad && "speel",
-                        )}
-                        src={tabblad.beeld}
-                        alt=""
-                        draggable={false}
-                      />
-                    ) : (
-                      (() => {
-                        const I = icoonVoor(tabblad.pad);
-                        return (
-                          <I
-                            className={cx(
-                              "tn-ic",
-                              speel === tabblad.pad && "speel",
-                            )}
-                            strokeWidth={1.75}
-                            aria-hidden="true"
-                          />
-                        );
-                      })()
-                    )}
-                    <span className="tn-label">{tabblad.titel}</span>
-                  </Link>
-                  <button
-                    type="button"
-                    className="tn-sluit"
-                    aria-label={`Sluit ${tabblad.titel}`}
-                    onClick={() => navigate(ouderVan(tabblad.pad))}
-                  >
-                    <X aria-hidden="true" strokeWidth={1.75} />
-                  </button>
-                </div>
-              </>
-            )}
 
             <button
               type="button"
