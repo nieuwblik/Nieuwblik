@@ -91,7 +91,19 @@ if (!window.gaLoaded) {
 }
 `;
 
-
+// Cloudflare Web Analytics: zonder cookies, dus geen toestemming nodig. Net als
+// Google Analytics niet bij binnenkomen op het portaal, om dezelfde reden. De
+// vlag voorkomt dat een routewissel het script een tweede keer toevoegt.
+const CF_SCRIPT = `
+if (!window.cfBeaconGeladen && !/^\\/admin(\\/|$)/.test(location.pathname)) {
+  window.cfBeaconGeladen = true;
+  var cf = document.createElement('script');
+  cf.type = 'module';
+  cf.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  cf.setAttribute('data-cf-beacon', '{"token": "7183c88752b946fab8effca02260338a"}');
+  document.head.appendChild(cf);
+}
+`;
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
@@ -132,6 +144,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     scripts: [
       { children: GA_SCRIPT },
+      { children: CF_SCRIPT },
     ],
   }),
   shellComponent: RootShell,
