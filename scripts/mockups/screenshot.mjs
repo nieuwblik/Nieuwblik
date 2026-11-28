@@ -73,6 +73,28 @@ export async function maakScreenshot({ url, breedte, hoogte, dpr, mobiel = false
         return false;
       };
       let n = 0;
+      // Elementor zet inloopblokken op visibility: hidden (.elementor-invisible) tot ze in beeld komen.
+      for (const el of document.querySelectorAll(".elementor-invisible")) {
+        el.classList.remove("elementor-invisible");
+        el.style.setProperty("visibility", "visible", "important");
+        n++;
+      }
+      const menu = /menu|dropdown|submenu|modal|popup|tooltip|offcanvas|drawer/i;
+      for (const el of document.querySelectorAll("body *")) {
+        if (getComputedStyle(el).visibility !== "hidden" || el.textContent.trim().length < 20) continue;
+        if (getComputedStyle(el.parentElement).visibility === "hidden") continue;
+        if (menu.test(el.className.toString()) || vast(el)) continue;
+        el.style.setProperty("visibility", "visible", "important");
+        n++;
+      }
+      // Een inline opacity tussen 0 en 1 is bijna altijd een JS-animatie die nog loopt.
+      for (const el of document.querySelectorAll("body [style*='opacity']")) {
+        const o = parseFloat(el.style.opacity);
+        if (!(o > 0 && o < 1) || vast(el)) continue;
+        el.style.setProperty("opacity", "1", "important");
+        el.style.setProperty("transform", "none", "important");
+        n++;
+      }
       for (const el of document.querySelectorAll("body *")) {
         if (getComputedStyle(el).opacity !== "0") continue;
         if (!el.textContent.trim() && !el.querySelector("img, svg, picture, video") && !/^(IMG|SVG|PICTURE|VIDEO)$/i.test(el.tagName)) continue;

@@ -107,7 +107,7 @@ export const industryExtras: IndustryExtra[] = [
       "Uitleg over tarieven of pakketten",
       "Klantcases en testimonials",
     ],
-    relevantCaseSlugs: ["benoted", "erica-van-dijk"],
+    relevantCaseSlugs: ["erica-van-dijk"],
   },
   {
     slug: "makelaar",
@@ -167,7 +167,7 @@ export const industryExtras: IndustryExtra[] = [
       "Voorstelling van advocaten en hun expertise",
       "Cliëntervaringen en behaalde resultaten",
     ],
-    relevantCaseSlugs: ["erica-van-dijk", "benoted"],
+    relevantCaseSlugs: ["erica-van-dijk"],
   },
   {
     slug: "interieurontwerper",
@@ -385,7 +385,7 @@ export const industryExtras: IndustryExtra[] = [
       "Koppelingen met veelgebruikte boekhoudsoftware",
       "Klantcases en testimonials",
     ],
-    relevantCaseSlugs: ["benoted", "erica-van-dijk"],
+    relevantCaseSlugs: ["erica-van-dijk"],
   },
   {
     slug: "architect",
@@ -415,7 +415,7 @@ export const industryExtras: IndustryExtra[] = [
       "Uitleg over onafhankelijkheid en werkwijze",
       "Klantervaringen en behaalde resultaten",
     ],
-    relevantCaseSlugs: ["benoted", "erica-van-dijk"],
+    relevantCaseSlugs: ["erica-van-dijk"],
   },
   {
     slug: "dierenarts",
@@ -460,7 +460,7 @@ export const industryExtras: IndustryExtra[] = [
       "Sterke, onderscheidende visuele identiteit",
       "Laagdrempelig een kennismaking of adviesgesprek aanvragen",
     ],
-    relevantCaseSlugs: ["benoted"],
+    relevantCaseSlugs: ["erica-van-dijk"],
   },
   {
     slug: "reinigingsbedrijf",

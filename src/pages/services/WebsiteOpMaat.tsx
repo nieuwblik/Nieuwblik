@@ -20,7 +20,7 @@ import {
 } from "@/components/dienst/DienstBlokken";
 
 // Zelfde cases als voorheen, nu met het caseraster van de homepage.
-const cases = kiesCases(["puur-in-harmonie", "benoted", "danique-kwakman", "erica-van-dijk"], 4);
+const cases = kiesCases(["puur-in-harmonie", "interieur-studio-laan", "danique-kwakman", "erica-van-dijk"], 4);
 
 // Tool logos
 import lovableLogo from "@/assets/tools/lovable-logo.webp";

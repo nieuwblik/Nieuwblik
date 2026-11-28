@@ -1,60 +1,1029 @@
 {
   "toestellen": {
     "aardingsbedrijf-west-friesland": {
-      "omschrijving": "Laptop op een stalen werkbank in een elektrotechnische werkplaats, bewolkt daglicht (Aardingsbedrijf West-Friesland).",
+      "omschrijving": "Laptop op een stalen werkbank in een elektrotechnische werkplaats, bewolkt daglicht (Aardingsbedrijf West-Friesland). Camera: driekwart van links, licht van bovenaf.",
       "weergave": "laptop",
       "liggend": {
         "ar": 1.7777777777777777,
         "hoeken": [
           [
-            0.308133425511174,
-            0.2439814814814815
+            0.26290484948643544,
+            0.24501562133875424
           ],
           [
-            0.6899069840434566,
-            0.2439814814814815
+            0.5529163111812729,
+            0.22323117618651903
           ],
           [
-            0.6920232030254175,
-            0.6653710510901641
+            0.5910531746907105,
+            0.6030281742994265
           ],
           [
-            0.30629931295776497,
-            0.6664582853940263
+            0.3030520474541386,
+            0.6627921518410166
           ]
         ],
-        "verhouding": 1.6168356938570991,
+        "verhouding": 1.2740556517670116,
         "radius": 0
       },
       "staand": {
         "ar": 0.5625,
         "hoeken": [
           [
-            0.16435185185185186,
-            0.3658854166666667
+            0.13871649530622296,
+            0.37551019720221374
           ],
           [
-            0.8346619678437125,
-            0.3658854166666667
+            0.6877907972774725,
+            0.36486872870061143
           ],
           [
-            0.8372762181759292,
-            0.61640625
+            0.7362844524899125,
+            0.5760410871308452
           ],
           [
-            0.16435185185185186,
-            0.61640625
+            0.18596706994946083,
+            0.6017024387121619
           ]
         ],
-        "verhouding": 1.507984142643937,
-        "radius": 0.0012481344234119309
+        "verhouding": 1.406144088470894,
+        "radius": 0.004565711679510873
       },
-      "achtergrond": "rgb(130, 131, 137)",
+      "achtergrond": "rgb(147, 147, 154)",
       "licht": "radial-gradient(ellipse 85% 80% at 50% 48%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.09) 100%)",
       "donker": false,
       "venster": {
         "breedte": 1440,
-        "hoogte": 891
+        "hoogte": 1130
+      }
+    },
+    "mhb-techniek": {
+      "omschrijving": "Open laptop op een roestvrijstalen tafel in een nette technische ruimte met geïsoleerde leidingen, pompen en installatiekasten onder koel tl-licht.",
+      "weergave": "laptop",
+      "liggend": {
+        "ar": 1.7777777777777777,
+        "hoeken": [
+          [
+            0.33311018823776106,
+            0.2638888888888889
+          ],
+          [
+            0.6666266881465804,
+            0.2638888888888889
+          ],
+          [
+            0.6677572092731919,
+            0.6388888888888888
+          ],
+          [
+            0.3320175068341076,
+            0.6388888888888888
+          ]
+        ],
+        "verhouding": 1.5863630386129965,
+        "radius": 0
+      },
+      "staand": {
+        "ar": 0.5625,
+        "hoeken": [
+          [
+            0.19166666666666668,
+            0.34661458333333334
+          ],
+          [
+            0.8051854414750992,
+            0.34661458333333334
+          ],
+          [
+            0.8062923363026785,
+            0.5635416666666667
+          ],
+          [
+            0.19166666666666668,
+            0.5635416666666667
+          ]
+        ],
+        "verhouding": 1.5923088454329866,
+        "radius": 0.0013650977323362112
+      },
+      "achtergrond": "rgb(125, 129, 135)",
+      "licht": "radial-gradient(ellipse 85% 80% at 50% 48%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.09) 100%)",
+      "donker": false,
+      "venster": {
+        "breedte": 1440,
+        "hoogte": 908
+      }
+    },
+    "feitsma-dakwerken": {
+      "omschrijving": "Open laptop in de open laadruimte van een witte bedrijfsbus, met onder een bewolkte lucht wazige daken en een ladder tegen een huis op de achtergrond.",
+      "weergave": "laptop",
+      "liggend": {
+        "ar": 1.7777777777777777,
+        "hoeken": [
+          [
+            0.3629519768818899,
+            0.37453703703703706
+          ],
+          [
+            0.6370498825554773,
+            0.37453703703703706
+          ],
+          [
+            0.637581628945642,
+            0.6758140141584568
+          ],
+          [
+            0.36230040296460014,
+            0.6767184078114269
+          ]
+        ],
+        "verhouding": 1.6184528018797253,
+        "radius": 0.0022887688096634895
+      },
+      "staand": {
+        "ar": 0.5625,
+        "hoeken": [
+          [
+            0.23184273202928077,
+            0.43203125
+          ],
+          [
+            0.7686126999045199,
+            0.43203125
+          ],
+          [
+            0.7696977453722176,
+            0.6252604166666667
+          ],
+          [
+            0.2306941091207043,
+            0.6252604166666667
+          ]
+        ],
+        "verhouding": 1.5658077455535653,
+        "radius": 0
+      },
+      "achtergrond": "rgb(97, 99, 106)",
+      "licht": "radial-gradient(ellipse 85% 80% at 50% 48%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.09) 100%)",
+      "donker": true,
+      "venster": {
+        "breedte": 1440,
+        "hoogte": 890
+      }
+    },
+    "green-profit": {
+      "omschrijving": "Dunne monitor op een licht eikenhouten bureau voor een groot raam met uitzicht op daken vol zonnepanelen, in helder daglicht.",
+      "weergave": "monitor",
+      "liggend": {
+        "ar": 1.7777777777777777,
+        "hoeken": [
+          [
+            0.2835178857795478,
+            0.19768518518518519
+          ],
+          [
+            0.7152569587831562,
+            0.19768518518518519
+          ],
+          [
+            0.7136436301105129,
+            0.649074074074074
+          ],
+          [
+            0.28511534095510527,
+            0.649074074074074
+          ]
+        ],
+        "verhouding": 1.6940310972960755,
+        "radius": 0.001461641987571877
+      },
+      "staand": {
+        "ar": 0.5625,
+        "hoeken": [
+          [
+            0.1287037037037037,
+            0.37150405720728386
+          ],
+          [
+            0.8709272055715784,
+            0.37168491373100426
+          ],
+          [
+            0.8700493838109229,
+            0.6154857158715223
+          ],
+          [
+            0.1287037037037037,
+            0.6158531057913772
+          ]
+        ],
+        "verhouding": 1.7095304030599006,
+        "radius": 0
+      },
+      "achtergrond": "rgb(185, 175, 170)",
+      "licht": "radial-gradient(ellipse 85% 80% at 50% 48%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.09) 100%)",
+      "donker": false,
+      "venster": {
+        "breedte": 1440,
+        "hoogte": 850
+      }
+    },
+    "rrs-royal": {
+      "omschrijving": "Open laptop op een multiplex tafel in een bouwkeet met grote ramen, waarachter een bouwplaats met steigers vaag zichtbaar is in daglicht. Camera: van linksboven: camera schuin links van de laptop, neerkijkend (ca. 25 graden opzij, 30 graden omlaag).",
+      "weergave": "laptop",
+      "liggend": {
+        "ar": 1.7777777777777777,
+        "hoeken": [
+          [
+            0.30977635623228833,
+            0.21856113577660713
+          ],
+          [
+            0.602630607933483,
+            0.1850635273978466
+          ],
+          [
+            0.623165715955121,
+            0.5296896199351935
+          ],
+          [
+            0.3306795334716061,
+            0.5976594120727662
+          ]
+        ],
+        "verhouding": 1.438005545446259,
+        "radius": 0.0021368621945971767
+      },
+      "staand": {
+        "ar": 0.5625,
+        "hoeken": [
+          [
+            0.12103665475038673,
+            0.36375546722639596
+          ],
+          [
+            0.6108996045314645,
+            0.3452830662373646
+          ],
+          [
+            0.6581067767566401,
+            0.5367109028732345
+          ],
+          [
+            0.16758069989942698,
+            0.5752588713639389
+          ]
+        ],
+        "verhouding": 1.3651486904243002,
+        "radius": 0
+      },
+      "achtergrond": "rgb(194, 176, 164)",
+      "licht": "radial-gradient(ellipse 85% 80% at 50% 48%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.09) 100%)",
+      "donker": false,
+      "venster": {
+        "breedte": 1440,
+        "hoogte": 1001
+      }
+    },
+    "quantum-rehab-europe": {
+      "omschrijving": "Een witte monitor op een wit bureau in een licht, rustig kantoor van een revalidatiekliniek met grote ramen en zacht koel daglicht.",
+      "weergave": "monitor",
+      "liggend": {
+        "ar": 1.7777777777777777,
+        "hoeken": [
+          [
+            0.29765625,
+            0.2099839654280155
+          ],
+          [
+            0.7037956029635881,
+            0.20898029289354608
+          ],
+          [
+            0.7031845611612745,
+            0.6244661966247405
+          ],
+          [
+            0.29765625,
+            0.6260064491566857
+          ]
+        ],
+        "verhouding": 1.7353578587806477,
+        "radius": 0
+      },
+      "staand": {
+        "ar": 0.5625,
+        "hoeken": [
+          [
+            0.14583333333333334,
+            0.33255208333333336
+          ],
+          [
+            0.8546314065521391,
+            0.33255208333333336
+          ],
+          [
+            0.8546212118107407,
+            0.5740178533504292
+          ],
+          [
+            0.14583333333333334,
+            0.5745898604146092
+          ]
+        ],
+        "verhouding": 1.6491968111353772,
+        "radius": 0.0011826699688696598
+      },
+      "achtergrond": "rgb(195, 199, 205)",
+      "licht": "radial-gradient(ellipse 85% 80% at 50% 48%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.09) 100%)",
+      "donker": false,
+      "venster": {
+        "breedte": 1440,
+        "hoogte": 830
+      }
+    },
+    "pride-mobility-europe": {
+      "omschrijving": "Een open laptop op een lichte eikenhouten eettafel in een zonnige Scandinavische woonkamer met warm ochtendlicht door linnen gordijnen.",
+      "weergave": "laptop",
+      "liggend": {
+        "ar": 1.7777777777777777,
+        "hoeken": [
+          [
+            0.330036010445184,
+            0.2227349152221275
+          ],
+          [
+            0.6706538282613262,
+            0.2227349152221275
+          ],
+          [
+            0.6721408215019113,
+            0.6194444444444445
+          ],
+          [
+            0.32833966860677943,
+            0.6194444444444445
+          ]
+        ],
+        "verhouding": 1.5335070913001996,
+        "radius": 0.0027557744982490313
+      },
+      "staand": {
+        "ar": 0.5625,
+        "hoeken": [
+          [
+            0.20046296296296295,
+            0.3437570831241423
+          ],
+          [
+            0.8013888888888889,
+            0.34375770182209425
+          ],
+          [
+            0.8013888888888889,
+            0.5692708333333333
+          ],
+          [
+            0.20046296296296295,
+            0.5692708333333333
+          ]
+        ],
+        "verhouding": 1.4988943986852623,
+        "radius": 0.001859948815386034
+      },
+      "achtergrond": "rgb(204, 181, 161)",
+      "licht": "radial-gradient(ellipse 85% 80% at 50% 48%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.09) 100%)",
+      "donker": false,
+      "venster": {
+        "breedte": 1440,
+        "hoogte": 939
+      }
+    },
+    "puur-in-harmonie": {
+      "omschrijving": "Een dunne monitor op een travertin consoletafel met stenen schaal en opgevouwen handdoek in een serene salon met warm daglicht door linnen vitrage. Camera: driekwart van rechts, camera iets onder het blad (lichte kikvorsblik), zachte achtergrond.",
+      "weergave": "monitor",
+      "liggend": {
+        "ar": 1.7777777777777777,
+        "hoeken": [
+          [
+            0.32005731968738355,
+            0.1874885896664328
+          ],
+          [
+            0.6704212373135239,
+            0.10386039332683614
+          ],
+          [
+            0.669042820858503,
+            0.5853601636770756
+          ],
+          [
+            0.31846211338207586,
+            0.5711512756042434
+          ]
+        ],
+        "verhouding": 1.44695430434031,
+        "radius": 0
+      },
+      "staand": {
+        "ar": 0.5625,
+        "hoeken": [
+          [
+            0.11944444444444445,
+            0.3111181902055317
+          ],
+          [
+            0.8894607688137152,
+            0.27447920337906134
+          ],
+          [
+            0.8904638077271143,
+            0.5911000429512764
+          ],
+          [
+            0.11944444444444445,
+            0.5781852619713366
+          ]
+        ],
+        "verhouding": 1.4880742727225698,
+        "radius": 0.0010857505022725026
+      },
+      "achtergrond": "rgb(197, 173, 150)",
+      "licht": "radial-gradient(ellipse 85% 80% at 50% 48%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.09) 100%)",
+      "donker": false,
+      "venster": {
+        "breedte": 1440,
+        "hoogte": 995
+      }
+    },
+    "jord-de-boer-osteopathie": {
+      "omschrijving": "Een dunne monitor op een lichte berkenhouten balie in een rustige osteopathiepraktijk met daglicht van rechts en een houten bankje op de achtergrond.",
+      "weergave": "monitor",
+      "liggend": {
+        "ar": 1.7777777777777777,
+        "hoeken": [
+          [
+            0.2947916666666667,
+            0.18935185185185185
+          ],
+          [
+            0.7049479166666667,
+            0.18935185185185185
+          ],
+          [
+            0.7049479166666667,
+            0.6129597520451684
+          ],
+          [
+            0.2947916666666667,
+            0.6129681355882276
+          ]
+        ],
+        "verhouding": 1.7213074898515277,
+        "radius": 0
+      },
+      "staand": {
+        "ar": 0.5625,
+        "hoeken": [
+          [
+            0.09907407407407408,
+            0.27657570442575313
+          ],
+          [
+            0.9013888888888889,
+            0.2755171624657049
+          ],
+          [
+            0.9013888888888889,
+            0.5517131080530134
+          ],
+          [
+            0.09907407407407408,
+            0.55228428778032
+          ]
+        ],
+        "verhouding": 1.6354382365108642,
+        "radius": 0.0010448107076556409
+      },
+      "achtergrond": "rgb(199, 180, 161)",
+      "licht": "radial-gradient(ellipse 85% 80% at 50% 48%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.09) 100%)",
+      "donker": false,
+      "venster": {
+        "breedte": 1440,
+        "hoogte": 837
+      }
+    },
+    "danique-kwakman": {
+      "omschrijving": "Apple Pro Display op een lichteiken bureau in een lichte kuststudio met zandkleurige muren, linnen vitrage en uitzicht op zee, zacht ochtendlicht (Danique Kwakman).",
+      "weergave": "monitor",
+      "liggend": {
+        "ar": 1.7777777777777777,
+        "hoeken": [
+          [
+            0.38199997963540994,
+            0.14707740725324808
+          ],
+          [
+            0.7749375409693335,
+            0.1080988198974674
+          ],
+          [
+            0.7743771938051824,
+            0.6030693855949932
+          ],
+          [
+            0.3820910683439835,
+            0.5697309624977193
+          ]
+        ],
+        "verhouding": 1.5233194620169666,
+        "radius": 0.003198347328105962
+      },
+      "staand": {
+        "ar": 0.5625,
+        "hoeken": [
+          [
+            0.21052611360543597,
+            0.3345034502641381
+          ],
+          [
+            0.8429532177206093,
+            0.32223941973592285
+          ],
+          [
+            0.8418573958130884,
+            0.568634284783278
+          ],
+          [
+            0.21137054907568673,
+            0.5554748457445817
+          ]
+        ],
+        "verhouding": 1.52095391734211,
+        "radius": 0.003537772066311228
+      },
+      "achtergrond": "rgb(188, 161, 136)",
+      "licht": "radial-gradient(ellipse 85% 80% at 50% 48%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.09) 100%)",
+      "donker": false,
+      "venster": {
+        "breedte": 1440,
+        "hoogte": 945
+      }
+    },
+    "erica-van-dijk": {
+      "omschrijving": "Open laptop op een lange lichte vergadertafel in een glazen vergaderruimte met bewolkt daglicht en lichtgrijze stoelen vaag op de achtergrond. Camera: laag langs de vergadertafel, schuin van rechts; tafel loopt in perspectief weg.",
+      "weergave": "laptop",
+      "liggend": {
+        "ar": 1.7777777777777777,
+        "hoeken": [
+          [
+            0.40632424090165303,
+            0.2481119064540689
+          ],
+          [
+            0.6929519231011079,
+            0.2335248156757077
+          ],
+          [
+            0.6878350167645314,
+            0.6247731133215443
+          ],
+          [
+            0.3889773009322324,
+            0.5965057504644281
+          ]
+        ],
+        "verhouding": 1.405760215370938,
+        "radius": 0.002145645358854236
+      },
+      "staand": {
+        "ar": 0.5625,
+        "hoeken": [
+          [
+            0.26838106204012124,
+            0.3459857541340237
+          ],
+          [
+            0.8433626232638367,
+            0.34616339902825305
+          ],
+          [
+            0.8383284480881991,
+            0.5765341019374932
+          ],
+          [
+            0.2409371059816288,
+            0.5624571017407303
+          ]
+        ],
+        "verhouding": 1.474611033680369,
+        "radius": 0
+      },
+      "achtergrond": "rgb(187, 188, 189)",
+      "licht": "radial-gradient(ellipse 85% 80% at 50% 48%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.09) 100%)",
+      "donker": false,
+      "venster": {
+        "breedte": 1440,
+        "hoogte": 1024
+      }
+    },
+    "bushido-shop": {
+      "omschrijving": "Dunne monitor op een zwart houten bureau in een donkere minimalistische ruimte, warm zijlicht van een messing lamp tegen donker hout en zwarte muren. Camera: driekwart van links op ooghoogte, dramatisch warm lamplicht.",
+      "weergave": "monitor",
+      "liggend": {
+        "ar": 1.7777777777777777,
+        "hoeken": [
+          [
+            0.325526141676139,
+            0.12467784251859458
+          ],
+          [
+            0.6780726765608084,
+            0.20245136223640892
+          ],
+          [
+            0.6785647337786754,
+            0.5947225160647142
+          ],
+          [
+            0.32672124405753694,
+            0.6460038322352613
+          ]
+        ],
+        "verhouding": 1.378230310345515,
+        "radius": 0
+      },
+      "staand": {
+        "ar": 0.5625,
+        "hoeken": [
+          [
+            0.19843585524570398,
+            0.31262255051509236
+          ],
+          [
+            0.8287524439002455,
+            0.3544659964992824
+          ],
+          [
+            0.827943332052865,
+            0.5612555486647256
+          ],
+          [
+            0.20644199706607586,
+            0.5855619597295891
+          ]
+        ],
+        "verhouding": 1.4745755865877959,
+        "radius": 0.006220788552252603
+      },
+      "achtergrond": "rgb(37, 23, 14)",
+      "licht": "radial-gradient(ellipse 85% 80% at 50% 48%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.09) 100%)",
+      "donker": true,
+      "venster": {
+        "breedte": 1440,
+        "hoogte": 1045
+      }
+    },
+    "carbon6": {
+      "omschrijving": "Grote dunne monitor op een strak betonnen bureau in een architectonisch minimalistisch kantoor met betonnen muren, grote ramen en koel daglicht. Camera: van rechts opzij (ca. 35 graden), groot raam met skyline in perspectief erachter.",
+      "weergave": "monitor",
+      "liggend": {
+        "ar": 1.7777777777777777,
+        "hoeken": [
+          [
+            0.34036458333333336,
+            0.18708212881418085
+          ],
+          [
+            0.6958024874569589,
+            0.12841916778697401
+          ],
+          [
+            0.693580610358153,
+            0.6114049511226872
+          ],
+          [
+            0.34036458333333336,
+            0.5724981406302364
+          ]
+        ],
+        "verhouding": 1.4552331609626812,
+        "radius": 0.0017688481718905488
+      },
+      "staand": {
+        "ar": 0.5625,
+        "hoeken": [
+          [
+            0.15,
+            0.3099459211121065
+          ],
+          [
+            0.8532028314400181,
+            0.2816635335327175
+          ],
+          [
+            0.8532539109531105,
+            0.5914303507055424
+          ],
+          [
+            0.15,
+            0.5673846715889531
+          ]
+        ],
+        "verhouding": 1.39785631137998,
+        "radius": 0
+      },
+      "achtergrond": "rgb(145, 147, 151)",
+      "licht": "radial-gradient(ellipse 85% 80% at 50% 48%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.09) 100%)",
+      "donker": false,
+      "venster": {
+        "breedte": 1440,
+        "hoogte": 990
+      }
+    },
+    "casper-nieskens-pt": {
+      "omschrijving": "Open laptop op een houten bankje in een donkere, sfeervolle sportschool met dumbbellrekken en een squatrek op de achtergrond en zijlicht door een raam.",
+      "weergave": "laptop",
+      "liggend": {
+        "ar": 1.7777777777777777,
+        "hoeken": [
+          [
+            0.33932291666666664,
+            0.2439814814814815
+          ],
+          [
+            0.65859375,
+            0.2439814814814815
+          ],
+          [
+            0.65859375,
+            0.5946928891682426
+          ],
+          [
+            0.33932291666666664,
+            0.5952554605420118
+          ]
+        ],
+        "verhouding": 1.6171069731841312,
+        "radius": 0.0014768839535796007
+      },
+      "staand": {
+        "ar": 0.5625,
+        "hoeken": [
+          [
+            0.20092592592592592,
+            0.3223958333333333
+          ],
+          [
+            0.7981481481481482,
+            0.3223958333333333
+          ],
+          [
+            0.7981481481481482,
+            0.5393229166666667
+          ],
+          [
+            0.20092592592592592,
+            0.5393229166666667
+          ]
+        ],
+        "verhouding": 1.5486194477791115,
+        "radius": 0.0014036125362634272
+      },
+      "achtergrond": "rgb(47, 50, 55)",
+      "licht": "radial-gradient(ellipse 85% 80% at 50% 48%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.09) 100%)",
+      "donker": true,
+      "venster": {
+        "breedte": 1440,
+        "hoogte": 890
+      }
+    },
+    "edventure-boats": {
+      "omschrijving": "Open laptop op een houten tafeltje op het teakhouten dek van een zeilboot in een haven, met warm laag avondlicht en wazige masten en water op de achtergrond.",
+      "weergave": "laptop",
+      "liggend": {
+        "ar": 1.7777777777777777,
+        "hoeken": [
+          [
+            0.3335862777836033,
+            0.28194444444444444
+          ],
+          [
+            0.6618585189325046,
+            0.28194444444444444
+          ],
+          [
+            0.662363775465801,
+            0.6361442074887407
+          ],
+          [
+            0.33247794300699524,
+            0.6359828847671315
+          ]
+        ],
+        "verhouding": 1.6520541739469137,
+        "radius": 0.001432865739607687
+      },
+      "staand": {
+        "ar": 0.5625,
+        "hoeken": [
+          [
+            0.19401647943317757,
+            0.3760463167468608
+          ],
+          [
+            0.8045952766471147,
+            0.37603899137925506
+          ],
+          [
+            0.8055991534011934,
+            0.5945467870616822
+          ],
+          [
+            0.19232035018776966,
+            0.5945590017222849
+          ]
+        ],
+        "verhouding": 1.5752476157639173,
+        "radius": 0.001369879301962995
+      },
+      "achtergrond": "rgb(173, 145, 126)",
+      "licht": "radial-gradient(ellipse 85% 80% at 50% 48%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.09) 100%)",
+      "donker": false,
+      "venster": {
+        "breedte": 1440,
+        "hoogte": 872
+      }
+    },
+    "interieur-studio-laan": {
+      "omschrijving": "Dunne monitor op een eikenhouten werktafel in een lichte ontwerpstudio, met stofstalen, houtmonsters en natuursteentegels ernaast in zacht daglicht. Camera: driekwart van links, ca. 30 graden van bovenaf neerkijkend op de stalen.",
+      "weergave": "monitor",
+      "liggend": {
+        "ar": 1.7777777777777777,
+        "hoeken": [
+          [
+            0.31613716492857746,
+            0.14240363347976043
+          ],
+          [
+            0.6839516472413973,
+            0.19855693006999914
+          ],
+          [
+            0.6800913293374337,
+            0.5837966986806907
+          ],
+          [
+            0.32278899920062615,
+            0.4891854165648434
+          ]
+        ],
+        "verhouding": 1.7732329730699257,
+        "radius": 0.0030126209368943222
+      },
+      "staand": {
+        "ar": 0.5625,
+        "hoeken": [
+          [
+            0.17400296247834393,
+            0.28771859730228205
+          ],
+          [
+            0.8748788650089979,
+            0.3334686467161757
+          ],
+          [
+            0.8661230927365385,
+            0.5688033393525298
+          ],
+          [
+            0.18136695022799856,
+            0.505292923525834
+          ]
+        ],
+        "verhouding": 1.7378910328868373,
+        "radius": 0
+      },
+      "achtergrond": "rgb(190, 165, 145)",
+      "licht": "radial-gradient(ellipse 85% 80% at 50% 48%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.09) 100%)",
+      "donker": false,
+      "venster": {
+        "breedte": 1440,
+        "hoogte": 812
+      }
+    },
+    "karate-school-cor-slok": {
+      "omschrijving": "Open laptop op een lage houten bank langs de rand van een lichte, traditionele dojo met houten vloer, witte muren met houten balken en daglicht door hoge ramen. Camera: van links opzij (ca. 35 graden) op bankhoogte, houten vloer en ramen lopen in perspectief weg.",
+      "weergave": "laptop",
+      "liggend": {
+        "ar": 1.7777777777777777,
+        "hoeken": [
+          [
+            0.28478030125898357,
+            0.22937545005130067
+          ],
+          [
+            0.5547536697659112,
+            0.2300503468049911
+          ],
+          [
+            0.5820017543294822,
+            0.5656472781044178
+          ],
+          [
+            0.31050234832822926,
+            0.6113475708675299
+          ]
+        ],
+        "verhouding": 1.3329806248698741,
+        "radius": 0
+      },
+      "staand": {
+        "ar": 0.5625,
+        "hoeken": [
+          [
+            0.18482452841289976,
+            0.3492784244079375
+          ],
+          [
+            0.6902211585034493,
+            0.345996528176717
+          ],
+          [
+            0.7302505292147429,
+            0.5407592296729261
+          ],
+          [
+            0.22106187293230897,
+            0.5628673430071576
+          ]
+        ],
+        "verhouding": 1.3919831497177857,
+        "radius": 0.005499727009496906
+      },
+      "achtergrond": "rgb(206, 177, 159)",
+      "licht": "radial-gradient(ellipse 85% 80% at 50% 48%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.09) 100%)",
+      "donker": false,
+      "venster": {
+        "breedte": 1440,
+        "hoogte": 1080
+      }
+    },
+    "kyodai-originals": {
+      "omschrijving": "Dunne monitor op een donker houten dressoir in een donkere galerie met zwarte muren, warme spotjes en Japanse zwaarden en een vaas in lichtbundels op de achtergrond.",
+      "weergave": "monitor",
+      "liggend": {
+        "ar": 1.7777777777777777,
+        "hoeken": [
+          [
+            0.31223958333333335,
+            0.22329296088600412
+          ],
+          [
+            0.6861750224088253,
+            0.22289741875657554
+          ],
+          [
+            0.6861828477323202,
+            0.5939814814814814
+          ],
+          [
+            0.31223958333333335,
+            0.5939814814814814
+          ]
+        ],
+        "verhouding": 1.7924122387558608,
+        "radius": 0
+      },
+      "staand": {
+        "ar": 0.5625,
+        "hoeken": [
+          [
+            0.15416666666666667,
+            0.32135416666666666
+          ],
+          [
+            0.8444444444444444,
+            0.32135416666666666
+          ],
+          [
+            0.8444444444444444,
+            0.5473139333924645
+          ],
+          [
+            0.15416666666666667,
+            0.54735305952327
+          ]
+        ],
+        "verhouding": 1.7182157825869433,
+        "radius": 0
+      },
+      "achtergrond": "rgb(35, 20, 10)",
+      "licht": "radial-gradient(ellipse 85% 80% at 50% 48%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.09) 100%)",
+      "donker": true,
+      "venster": {
+        "breedte": 1440,
+        "hoogte": 803
       }
     }
   },
@@ -63,6 +1032,125 @@
       "basis": "basis/telefoon-case-aardingsbedrijf-west-friesland-9x16.webp",
       "midden": 0.439,
       "telefoonHoogte": 0.463,
+      "glans": "studio",
+      "sleutel": "groen"
+    },
+    "mhb-techniek": {
+      "basis": "basis/telefoon-case-mhb-techniek-9x16.webp",
+      "midden": 0.444,
+      "telefoonHoogte": 0.495,
+      "glans": "studio",
+      "sleutel": "groen"
+    },
+    "feitsma-dakwerken": {
+      "basis": "basis/telefoon-case-feitsma-dakwerken-9x16.webp",
+      "midden": 0.45,
+      "telefoonHoogte": 0.501,
+      "glans": "studio",
+      "sleutel": "groen"
+    },
+    "green-profit": {
+      "basis": "basis/telefoon-case-green-profit-9x16.webp",
+      "midden": 0.45,
+      "telefoonHoogte": 0.467,
+      "glans": "studio",
+      "sleutel": "groen"
+    },
+    "rrs-royal": {
+      "basis": "basis/telefoon-case-rrs-royal-9x16.webp",
+      "midden": 0.455,
+      "telefoonHoogte": 0.457,
+      "glans": "studio",
+      "sleutel": "groen"
+    },
+    "quantum-rehab-europe": {
+      "basis": "basis/telefoon-case-quantum-rehab-europe-9x16.webp",
+      "midden": 0.443,
+      "telefoonHoogte": 0.438,
+      "glans": "studio",
+      "sleutel": "groen"
+    },
+    "pride-mobility-europe": {
+      "basis": "basis/telefoon-case-pride-mobility-europe-9x16.webp",
+      "midden": 0.434,
+      "telefoonHoogte": 0.473,
+      "glans": "warm",
+      "sleutel": "groen"
+    },
+    "puur-in-harmonie": {
+      "basis": "basis/telefoon-case-puur-in-harmonie-9x16.webp",
+      "midden": 0.43,
+      "telefoonHoogte": 0.471,
+      "glans": "warm",
+      "sleutel": "groen"
+    },
+    "jord-de-boer-osteopathie": {
+      "basis": "basis/telefoon-case-jord-de-boer-osteopathie-9x16.webp",
+      "midden": 0.444,
+      "telefoonHoogte": 0.451,
+      "glans": "studio",
+      "sleutel": "groen"
+    },
+    "danique-kwakman": {
+      "basis": "basis/telefoon-case-danique-kwakman-9x16.webp",
+      "midden": 0.442,
+      "telefoonHoogte": 0.447,
+      "glans": "warm",
+      "sleutel": "groen"
+    },
+    "erica-van-dijk": {
+      "basis": "basis/telefoon-case-erica-van-dijk-9x16.webp",
+      "midden": 0.423,
+      "telefoonHoogte": 0.417,
+      "glans": "studio",
+      "sleutel": "groen"
+    },
+    "bushido-shop": {
+      "basis": "basis/telefoon-case-bushido-shop-9x16.webp",
+      "midden": 0.457,
+      "telefoonHoogte": 0.436,
+      "glans": "warm",
+      "sleutel": "groen"
+    },
+    "carbon6": {
+      "basis": "basis/telefoon-case-carbon6-9x16.webp",
+      "midden": 0.464,
+      "telefoonHoogte": 0.423,
+      "glans": "studio",
+      "sleutel": "groen"
+    },
+    "casper-nieskens-pt": {
+      "basis": "basis/telefoon-case-casper-nieskens-pt-9x16.webp",
+      "midden": 0.419,
+      "telefoonHoogte": 0.442,
+      "glans": "studio",
+      "sleutel": "groen"
+    },
+    "edventure-boats": {
+      "basis": "basis/telefoon-case-edventure-boats-9x16.webp",
+      "midden": 0.452,
+      "telefoonHoogte": 0.462,
+      "glans": "warm",
+      "sleutel": "groen"
+    },
+    "interieur-studio-laan": {
+      "basis": "basis/telefoon-case-interieur-studio-laan-9x16.webp",
+      "midden": 0.446,
+      "telefoonHoogte": 0.478,
+      "glans": "studio",
+      "sleutel": "groen"
+    },
+    "karate-school-cor-slok": {
+      "basis": "basis/telefoon-case-karate-school-cor-slok-9x16.webp",
+      "midden": 0.401,
+      "telefoonHoogte": 0.486,
+      "glans": "studio",
+      "sleutel": "groen"
+    },
+    "kyodai-originals": {
+      "basis": "basis/telefoon-case-kyodai-originals-9x16.webp",
+      "midden": 0.429,
+      "telefoonHoogte": 0.47,
       "glans": "studio",
       "sleutel": "groen"
     }

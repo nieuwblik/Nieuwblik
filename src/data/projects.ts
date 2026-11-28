@@ -1,4 +1,3 @@
-import benotedImg from "@/assets/benoted-portfolio-nieuw.webp";
 import bushidoshopImg from "@/assets/bushidoshop-portfolio-nieuw.webp";
 import carbon6Img from "@/assets/carbon6-portfolio-nieuw.webp";
 import ericavandijkImg from "@/assets/ericavandijk-portfolio-nieuw.webp";
@@ -6,7 +5,7 @@ import daniquekwakmanImg from "@/assets/daniquekwakman.webp";
 import caspernieskensptImg from "@/assets/casper-nieuwe-portfolio.webp";
 import edventureboatsImg from "@/assets/edventureboats-portfolio.webp";
 import esveldinstallatieImg from "@/assets/esveld-nieuwe-portfolio.webp";
-import interieurstudiolaan from "@/assets/interieurstudiolaan-portfolio-nieuw.webp";
+import interieurstudiolaan from "@/assets/interieurstudiolaan-portfolio-2026.webp";
 import karateschoolcorslokImg from "@/assets/karateschoolcorslok-nieuwe-portfolio.webp";
 import kyodaioriginalsImg from "@/assets/kyodai-originals.webp";
 import mhbtechniekImg from "@/assets/mhb-techniek-portfolio-nieuw.webp";
@@ -26,7 +25,6 @@ import jorddeboerImg from "@/assets/jorddeboerosteopathie-portfolio.webp";
 
 // Zelfde bestanden, maar als set varianten per schermbreedte. De browser
 // kiest er zelf de kleinste uit die groot genoeg is.
-import benotedImgSet from "@/assets/benoted-portfolio-nieuw.webp?w=480;800;1200&format=webp&as=srcset";
 import bushidoshopImgSet from "@/assets/bushidoshop-portfolio-nieuw.webp?w=480;800;1200&format=webp&as=srcset";
 import carbon6ImgSet from "@/assets/carbon6-portfolio-nieuw.webp?w=480;800;1200&format=webp&as=srcset";
 import ericavandijkImgSet from "@/assets/ericavandijk-portfolio-nieuw.webp?w=480;800;1200&format=webp&as=srcset";
@@ -34,7 +32,7 @@ import daniquekwakmanImgSet from "@/assets/daniquekwakman.webp?w=480;800;1200&fo
 import caspernieskensptImgSet from "@/assets/casper-nieuwe-portfolio.webp?w=480;800;1200&format=webp&as=srcset";
 import edventureboatsImgSet from "@/assets/edventureboats-portfolio.webp?w=480;800;1200&format=webp&as=srcset";
 import esveldinstallatieImgSet from "@/assets/esveld-nieuwe-portfolio.webp?w=480;800;1200&format=webp&as=srcset";
-import interieurstudiolaanSet from "@/assets/interieurstudiolaan-portfolio-nieuw.webp?w=480;800;1200&format=webp&as=srcset";
+import interieurstudiolaanSet from "@/assets/interieurstudiolaan-portfolio-2026.webp?w=480;800;1200&format=webp&as=srcset";
 import karateschoolcorslokImgSet from "@/assets/karateschoolcorslok-nieuwe-portfolio.webp?w=480;800;1200&format=webp&as=srcset";
 import kyodaioriginalsImgSet from "@/assets/kyodai-originals.webp?w=480;800;1200&format=webp&as=srcset";
 import mhbtechniekImgSet from "@/assets/mhb-techniek-portfolio-nieuw.webp?w=480;800;1200&format=webp&as=srcset";
@@ -95,6 +93,23 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    slug: "interieur-studio-laan",
+    title: "Interieur Studio Laan",
+    category: "Interieur Design",
+    filterCategory: "websites",
+    description: "Elegante interieur design showcase met portfolio galerij en consultatieaanvraag.",
+    tags: ["Web Design", "Interieur Design", "Portfolio"],
+    image: interieurstudiolaan,
+    imageSet: interieurstudiolaanSet,
+    url: "https://interieurstudiolaan.nl",
+    detail: {
+      year: "2026",
+      goal: "Een esthetisch hoogstandje creëren dat de verfijnde smaak van Interieur Studio Laan direct weerspiegelt naar potentiële klanten.",
+      idea: "De website als canvas. Veel 'negative space' en een focus op high-end interieurfotografie. De typografie is subtiel maar spreekt boekdelen over de kwaliteit van de studio.",
+      details: "Interieurprojecten draaien om gevoel en detail. Dat moest de website ook uitstralen. We hebben gekozen voor een rustige maar krachtige interactie-laag. \n\nHet portfolio is op een unieke manier vormgegeven zodat bezoekers echt door de projecten heen 'wandelen'. Een platform dat net zo doordacht is als de interieurs zelf."
+    }
+  },
   {
     slug: "taxi-drechterland",
     title: "Taxi Drechterland",
@@ -245,23 +260,6 @@ export const projects: Project[] = [
       goal: "De eigenaresse, Heleen, zocht een online vertaling van haar fysieke salon. Het doel was een platform dat bezoekers direct in de juiste sfeer brengt en professionaliteit uitstraalt.",
       idea: "Een 'Mobile First' aanpak met een minimalistisch designpalet van zandtinten, zacht groen en veel witruimte. We gebruikten elegante serif-lettertypes voor een luxe uitstraling.",
       details: "Voor Puur in Harmonie creëerden we een digitale ervaring die rust en balans ademt. De oude situatie miste de visuele rust en technische finesse voor mobiele apparaten.\n\nWe realiseerden een razendsnelle frontend die naadloos schaalt van smartphone tot desktop. Met een naadloze Stripe-integratie voor de webshop kunnen klanten nu eenvoudig online bestellen. Het resultaat is een stijging in online boekingen en een website die perfect aansluit bij Heleen's visie: professioneel, warm en toegankelijk."
-    }
-  },
-  {
-    slug: "benoted",
-    title: "BeNoted",
-    category: "Social Media Agency (Financiële Sector)",
-    filterCategory: "websites",
-    description: "High-performance platform voor financiële marketing met AI-native development, enterprise-grade beveiliging en internationale schaalbaarheid.",
-    tags: ["Web Development", "AI-Native", "Fintech", "Marketing"],
-    image: benotedImg,
-    imageSet: benotedImgSet,
-    url: "https://benoted.nl",
-    detail: {
-      year: "2025 - 2026",
-      goal: "De architectuur van de website is ontworpen om drie strategische doelen te ondersteunen: High-Intent Leadgeneratie voor verkeer uit campagnes met meer dan 100 miljoen weergaven en 12.000 leads. Internationalisering & Recruitment voor de expansie naar Bangalore (India) door middel van geautomatiseerde recruitment-funnels. Autoriteit door 'Social Proof' via een razendsnelle gebruikerservaring die de technische competentie van het bureau onderstreept.",
-      idea: "De visuele identiteit volgt een 'Trust meets Modernity' filosofie, essentieel voor de financiële doelgroep. Een strategische combinatie van Inter (voor leesbaarheid en data) en Plus Jakarta Sans (voor een moderne, geometrische uitstraling). Een 'Clean Corporate' esthetiek met veel witruimte die rust en controle uitstraalt, terwijl de mobile-first opzet inspeelt op het snelle consumptiegedrag van social media gebruikers.",
-      details: "Dit project is een schoolvoorbeeld van AI-Native Development, gebouwd voor snelheid en schaalbaarheid. Met Lovable's AI-gestuurde development is een Single Page Application (SPA) gerealiseerd die een app-achtige ervaring biedt zonder laadtijden bij navigatie.\n\nVoor maximale veiligheid is gekozen voor Supabase met Row Level Security (RLS) om klantdata hermetisch te beveiligen. Edge Functions zorgen voor server-side tracking, essentieel om conversies nauwkeurig te meten in een privacy-first wereld (AVG).\n\nDe financiële sector kampt met een dilemma: de noodzaak voor betrouwbaarheid botst vaak met de snelheid van moderne media. BeNoted dicht dit gat als specialistisch bureau. De uitdaging voor dit project was het creëren van een digitaal platform dat institutionele veiligheid (zoals vereist door banken) naadloos combineert met creatieve innovatie.\n\nMet benoted.nl heeft BeNoted een platform dat klaar is voor de toekomst. De combinatie van AI-ontwikkelkracht en enterprise-grade beveiliging maakt het mogelijk om wereldwijd op te schalen zonder in te leveren op de strenge eisen van de financiële markt."
     }
   },
   {
@@ -421,23 +419,6 @@ export const projects: Project[] = [
         label: "Website laten maken voor installateurs",
         naar: "/website-laten-maken-installateur",
       },
-    }
-  },
-  {
-    slug: "interieur-studio-laan",
-    title: "Interieur Studio Laan",
-    category: "Interieur Design",
-    filterCategory: "websites",
-    description: "Elegante interieur design showcase met portfolio galerij en consultatieaanvraag.",
-    tags: ["Web Design", "Interieur Design", "Portfolio"],
-    image: interieurstudiolaan,
-    imageSet: interieurstudiolaanSet,
-    url: "https://interieurstudiolaan.nl",
-    detail: {
-      year: "2023",
-      goal: "Een esthetisch hoogstandje creëren dat de verfijnde smaak van Interieur Studio Laan direct weerspiegelt naar potentiële klanten.",
-      idea: "De website als canvas. Veel 'negative space' en een focus op high-end interieurfotografie. De typografie is subtiel maar spreekt boekdelen over de kwaliteit van de studio.",
-      details: "Interieurprojecten draaien om gevoel en detail. Dat moest de website ook uitstralen. We hebben gekozen voor een rustige maar krachtige interactie-laag. \n\nHet portfolio is op een unieke manier vormgegeven zodat bezoekers echt door de projecten heen 'wandelen'. Een platform dat net zo doordacht is als de interieurs zelf."
     }
   },
   {

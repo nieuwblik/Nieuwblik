@@ -32,6 +32,70 @@ import aardingsbedrijfWestFriesland from "@/assets/cases/aardingsbedrijf-west-fr
 import aardingsbedrijfWestFrieslandSet from "@/assets/cases/aardingsbedrijf-west-friesland-scherm.webp?w=720;1440;1800&format=webp&as=srcset";
 import aardingsbedrijfWestFrieslandTelefoon from "@/assets/cases/aardingsbedrijf-west-friesland-telefoon.webp";
 import aardingsbedrijfWestFrieslandTelefoonSet from "@/assets/cases/aardingsbedrijf-west-friesland-telefoon.webp?w=800;1200;1600;2160&format=webp&as=srcset";
+import mhbTechniek from "@/assets/cases/mhb-techniek-scherm.webp";
+import mhbTechniekSet from "@/assets/cases/mhb-techniek-scherm.webp?w=720;1440;1800&format=webp&as=srcset";
+import mhbTechniekTelefoon from "@/assets/cases/mhb-techniek-telefoon.webp";
+import mhbTechniekTelefoonSet from "@/assets/cases/mhb-techniek-telefoon.webp?w=800;1200;1600;2160&format=webp&as=srcset";
+import feitsmaDakwerken from "@/assets/cases/feitsma-dakwerken-scherm.webp";
+import feitsmaDakwerkenSet from "@/assets/cases/feitsma-dakwerken-scherm.webp?w=720;1440;1800&format=webp&as=srcset";
+import feitsmaDakwerkenTelefoon from "@/assets/cases/feitsma-dakwerken-telefoon.webp";
+import feitsmaDakwerkenTelefoonSet from "@/assets/cases/feitsma-dakwerken-telefoon.webp?w=800;1200;1600;2160&format=webp&as=srcset";
+import greenProfit from "@/assets/cases/green-profit-scherm.webp";
+import greenProfitSet from "@/assets/cases/green-profit-scherm.webp?w=720;1440;1800&format=webp&as=srcset";
+import greenProfitTelefoon from "@/assets/cases/green-profit-telefoon.webp";
+import greenProfitTelefoonSet from "@/assets/cases/green-profit-telefoon.webp?w=800;1200;1600;2160&format=webp&as=srcset";
+import rrsRoyal from "@/assets/cases/rrs-royal-scherm.webp";
+import rrsRoyalSet from "@/assets/cases/rrs-royal-scherm.webp?w=720;1440;1800&format=webp&as=srcset";
+import rrsRoyalTelefoon from "@/assets/cases/rrs-royal-telefoon.webp";
+import rrsRoyalTelefoonSet from "@/assets/cases/rrs-royal-telefoon.webp?w=800;1200;1600;2160&format=webp&as=srcset";
+import quantumRehabEurope from "@/assets/cases/quantum-rehab-europe-scherm.webp";
+import quantumRehabEuropeSet from "@/assets/cases/quantum-rehab-europe-scherm.webp?w=720;1440;1800&format=webp&as=srcset";
+import quantumRehabEuropeTelefoon from "@/assets/cases/quantum-rehab-europe-telefoon.webp";
+import quantumRehabEuropeTelefoonSet from "@/assets/cases/quantum-rehab-europe-telefoon.webp?w=800;1200;1600;2160&format=webp&as=srcset";
+import puurInHarmonie from "@/assets/cases/puur-in-harmonie-scherm.webp";
+import puurInHarmonieSet from "@/assets/cases/puur-in-harmonie-scherm.webp?w=720;1440;1800&format=webp&as=srcset";
+import puurInHarmonieTelefoon from "@/assets/cases/puur-in-harmonie-telefoon.webp";
+import puurInHarmonieTelefoonSet from "@/assets/cases/puur-in-harmonie-telefoon.webp?w=800;1200;1600;2160&format=webp&as=srcset";
+import jordDeBoerOsteopathie from "@/assets/cases/jord-de-boer-osteopathie-scherm.webp";
+import jordDeBoerOsteopathieSet from "@/assets/cases/jord-de-boer-osteopathie-scherm.webp?w=720;1440;1800&format=webp&as=srcset";
+import jordDeBoerOsteopathieTelefoon from "@/assets/cases/jord-de-boer-osteopathie-telefoon.webp";
+import jordDeBoerOsteopathieTelefoonSet from "@/assets/cases/jord-de-boer-osteopathie-telefoon.webp?w=800;1200;1600;2160&format=webp&as=srcset";
+import daniqueKwakman from "@/assets/cases/danique-kwakman-scherm.webp";
+import daniqueKwakmanSet from "@/assets/cases/danique-kwakman-scherm.webp?w=720;1440;1800&format=webp&as=srcset";
+import daniqueKwakmanTelefoon from "@/assets/cases/danique-kwakman-telefoon.webp";
+import daniqueKwakmanTelefoonSet from "@/assets/cases/danique-kwakman-telefoon.webp?w=800;1200;1600;2160&format=webp&as=srcset";
+import ericaVanDijk from "@/assets/cases/erica-van-dijk-scherm.webp";
+import ericaVanDijkSet from "@/assets/cases/erica-van-dijk-scherm.webp?w=720;1440;1800&format=webp&as=srcset";
+import ericaVanDijkTelefoon from "@/assets/cases/erica-van-dijk-telefoon.webp";
+import ericaVanDijkTelefoonSet from "@/assets/cases/erica-van-dijk-telefoon.webp?w=800;1200;1600;2160&format=webp&as=srcset";
+import bushidoShop from "@/assets/cases/bushido-shop-scherm.webp";
+import bushidoShopSet from "@/assets/cases/bushido-shop-scherm.webp?w=720;1440;1800&format=webp&as=srcset";
+import bushidoShopTelefoon from "@/assets/cases/bushido-shop-telefoon.webp";
+import bushidoShopTelefoonSet from "@/assets/cases/bushido-shop-telefoon.webp?w=800;1200;1600;2160&format=webp&as=srcset";
+import carbon6 from "@/assets/cases/carbon6-scherm.webp";
+import carbon6Set from "@/assets/cases/carbon6-scherm.webp?w=720;1440;1800&format=webp&as=srcset";
+import carbon6Telefoon from "@/assets/cases/carbon6-telefoon.webp";
+import carbon6TelefoonSet from "@/assets/cases/carbon6-telefoon.webp?w=800;1200;1600;2160&format=webp&as=srcset";
+import casperNieskensPt from "@/assets/cases/casper-nieskens-pt-scherm.webp";
+import casperNieskensPtSet from "@/assets/cases/casper-nieskens-pt-scherm.webp?w=720;1440;1800&format=webp&as=srcset";
+import casperNieskensPtTelefoon from "@/assets/cases/casper-nieskens-pt-telefoon.webp";
+import casperNieskensPtTelefoonSet from "@/assets/cases/casper-nieskens-pt-telefoon.webp?w=800;1200;1600;2160&format=webp&as=srcset";
+import edventureBoats from "@/assets/cases/edventure-boats-scherm.webp";
+import edventureBoatsSet from "@/assets/cases/edventure-boats-scherm.webp?w=720;1440;1800&format=webp&as=srcset";
+import edventureBoatsTelefoon from "@/assets/cases/edventure-boats-telefoon.webp";
+import edventureBoatsTelefoonSet from "@/assets/cases/edventure-boats-telefoon.webp?w=800;1200;1600;2160&format=webp&as=srcset";
+import interieurStudioLaan from "@/assets/cases/interieur-studio-laan-scherm.webp";
+import interieurStudioLaanSet from "@/assets/cases/interieur-studio-laan-scherm.webp?w=720;1440;1800&format=webp&as=srcset";
+import interieurStudioLaanTelefoon from "@/assets/cases/interieur-studio-laan-telefoon.webp";
+import interieurStudioLaanTelefoonSet from "@/assets/cases/interieur-studio-laan-telefoon.webp?w=800;1200;1600;2160&format=webp&as=srcset";
+import karateSchoolCorSlok from "@/assets/cases/karate-school-cor-slok-scherm.webp";
+import karateSchoolCorSlokSet from "@/assets/cases/karate-school-cor-slok-scherm.webp?w=720;1440;1800&format=webp&as=srcset";
+import karateSchoolCorSlokTelefoon from "@/assets/cases/karate-school-cor-slok-telefoon.webp";
+import karateSchoolCorSlokTelefoonSet from "@/assets/cases/karate-school-cor-slok-telefoon.webp?w=800;1200;1600;2160&format=webp&as=srcset";
+import kyodaiOriginals from "@/assets/cases/kyodai-originals-scherm.webp";
+import kyodaiOriginalsSet from "@/assets/cases/kyodai-originals-scherm.webp?w=720;1440;1800&format=webp&as=srcset";
+import kyodaiOriginalsTelefoon from "@/assets/cases/kyodai-originals-telefoon.webp";
+import kyodaiOriginalsTelefoonSet from "@/assets/cases/kyodai-originals-telefoon.webp?w=800;1200;1600;2160&format=webp&as=srcset";
 
 /**
  * Full-page screenshots per case voor de mockup in de hero (sleutel = slug
@@ -75,7 +139,23 @@ export const caseMockups: Record<string, MockupScherm> = {
     hoogte: 9234,
     toestel: "studiomonitor",
   },
-  "aardingsbedrijf-west-friesland": { src: aardingsbedrijfWestFriesland, srcSet: aardingsbedrijfWestFrieslandSet, breedte: 1800, hoogte: 7051, toestel: "aardingsbedrijf-west-friesland" },
+  "green-profit": { src: greenProfit, srcSet: greenProfitSet, breedte: 1800, hoogte: 10356, toestel: "green-profit" },
+  "quantum-rehab-europe": { src: quantumRehabEurope, srcSet: quantumRehabEuropeSet, breedte: 1800, hoogte: 13371, toestel: "quantum-rehab-europe" },
+  "jord-de-boer-osteopathie": { src: jordDeBoerOsteopathie, srcSet: jordDeBoerOsteopathieSet, breedte: 1800, hoogte: 10469, toestel: "jord-de-boer-osteopathie" },
+  "edventure-boats": { src: edventureBoats, srcSet: edventureBoatsSet, breedte: 1800, hoogte: 6405, toestel: "edventure-boats" },
+  "kyodai-originals": { src: kyodaiOriginals, srcSet: kyodaiOriginalsSet, breedte: 1800, hoogte: 13783, toestel: "kyodai-originals" },
+  "mhb-techniek": { src: mhbTechniek, srcSet: mhbTechniekSet, breedte: 1800, hoogte: 8135, toestel: "mhb-techniek" },
+  "feitsma-dakwerken": { src: feitsmaDakwerken, srcSet: feitsmaDakwerkenSet, breedte: 1800, hoogte: 9318, toestel: "feitsma-dakwerken" },
+  "casper-nieskens-pt": { src: casperNieskensPt, srcSet: casperNieskensPtSet, breedte: 1800, hoogte: 8785, toestel: "casper-nieskens-pt" },
+  "interieur-studio-laan": { src: interieurStudioLaan, srcSet: interieurStudioLaanSet, breedte: 1800, hoogte: 14059, toestel: "interieur-studio-laan" },
+  "karate-school-cor-slok": { src: karateSchoolCorSlok, srcSet: karateSchoolCorSlokSet, breedte: 1800, hoogte: 11694, toestel: "karate-school-cor-slok" },
+  "rrs-royal": { src: rrsRoyal, srcSet: rrsRoyalSet, breedte: 1800, hoogte: 7531, toestel: "rrs-royal" },
+  "aardingsbedrijf-west-friesland": { src: aardingsbedrijfWestFriesland, srcSet: aardingsbedrijfWestFrieslandSet, breedte: 1800, hoogte: 7350, toestel: "aardingsbedrijf-west-friesland" },
+  "puur-in-harmonie": { src: puurInHarmonie, srcSet: puurInHarmonieSet, breedte: 1800, hoogte: 5000, toestel: "puur-in-harmonie" },
+  "erica-van-dijk": { src: ericaVanDijk, srcSet: ericaVanDijkSet, breedte: 1800, hoogte: 11269, toestel: "erica-van-dijk" },
+  "bushido-shop": { src: bushidoShop, srcSet: bushidoShopSet, breedte: 1800, hoogte: 15236, toestel: "bushido-shop" },
+  "carbon6": { src: carbon6, srcSet: carbon6Set, breedte: 1800, hoogte: 6466, toestel: "carbon6" },
+  "danique-kwakman": { src: daniqueKwakman, srcSet: daniqueKwakmanSet, breedte: 1800, hoogte: 15643, toestel: "danique-kwakman" },
 };
 
 export interface TelefoonFoto {
@@ -156,6 +236,22 @@ export const caseTelefoons: Record<string, TelefoonFoto> = {
     telefoonHoogte: 0.48,
   },
   "aardingsbedrijf-west-friesland": { src: aardingsbedrijfWestFrieslandTelefoon, srcSet: aardingsbedrijfWestFrieslandTelefoonSet, breedte: 2160, hoogte: 3840, midden: 0.439, telefoonHoogte: 0.463 },
+  "feitsma-dakwerken": { src: feitsmaDakwerkenTelefoon, srcSet: feitsmaDakwerkenTelefoonSet, breedte: 2160, hoogte: 3840, midden: 0.45, telefoonHoogte: 0.501 },
+  "puur-in-harmonie": { src: puurInHarmonieTelefoon, srcSet: puurInHarmonieTelefoonSet, breedte: 2160, hoogte: 3840, midden: 0.43, telefoonHoogte: 0.471 },
+  "erica-van-dijk": { src: ericaVanDijkTelefoon, srcSet: ericaVanDijkTelefoonSet, breedte: 2160, hoogte: 3840, midden: 0.423, telefoonHoogte: 0.417 },
+  "bushido-shop": { src: bushidoShopTelefoon, srcSet: bushidoShopTelefoonSet, breedte: 2160, hoogte: 3840, midden: 0.457, telefoonHoogte: 0.436 },
+  "interieur-studio-laan": { src: interieurStudioLaanTelefoon, srcSet: interieurStudioLaanTelefoonSet, breedte: 2160, hoogte: 3840, midden: 0.446, telefoonHoogte: 0.478 },
+  "karate-school-cor-slok": { src: karateSchoolCorSlokTelefoon, srcSet: karateSchoolCorSlokTelefoonSet, breedte: 2160, hoogte: 3840, midden: 0.401, telefoonHoogte: 0.486 },
+  "mhb-techniek": { src: mhbTechniekTelefoon, srcSet: mhbTechniekTelefoonSet, breedte: 2160, hoogte: 3840, midden: 0.444, telefoonHoogte: 0.495 },
+  "quantum-rehab-europe": { src: quantumRehabEuropeTelefoon, srcSet: quantumRehabEuropeTelefoonSet, breedte: 2160, hoogte: 3840, midden: 0.443, telefoonHoogte: 0.438 },
+  "jord-de-boer-osteopathie": { src: jordDeBoerOsteopathieTelefoon, srcSet: jordDeBoerOsteopathieTelefoonSet, breedte: 2160, hoogte: 3840, midden: 0.444, telefoonHoogte: 0.451 },
+  "edventure-boats": { src: edventureBoatsTelefoon, srcSet: edventureBoatsTelefoonSet, breedte: 2160, hoogte: 3840, midden: 0.452, telefoonHoogte: 0.462 },
+  "green-profit": { src: greenProfitTelefoon, srcSet: greenProfitTelefoonSet, breedte: 2160, hoogte: 3840, midden: 0.45, telefoonHoogte: 0.467 },
+  "kyodai-originals": { src: kyodaiOriginalsTelefoon, srcSet: kyodaiOriginalsTelefoonSet, breedte: 2160, hoogte: 3840, midden: 0.429, telefoonHoogte: 0.47 },
+  "rrs-royal": { src: rrsRoyalTelefoon, srcSet: rrsRoyalTelefoonSet, breedte: 2160, hoogte: 3840, midden: 0.455, telefoonHoogte: 0.457 },
+  "carbon6": { src: carbon6Telefoon, srcSet: carbon6TelefoonSet, breedte: 2160, hoogte: 3840, midden: 0.464, telefoonHoogte: 0.423 },
+  "danique-kwakman": { src: daniqueKwakmanTelefoon, srcSet: daniqueKwakmanTelefoonSet, breedte: 2160, hoogte: 3840, midden: 0.442, telefoonHoogte: 0.447 },
+  "casper-nieskens-pt": { src: casperNieskensPtTelefoon, srcSet: casperNieskensPtTelefoonSet, breedte: 2160, hoogte: 3840, midden: 0.419, telefoonHoogte: 0.442 },
 };
 
 /**

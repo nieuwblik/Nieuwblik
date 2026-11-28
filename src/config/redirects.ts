@@ -95,6 +95,7 @@ export const REDIRECTS: Redirect[] = [
   { from: "/blog/lovable-websites-bouwen", to: "/blog/replit-online-code-editor-ai", reden: "Websites bouwen met AI; opvolger verwijderd 19-10-2026" },
   { from: "/blog/lovable-websites-bouwen-met-ai", to: "/blog/replit-online-code-editor-ai", reden: "Variant van dezelfde slug" },
   { from: "/blog/bolt-new-ai-website-builder", to: "/blog/replit-online-code-editor-ai", reden: "AI-bouwer in de browser; Replit is ook browsergebaseerd, Cursor is een desktopeditor" },
+  { from: "/portfolio/benoted", to: "/blog/case-study-benoted-snelheid-zichtbaarheid", reden: "Case uit het portfolio gehaald; de blogcase over BeNoted is de inhoudelijke opvolger" },
   { from: "/blog/waarom-snelle-websites-meer-verkopen", to: "/blog/case-study-benoted-snelheid-zichtbaarheid", reden: "Laadtijd en resultaat; de BeNoted-case gaat over snelheid" },
   { from: "/blog/van-bezoeker-naar-klant-conversie-optimalisatie", to: "/gratis-website-analyse", reden: "Geen blog over conversie meer; de website-analyse behandelt conversie en snelheid het uitgebreidst" },
   { from: "/blog/wordpress-vs-maatwerk-website", to: "/diensten/website-op-maat", reden: "Keuze voor maatwerk, verwijderd 14-09-2026" },

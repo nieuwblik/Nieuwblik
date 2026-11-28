@@ -422,7 +422,7 @@ export const cityLokaal: Record<string, CityLokaal> = {
     h1: "Webdesign en website laten maken in Purmerend",
     eigenOpbouw: true,
     intro: `Webdesign voor ondernemers in Purmerend die een nieuwe website willen, of een site die sneller en beter moet. Vaste prijs vanaf ${STARTER}.`,
-    cases: ["puur-in-harmonie", "karate-school-cor-slok", "benoted", "feigro-dakwerken"],
+    cases: ["puur-in-harmonie", "karate-school-cor-slok", "interieur-studio-laan", "feigro-dakwerken"],
     headings: {
       reviews: "Ondernemers over hun nieuwe website",
       portfolio: "Een greep uit ons werk",
@@ -833,7 +833,7 @@ export const cityLokaal: Record<string, CityLokaal> = {
     h1: "Website laten maken in Alkmaar",
     eigenOpbouw: true,
     intro: `Een bedrijfswebsite of webshop voor ondernemers in Alkmaar, gebouwd door een klein team uit Noord-Holland. Vaste prijs vanaf ${STARTER}, zonder accountmanager ertussen.`,
-    cases: ["benoted", "een-bundel-geluk", "kyodai-originals", "taxi-drechterland"],
+    cases: ["interieur-studio-laan", "een-bundel-geluk", "kyodai-originals", "taxi-drechterland"],
     headings: {
       reviews: "Wat klanten over Nieuwblik zeggen",
       portfolio: "Voorbeelden van ons werk",
@@ -858,7 +858,7 @@ export const cityLokaal: Record<string, CityLokaal> = {
       {
         h2: "Wat we voor anderen bouwden",
         alineas: [
-          "Voor [BeNoted](/portfolio/benoted) bouwden we een platform waarin snelheid voorop stond. Wat dat oplevert, beschrijven we in onze [case over websitesnelheid](/blog/case-study-benoted-snelheid-zichtbaarheid).",
+          "Voor BeNoted bouwden we een platform waarin snelheid voorop stond. Wat dat oplevert, beschrijven we in onze [case over websitesnelheid](/blog/case-study-benoted-snelheid-zichtbaarheid).",
           "[Een Bundel Geluk](/portfolio/een-bundel-geluk) uit Enkhuizen kreeg een webshop waarin klanten ook via WhatsApp een bestelling kunnen doen. En voor [Kyodai Originals](/portfolio/kyodai-originals) maakten we een digitale galerie waarin vertrouwen en de herkomst van elk stuk centraal staan.",
         ],
       },

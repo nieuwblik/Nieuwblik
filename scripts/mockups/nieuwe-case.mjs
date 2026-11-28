@@ -62,6 +62,8 @@ const verberg = optie("--verberg") ?? "";
 // --css: extra CSS vlak voor de opname (bijv. tekst zichtbaar maken die alleen met een scroll-animatie inloopt).
 const css = optie("--css") ?? "";
 const alleen = optie("--alleen");
+// --max-hoogte: hero-screenshot afkappen (px op 1800 breed), bijv. waar een vastgepinde scroll-sectie begint.
+const maxHoogte = Number(optie("--max-hoogte") ?? 0);
 const toestel = optie("--toestel") ?? "monitor";
 const telefoonSoort = optie("--telefoon") ?? "warm";
 // Desktop-variant met gespiegelde telefoonfoto (scherm naar de tekst rechts); de site zelf blijft leesbaar.
@@ -89,9 +91,10 @@ if (alleen !== "telefoon") {
   const png = await maakScreenshot({ url, ...HERO, volledig: true, verberg, css });
   let beeld = sharp(png).resize(HERO.uitBreedte);
   const { info } = await beeld.clone().raw().toBuffer({ resolveWithObject: true });
-  if (info.height > WEBP_MAX) {
-    console.warn(`  pagina is ${info.height}px hoog na schalen; afgekapt op ${WEBP_MAX}px (WebP-limiet)`);
-    beeld = sharp(await beeld.png().toBuffer()).extract({ left: 0, top: 0, width: info.width, height: WEBP_MAX });
+  const grens = Math.min(WEBP_MAX, maxHoogte || WEBP_MAX);
+  if (info.height > grens) {
+    console.warn(`  pagina is ${info.height}px hoog na schalen; afgekapt op ${grens}px${grens === WEBP_MAX ? " (WebP-limiet)" : ""}`);
+    beeld = sharp(await beeld.png().toBuffer()).extract({ left: 0, top: 0, width: info.width, height: grens });
   }
   const res = await beeld.webp({ quality: HERO.kwaliteit }).toFile(join(UIT, `${slug}-scherm.webp`));
   heroMaat = [res.width, res.height];
