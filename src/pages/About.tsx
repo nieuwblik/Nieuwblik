@@ -85,8 +85,8 @@ const structuredData = {
  * licht groengrijs vlak, zodat beide foto's precies dezelfde ondergrond hebben. Geen
  * kaart of schaduw, wel dezelfde ronding als de andere beelden op de site.
  *
- * Aanwijzen: de foto zoomt rustig iets in en de naam schuift onderin omhoog uit een
- * masker; bij weggaan gaat het terug. Alleen op apparaten met hover: op een
+ * Aanwijzen: de foto zoomt rustig iets in en de naam schuift linksboven, op de lege
+ * achtergrond boven het hoofd, van boven uit een masker in; bij weggaan gaat het terug. Alleen op apparaten met hover: op een
  * touchscherm staat de naam er gewoon, anders zou je hem nooit zien.
  */
 const PORTRETVLAK = "hsl(150 12% 93%)";
@@ -118,9 +118,9 @@ const Portret = ({
       decoding="async"
       className={`block aspect-[2/3] h-auto w-full object-cover object-top mix-blend-multiply transition-[scale] duration-[1100ms] ${UITLOOP} group-hover:scale-[1.045] motion-reduce:transition-none motion-reduce:group-hover:scale-100`}
     />
-    <figcaption className="absolute inset-x-0 bottom-0 overflow-hidden px-4 pb-4 pt-2 sm:px-6 sm:pb-5">
+    <figcaption className="absolute inset-x-0 top-0 overflow-hidden px-4 pb-2 pt-4 sm:px-6 sm:pt-5">
       <span
-        className={`block text-lg font-semibold leading-tight sw-ink sm:text-xl [@media(hover:hover)]:translate-y-[120%] [@media(hover:hover)]:opacity-0 transition-[translate,opacity] duration-500 ${UITLOOP} group-hover:translate-y-0 group-hover:opacity-100 group-hover:delay-150 motion-reduce:transition-none`}
+        className={`block text-lg font-semibold leading-tight sw-ink sm:text-xl [@media(hover:hover)]:-translate-y-[120%] [@media(hover:hover)]:opacity-0 transition-[translate,opacity] duration-500 ${UITLOOP} group-hover:translate-y-0 group-hover:opacity-100 group-hover:delay-150 motion-reduce:transition-none`}
       >
         {naam}
       </span>
@@ -174,26 +174,19 @@ const About = () => {
           }
         />
 
-        {/* Het team: kop en openingszin links boven, daaronder de twee portretten naast
+        {/* Het team: de openingszin links boven, daaronder de twee portretten naast
             elkaar en de rest van het verhaal, dat onderaan uitlijnt met de foto's. */}
         <section className="bg-background py-20 md:py-28">
           <div className="container mx-auto px-4 sm:px-6">
-            {/* De openingszin in de stijl van de inleiding onder de homepagehero; het
-                tweede deel zachter, zodat de eerste helft de zin draagt. */}
-            <div className="max-w-[46rem]">
-              <BlokKop>Justin & Job</BlokKop>
-              {/* Marge op een omhulsel: .pf-inleiding zet zelf margin: 0 buiten de Tailwind-lagen. */}
-              <div className="mt-6 md:mt-8">
-                <p className="pf-inleiding">
-                  Nieuwblik is geboren uit een simpele maar krachtige
-                  overtuiging:{" "}
-                  <span style={{ color: "hsl(var(--sw-ink) / 0.45)" }}>
-                    elk bedrijf verdient een digitale aanwezigheid die hun
-                    unieke verhaal vertelt en klanten inspireert tot actie.
-                  </span>
-                </p>
-              </div>
-            </div>
+            {/* De openingszin is de kop van de sectie, in de stijl van de inleiding onder
+                de homepagehero; het tweede deel zachter, zodat de eerste helft de zin draagt. */}
+            <h2 className="pf-inleiding">
+              Nieuwblik is geboren uit een simpele maar krachtige overtuiging:{" "}
+              <span style={{ color: "hsl(var(--sw-ink) / 0.45)" }}>
+                elk bedrijf verdient een digitale aanwezigheid die hun unieke
+                verhaal vertelt en klanten inspireert tot actie.
+              </span>
+            </h2>
 
             <div className="mt-12 grid grid-cols-1 gap-12 md:mt-16 lg:grid-cols-12 lg:gap-16">
               <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:col-span-7">
