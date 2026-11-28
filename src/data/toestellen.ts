@@ -23,6 +23,7 @@ import blauwekamerLiggendSet from "@/assets/mockup/blauwekamer-liggend.webp?w=12
 import blauwekamerStaandSet from "@/assets/mockup/blauwekamer-staand.webp?w=720;1080;1440;2160&format=webp&as=srcset";
 import blauwekamerMaskerLiggend from "@/assets/mockup/blauwekamer-liggend-masker.png";
 import blauwekamerMaskerStaand from "@/assets/mockup/blauwekamer-staand-masker.png";
+import { caseToestellen } from "@/data/toestellenCases";
 
 /** Eén mockupfoto met een scherm in perspectief, opgemeten met schermUit() in scripts/mockups/telefoon.mjs. */
 export interface ToestelFoto {
@@ -223,6 +224,8 @@ export const toestellen = {
     donker: true,
     staandRand: { boven: "rgb(9, 60, 141)", onder: "rgb(0, 1, 6)" },
   },
+  // Eigen scène per case, gegenereerd uit scripts/mockups/scenes.json.
+  ...caseToestellen,
 } satisfies Record<string, Toestel>;
 
 export type ToestelNaam = keyof typeof toestellen;

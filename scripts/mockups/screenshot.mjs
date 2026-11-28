@@ -29,7 +29,7 @@ const wacht = (ms) => new Promise((r) => setTimeout(r, ms));
  * - `verberg`: CSS-selectors van zwevende knoppen/pop-ups die niet in beeld mogen.
  * - Scrolt eerst de hele pagina door, zodat lazy loading en scroll-animaties klaar zijn.
  */
-export async function maakScreenshot({ url, breedte, hoogte, dpr, mobiel = false, volledig = false, verberg = "" }) {
+export async function maakScreenshot({ url, breedte, hoogte, dpr, mobiel = false, volledig = false, verberg = "", css = "" }) {
   if (!existsSync(CHROME)) throw new Error(`Chrome niet gevonden op ${CHROME} (zet CHROME_PAD).`);
   const puppeteer = laadPuppeteer();
   const browser = await puppeteer.launch({ executablePath: CHROME, headless: "new", args: ["--hide-scrollbars"] });
@@ -61,6 +61,32 @@ export async function maakScreenshot({ url, breedte, hoogte, dpr, mobiel = false
       content:
         "*, *::before, *::after { transition-duration: 0s !important; transition-delay: 0s !important; animation-duration: 1ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }",
     });
+    // Inhoud die na het doorscrollen nog onzichtbaar is (opacity 0 door een scroll-animatie
+    // die alleen op een bepaalde scrollpositie afspeelt), alsnog zichtbaar maken. Alles in
+    // een vaste laag (menu, pop-up, header) of met aria-hidden blijft zoals het is.
+    const onthuld = await page.evaluate(() => {
+      const vast = (el) => {
+        for (let e = el; e && e !== document.body; e = e.parentElement) {
+          const s = getComputedStyle(e);
+          if (s.position === "fixed" || e.getAttribute("aria-hidden") === "true" || e.getAttribute("role") === "dialog" || /^(NAV|HEADER|DIALOG)$/.test(e.tagName)) return true;
+        }
+        return false;
+      };
+      let n = 0;
+      for (const el of document.querySelectorAll("body *")) {
+        if (getComputedStyle(el).opacity !== "0") continue;
+        if (!el.textContent.trim() && !el.querySelector("img, svg, picture, video") && !/^(IMG|SVG|PICTURE|VIDEO)$/i.test(el.tagName)) continue;
+        if (vast(el)) continue;
+        el.style.setProperty("opacity", "1", "important");
+        el.style.setProperty("transform", "none", "important");
+        el.style.setProperty("translate", "none", "important");
+        n++;
+      }
+      return n;
+    });
+    if (onthuld) console.log(`  ${onthuld} onzichtbare elementen zichtbaar gemaakt (scroll-animaties)`);
+    // Eigen CSS per site, bijvoorbeeld voor tekst die alleen met een scroll-animatie inloopt.
+    if (css) await page.addStyleTag({ content: css });
     await wacht(400);
     return await page.screenshot({ fullPage: volledig });
   } finally {

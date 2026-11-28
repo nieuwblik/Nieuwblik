@@ -12,11 +12,12 @@
 //   <slug>-telefoon.webp  telefoonfoto met de mobiele site in het scherm (CaseTelefoon)
 // en print de regels voor src/data/caseMockups.ts. Instellingen: zie README.md hiernaast.
 import sharp from "sharp";
-import { mkdirSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { maakScreenshot } from "./screenshot.mjs";
 import { metStatusbalk, inTelefoon, GLANS } from "./telefoon.mjs";
+import { leesScenes } from "./scenes.mjs";
 
 const HIER = dirname(fileURLToPath(import.meta.url));
 const UIT = join(HIER, "../../src/assets/cases");
@@ -44,6 +45,12 @@ const HEROS = {
   werkplek: { breedte: 1440, hoogte: 734, dpr: 1.25, uitBreedte: 1800, kwaliteit: 82 },
   studiomonitor: { breedte: 1440, hoogte: 857, dpr: 1.25, uitBreedte: 1800, kwaliteit: 82 },
 };
+// Eigen scènes per case (nieuw-toestel.mjs en nieuwe-telefoon.mjs) uit scenes.json.
+const SCENES = leesScenes();
+for (const [n, t] of Object.entries(SCENES.toestellen)) HEROS[n] = { ...t.venster, dpr: 1.25, uitBreedte: 1800, kwaliteit: 82 };
+for (const [n, t] of Object.entries(SCENES.telefoons))
+  TELEFOONS[n] = { basis: join(HIER, t.basis), midden: t.midden, telefoonHoogte: t.telefoonHoogte, glans: GLANS[t.glans] ?? GLANS.studio, sleutel: t.sleutel };
+
 /** Mobiele screenshot: iPhone-viewport zonder statusbalk (402×820 pt @3x); de statusbalk komt er los bij. */
 const MOBIEL = { breedte: 402, hoogte: 820, dpr: 3, kwaliteit: 84 };
 /** WebP kan niet hoger dan 16383 px. */
@@ -52,16 +59,22 @@ const WEBP_MAX = 16383;
 const args = process.argv.slice(2);
 const optie = (naam) => { const i = args.indexOf(naam); return i >= 0 ? args.splice(i, 2)[1] : undefined; };
 const verberg = optie("--verberg") ?? "";
+// --css: extra CSS vlak voor de opname (bijv. tekst zichtbaar maken die alleen met een scroll-animatie inloopt).
+const css = optie("--css") ?? "";
 const alleen = optie("--alleen");
 const toestel = optie("--toestel") ?? "monitor";
 const telefoonSoort = optie("--telefoon") ?? "warm";
 // Desktop-variant met gespiegelde telefoonfoto (scherm naar de tekst rechts); de site zelf blijft leesbaar.
+// --schrijf: zet de regels meteen in src/data/caseMockups.ts (een eerdere regel voor deze slug wordt vervangen).
+const schrijfIndex = args.indexOf("--schrijf");
+const schrijf = schrijfIndex >= 0;
+if (schrijf) args.splice(schrijfIndex, 1);
 const spiegelIndex = args.indexOf("--spiegel-desktop");
 const spiegelDesktop = spiegelIndex >= 0;
 if (spiegelDesktop) args.splice(spiegelIndex, 1);
 const HERO = HEROS[toestel], TELEFOON = TELEFOONS[telefoonSoort];
-if (!HERO) throw new Error(`Onbekend toestel: ${toestel} (monitor, tablet, bureau, werkplek of studiomonitor)`);
-if (!TELEFOON) throw new Error(`Onbekende telefoonfoto: ${telefoonSoort} (warm, studio, bank, schoot of binnen)`);
+if (!HERO) throw new Error(`Onbekend toestel: ${toestel} (${Object.keys(HEROS).join(", ")})`);
+if (!TELEFOON) throw new Error(`Onbekende telefoonfoto: ${telefoonSoort} (${Object.keys(TELEFOONS).join(", ")})`);
 const [slug, url] = args;
 if (!slug || !url) {
   console.error('Gebruik: node scripts/mockups/nieuwe-case.mjs <slug> <url> [--toestel monitor|tablet|bureau|werkplek|studiomonitor] [--telefoon warm|studio|bank|schoot|binnen] [--verberg "<css>"] [--alleen hero|telefoon]');
@@ -73,7 +86,7 @@ let heroMaat;
 
 if (alleen !== "telefoon") {
   console.log(`Hero (${toestel}): full-page screenshot van ${url}`);
-  const png = await maakScreenshot({ url, ...HERO, volledig: true, verberg });
+  const png = await maakScreenshot({ url, ...HERO, volledig: true, verberg, css });
   let beeld = sharp(png).resize(HERO.uitBreedte);
   const { info } = await beeld.clone().raw().toBuffer({ resolveWithObject: true });
   if (info.height > WEBP_MAX) {
@@ -88,7 +101,7 @@ if (alleen !== "telefoon") {
 let telefoonMaat;
 if (alleen !== "hero") {
   console.log(`Telefoon: mobiele screenshot van ${url}`);
-  const png = await maakScreenshot({ url, ...MOBIEL, mobiel: true, verberg });
+  const png = await maakScreenshot({ url, ...MOBIEL, mobiel: true, verberg, css });
   const scherm = await metStatusbalk(png);
   const foto = await inTelefoon(TELEFOON.basis, scherm, TELEFOON.glans, TELEFOON.sleutel ?? "groen");
   const res = await sharp(foto).webp({ quality: MOBIEL.kwaliteit }).toFile(join(UIT, `${slug}-telefoon.webp`));
@@ -116,5 +129,35 @@ import ${naam}TelefoonSet from "@/assets/cases/${slug}-telefoon.webp?w=800;1200;
 ${spiegelDesktop ? `import ${naam}TelefoonDesktopSet from "@/assets/cases/${slug}-telefoon-desktop.webp?w=800;1200;1600;2160&format=webp&as=srcset";
 ` : ""}// in caseTelefoons:
   "${slug}": { src: ${naam}Telefoon, srcSet: ${naam}TelefoonSet,${spiegelDesktop ? ` srcSetDesktop: ${naam}TelefoonDesktopSet,` : ""} breedte: ${telefoonMaat[0]}, hoogte: ${telefoonMaat[1]}, midden: ${TELEFOON.midden}, telefoonHoogte: ${TELEFOON.telefoonHoogte} },`);
+}
+if (schrijf) {
+  const pad = join(HIER, "../../src/data/caseMockups.ts");
+  const origineel = readFileSync(pad, "utf8");
+  const crlf = origineel.includes("\r\n");
+  let ts = origineel.replace(/\r\n/g, "\n");
+  // Eén regel per slug in het blok; een eerdere regel van dit script wordt vervangen.
+  const zet = (blokKop, regel) => {
+    const begin = ts.indexOf(blokKop);
+    const eind = ts.indexOf("\n};", begin);
+    const blok = ts.slice(begin, eind).split("\n").filter((l) => !(l.startsWith(`  "${slug}": {`) && l.trimEnd().endsWith("},"))).join("\n");
+    ts = ts.slice(0, begin) + blok + "\n" + regel + ts.slice(eind);
+  };
+  const imports = [];
+  if (heroMaat) {
+    imports.push(`import ${naam} from "@/assets/cases/${slug}-scherm.webp";`, `import ${naam}Set from "@/assets/cases/${slug}-scherm.webp?w=720;1440;1800&format=webp&as=srcset";`);
+    zet("export const caseMockups", `  "${slug}": { src: ${naam}, srcSet: ${naam}Set, breedte: ${heroMaat[0]}, hoogte: ${heroMaat[1]}${toestel !== "monitor" ? `, toestel: "${toestel}"` : ""} },`);
+  }
+  if (telefoonMaat) {
+    imports.push(`import ${naam}Telefoon from "@/assets/cases/${slug}-telefoon.webp";`, `import ${naam}TelefoonSet from "@/assets/cases/${slug}-telefoon.webp?w=800;1200;1600;2160&format=webp&as=srcset";`);
+    zet("export const caseTelefoons", `  "${slug}": { src: ${naam}Telefoon, srcSet: ${naam}TelefoonSet, breedte: ${telefoonMaat[0]}, hoogte: ${telefoonMaat[1]}, midden: ${TELEFOON.midden}, telefoonHoogte: ${TELEFOON.telefoonHoogte} },`);
+  }
+  const nieuw = imports.filter((l) => !ts.includes(l));
+  if (nieuw.length) {
+    const laatste = ts.lastIndexOf("\nimport ");
+    const regelEind = ts.indexOf("\n", laatste + 1);
+    ts = ts.slice(0, regelEind + 1) + nieuw.join("\n") + "\n" + ts.slice(regelEind + 1);
+  }
+  writeFileSync(pad, crlf ? ts.replace(/\n/g, "\r\n") : ts);
+  console.log("\nsrc/data/caseMockups.ts bijgewerkt.");
 }
 console.log("\nDaarna: sitemap/lastmod bijwerken en de checks draaien (zie README.md).");

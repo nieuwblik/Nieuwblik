@@ -1,0 +1,70 @@
+{
+  "toestellen": {
+    "aardingsbedrijf-west-friesland": {
+      "omschrijving": "Laptop op een stalen werkbank in een elektrotechnische werkplaats, bewolkt daglicht (Aardingsbedrijf West-Friesland).",
+      "weergave": "laptop",
+      "liggend": {
+        "ar": 1.7777777777777777,
+        "hoeken": [
+          [
+            0.308133425511174,
+            0.2439814814814815
+          ],
+          [
+            0.6899069840434566,
+            0.2439814814814815
+          ],
+          [
+            0.6920232030254175,
+            0.6653710510901641
+          ],
+          [
+            0.30629931295776497,
+            0.6664582853940263
+          ]
+        ],
+        "verhouding": 1.6168356938570991,
+        "radius": 0
+      },
+      "staand": {
+        "ar": 0.5625,
+        "hoeken": [
+          [
+            0.16435185185185186,
+            0.3658854166666667
+          ],
+          [
+            0.8346619678437125,
+            0.3658854166666667
+          ],
+          [
+            0.8372762181759292,
+            0.61640625
+          ],
+          [
+            0.16435185185185186,
+            0.61640625
+          ]
+        ],
+        "verhouding": 1.507984142643937,
+        "radius": 0.0012481344234119309
+      },
+      "achtergrond": "rgb(130, 131, 137)",
+      "licht": "radial-gradient(ellipse 85% 80% at 50% 48%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.09) 100%)",
+      "donker": false,
+      "venster": {
+        "breedte": 1440,
+        "hoogte": 891
+      }
+    }
+  },
+  "telefoons": {
+    "aardingsbedrijf-west-friesland": {
+      "basis": "basis/telefoon-case-aardingsbedrijf-west-friesland-9x16.webp",
+      "midden": 0.439,
+      "telefoonHoogte": 0.463,
+      "glans": "studio",
+      "sleutel": "groen"
+    }
+  }
+}

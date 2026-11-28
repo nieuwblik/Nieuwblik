@@ -28,6 +28,10 @@ import esveldInstallatieVoor from "@/assets/cases/esveld-installatie-voor.webp";
 import esveldInstallatieVoorSet from "@/assets/cases/esveld-installatie-voor.webp?w=720;1200;1800&format=webp&as=srcset";
 import esveldInstallatieNa from "@/assets/cases/esveld-installatie-na.webp";
 import esveldInstallatieNaSet from "@/assets/cases/esveld-installatie-na.webp?w=720;1200;1800&format=webp&as=srcset";
+import aardingsbedrijfWestFriesland from "@/assets/cases/aardingsbedrijf-west-friesland-scherm.webp";
+import aardingsbedrijfWestFrieslandSet from "@/assets/cases/aardingsbedrijf-west-friesland-scherm.webp?w=720;1440;1800&format=webp&as=srcset";
+import aardingsbedrijfWestFrieslandTelefoon from "@/assets/cases/aardingsbedrijf-west-friesland-telefoon.webp";
+import aardingsbedrijfWestFrieslandTelefoonSet from "@/assets/cases/aardingsbedrijf-west-friesland-telefoon.webp?w=800;1200;1600;2160&format=webp&as=srcset";
 
 /**
  * Full-page screenshots per case voor de mockup in de hero (sleutel = slug
@@ -71,6 +75,7 @@ export const caseMockups: Record<string, MockupScherm> = {
     hoogte: 9234,
     toestel: "studiomonitor",
   },
+  "aardingsbedrijf-west-friesland": { src: aardingsbedrijfWestFriesland, srcSet: aardingsbedrijfWestFrieslandSet, breedte: 1800, hoogte: 7051, toestel: "aardingsbedrijf-west-friesland" },
 };
 
 export interface TelefoonFoto {
@@ -150,6 +155,7 @@ export const caseTelefoons: Record<string, TelefoonFoto> = {
     midden: 0.476,
     telefoonHoogte: 0.48,
   },
+  "aardingsbedrijf-west-friesland": { src: aardingsbedrijfWestFrieslandTelefoon, srcSet: aardingsbedrijfWestFrieslandTelefoonSet, breedte: 2160, hoogte: 3840, midden: 0.439, telefoonHoogte: 0.463 },
 };
 
 /**
