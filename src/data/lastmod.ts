@@ -63,7 +63,7 @@ export const LASTMOD: Record<string, string> = {
   "/portfolio/vv-madjoe": "2026-11-18",
   "/prijzen": "2026-11-17",
   "/privacy": "2026-08-28",
-  "/projectbriefing": "2026-10-19",
+  "/projectbriefing": "2026-11-28",
   "/regio/noord-holland": "2026-10-09",
   "/regio/noord-nederland": "2026-11-08",
   "/regio/oost-nederland": "2026-10-09",
