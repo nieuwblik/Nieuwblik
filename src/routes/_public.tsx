@@ -2,6 +2,7 @@ import { ClientOnly, Outlet, createFileRoute } from "@tanstack/react-router";
 import { lazy, Suspense } from "react";
 
 import ZwevendeKnoppen from "@/components/ZwevendeKnoppen";
+import ContactKlikMeting from "@/components/ContactKlikMeting";
 import TabNav from "@/components/TabNav";
 
 // De cookiemelding doet pas na de eerste tekening iets; apart geladen blijft
@@ -20,6 +21,7 @@ function PublicLayout() {
   return (
     <>
       <ZwevendeKnoppen />
+      <ContactKlikMeting />
       <ClientOnly fallback={null}>
         <Suspense fallback={null}>
           <CookieConsent />

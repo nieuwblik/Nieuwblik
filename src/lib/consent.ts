@@ -69,9 +69,31 @@ export function weigerCookies() {
  * conversies kan schatten.
  */
 export function meetAanvraag(formulier: string) {
+  stuurMeting("generate_lead", { formulier });
+}
+
+export type ContactMethode = "telefoon" | "whatsapp" | "email";
+
+/**
+ * Een klik op bellen, WhatsApp of e-mail. Apart van generate_lead: een klik is
+ * nog geen aanvraag, dus in Google Ads hoort dit een secundaire conversie te zijn.
+ */
+export function meetContactKlik(methode: ContactMethode, plek: string) {
+  stuurMeting("contact_klik", { methode, plek });
+}
+
+function stuurMeting(naam: string, gegevens: Record<string, string>) {
   // Wie snel is, was er eerder dan het uitgestelde script: eerst laden, dan
   // staat de toestemming (of de weigering) in de wachtrij vóór deze meting.
   if (leesCookiekeuze() === "accepted") venster().laadGoogle?.();
   else venster().laadGoogleScript?.();
-  venster().gtag?.("event", "generate_lead", { formulier });
+  venster().gtag?.("event", naam, gegevens);
+}
+
+/** Welke contactroute een link is, of null als het geen contactlink is. */
+export function contactMethode(href: string): ContactMethode | null {
+  if (/^tel:/i.test(href)) return "telefoon";
+  if (/^mailto:/i.test(href)) return "email";
+  if (/^https?:\/\/(wa\.me|api\.whatsapp\.com|(www\.)?whatsapp\.com)\//i.test(href)) return "whatsapp";
+  return null;
 }

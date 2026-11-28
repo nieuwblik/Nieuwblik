@@ -6,6 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { toast } from "sonner";
+import { meetAanvraag } from "@/lib/consent";
 import { ArrowRight, ArrowLeft, Globe, ShoppingCart, RefreshCw, HelpCircle, Check } from "lucide-react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { easings, staggerContainer, staggerItem } from "@/lib/motion";
@@ -134,6 +135,7 @@ ${formData.notes ? `Aanvullende opmerkingen: ${formData.notes}` : ""}
       if (error) {
         throw error;
       }
+      meetAanvraag("contact");
 
       // canvas-confetti is CommonJS en breekt server-rendering zodra hij
       // bovenaan staat. Hier opgehaald: dit draait alleen na een

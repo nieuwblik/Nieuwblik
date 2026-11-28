@@ -8,6 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { companyInfo } from "@/config/company";
 import { briefingSchema } from "@/lib/briefing";
+import { meetAanvraag } from "@/lib/consent";
 
 /** Zet links, vet en tekst om naar React, zonder ruwe HTML. */
 function inline(tekst: string): ReactNode[] {
@@ -123,6 +124,7 @@ const Projectbriefing = () => {
         },
       });
       setVerstuurd(error ? "fout" : "ok");
+      if (!error) meetAanvraag("projectbriefing");
     } catch {
       setVerstuurd("fout");
     }
