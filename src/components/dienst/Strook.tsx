@@ -57,7 +57,7 @@ export function Strook({ items }: { items: StrookItem[] }) {
               style={{ opacity: wisselt && i !== actief ? 0.45 : 1 }}
             >
               <h3
-                className="text-2xl !font-normal leading-tight sw-ink md:text-[1.75rem]"
+                className="text-2xl leading-tight sw-ink md:text-[1.75rem]"
                 style={{ letterSpacing: "-0.03em" }}
               >
                 {titel}
