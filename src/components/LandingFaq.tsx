@@ -22,7 +22,7 @@ const LandingFaq = ({ h2, items }: LandingFaqProps) => (
     kop={h2}
     vragen={items.map((it) => ({ question: it.q, answer: it.a }))}
     actie={
-      <AnimatedButton to="/gratis-website-analyse" size="lg">
+      <AnimatedButton to="/gratis-website-analyse">
         Gratis website-analyse
       </AnimatedButton>
     }

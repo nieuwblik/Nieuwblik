@@ -47,7 +47,9 @@ const LandingHero = ({ h1, subtitle, kruimels, knoppen, onderIntro }: LandingHer
             {onderIntro}
           </div>
         )}
-        <div className="sw-cta mt-7 flex flex-col gap-3 sm:flex-row" style={{ "--sw-delay": "0.3s" } as CSSProperties}>
+        {/* Knoppen krimpen niet: past de tweede er niet naast, dan gaat hij eronder,
+            in plaats van dat de tekst binnen de vaste knophoogte over twee regels breekt. */}
+        <div className="sw-cta mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:[&>*]:shrink-0" style={{ "--sw-delay": "0.3s" } as CSSProperties}>
           {knoppen ?? (
             <>
               <AnimatedButton to="/contact" className="h-12 w-full sm:w-auto">

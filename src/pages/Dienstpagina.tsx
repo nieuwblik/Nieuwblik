@@ -135,7 +135,7 @@ const Dienstpagina = ({ data }: { data: DienstpaginaData }) => {
             zonderAnimatie
             vragen={data.faq.map((f) => ({ question: f.q, answer: f.a }))}
             actie={
-              <AnimatedButton to="/gratis-website-analyse" size="lg">
+              <AnimatedButton to="/gratis-website-analyse">
                 Gratis website-analyse
               </AnimatedButton>
             }

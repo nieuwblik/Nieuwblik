@@ -273,12 +273,13 @@ export interface Pakket {
 /**
  * Prijzen als één strak blok in plaats van losse kaarten: drie kolommen met dunne
  * scheidingslijnen, een grote prijs en per kolom een knop. Het uitgelichte pakket
- * staat in het donkergroen. Op de telefoon onder elkaar.
+ * staat in het donkergroen. Op telefoon en tablet onder elkaar: drie kolommen
+ * op tabletbreedte zijn te smal voor de knop op één regel.
  */
 export function Pakketten({ items }: { items: Pakket[] }) {
   return (
     <div
-      className="grid grid-cols-1 overflow-hidden rounded-3xl border bg-white md:grid-cols-3"
+      className="grid grid-cols-1 overflow-hidden rounded-3xl border bg-white lg:grid-cols-3"
       style={{ borderColor: RAND }}
     >
       {items.map((p, i) => {
@@ -288,7 +289,7 @@ export function Pakketten({ items }: { items: Pakket[] }) {
         return (
           <article
             key={p.naam}
-            className={`relative flex flex-col p-8 md:p-10 ${i > 0 && !donker && !items[i - 1]?.uitgelicht ? "border-t md:border-l md:border-t-0" : ""}`}
+            className={`relative flex flex-col p-8 md:p-10 ${i > 0 && !donker && !items[i - 1]?.uitgelicht ? "border-t lg:border-l lg:border-t-0" : ""}`}
             style={{
               borderColor: RAND,
               background: donker ? "hsl(160 84% 16%)" : undefined,

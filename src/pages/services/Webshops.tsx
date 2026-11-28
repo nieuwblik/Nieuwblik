@@ -199,7 +199,7 @@ const Webshops = () => {
         intro="Alles wat je wilt weten over onze webshops"
         vragen={faqs}
         actie={
-          <AnimatedButton to="/gratis-website-analyse" size="lg">
+          <AnimatedButton to="/gratis-website-analyse">
             Gratis website-analyse
           </AnimatedButton>
         }

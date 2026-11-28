@@ -245,7 +245,7 @@ const Ecommerce = () => {
         intro="Antwoorden op de meest voorkomende e-commerce vragen"
         vragen={faqs}
         actie={
-          <AnimatedButton to="/gratis-website-analyse" size="lg">
+          <AnimatedButton to="/gratis-website-analyse">
             Gratis website-analyse
           </AnimatedButton>
         }
