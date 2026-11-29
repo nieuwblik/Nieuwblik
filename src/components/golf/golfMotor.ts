@@ -421,23 +421,40 @@ export function startGolf(
   let UG: (n: string) => WebGLUniformLocation | null = () => null;
   let UN: (n: string) => WebGLUniformLocation | null = () => null;
 
+  // Shaders compileren kost op telefoons al gauw een paar honderd milliseconden. Vraag je
+  // meteen naar de status, dan wacht de hoofdthread daarop en hapert de pagina tijdens het
+  // laden. Met KHR_parallel_shader_compile compileert de GPU-driver op de achtergrond en
+  // kijken we per beeld of hij klaar is; pas dan volgt de rest van de opbouw.
+  const parallel = gl.getExtension("KHR_parallel_shader_compile") as {
+    COMPLETION_STATUS_KHR: number;
+  } | null;
+
   function prog(vs: string, fs: string) {
     const maak = (t: number, bron: string) => {
       const s = gl.createShader(t)!;
       gl.shaderSource(s, bron);
       gl.compileShader(s);
-      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS))
-        throw new Error(gl.getShaderInfoLog(s) ?? "shader");
       return s;
     };
     const p = gl.createProgram()!;
     gl.attachShader(p, maak(gl.VERTEX_SHADER, vs));
     gl.attachShader(p, maak(gl.FRAGMENT_SHADER, fs));
     gl.linkProgram(p);
-    if (!gl.getProgramParameter(p, gl.LINK_STATUS))
-      throw new Error(gl.getProgramInfoLog(p) ?? "programma");
     return p;
   }
+  /** Gooit met de compilatiefout als een programma niet gelinkt kon worden. */
+  function controleer(p: WebGLProgram) {
+    if (gl.getProgramParameter(p, gl.LINK_STATUS)) return;
+    const logs = gl
+      .getAttachedShaders(p)
+      ?.map((s) => gl.getShaderInfoLog(s))
+      .filter(Boolean)
+      .join("\n");
+    throw new Error(logs || gl.getProgramInfoLog(p) || "programma");
+  }
+  /** Of de driver klaar is met compileren (zonder de extensie: altijd, dan wacht hij gewoon). */
+  const compileerKlaar = (p: WebGLProgram) =>
+    !parallel || !!gl.getProgramParameter(p, parallel.COMPLETION_STATUS_KHR);
   const uniformCache = (p: WebGLProgram) => {
     const cache = new Map<string, WebGLUniformLocation | null>();
     return (n: string) => {
@@ -446,9 +463,21 @@ export function startGolf(
     };
   };
 
+  /** Start het compileren; de rest van de opbouw volgt in afmaken() zodra de shaders klaar zijn. */
+  let wachtOpShaders = false;
   function opbouw() {
     pGolf = prog(VS_GOLF, FS_GOLF);
     pNa = prog(VS_VLAK, FS_NA);
+    wachtOpShaders = true;
+  }
+  /**
+   * Na het compileren: buffers, attributen en het palet. getAttribLocation en
+   * getUniformLocation wachten op het linken, dus dit mag pas als compileerKlaar is.
+   */
+  function afmaken() {
+    wachtOpShaders = false;
+    controleer(pGolf);
+    controleer(pNa);
     UG = uniformCache(pGolf);
     UN = uniformCache(pNa);
     // Raster 257 x 129; zwakke toestellen 129 x 65.
@@ -663,7 +692,7 @@ export function startGolf(
     const dt = Math.min(0.1, Math.max(0, (nu - vorige) / 1000));
     vorige = nu;
     const beweegt = !reduced && (S.vorm.snelheid > 0 || S.opstelling.adem);
-    if (!zichtbaar || verloren) return;
+    if (!zichtbaar || verloren || wachtOpShaders) return;
     // Verschijnen: voortgang 0 tot 1 vanaf het eerste beeld (momentopnames meteen af).
     // Bij minder beweging alleen kort invloeien.
     if (introStart < 0) introStart = nu;
@@ -815,6 +844,22 @@ export function startGolf(
     }
   }
   const lus = (nu: number) => {
+    if (wachtOpShaders && !verloren) {
+      if (!compileerKlaar(pGolf) || !compileerKlaar(pNa)) {
+        frame = requestAnimationFrame(lus);
+        return;
+      }
+      try {
+        afmaken();
+      } catch {
+        // Shaders werken niet op dit toestel: het terugvalbeeld blijft staan.
+        verloren = true;
+        opties.opVerloren?.();
+        return;
+      }
+      vorige = nu;
+      vuil = true;
+    }
     teken(nu);
     frame = requestAnimationFrame(lus);
   };

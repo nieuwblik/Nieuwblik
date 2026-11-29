@@ -30,6 +30,11 @@ export default defineConfig({
     server: { entry: "server" },
   },
   vite: {
+    // Uniek per build: zit in de sleutel van de randcache in src/server.ts, zodat
+    // na publiceren geen HTML met oude bestandsnamen uit de cache komt.
+    define: {
+      __NIEUWBLIK_BOUW__: JSON.stringify(Date.now().toString(36)),
+    },
     ssr: {
       // Supabase publiceert CJS-bestanden die de dev-SSR-resolver niet vindt
       // ("Cannot find module .../postgrest-js/dist/index.cjs"); bundelen lost
