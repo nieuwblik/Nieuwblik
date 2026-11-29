@@ -6,7 +6,7 @@
  * eerdere keuze ook bij het eerste laden geldt.
  */
 const SLEUTEL = "cookieConsent";
-const GA_ID = "G-8DLGZ42KPP";
+const GA_ID = "G-88JYD2S9FS";
 
 /** Vraagt de cookiemelding om weer open te gaan, vanaf de cookiepagina. */
 export const OPEN_COOKIEKEUZE = "nieuwblik:cookiekeuze";

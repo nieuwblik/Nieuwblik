@@ -43,7 +43,7 @@ const AdminBridge = () => {
   // het script al geladen; deze vlag (die gtag bij elke meting controleert)
   // houdt het stil zolang het portaal openstaat.
   useEffect(() => {
-    const vlag = "ga-disable-G-8DLGZ42KPP";
+    const vlag = "ga-disable-G-88JYD2S9FS";
     (window as unknown as Record<string, boolean>)[vlag] = true;
     return () => {
       (window as unknown as Record<string, boolean>)[vlag] = false;

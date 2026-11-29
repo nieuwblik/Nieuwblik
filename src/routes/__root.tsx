@@ -60,11 +60,11 @@ function laadScript() {
   if (/^\\/admin(\\/|$)/.test(location.pathname)) return;
   window.gaLoaded = true;
   gtag('js', new Date());
-  gtag('config', 'G-8DLGZ42KPP', /^\\/afmelden/.test(location.pathname)
+  gtag('config', 'G-88JYD2S9FS', /^\\/afmelden/.test(location.pathname)
     ? { send_page_view: true, page_location: location.origin + location.pathname }
     : { send_page_view: true });
   var script = document.createElement('script');
-  script.src = 'https://www.googletagmanager.com/gtag/js?id=G-8DLGZ42KPP';
+  script.src = 'https://www.googletagmanager.com/gtag/js?id=G-88JYD2S9FS';
   script.async = true;
   document.head.appendChild(script);
 }
