@@ -343,60 +343,60 @@
       }
     },
     "pride-mobility-europe": {
-      "omschrijving": "Een open laptop op een lichte eikenhouten eettafel in een zonnige Scandinavische woonkamer met warm ochtendlicht door linnen gordijnen.",
+      "omschrijving": "Space black MacBook Pro (M5) op een lichteiken eettafel in een lichte, rustige woonkamer met linnen gordijnen en een grijze bank, zacht daglicht (Pride Mobility).",
       "weergave": "laptop",
       "liggend": {
         "ar": 1.7777777777777777,
         "hoeken": [
           [
-            0.330036010445184,
-            0.2227349152221275
+            0.3171702710237969,
+            0.22801473008806378
           ],
           [
-            0.6706538282613262,
-            0.2227349152221275
+            0.6394742629491813,
+            0.22215754358487086
           ],
           [
-            0.6721408215019113,
-            0.6194444444444445
+            0.6371254070361936,
+            0.6150961013948505
           ],
           [
-            0.32833966860677943,
-            0.6194444444444445
+            0.3049718776219072,
+            0.5992055455506122
           ]
         ],
-        "verhouding": 1.5335070913001996,
-        "radius": 0.0027557744982490313
+        "verhouding": 1.521636154713439,
+        "radius": 0.006242885851924342
       },
       "staand": {
         "ar": 0.5625,
         "hoeken": [
           [
-            0.20046296296296295,
-            0.3437570831241423
+            0.20423362052545183,
+            0.3767401985559438
           ],
           [
-            0.8013888888888889,
-            0.34375770182209425
+            0.79249718263456,
+            0.3766782221272557
           ],
           [
-            0.8013888888888889,
-            0.5692708333333333
+            0.7980000946110903,
+            0.578125
           ],
           [
-            0.20046296296296295,
-            0.5692708333333333
+            0.19834381881258648,
+            0.578125
           ]
         ],
-        "verhouding": 1.4988943986852623,
-        "radius": 0.001859948815386034
+        "verhouding": 1.6585598375326471,
+        "radius": 0.00987925270393801
       },
-      "achtergrond": "rgb(204, 181, 161)",
+      "achtergrond": "rgb(189, 167, 145)",
       "licht": "radial-gradient(ellipse 85% 80% at 50% 48%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.09) 100%)",
       "donker": false,
       "venster": {
         "breedte": 1440,
-        "hoogte": 939
+        "hoogte": 946
       }
     },
     "puur-in-harmonie": {

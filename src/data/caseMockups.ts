@@ -155,10 +155,10 @@ export const caseMockups: Record<string, MockupScherm> = {
   "bushido-shop": { src: bushidoShop, srcSet: bushidoShopSet, breedte: 1800, hoogte: 15236, toestel: "bushido-shop" },
   "carbon6": { src: carbon6, srcSet: carbon6Set, breedte: 1800, hoogte: 6466, toestel: "carbon6" },
   "danique-kwakman": { src: daniqueKwakman, srcSet: daniqueKwakmanSet, breedte: 1800, hoogte: 15643, toestel: "danique-kwakman" },
-  "pride-mobility-europe": { src: prideMobilityEurope, srcSet: prideMobilityEuropeSet, breedte: 1800, hoogte: 14159, toestel: "pride-mobility-europe" },
   "interieur-studio-laan": { src: interieurStudioLaan, srcSet: interieurStudioLaanSet, breedte: 1800, hoogte: 13807, toestel: "interieur-studio-laan" },
   "erica-van-dijk": { src: ericaVanDijk, srcSet: ericaVanDijkSet, breedte: 1800, hoogte: 11163, toestel: "erica-van-dijk" },
   "rrs-royal": { src: rrsRoyal, srcSet: rrsRoyalSet, breedte: 1800, hoogte: 7425, toestel: "rrs-royal" },
+  "pride-mobility-europe": { src: prideMobilityEurope, srcSet: prideMobilityEuropeSet, breedte: 1800, hoogte: 14159, toestel: "pride-mobility-europe" },
 };
 
 export interface TelefoonFoto {

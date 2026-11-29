@@ -162,15 +162,15 @@ export const caseToestellen = {
     achtergrond: "rgb(195, 199, 205)",
     licht: "radial-gradient(ellipse 85% 80% at 50% 48%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.09) 100%)",
   },
-  /* Een open laptop op een lichte eikenhouten eettafel in een zonnige Scandinavische woonkamer met warm ochtendlicht door linnen gordijnen. */
+  /* Space black MacBook Pro (M5) op een lichteiken eettafel in een lichte, rustige woonkamer met linnen gordijnen en een grijze bank, zacht daglicht (Pride Mobility). */
   "pride-mobility-europe": {
     naam: "laptop",
     src: cPrideMobilityEuropeLiggend,
     srcSet: cPrideMobilityEuropeLiggendSet,
     srcSetStaand: cPrideMobilityEuropeStaandSet,
-    liggend: { masker: cPrideMobilityEuropeMaskerLiggend, ar: 1.77778, hoeken: [[0.33004,0.22273],[0.67065,0.22273],[0.67214,0.61944],[0.32834,0.61944]], verhouding: 1.53351, radius: 0.00276 },
-    staand: { masker: cPrideMobilityEuropeMaskerStaand, ar: 0.5625, hoeken: [[0.20046,0.34376],[0.80139,0.34376],[0.80139,0.56927],[0.20046,0.56927]], verhouding: 1.49889, radius: 0.00186 },
-    achtergrond: "rgb(204, 181, 161)",
+    liggend: { masker: cPrideMobilityEuropeMaskerLiggend, ar: 1.77778, hoeken: [[0.31717,0.22801],[0.63947,0.22216],[0.63713,0.6151],[0.30497,0.59921]], verhouding: 1.52164, radius: 0.00624 },
+    staand: { masker: cPrideMobilityEuropeMaskerStaand, ar: 0.5625, hoeken: [[0.20423,0.37674],[0.7925,0.37668],[0.798,0.57813],[0.19834,0.57813]], verhouding: 1.65856, radius: 0.00988 },
+    achtergrond: "rgb(189, 167, 145)",
     licht: "radial-gradient(ellipse 85% 80% at 50% 48%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.09) 100%)",
   },
   /* Een dunne monitor op een travertin consoletafel met stenen schaal en opgevouwen handdoek in een serene salon met warm daglicht door linnen vitrage. Camera: driekwart van rechts, camera iets onder het blad (lichte kikvorsblik), zachte achtergrond. */
