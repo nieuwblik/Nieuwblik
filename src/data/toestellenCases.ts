@@ -162,16 +162,17 @@ export const caseToestellen = {
     achtergrond: "rgb(195, 199, 205)",
     licht: "radial-gradient(ellipse 85% 80% at 50% 48%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.09) 100%)",
   },
-  /* Space black MacBook Pro (M5) op een lichteiken eettafel in een lichte, rustige woonkamer met linnen gordijnen en een grijze bank, zacht daglicht (Pride Mobility). */
+  /* Space black MacBook Pro op schoot, van bovenaf over de schouder gezien, tegen een donkere muur met zacht daglicht van rechts (Pride Mobility). */
   "pride-mobility-europe": {
     naam: "laptop",
     src: cPrideMobilityEuropeLiggend,
     srcSet: cPrideMobilityEuropeLiggendSet,
     srcSetStaand: cPrideMobilityEuropeStaandSet,
-    liggend: { masker: cPrideMobilityEuropeMaskerLiggend, ar: 1.77778, hoeken: [[0.31717,0.22801],[0.63947,0.22216],[0.63713,0.6151],[0.30497,0.59921]], verhouding: 1.52164, radius: 0.00624 },
-    staand: { masker: cPrideMobilityEuropeMaskerStaand, ar: 0.5625, hoeken: [[0.20423,0.37674],[0.7925,0.37668],[0.798,0.57813],[0.19834,0.57813]], verhouding: 1.65856, radius: 0.00988 },
-    achtergrond: "rgb(189, 167, 145)",
+    liggend: { masker: cPrideMobilityEuropeMaskerLiggend, ar: 1.77778, hoeken: [[0.35287,0.15144],[0.68527,0.28294],[0.63926,0.64624],[0.31761,0.49209]], verhouding: 1.66625, radius: 0.007 },
+    staand: { masker: cPrideMobilityEuropeMaskerStaand, ar: 0.5625, hoeken: [[0.21812,0.47403],[0.86953,0.55557],[0.77932,0.78083],[0.14901,0.68527]], verhouding: 1.66613, radius: 0.00804 },
+    achtergrond: "rgb(41, 38, 36)",
     licht: "radial-gradient(ellipse 85% 80% at 50% 48%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.09) 100%)",
+    donker: true,
   },
   /* Een dunne monitor op een travertin consoletafel met stenen schaal en opgevouwen handdoek in een serene salon met warm daglicht door linnen vitrage. Camera: driekwart van rechts, camera iets onder het blad (lichte kikvorsblik), zachte achtergrond. */
   "puur-in-harmonie": {
