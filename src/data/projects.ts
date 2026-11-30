@@ -293,7 +293,7 @@ export const projects: Project[] = [
     },
     detail: {
       year: "2025",
-      goal: "Volleybalvereniging Madjoe bestaat sinds 1950: van de Volley Stars van zes jaar via jeugdteams en acht heren- en acht damesteams tot Heren 1 in de Topdivisie en recreanten van boven de 65. Zo'n club heeft niet één bezoeker maar vijf. Een ouder zoekt wanneer de jeugd traint, een speler wil zijn teamindeling zien, een nieuwkomer wil weten of volleybal iets voor hem is, een ondernemer overweegt sponsoring en een lid zoekt de contributie. De opdracht was één website waar ieder van hen binnen een paar tikken zijn antwoord vindt, die het jubileumjaar waardig neerzet, en die in Google gevonden wordt door iedereen in de regio die op zoek is naar een volleybalclub.",
+      goal: "Volleybalvereniging Madjoe bestaat sinds 1950 en is een van de grootste volleybalverenigingen in de regio: van de Volley Stars van zes jaar via jeugdteams en acht heren- en acht damesteams tot Heren 1 in de Topdivisie en recreanten van boven de 65. Zo'n club heeft niet één bezoeker maar vijf. Een ouder zoekt wanneer de jeugd traint, een speler wil zijn teamindeling zien, een nieuwkomer wil weten of volleybal iets voor hem is, een ondernemer overweegt sponsoring en een lid zoekt de contributie. De opdracht was één website waar ieder van hen binnen een paar tikken zijn antwoord vindt, die het jubileumjaar waardig neerzet, en die in Google gevonden wordt door iedereen in de regio die op zoek is naar een volleybalclub.",
       idea: "De site draait om twee dingen: de teams en de drempel om lid te worden. Elk team kreeg een eigen pagina met competitieklasse, trainer, trainingstijden en zaal, de selectie en de eigen sponsors. Op de overzichtspagina filter je in één tik op jeugd, heren of dames. Daarnaast staan 'Proefles aanvragen' en 'Lid worden' overal binnen bereik, want dat is de stap waar een vereniging van groeit.\n\nHet ontwerp is fris en sportief in het groen van de club, met grote foto's van de eigen leden in plaats van stockbeelden. Een oranje knop naar het 75-jarig jubileum geeft het feestjaar een vaste plek in de navigatie. Het resultaat voelt als de club zelf: sportief, gezellig en voor iedereen.",
       details: "Voor volleybalvereniging Madjoe in Enkhuizen bouwde Nieuwblik een clubwebsite voor leden, ouders, sponsors en nieuwe spelers uit heel West-Friesland.\n\nDe homepage laat in één scherm zien waar de club voor staat en wat er speelt: de eerstvolgende evenementen uit de agenda, het laatste clubnieuws, de sponsors en een directe link naar de wedstrijdprogramma's, uitslagen en standen van Sporthal De Drecht op volleybal.nl. Zo hoeft de club die gegevens niet dubbel bij te houden.\n\nHet hart van de site zijn de teampagina's. Ieder team, van de Volley Stars en de jeugd tot acht heren- en acht damesteams, heeft een eigen pagina met klasse, trainer, trainingstijden, selectie en eigen sponsors. Spelers delen die pagina, ouders vinden er in een oogopslag wanneer ze moeten rijden, en sponsors zien hun logo terug bij het team dat ze steunen.\n\nOm nieuwe leden binnen te halen is de proefles het startpunt. Het aanvraagformulier vraagt eerst voor welke groep de proefles is, Volley Stars, jeugd, heren, dames of recreanten, zodat de club meteen weet wie er komt. Wie daarna lid wil worden, doorloopt online een aanmelding in vijf stappen: gegevens, volleybal, vrijwilligerswerk, betaling via automatische incasso en toestemmingen, inclusief het uploaden van een pasfoto voor de spelerspas. De lidmaatschapspagina zet contributie, betaalwijze en opzeggen helder op een rij.\n\nOok het clubleven buiten de competitie loopt via de site. Voor evenementen zoals het Hemelvaarttoernooi, beachvolleybal, de Volleybalspeeltuin en de seizoensopening schrijf je je online in en betaal je direct met iDEAL of creditcard, en bedrijven kunnen er een bal sponsoren met hun eigen logo. Elke inzending komt automatisch per e-mail binnen bij de juiste commissie. In een afgeschermde beheeromgeving ziet het bestuur alle aanmeldingen, proeflessen, afmeldingen en inschrijvingen overzichtelijk bij elkaar, met zoeken, betaalstatus en een export naar Excel. Voor sponsors is er een eigen route met de mogelijkheden als bord-, kleding- of evenementsponsor en manieren om de club gratis te steunen, zoals de VriendenLoterij, SponsorKliks en Vomar Klant is Koning.\n\nVoor de vindbaarheid is de site ingericht op zoekopdrachten als 'volleybal Enkhuizen' en 'volleybalclub West-Friesland', met teksten die ook Bovenkarspel, Hoogkarspel en Andijk noemen. Elke pagina heeft een eigen titel en beschrijving, en gestructureerde data vertelt Google dat het om een sportorganisatie gaat, met de sporthal als locatie en elk team als SportsTeam. Doordat de pagina's vooraf worden gerenderd, ziet een zoekmachine elke teampagina volledig, niet alleen een lege schil.\n\nHet resultaat is een website die het hele clubleven draagt, van de eerste proefles tot het jubileumboek over 75 jaar Madjoe. En omdat Nieuwblik ook uit de regio komt, staan we zelf trots tussen de sponsors van de club."
     }
@@ -506,27 +506,30 @@ export const projects: Project[] = [
   {
     slug: "carbon6",
     title: "Carbon6",
-    category: "Vastgoed",
+    category: "Verhuur van bedrijfsruimtes",
     filterCategory: "websites",
-    description: "Modern vastgoed platform met geavanceerde zoekfunctie en kamer browse features.",
+    description: "Website voor Carbon6, verhuur van bedrijfsruimtes in Heerlen, met een zoekfunctie om de beschikbare ruimtes te bekijken.",
     tags: ["Web Development", "Vastgoed", "UI/UX"],
     image: carbon6Img,
     imageSet: carbon6ImgSet,
     url: "https://carbon6.nl",
     kernfeiten: {
-      branche: { label: "Vastgoed", naar: "/website-laten-maken-makelaar" },
+      // Geen branchelink: er is geen pagina voor verhuur van bedrijfsruimtes (makelaar past niet).
+      branche: { label: "Verhuur van bedrijfsruimtes" },
+      // Geen Heerlen-pagina; de regiopagina Zuid-Nederland dekt Limburg.
+      plaats: { label: "Heerlen", naar: "/regio/zuid-nederland" },
       diensten: ["Platformontwikkeling", "Zoekfunctie met kaarten en filters"],
     },
     alts: {
       hero: "Homepage van Carbon6 op een monitor in een kantoor, met een foto van het Carbon6-gebouw en een knop om de ruimtes te bekijken",
       telefoon: "Mobiele website van Carbon6 op een iPhone in de hand voor een kantoorgebouw, met de beschikbare ruimtes",
     },
-    metaBeschrijving: "Het project voor Carbon6 vroeg om een technische hoogstandje. We hebben een platform gebouwd dat enorme hoeveelheden data razendsnel verwerkt.",
+    metaBeschrijving: "Website voor Carbon6 in Heerlen: verhuur van kantoor-, vergader- en evenementenruimtes, met een zoekfunctie om het aanbod te doorzoeken.",
     detail: {
       year: "2024",
-      goal: "De vastgoedmarkt in Enschede en daarbuiten ontsluiten met een platform voor zowel huurders als beheerders.",
+      goal: "Het aanbod aan kantoor-, vergader- en evenementenruimtes van Carbon6 in Heerlen ontsluiten met een platform voor zowel huurders als beheerders.",
       idea: "Een 'user-first' interface waarbij het zoeken en vinden van ruimte centraal staat. Met kaarten en filters wordt het aanbod overzichtelijk gepresenteerd.",
-      details: "Voor Carbon6 bouwden we een platform met een zoekfunctie, kaarten en filters om het aanbod te doorzoeken. \n\nDe visuele stijl is modern en strak gehouden."
+      details: "Voor Carbon6, een bedrijvenverzamelgebouw vlak naast het station in Heerlen, bouwden we een platform met een zoekfunctie, kaarten en filters om het aanbod te doorzoeken. \n\nDe visuele stijl is modern en strak gehouden."
     }
   },
   {
@@ -548,7 +551,7 @@ export const projects: Project[] = [
       hero: "Homepage van Casper Nieskens PT op een laptop in een sportschool, met de kop 'Spierpijn is onze liefdestaal' en een foto van Casper",
       telefoon: "Mobiele website van Casper Nieskens PT op een iPhone in de hand in een sportschool, met de kop 'Spierpijn is onze liefdestaal'",
     },
-    metaBeschrijving: "Voor Casper Nieskens hebben we een website ontwikkeld die meer is dan een digitaal portfolio. Het is een conversie-machine.",
+    metaBeschrijving: "Website voor personal trainer Casper Nieskens uit Enkhuizen, met een helder pad van kennismaking naar het boeken van een eerste sessie.",
     detail: {
       year: "2024",
       goal: "Casper positioneren als de expert op het gebied van personal training en coaching door zijn passie en resultaten visueel tastbaar te maken voor een nieuwe doelgroep.",
@@ -733,7 +736,7 @@ export const projects: Project[] = [
       hero: "Homepage van Feitsma Dakwerken op een laptop in een bedrijfsbus, met de kop 'Kwaliteit op hoogte' en knoppen voor een gratis dakinspectie en een lekkagemelding",
       telefoon: "Mobiele website van Feitsma Dakwerken op een iPhone in de hand boven een pannendak, met de kop 'Kwaliteit op hoogte'",
     },
-    metaBeschrijving: "Voor Feitsma Dakwerken stond lokale vindbaarheid op één. De website is technisch zo ingericht dat ze optimaal scoren in hun werkgebied.",
+    metaBeschrijving: "Website voor dakdekkersbedrijf Feitsma Dakwerken uit Enkhuizen, met gerealiseerde projecten, reviews en een eenvoudige offertetool.",
     detail: {
       year: "2024",
       goal: "Het vertrouwen van de klant winnen in een concurrerende markt door vakmanschap en transparantie centraal te stellen.",
