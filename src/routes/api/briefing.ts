@@ -33,11 +33,7 @@ Een gewone website wordt meestal in 10 tot 14 werkdagen opgeleverd. Prijzen zijn
 function metodeNietToegestaan() {
   return new Response("Method Not Allowed", {
     status: 405,
-    headers: {
-      Allow: "POST",
-      "Content-Type": "text/plain; charset=utf-8",
-      "X-Robots-Tag": "noindex",
-    },
+    headers: { Allow: "POST", "Content-Type": "text/plain; charset=utf-8", "X-Robots-Tag": "noindex" },
   });
 }
 
@@ -53,47 +49,24 @@ export const Route = createFileRoute("/api/briefing")({
         try {
           body = await request.json();
         } catch {
-          return Response.json(
-            { error: "Ongeldige aanvraag." },
-            { status: 400 },
-          );
+          return Response.json({ error: "Ongeldige aanvraag." }, { status: 400 });
         }
         const parsed = briefingSchema.safeParse(body);
         if (!parsed.success) {
-          return Response.json(
-            {
-              error: parsed.error.issues[0]?.message ?? "Controleer je invoer.",
-            },
-            { status: 400 },
-          );
+          return Response.json({ error: parsed.error.issues[0]?.message ?? "Controleer je invoer." }, { status: 400 });
         }
 
-        const ip =
-          request.headers.get("cf-connecting-ip") ??
-          request.headers.get("x-forwarded-for") ??
-          "onbekend";
+        const ip = request.headers.get("cf-connecting-ip") ?? request.headers.get("x-forwarded-for") ?? "onbekend";
         const nu = Date.now();
-        const recent = (aanvragen.get(ip) ?? []).filter(
-          (t) => nu - t < 3600_000,
-        );
+        const recent = (aanvragen.get(ip) ?? []).filter((t) => nu - t < 3600_000);
         if (recent.length >= BRIEFING_LIMIET_PER_UUR) {
-          return Response.json(
-            {
-              error:
-                "Je hebt het maximum aantal briefings voor dit uur bereikt. Probeer het later opnieuw.",
-            },
-            { status: 429 },
-          );
+          return Response.json({ error: "Je hebt het maximum aantal briefings voor dit uur bereikt. Probeer het later opnieuw." }, { status: 429 });
         }
         recent.push(nu);
         aanvragen.set(ip, recent);
 
         const apiKey = process.env["LOVABLE_API_KEY"];
-        if (!apiKey)
-          return Response.json(
-            { error: "De briefingtool is tijdelijk niet beschikbaar." },
-            { status: 500 },
-          );
+        if (!apiKey) return Response.json({ error: "De briefingtool is tijdelijk niet beschikbaar." }, { status: 500 });
 
         const d = parsed.data;
         const invoer = [
@@ -104,17 +77,12 @@ export const Route = createFileRoute("/api/briefing")({
           d.functies && `Gewenste functies: ${d.functies}`,
           d.budget && `Budgetindicatie: ${d.budget}`,
           d.start && `Gewenste start: ${d.start}`,
-        ]
-          .filter(Boolean)
-          .join("\n");
+        ].filter(Boolean).join("\n");
 
         const provider = createOpenAI({
           baseURL: "https://ai.gateway.lovable.dev/v1",
           apiKey,
-          headers: {
-            "Lovable-API-Key": apiKey,
-            "X-Lovable-AIG-SDK": "vercel-ai-sdk",
-          },
+          headers: { "Lovable-API-Key": apiKey, "X-Lovable-AIG-SDK": "vercel-ai-sdk" },
         });
 
         // Fouten van de gateway (402/429/403) vóór het streamen opvangen.
@@ -143,8 +111,7 @@ export const Route = createFileRoute("/api/briefing")({
         const stream = new ReadableStream({
           async start(controller) {
             try {
-              for await (const deel of result.textStream)
-                controller.enqueue(encoder.encode(deel));
+              for await (const deel of result.textStream) controller.enqueue(encoder.encode(deel));
               if (foutStatus) {
                 const melding =
                   foutStatus === 429
@@ -155,21 +122,14 @@ export const Route = createFileRoute("/api/briefing")({
                 controller.enqueue(encoder.encode(`\n\n[[FOUT]]${melding}`));
               }
             } catch {
-              controller.enqueue(
-                encoder.encode(
-                  "\n\n[[FOUT]]Er ging iets mis bij het maken van je briefing.",
-                ),
-              );
+              controller.enqueue(encoder.encode("\n\n[[FOUT]]Er ging iets mis bij het maken van je briefing."));
             }
             controller.close();
           },
         });
 
         return new Response(stream, {
-          headers: {
-            "Content-Type": "text/plain; charset=utf-8",
-            "Cache-Control": "no-cache, no-transform",
-          },
+          headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-cache, no-transform" },
         });
       },
     },
