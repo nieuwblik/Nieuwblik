@@ -51,7 +51,8 @@ import vvmadjoeImgSet from "@/assets/vvmadjoe-portfolio.webp?w=480;800;1200&form
 import jorddeboerImgSet from "@/assets/jorddeboerosteopathie-portfolio.webp?w=480;800;1200&format=webp&as=srcset";
 
 export interface ProjectDetail {
-  year: string;
+  /** Leeg laten als het jaar niet bevestigd is; dan verschijnt het nergens. */
+  year?: string;
   goal: string;
   idea: string;
   details: string;
@@ -508,7 +509,7 @@ export const projects: Project[] = [
     title: "Carbon6",
     category: "Verhuur van bedrijfsruimtes",
     filterCategory: "websites",
-    description: "Website voor Carbon6, verhuur van bedrijfsruimtes in Heerlen, met een zoekfunctie om de beschikbare ruimtes te bekijken.",
+    description: "Website voor Carbon6, verhuur van bedrijfsruimtes in Heerlen, met een overzicht van de beschikbare ruimtes.",
     tags: ["Web Development", "Vastgoed", "UI/UX"],
     image: carbon6Img,
     imageSet: carbon6ImgSet,
@@ -518,18 +519,18 @@ export const projects: Project[] = [
       branche: { label: "Verhuur van bedrijfsruimtes" },
       // Geen Heerlen-pagina; de regiopagina Zuid-Nederland dekt Limburg.
       plaats: { label: "Heerlen", naar: "/regio/zuid-nederland" },
-      diensten: ["Platformontwikkeling", "Zoekfunctie met kaarten en filters"],
+      diensten: ["Webdesign", "Website-ontwikkeling"],
     },
     alts: {
       hero: "Homepage van Carbon6 op een monitor in een kantoor, met een foto van het Carbon6-gebouw en een knop om de ruimtes te bekijken",
       telefoon: "Mobiele website van Carbon6 op een iPhone in de hand voor een kantoorgebouw, met de beschikbare ruimtes",
     },
-    metaBeschrijving: "Website voor Carbon6 in Heerlen: verhuur van kantoor-, vergader- en evenementenruimtes, met een zoekfunctie om het aanbod te doorzoeken.",
+    metaBeschrijving: "Website voor Carbon6 in Heerlen: verhuur van kantoor-, vergader- en evenementenruimtes vlak naast het station, met een overzicht per type ruimte.",
     detail: {
-      year: "2024",
-      goal: "Het aanbod aan kantoor-, vergader- en evenementenruimtes van Carbon6 in Heerlen ontsluiten met een platform voor zowel huurders als beheerders.",
-      idea: "Een 'user-first' interface waarbij het zoeken en vinden van ruimte centraal staat. Met kaarten en filters wordt het aanbod overzichtelijk gepresenteerd.",
-      details: "Voor Carbon6, een bedrijvenverzamelgebouw vlak naast het station in Heerlen, bouwden we een platform met een zoekfunctie, kaarten en filters om het aanbod te doorzoeken. \n\nDe visuele stijl is modern en strak gehouden."
+      // Jaar en zoekfunctie (kaarten, filters) weggelaten tot de klant ze bevestigt.
+      goal: "Het aanbod aan kantoor-, vergader- en evenementenruimtes van Carbon6 in Heerlen overzichtelijk online zetten.",
+      idea: "Een 'user-first' interface waarin de beschikbare ruimtes centraal staan.",
+      details: "Voor Carbon6, een bedrijvenverzamelgebouw vlak naast het station in Heerlen, bouwden we een website met een overzicht van de beschikbare ruimtes per type: kantoorruimtes, vergaderruimtes, evenementenruimtes, sport- en dansruimtes en flexwerkplekken. \n\nDe visuele stijl is modern en strak gehouden."
     }
   },
   {
@@ -722,7 +723,7 @@ export const projects: Project[] = [
     title: "Feitsma Dakwerken",
     category: "Dakdekkersdiensten",
     filterCategory: "websites",
-    description: "Website voor dakdekkersbedrijf Feitsma Dakwerken met project showcase en offerteaanvraag.",
+    description: "Website voor dakdekkersbedrijf Feitsma Dakwerken, met Google-reviews en een aparte pagina om een lekkage te melden.",
     tags: ["Web Design", "Bouw", "Dienstverlening"],
     image: feitsmadakwerkenImg,
     imageSet: feitsmadakwerkenImgSet,
@@ -730,18 +731,18 @@ export const projects: Project[] = [
     kernfeiten: {
       branche: { label: "Dakdekkersbedrijf", naar: "/website-laten-maken-bouwbedrijf" },
       plaats: { label: "Enkhuizen", naar: "/website-laten-maken-enkhuizen" },
-      diensten: ["Webdesign", "Website-ontwikkeling", "Lokale SEO", "Offertetool"],
+      diensten: ["Webdesign", "Website-ontwikkeling", "Lokale SEO"],
     },
     alts: {
       hero: "Homepage van Feitsma Dakwerken op een laptop in een bedrijfsbus, met de kop 'Kwaliteit op hoogte' en knoppen voor een gratis dakinspectie en een lekkagemelding",
       telefoon: "Mobiele website van Feitsma Dakwerken op een iPhone in de hand boven een pannendak, met de kop 'Kwaliteit op hoogte'",
     },
-    metaBeschrijving: "Website voor dakdekkersbedrijf Feitsma Dakwerken uit Enkhuizen, met gerealiseerde projecten, reviews en een eenvoudige offertetool.",
+    metaBeschrijving: "Website voor dakdekkersbedrijf Feitsma Dakwerken uit Enkhuizen, met Google-reviews op de homepage en een aparte pagina om een lekkage te melden.",
     detail: {
       year: "2024",
       goal: "Het vertrouwen van de klant winnen in een concurrerende markt door vakmanschap en transparantie centraal te stellen.",
-      idea: "Een eerlijke, robuuste presentatie met een sterke nadruk op gerealiseerde projecten en reviews. De offertetool is zo simpel mogelijk gehouden.",
-      details: "Voor Feitsma Dakwerken uit Enkhuizen stond lokale vindbaarheid op één. De website is technisch ingericht op de zoekopdrachten in hun werkgebied. \n\nGerealiseerde projecten en reviews staan voorop, en via de offertetool vraagt een bezoeker een offerte aan."
+      idea: "Een eerlijke, robuuste presentatie met de Google-reviews van klanten in beeld.",
+      details: "Voor Feitsma Dakwerken uit Enkhuizen stond lokale vindbaarheid op één. De website is technisch ingericht op de zoekopdrachten in hun werkgebied. \n\nDe Google-reviews staan op de homepage, en via een aparte pagina meldt een bezoeker direct een lekkage."
     }
   },
   {

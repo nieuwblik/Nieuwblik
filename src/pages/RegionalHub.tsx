@@ -120,7 +120,7 @@ export const HUBS: RegionHubData[] = [
       { title: "Blijvend contact", text: "Na oplevering blijven we bereikbaar. Geen ticket-systeem, gewoon direct contact." },
     ],
     faq: [
-      { q: "Werken jullie ook voor bedrijven in Twente?", a: "Ja. Voor Carbon6 bouwden we een vastgoedplatform voor de markt in Enschede. Verder werken we grotendeels op afstand, voor ondernemers door heel Nederland." },
+      { q: "Werken jullie ook voor bedrijven in Twente?", a: "Ja. Waar je bedrijf staat, maakt voor ons niet uit: we bouwen websites voor ondernemers door heel Nederland, dus ook in Twente." },
       { q: "Hoe werken jullie samen met klanten in de regio?", a: "Voornamelijk online, via videocall, telefoon, mail en WhatsApp, met één vast aanspreekpunt. Spreek je elkaar liever in het echt, dan komen we in overleg bij je langs." },
       { q: "Wat kost een website voor Oost-Nederland?", a: `Onze projecten starten bij ${PRIJZEN.starter} euro. Voor webshops en uitgebreide sites tussen de ${PRIJZEN.uitgebreidVan} en ${PRIJZEN.uitgebreidTot} euro.` },
     ],

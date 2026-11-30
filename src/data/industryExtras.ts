@@ -122,7 +122,8 @@ export const industryExtras: IndustryExtra[] = [
       "Sterke fotografie en plattegronden per woning",
       "Lokale marktkennis en reviews zichtbaar",
     ],
-    relevantCaseSlugs: ["carbon6"],
+    // Geen klant uit de makelaardij of vastgoed in het portfolio; de pagina toont dan de nieuwste cases.
+    relevantCaseSlugs: [],
   },
   {
     slug: "tandarts",
