@@ -25,6 +25,7 @@ export const LASTMOD: Record<string, string> = {
   "/blog/website-levert-geen-aanvragen-op": "2026-10-18",
   "/blog/website-onderhoud-hosting-na-oplevering": "2026-10-18",
   "/blog/website-vernieuwen-wanneer-tijd-voor-redesign": "2026-10-18",
+  "/blog/websites-zonder-php-en-plugins": "2026-11-30",
   "/blog/zakelijk-emailadres-aanmaken-eigen-domein": "2026-10-18",
   "/blog/zelf-website-bouwen-of-laten-maken": "2026-10-18",
   "/contact": "2026-11-08",
