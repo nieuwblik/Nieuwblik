@@ -13,6 +13,8 @@ import CaseToestel from "@/components/CaseToestel";
 import { toestellen } from "@/data/toestellen";
 import CaseTelefoon from "@/components/CaseTelefoon";
 import CaseVoorNa from "@/components/CaseVoorNa";
+import CaseKernfeiten from "@/components/CaseKernfeiten";
+import KlantQuote from "@/components/KlantQuote";
 import { caseMockups, caseTelefoons, caseVoorNa } from "@/data/caseMockups";
 import { caseAfbeelding, caseBeschrijving } from "@/lib/caseMeta";
 import { motion } from "framer-motion";
@@ -100,9 +102,9 @@ const PortfolioDetail = () => {
 
             {/* Mockup-hero: de site in een monitor of ander toestel, schermvullend (alleen als er een screenshot is) */}
             {mockup?.toestel && mockup.toestel !== "monitor" ? (
-                <CaseToestel toestel={toestellen[mockup.toestel]} scherm={mockup} alt={`Website van ${project.title} op een ${["tablet", "laptop"].includes(toestellen[mockup.toestel].naam) ? toestellen[mockup.toestel].naam : "monitor"}`} />
+                <CaseToestel toestel={toestellen[mockup.toestel]} scherm={mockup} alt={project.alts?.hero ?? `Website van ${project.title} op een ${["tablet", "laptop"].includes(toestellen[mockup.toestel].naam) ? toestellen[mockup.toestel].naam : "monitor"}`} />
             ) : (
-                mockup && <CaseMockup scherm={mockup} alt={`Website van ${project.title} op een monitor`} />
+                mockup && <CaseMockup scherm={mockup} alt={project.alts?.hero ?? `Website van ${project.title} op een monitor`} />
             )}
 
             {/* Breadcrumb */}
@@ -151,6 +153,9 @@ const PortfolioDetail = () => {
                 </div>
             </motion.section>
 
+            {/* Kernfeiten: klant, branche, plaats, diensten, jaar en live site */}
+            <CaseKernfeiten project={project} />
+
             {/* Case met telefoonfoto: eerst een stuk tekst, dan links de foto (halve breedte, 110vh) en rechts de rest */}
             {telefoon && (
                 <motion.section
@@ -186,7 +191,7 @@ const PortfolioDetail = () => {
             )}
             {telefoon && (
                 <section className="lg:flex">
-                    <CaseTelefoon foto={telefoon} alt={`Mobiele website van ${project.title} op een iPhone`} />
+                    <CaseTelefoon foto={telefoon} alt={project.alts?.telefoon ?? `Mobiele website van ${project.title} op een iPhone`} />
 
                     <motion.div
                         className="w-full lg:w-1/2 px-6 py-20 md:px-12 lg:px-16 lg:py-32 xl:px-24"
@@ -243,7 +248,8 @@ const PortfolioDetail = () => {
                                 </motion.div>
                             )}
 
-                            {project.detail?.year && (
+                            {/* Het jaar staat in de kernfeiten; alleen zonder kernfeiten hier nog los. */}
+                            {project.detail?.year && !project.kernfeiten && (
                                 <motion.p variants={fadeUp} className="border-t border-border/60 pt-8 text-muted-foreground font-light">
                                     Opgeleverd in {project.detail.year}
                                 </motion.p>
@@ -354,7 +360,7 @@ const PortfolioDetail = () => {
                         >
                             <img
                                 src={img}
-                                alt={`${project.title} - ${project.category} case study afbeelding ${index + 1}`}
+                                alt={project.alts?.gallery?.[index] ?? `${project.title} - ${project.category} case study afbeelding ${index + 1}`}
                                 className="w-full h-auto lg:h-full object-cover object-top"
                                 loading="lazy"
                             />
@@ -363,70 +369,48 @@ const PortfolioDetail = () => {
                 </section>
             )}
 
-            {/* Clean Code Section - Puur in Harmonie */}
+            {/* Techniek achter Puur in Harmonie: één blok, responsief met CSS. Op mobiel
+                staat de tekst los, vanaf md ligt hij naast de telefoonfoto. */}
             {project.slug === "puur-in-harmonie" && (
-                <>
-                    {/* Mobile: text above image */}
-                    <motion.div
-                        className="block md:hidden px-6 py-12 bg-secondary/50"
-                        initial="hidden"
-                        whileInView="visible"
-                        viewport={{ once: true }}
-                        variants={staggerContainer}
-                    >
-                        <motion.div variants={fadeUp} className="flex flex-wrap gap-2 mb-4">
-                            {["Clean Code", "Webshop via Stripe"].map((tag) => (
-                                <Badge key={tag} variant="outline" className="text-xs font-medium tracking-wide px-3 py-1 border-foreground/20">
-                                    {tag}
-                                </Badge>
-                            ))}
-                        </motion.div>
-                        <motion.h2 className="text-2xl font-bold font-display leading-tight mb-4" variants={fadeUp}>
-                            Schone code voor een puur merk: de techniek achter Puur in Harmonie
-                        </motion.h2>
-                        <motion.p className="text-sm text-muted-foreground font-light leading-relaxed" variants={fadeUp}>
-                            Net als de visie van het merk, is deze opzet vrij van onnodige toevoegingen. Een veilige webshop via Stripe met een volledig plugin-vrije React-architectuur, overdraagbaar via GitHub en gebouwd voor compromisloze stabiliteit.
-                        </motion.p>
-                    </motion.div>
-
-                    {/* Desktop: overlay on image */}
-                    <div className="w-full hidden md:block bg-secondary/50">
-                    <section className="relative min-h-[80vh] overflow-hidden max-w-[1920px] mx-auto">
-                        {/* Image on the right */}
+                <section className="w-full bg-secondary/50">
+                    <div className="relative mx-auto max-w-[1920px] overflow-hidden md:min-h-[80vh]">
                         <img
                             src={puurMobiel2Img}
-                            alt={`${project.title} - mobiele weergave`}
-                            className="absolute right-0 top-0 h-full w-auto max-w-[55%] object-contain object-right-bottom pt-16 pr-12"
+                            alt={project.alts?.extra ?? `${project.title} - mobiele weergave`}
+                            loading="lazy"
+                            className="absolute right-0 top-0 hidden h-full w-auto max-w-[55%] object-contain object-right-bottom pt-16 pr-12 md:block"
                         />
                         <motion.div
-                            className="relative z-10 flex items-center h-full min-h-[80vh]"
+                            className="relative z-10 flex items-center py-12 md:min-h-[80vh] md:py-0"
                             initial="hidden"
                             whileInView="visible"
                             viewport={{ once: true, margin: "-100px" }}
                             variants={staggerContainer}
                         >
                             <div className="container mx-auto px-6">
-                                <div className="max-w-[40%]">
-                                    <motion.div variants={fadeUp} className="flex flex-wrap gap-2 mb-6">
+                                <div className="md:max-w-[40%]">
+                                    <motion.div variants={fadeUp} className="mb-4 flex flex-wrap gap-2 md:mb-6">
                                         {["Clean Code", "Webshop via Stripe"].map((tag) => (
                                             <Badge key={tag} variant="outline" className="text-xs font-medium tracking-wide px-3 py-1 border-foreground/20">
                                                 {tag}
                                             </Badge>
                                         ))}
                                     </motion.div>
-                                    <motion.h2 className="text-3xl lg:text-4xl font-bold font-display leading-tight mb-6" variants={fadeUp}>
+                                    <motion.h2 className="mb-4 text-2xl font-bold font-display leading-tight md:mb-6 md:text-3xl lg:text-4xl" variants={fadeUp}>
                                         Schone code voor een puur merk: de techniek achter Puur in Harmonie
                                     </motion.h2>
-                                    <motion.p className="text-base lg:text-lg text-muted-foreground font-light leading-relaxed" variants={fadeUp}>
-                                        Net als de visie van het merk, is deze opzet vrij van onnodige toevoegingen. Een veilige webshop via Stripe met een volledig plugin-vrije React-architectuur, overdraagbaar via GitHub en gebouwd voor compromisloze stabiliteit.
+                                    <motion.p className="text-sm text-muted-foreground font-light leading-relaxed md:text-base lg:text-lg" variants={fadeUp}>
+                                        Net als de visie van het merk, is deze opzet vrij van onnodige toevoegingen: een webshop met Stripe-betalingen op een React-architectuur zonder plugins, overdraagbaar via GitHub.
                                     </motion.p>
                                 </div>
                             </div>
                         </motion.div>
-                    </section>
                     </div>
-                </>
+                </section>
             )}
+
+            {/* Klantquote: alleen bij cases met een echte review */}
+            {project.review && <KlantQuote tekst={project.review.tekst} naam={project.review.naam} />}
 
             {/* Met dank aan / Credits */}
             {project.credits && (

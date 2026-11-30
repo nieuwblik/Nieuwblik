@@ -11,6 +11,11 @@ export interface CityExtra {
   slug: string;
   region: string;
   nearby: string[];
+  /**
+   * Cases van klanten uit deze plaats, voor steden zonder handgeschreven tekst in
+   * cityLokaal. Ze staan als eerste in het case-blok van de stadspagina.
+   */
+  cases?: string[];
 }
 
 export const cityExtras: CityExtra[] = [
@@ -21,7 +26,7 @@ export const cityExtras: CityExtra[] = [
   { slug: "eindhoven", region: "Noord-Brabant", nearby: ["tilburg", "den-bosch"] },
   { slug: "groningen", region: "Groningen", nearby: ["leeuwarden", "emmen"] },
   { slug: "tilburg", region: "Noord-Brabant", nearby: ["breda", "eindhoven", "den-bosch"] },
-  { slug: "almere", region: "Flevoland", nearby: ["amsterdam"] },
+  { slug: "almere", region: "Flevoland", nearby: ["amsterdam"], cases: ["jord-de-boer-osteopathie"] },
   { slug: "breda", region: "Noord-Brabant", nearby: ["tilburg", "den-bosch"] },
   { slug: "nijmegen", region: "Gelderland", nearby: ["arnhem", "ede"] },
   { slug: "arnhem", region: "Gelderland", nearby: ["nijmegen", "apeldoorn", "ede"] },

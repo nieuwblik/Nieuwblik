@@ -255,6 +255,7 @@ export const cityLokaal: Record<string, CityLokaal> = {
     title: `Website laten maken Groningen | Vanaf €${PRIJZEN.starter} | Nieuwblik`,
     metaDescription: `Website op maat voor ondernemers in Groningen. Vanaf €${PRIJZEN.starter}, zonder verborgen kosten en binnen enkele weken live. Vraag een offerte aan.`,
     h1: "Website laten maken in Groningen",
+    cases: ["mhb-techniek", "green-profit"],
     lokaal: {
       h2: "Ondernemen in Groningen: een jonge stad met een groot achterland",
       alineas: [
@@ -387,6 +388,7 @@ export const cityLokaal: Record<string, CityLokaal> = {
     title: `Website laten maken Dordrecht | Vanaf €${PRIJZEN.starter} | Nieuwblik`,
     metaDescription: `Website op maat voor ondernemers in Dordrecht. Vanaf €${PRIJZEN.starter}, geen verborgen kosten en binnen enkele weken live. Vraag een vrijblijvende offerte aan.`,
     h1: "Website laten maken in Dordrecht",
+    cases: ["esveld-installatie"],
     lokaal: {
       h2: "Ondernemen in Dordrecht: oudste stad van Holland, omringd door water",
       alineas: [
@@ -422,7 +424,7 @@ export const cityLokaal: Record<string, CityLokaal> = {
     h1: "Webdesign en website laten maken in Purmerend",
     eigenOpbouw: true,
     intro: `Webdesign voor ondernemers in Purmerend die een nieuwe website willen, of een site die sneller en beter moet. Vaste prijs vanaf ${STARTER}.`,
-    cases: ["puur-in-harmonie", "karate-school-cor-slok", "interieur-studio-laan", "feigro-dakwerken"],
+    cases: ["rrs-royal", "puur-in-harmonie", "karate-school-cor-slok", "interieur-studio-laan", "feigro-dakwerken"],
     headings: {
       reviews: "Ondernemers over hun nieuwe website",
       portfolio: "Een greep uit ons werk",
@@ -761,7 +763,7 @@ export const cityLokaal: Record<string, CityLokaal> = {
     },
     eigenOpbouw: true,
     intro: `Website laten maken in Medemblik: een site die gevonden wordt door mensen in je eigen omgeving. Vaste prijs vanaf ${STARTER}, gebouwd vanuit Enkhuizen.`,
-    cases: ["aardingsbedrijf-west-friesland", "taxi-drechterland", "feigro-dakwerken", "vv-madjoe"],
+    cases: ["interieur-studio-laan", "puur-in-harmonie", "karate-school-cor-slok", "aardingsbedrijf-west-friesland", "taxi-drechterland", "feigro-dakwerken", "vv-madjoe"],
     lokaal: {
       h2: "Website laten maken in Medemblik",
       alineas: [
@@ -918,7 +920,7 @@ export const cityLokaal: Record<string, CityLokaal> = {
     h1: "Website laten maken in Enkhuizen",
     eigenOpbouw: true,
     intro: `Een website laten maken in Enkhuizen, bij het webbureau dat hier zelf zit. Vaste prijs vanaf ${STARTER}, één aanspreekpunt en een site die in Enkhuizen en omgeving gevonden wordt.`,
-    cases: ["vv-madjoe", "feigro-dakwerken", "kyodai-originals", "een-bundel-geluk"],
+    cases: ["vv-madjoe", "feigro-dakwerken", "kyodai-originals", "een-bundel-geluk", "casper-nieskens-pt", "edventure-boats", "feitsma-dakwerken"],
     headings: {
       reviews: REVIEWKOP,
       portfolio: "Websites voor klanten uit Enkhuizen",
@@ -937,7 +939,7 @@ export const cityLokaal: Record<string, CityLokaal> = {
       {
         h2: "Wat we bouwden voor clubs en bedrijven uit Enkhuizen",
         alineas: [
-          "Voor volleybalvereniging [Madjoe](/portfolio/vv-madjoe) uit Enkhuizen, sinds 1950 een van de grootste volleybalclubs van West-Friesland, maakten we een clubwebsite die het hele clubleven draagt. Elk team heeft een eigen pagina met klasse, trainer, trainingstijden en selectie. Nieuwe leden beginnen met een proefles en melden zich daarna online aan in vijf stappen, en voor evenementen schrijf je je in en betaal je direct met iDEAL. De site is ingericht op zoekopdrachten als 'volleybal Enkhuizen' en 'volleybalclub West-Friesland'.",
+          "Voor volleybalvereniging [Madjoe](/portfolio/vv-madjoe) uit Enkhuizen, opgericht in 1950, maakten we een clubwebsite die het hele clubleven draagt. Elk team heeft een eigen pagina met klasse, trainer, trainingstijden en selectie. Nieuwe leden beginnen met een proefles en melden zich daarna online aan in vijf stappen, en voor evenementen schrijf je je in en betaal je direct met iDEAL. De site is ingericht op zoekopdrachten als 'volleybal Enkhuizen' en 'volleybalclub West-Friesland'.",
           "Achter de schermen ziet het bestuur van Madjoe in een afgeschermde beheeromgeving alle aanmeldingen, proeflessen, afmeldingen en inschrijvingen bij elkaar, met betaalstatus en een export naar Excel. Sponsors hebben een eigen route met de mogelijkheden als bord-, kleding- of evenementsponsor.",
           "Zelf staan we als shirtsponsor op het shirt van Heren 1, dat in de Topdivisie speelt: [lees waarom we de club sponsoren](/blog/nieuwblik-sponsort-vv-madjoe-heren-1).",
           "[Feigro Dakwerken](/portfolio/feigro-dakwerken) uit Enkhuizen ontstond uit de samenvoeging van twee dakdekkersbedrijven uit West-Friesland. De nieuwe website zet het bedrijf neer als één team voor platte en hellende daken, laat opgeleverde projecten zien en scheidt de offerteaanvraag voor een nieuw dak van een snelle route om een lekkage te melden.",

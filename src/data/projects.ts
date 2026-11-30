@@ -64,6 +64,30 @@ export interface ProjectDetail {
   link?: { intro: string; label: string; naar: string };
 }
 
+/** Een waarde in het blok Kernfeiten, eventueel met een interne link. */
+export interface KernWaarde {
+  label: string;
+  /** Interne pagina die bij deze waarde hoort, zoals een stads- of branchepagina. */
+  naar?: string;
+}
+
+/**
+ * Vast blok met de kernfeiten van een case. Klant, jaar en de live site komen uit de
+ * rest van het project; hier staan alleen branche, plaats en diensten.
+ */
+export interface ProjectKernfeiten {
+  branche: KernWaarde;
+  /** Leeg laten als de plaats nog niet bevestigd is. */
+  plaats?: KernWaarde;
+  diensten: (string | KernWaarde)[];
+}
+
+/** Een letterlijk overgenomen Google-review van de klant. */
+export interface ProjectReview {
+  tekst: string;
+  naam: string;
+}
+
 export interface ProjectCredits {
   intro: string;
   name: string;
@@ -90,6 +114,16 @@ export interface Project {
   detail?: ProjectDetail;
   gallery?: string[];
   credits?: ProjectCredits;
+  kernfeiten?: ProjectKernfeiten;
+  /** Alleen invullen met een echte review; zonder blijft het quoteblok weg. */
+  review?: ProjectReview;
+  /** Alt-teksten die beschrijven wat er echt op de mockups staat. */
+  alts?: { hero?: string; telefoon?: string; gallery?: string[]; extra?: string };
+  /**
+   * Vaste meta description. Normaal komt die uit de eerste alinea van de casetekst
+   * (lib/caseMeta.ts); dit veld houdt hem gelijk als die alinea verandert.
+   */
+  metaBeschrijving?: string;
 }
 
 export const projects: Project[] = [
@@ -103,6 +137,19 @@ export const projects: Project[] = [
     image: interieurstudiolaan,
     imageSet: interieurstudiolaanSet,
     url: "https://interieurstudiolaan.nl",
+    kernfeiten: {
+      branche: { label: "Interieurontwerp", naar: "/website-laten-maken-interieurontwerper" },
+      plaats: { label: "Wervershoof", naar: "/website-laten-maken-medemblik" },
+      diensten: ["Webdesign", "Website-ontwikkeling", "Portfolio"],
+    },
+    review: {
+      naam: "Trijntje Laan",
+      tekst: "Via mijn collega kwam ik bij Nieuwblik terecht. Vanaf het moment dat ik met Justin in contact kwam, voelde het meteen goed. Justin is enthousiast, denkt goed mee en je merkt meteen dat hij kennis van zaken heeft. Vervolgens is hij aan de slag gegaan om een ontwerp te maken voor mijn website. Het resultaat is prachtig geworden! Professioneel, stijlvol met mijn eigen handschrift. En dat is precies wat ik voor ogen had. Op deze manier wordt mijn passie nog mooier vertaalt. Dank je wel!",
+    },
+    alts: {
+      hero: "Homepage van Interieur Studio Laan op een Apple Pro Display, met de kop 'Creëer jouw droom interieur' over een foto van een woonkamer",
+      telefoon: "Mobiele website van Interieur Studio Laan op een iPhone in de hand, met de kop 'Creëer jouw droom interieur'",
+    },
     detail: {
       year: "2026",
       goal: "Een esthetisch hoogstandje creëren dat de verfijnde smaak van Interieur Studio Laan direct weerspiegelt naar potentiële klanten.",
@@ -120,6 +167,15 @@ export const projects: Project[] = [
     image: taxidrechterlandImg,
     imageSet: taxidrechterlandImgSet,
     url: "https://taxidrechterland.nl",
+    kernfeiten: {
+      branche: { label: "Taxibedrijf", naar: "/taxi-website-laten-maken" },
+      plaats: { label: "Hoogkarspel", naar: "/werkgebied/west-friesland" },
+      diensten: ["Webdesign", "Website-ontwikkeling", "WhatsApp-boekingsformulier", "Lokale SEO"],
+    },
+    alts: {
+      hero: "Homepage van Taxi Drechterland op een monitor, met de kop 'Uw vaste taxi in Drechterland en West Friesland' en knoppen voor WhatsApp en bellen",
+      telefoon: "Mobiele website van Taxi Drechterland op een iPhone in de hand, met de kop 'Uw vaste taxi in Drechterland en West Friesland'",
+    },
     detail: {
       year: "2026",
       goal: "Taxi Drechterland is geen centrale met een callcenter, maar één vaste chauffeur uit Hoogkarspel die zijn eigen ritten rijdt. Precies dat is de kracht van het bedrijf, en precies dat maakte een klassiek boekingssysteem ongeschikt. Een agenda-integratie met realtime beschikbaarheid zou beloftes doen die één chauffeur onderweg niet kan waarmaken, en een account- of app-verplichting zou de drempel juist verhogen voor de doelgroep: mensen uit de regio die snel een rit naar het station, het ziekenhuis of Schiphol nodig hebben. De opdracht was daarom om de aanvraag zo kort mogelijk te maken zonder de chauffeur zijn regie af te nemen, en om lokaal goed vindbaar te zijn: zowel in de dorpen in de omgeving als bij zoekopdrachten voor de luchthavenritten.",
@@ -138,6 +194,19 @@ export const projects: Project[] = [
     image: feigroImg,
     imageSet: feigroImgSet,
     url: "https://feigro.nl",
+    kernfeiten: {
+      branche: { label: "Dakdekkersbedrijf", naar: "/website-laten-maken-bouwbedrijf" },
+      plaats: { label: "Enkhuizen", naar: "/website-laten-maken-enkhuizen" },
+      diensten: ["Webdesign", "Website-ontwikkeling", "Offerteaanvraag en lekkagemelder"],
+    },
+    review: {
+      naam: "Jan Groen",
+      tekst: "Nieuwblik heeft echt een hele mooie website in elkaar gezet echt super blij mee bedankt !",
+    },
+    alts: {
+      hero: "Homepage van Feigro Dakwerken op een tablet in twee handen, met de kop 'Meesters in dakwerken' en een dakdekker aan het werk",
+      telefoon: "Mobiele website van Feigro Dakwerken op een iPhone in de hand, met de kop 'Meesters in dakwerken'",
+    },
     detail: {
       year: "2026",
       goal: "Feigro Dakwerken uit Enkhuizen is de nieuwe naam van Feitsma Dakwerken en Groen Dakwerken, twee gevestigde dakdekkersbedrijven uit West-Friesland die hun krachten bundelden tot één bedrijf. Voor die nieuwe combinatie was een eigen, moderne website nodig die in één oogopslag laat zien wat voor bedrijf dit geworden is: geen twee aparte kleine spelers, maar één team dat platte en hellende daken op het hoogste niveau aanpakt. Daarnaast moest er onderscheid komen tussen twee heel verschillende soorten bezoekers. De ene komt oriënteren op een nieuw dak of een renovatie en heeft tijd nodig om een offerte aan te vragen. De andere staat met een lekkage in de woonkamer en wil binnen een paar tellen weten hoe die dat meldt. Beide moesten op de homepage direct hun weg vinden, zonder dat de een de ander in de weg zit.",
@@ -156,6 +225,15 @@ export const projects: Project[] = [
     image: eenbundelgelukImg,
     imageSet: eenbundelgelukImgSet,
     url: "https://www.eenbundelgeluk.nl",
+    kernfeiten: {
+      branche: { label: "Natuurlijke verzorging en kruidenthee" },
+      plaats: { label: "Enkhuizen", naar: "/website-laten-maken-enkhuizen" },
+      diensten: [{ label: "Webshop", naar: "/diensten/webshops" }, "Merkwebsite", "WhatsApp-koppeling"],
+    },
+    alts: {
+      hero: "Homepage van Een Bundel Geluk op een monitor, met de kop 'Puur natuurlijk, met liefde gebundeld' en een kop kruidenthee tussen gedroogde kruiden",
+      telefoon: "Mobiele website van Een Bundel Geluk op een iPhone, met de kop 'Puur natuurlijk, met liefde gebundeld'",
+    },
     detail: {
       year: "2026",
       goal: "Het hoofddoel van de website is het genereren van online verkopen voor pure, handgemengde theeblends en natuurlijke verzorgingsproducten, zoals huisgemaakte tallowcrème en zepen. De site dient als een warme digitale etalage die de bezoeker meeneemt in de wereld van natuurlijke ingrediënten, vrij van synthetische toevoegingen. Daarnaast is het platform specifiek ingericht om de interactie met de klant direct en laagdrempelig te houden door communicatie uitsluitend via WhatsApp te laten verlopen. Dit stelt bezoekers in staat om heel eenvoudig persoonlijke vragen te stellen, bestellingen door te geven of een op maat gemaakte bundel aan te vragen.",
@@ -173,6 +251,15 @@ export const projects: Project[] = [
     image: aardingsbedrijfImg,
     imageSet: aardingsbedrijfImgSet,
     url: "https://www.aardingsbedrijfwestfriesland.nl",
+    kernfeiten: {
+      branche: { label: "Aardingsbedrijf", naar: "/website-laten-maken-elektricien" },
+      plaats: { label: "West-Friesland", naar: "/werkgebied/west-friesland" },
+      diensten: ["Webdesign", "Website-ontwikkeling", "Lokale SEO", "Google Reviews op de site"],
+    },
+    alts: {
+      hero: "Homepage van Aardingsbedrijf West-Friesland op een laptop in een werkplaats, met de kop 'Aardingsbedrijf voor West-Friesland' en een knop voor een offerte",
+      telefoon: "Mobiele website van Aardingsbedrijf West-Friesland op een iPhone in de hand bij een elektriciteitskast, met de kop 'Aardingsbedrijf voor West-Friesland'",
+    },
     detail: {
       year: "2026",
       goal: "Het hoofddoel van de website is gerichte leadgeneratie binnen de regio West-Friesland (waaronder Hoorn, Enkhuizen en Medemblik). De site dient als een modern en betrouwbaar kanaal dat particulieren en bedrijven informeert over de cruciale veiligheid van aarding en de verplichte NEN-1010 norm. Tegelijkertijd moet het platform de drempel voor interactie zo laag mogelijk maken, zodat bezoekers moeiteloos en snel een offerte kunnen aanvragen of een afspraak kunnen inplannen voor een inspectie.",
@@ -191,9 +278,22 @@ export const projects: Project[] = [
     image: vvmadjoeImg,
     imageSet: vvmadjoeImgSet,
     url: "https://vvmadjoe.nl",
+    kernfeiten: {
+      branche: { label: "Volleybalvereniging", naar: "/website-laten-maken-sportschool" },
+      plaats: { label: "Enkhuizen", naar: "/website-laten-maken-enkhuizen" },
+      diensten: ["Webdesign", "Website-ontwikkeling", "Online inschrijven en betalen", "Beheeromgeving", "Lokale SEO"],
+    },
+    review: {
+      naam: "Arina Bonekamp",
+      tekst: "Nieuwblik heeft de website van Volleybalvereniging Madjoe in een nieuw jasje gestoken. Niet alleen was er veel aandacht voor de voorkant, maar ook voor de achterkant van de website. Als er dingen aangepast moeten worden aan de site, wordt het altijd snel geregeld. Heel blij met onze samenwerking!",
+    },
+    alts: {
+      hero: "Homepage van VV Madjoe op een monitor, met de kop 'Dé volleybalclub van Enkhuizen en West-Friesland' en een foto van een wedstrijd in de sporthal",
+      telefoon: "Mobiele website van VV Madjoe op een iPhone in de hand, met de kop 'Dé volleybalclub van Enkhuizen en West-Friesland'",
+    },
     detail: {
       year: "2025",
-      goal: "Volleybalvereniging Madjoe bestaat sinds 1950 en is een van de grootste volleybalclubs van West-Friesland: van de Volley Stars van zes jaar via jeugdteams en acht heren- en acht damesteams tot Heren 1 in de Topdivisie en recreanten van boven de 65. Zo'n club heeft niet één bezoeker maar vijf. Een ouder zoekt wanneer de jeugd traint, een speler wil zijn teamindeling zien, een nieuwkomer wil weten of volleybal iets voor hem is, een ondernemer overweegt sponsoring en een lid zoekt de contributie. De opdracht was één website waar ieder van hen binnen een paar tikken zijn antwoord vindt, die het jubileumjaar waardig neerzet, en die in Google gevonden wordt door iedereen in de regio die op zoek is naar een volleybalclub.",
+      goal: "Volleybalvereniging Madjoe bestaat sinds 1950: van de Volley Stars van zes jaar via jeugdteams en acht heren- en acht damesteams tot Heren 1 in de Topdivisie en recreanten van boven de 65. Zo'n club heeft niet één bezoeker maar vijf. Een ouder zoekt wanneer de jeugd traint, een speler wil zijn teamindeling zien, een nieuwkomer wil weten of volleybal iets voor hem is, een ondernemer overweegt sponsoring en een lid zoekt de contributie. De opdracht was één website waar ieder van hen binnen een paar tikken zijn antwoord vindt, die het jubileumjaar waardig neerzet, en die in Google gevonden wordt door iedereen in de regio die op zoek is naar een volleybalclub.",
       idea: "De site draait om twee dingen: de teams en de drempel om lid te worden. Elk team kreeg een eigen pagina met competitieklasse, trainer, trainingstijden en zaal, de selectie en de eigen sponsors. Op de overzichtspagina filter je in één tik op jeugd, heren of dames. Daarnaast staan 'Proefles aanvragen' en 'Lid worden' overal binnen bereik, want dat is de stap waar een vereniging van groeit.\n\nHet ontwerp is fris en sportief in het groen van de club, met grote foto's van de eigen leden in plaats van stockbeelden. Een oranje knop naar het 75-jarig jubileum geeft het feestjaar een vaste plek in de navigatie. Het resultaat voelt als de club zelf: sportief, gezellig en voor iedereen.",
       details: "Voor volleybalvereniging Madjoe in Enkhuizen bouwde Nieuwblik een clubwebsite voor leden, ouders, sponsors en nieuwe spelers uit heel West-Friesland.\n\nDe homepage laat in één scherm zien waar de club voor staat en wat er speelt: de eerstvolgende evenementen uit de agenda, het laatste clubnieuws, de sponsors en een directe link naar de wedstrijdprogramma's, uitslagen en standen van Sporthal De Drecht op volleybal.nl. Zo hoeft de club die gegevens niet dubbel bij te houden.\n\nHet hart van de site zijn de teampagina's. Ieder team, van de Volley Stars en de jeugd tot acht heren- en acht damesteams, heeft een eigen pagina met klasse, trainer, trainingstijden, selectie en eigen sponsors. Spelers delen die pagina, ouders vinden er in een oogopslag wanneer ze moeten rijden, en sponsors zien hun logo terug bij het team dat ze steunen.\n\nOm nieuwe leden binnen te halen is de proefles het startpunt. Het aanvraagformulier vraagt eerst voor welke groep de proefles is, Volley Stars, jeugd, heren, dames of recreanten, zodat de club meteen weet wie er komt. Wie daarna lid wil worden, doorloopt online een aanmelding in vijf stappen: gegevens, volleybal, vrijwilligerswerk, betaling via automatische incasso en toestemmingen, inclusief het uploaden van een pasfoto voor de spelerspas. De lidmaatschapspagina zet contributie, betaalwijze en opzeggen helder op een rij.\n\nOok het clubleven buiten de competitie loopt via de site. Voor evenementen zoals het Hemelvaarttoernooi, beachvolleybal, de Volleybalspeeltuin en de seizoensopening schrijf je je online in en betaal je direct met iDEAL of creditcard, en bedrijven kunnen er een bal sponsoren met hun eigen logo. Elke inzending komt automatisch per e-mail binnen bij de juiste commissie. In een afgeschermde beheeromgeving ziet het bestuur alle aanmeldingen, proeflessen, afmeldingen en inschrijvingen overzichtelijk bij elkaar, met zoeken, betaalstatus en een export naar Excel. Voor sponsors is er een eigen route met de mogelijkheden als bord-, kleding- of evenementsponsor en manieren om de club gratis te steunen, zoals de VriendenLoterij, SponsorKliks en Vomar Klant is Koning.\n\nVoor de vindbaarheid is de site ingericht op zoekopdrachten als 'volleybal Enkhuizen' en 'volleybalclub West-Friesland', met teksten die ook Bovenkarspel, Hoogkarspel en Andijk noemen. Elke pagina heeft een eigen titel en beschrijving, en gestructureerde data vertelt Google dat het om een sportorganisatie gaat, met de sporthal als locatie en elk team als SportsTeam. Doordat de pagina's vooraf worden gerenderd, ziet een zoekmachine elke teampagina volledig, niet alleen een lege schil.\n\nHet resultaat is een website die het hele clubleven draagt, van de eerste proefles tot het jubileumboek over 75 jaar Madjoe. En omdat Nieuwblik ook uit de regio komt, staan we zelf trots tussen de sponsors van de club."
     }
@@ -203,16 +303,25 @@ export const projects: Project[] = [
     title: "Quantum Rehab Europe",
     category: "Revalidatietechnologie",
     filterCategory: "websites",
-    description: "Een innovatief digitaal platform voor wereldwijd marktleider in geavanceerde elektrische rolstoelen, met maatwerk dealerportaal en interactieve productconfiguraties.",
+    description: "Een digitaal platform voor de elektrische rolstoelen van Quantum Rehab, met maatwerk dealerportaal en interactieve productconfiguraties.",
     tags: ["WordPress", "Elementor", "Custom Dashboard", "Maatwerk"],
     image: quantumrehabImg,
     imageSet: quantumrehabImgSet,
     url: "https://quantumrehab.eu",
+    kernfeiten: {
+      branche: { label: "Elektrische rolstoelen" },
+      plaats: { label: "Europa" },
+      diensten: [{ label: "Website op maat", naar: "/diensten/website-op-maat" }, "Dealerdashboard met login", "Interactieve productweergaven", "Brochure- en documentatiesysteem"],
+    },
+    alts: {
+      hero: "Homepage van Quantum Rehab op een monitor in een revalidatiekliniek, met de kop '#1 for Rehab Power' en een vrouw in een elektrische rolstoel naast een paard",
+      telefoon: "Mobiele website van Quantum Rehab op een iPhone in de hand in een oefenzaal, met de kop '#1 for Rehab Power'",
+    },
     detail: {
       year: "2025",
-      goal: "Quantum Rehab biedt hoogwaardige technologische oplossingen zoals de Edge 3, 4Front 2 en de revolutionaire iLevel-technologie. De grootste uitdaging was om deze complexe revalidatieproducten overzichtelijk en aantrekkelijk te presenteren, zowel als inspirerend uithangbord voor eindgebruikers als efficiënt hulpmiddel voor dealers en zorgprofessionals.",
-      idea: "Een ijzersterke basis in WordPress, volledig opgebouwd met Elementor. Deze combinatie maakte een strak en modern design mogelijk dat perfect aansluit bij de hightech uitstraling van Quantum Rehab. Razendsnel, mobiel geoptimaliseerd en flexibel beheerbaar voor het interne team.",
-      details: "Nieuwblik heeft met trots de gloednieuwe website voor Quantum Rehab ontworpen en gelanceerd. Quantum Rehab is wereldwijd marktleider in geavanceerde, op maat gemaakte elektrische rolstoelen en revalidatietechnologieën. Voor dit vooruitstrevende merk hebben wij een online platform gecreëerd dat hun focus op innovatie, prestaties en onafhankelijkheid feilloos vertaalt naar een intuïtieve digitale ervaring.\n\nVoor het internationale netwerk van distributeurs en dealers hebben we een op maat gemaakt dashboard ontwikkeld, afgeschermd met een veilige login. Binnen deze afgeschermde omgeving kunnen partners snel schakelen, specifieke handleidingen inzien en direct navigeren naar essentiële zakelijke tools. Dit maatwerk portaal stroomlijnt de communicatie en zorgt ervoor dat dealers altijd de juiste technische gegevens en ondersteuning veilig binnen handbereik hebben.\n\nDe elektrische rolstoelen van Quantum Rehab draaien om maatwerk en persoonlijke behoeften. Daarom hebben we interactieve productweergaven geïntegreerd waarbij bezoekers de verschillende modellen en geavanceerde besturingssystemen, zoals de Q-Logic 3, in detail kunnen ontdekken. Bezoekers kunnen spelen met diverse kleuropties en configuraties, wat zorgt voor een sterk visueel beeld en een verhoogde betrokkenheid bij het digitaal verkennen van hun ideale mobiliteitsoplossing.\n\nGezien de technische aard van de producten is uitgebreide documentatie cruciaal. We hebben een overzichtelijk en gebruiksvriendelijk systeem gebouwd voor alle brochures, productspecificaties en handleidingen. Gebruikers kunnen eenvoudig de nieuwste materialen vinden en downloaden, terwijl de websitebeheerders via de achterkant moeiteloos nieuwe bestanden kunnen toevoegen en beheren.\n\nMet de nieuwe website voor Quantum Rehab heeft Nieuwblik een robuust en toekomstbestendig platform neergezet. Het combineert een prachtig, modern design met diepgaande technische functionaliteiten. De naadloze integratie van het maatwerk dashboard, de uitgebreide productweergaven en het gebruiksgemak van WordPress en Elementor maken deze website tot een krachtig instrument voor zowel Quantum Rehab als hun wereldwijde netwerk."
+      goal: "Quantum Rehab biedt technologische oplossingen zoals de Edge 3, 4Front 2 en de iLevel-technologie. De grootste uitdaging was om deze complexe revalidatieproducten overzichtelijk en aantrekkelijk te presenteren, zowel voor eindgebruikers als voor dealers en zorgprofessionals.",
+      idea: "De site draait op WordPress en is opgebouwd met Elementor, in een strak en modern design dat past bij de uitstraling van Quantum Rehab. Het interne team beheert de inhoud zelf.",
+      details: "Nieuwblik heeft met trots de gloednieuwe website voor Quantum Rehab ontworpen en gelanceerd. Quantum Rehab maakt elektrische rolstoelen op maat en revalidatietechnologie. Voor dit merk hebben wij een online platform gemaakt rond hun focus op innovatie, prestaties en onafhankelijkheid.\n\nVoor het internationale netwerk van distributeurs en dealers hebben we een op maat gemaakt dashboard ontwikkeld, afgeschermd met een veilige login. Binnen deze afgeschermde omgeving kunnen partners snel schakelen, specifieke handleidingen inzien en direct navigeren naar essentiële zakelijke tools. Dit maatwerk portaal stroomlijnt de communicatie en zorgt ervoor dat dealers altijd de juiste technische gegevens en ondersteuning veilig binnen handbereik hebben.\n\nDe elektrische rolstoelen van Quantum Rehab draaien om maatwerk en persoonlijke behoeften. Daarom hebben we interactieve productweergaven geïntegreerd waarbij bezoekers de verschillende modellen en geavanceerde besturingssystemen, zoals de Q-Logic 3, in detail kunnen ontdekken. Bezoekers kunnen de verschillende kleuropties en configuraties bekijken.\n\nGezien de technische aard van de producten is uitgebreide documentatie belangrijk. We hebben een overzichtelijk systeem gebouwd voor alle brochures, productspecificaties en handleidingen. Gebruikers vinden en downloaden de nieuwste materialen, en de websitebeheerders voegen via de achterkant zelf nieuwe bestanden toe.\n\nDe website is gebouwd in WordPress met Elementor en combineert het maatwerk dashboard met de uitgebreide productweergaven, voor Quantum Rehab en hun internationale netwerk van dealers."
     },
     credits: {
       intro: "Mede mogelijk gemaakt door",
@@ -226,16 +335,25 @@ export const projects: Project[] = [
     title: "Pride Mobility Europe",
     category: "Mobiliteit & Healthcare",
     filterCategory: "websites",
-    description: "Een compleet nieuwe digitale ervaring voor het toonaangevende mobiliteitsmerk, met maatwerk dashboard, beveiligde login en interactieve productweergaven.",
+    description: "Een nieuwe website voor mobiliteitsmerk Pride Mobility, met maatwerk dashboard, beveiligde login en interactieve productweergaven.",
     tags: ["WordPress", "Elementor", "Custom Dashboard", "Maatwerk"],
     image: pridemobilityImg,
     imageSet: pridemobilityImgSet,
     url: "https://www.pridemobility.eu",
+    kernfeiten: {
+      branche: { label: "Scootmobielen en rolstoelen" },
+      plaats: { label: "Europa" },
+      diensten: [{ label: "Website op maat", naar: "/diensten/website-op-maat" }, "Dashboard met login", "Interactieve productweergaven", "Brochuresysteem"],
+    },
+    alts: {
+      hero: "Homepage van Pride Mobility Europe op een MacBook Pro op schoot, met de kop 'Live your best with Pride' en een man in een rolstoel aan het water",
+      telefoon: "Mobiele website van Pride Mobility Europe op een iPhone in de hand, met de kop 'Live your best with Pride'",
+    },
     detail: {
       year: "2025",
-      goal: "Pride Mobility zocht een schaalbare oplossing die eenvoudig te beheren was, maar tegelijkertijd geavanceerde functionaliteiten kon herbergen: een afgeschermde omgeving voor gebruikers, gedetailleerde productweergaven en een efficiënte manier om productinformatie te delen met hun internationale netwerk.",
-      idea: "WordPress als robuust fundament, gecombineerd met de flexibiliteit van Elementor om de ontwerpvrijheid te maximaliseren zonder in te leveren op laadsnelheid of mobiele responsiviteit. Het beheerteam kan zelf eenvoudig aanpassingen doorvoeren, terwijl lay-out en vormgeving intact blijven.",
-      details: "Nieuwblik is ongelooflijk trots op de lancering van de gloednieuwe website voor Pride Mobility Europe. Als toonaangevend merk in de mobiliteitsbranche had Pride Mobility een online platform nodig dat hun innovatieve producten perfect weerspiegelt en maximale gebruiksvriendelijkheid biedt voor zowel de eindgebruiker als hun dealernetwerk.\n\nEen van de kernonderdelen van dit project was de ontwikkeling van een speciaal op maat gemaakt dashboard, gekoppeld aan een strak geconfigureerde login-omgeving. Via dit portaal kunnen ingelogde gebruikers efficiënt navigeren door een afgeschermde omgeving, ingericht voor specifieke klant- of dealerbehoeften. Het stroomlijnt de achterkant van de website en zorgt ervoor dat gevoelige of exclusieve informatie veilig en overzichtelijk wordt gepresenteerd.\n\nOmdat de mobiliteitsscooters en rolstoelen van Pride Mobility sterk leunen op persoonlijk design en comfort, hebben we een interactieve module geïntegreerd waarmee bezoekers de producten in verschillende kleuropties kunnen bekijken. Dit geeft de bezoeker direct een realistisch beeld van het gewenste product in de gewenste stijl, wat de betrokkenheid op de website enorm verhoogt.\n\nDaarnaast hebben we een geavanceerd systeem voor brochures en productspecificaties ontwikkeld. Bezoekers kunnen nu moeiteloos de nieuwste digitale brochures inzien en downloaden. Het systeem is zo ingericht dat beheerders zeer eenvoudig nieuwe documentatie kunnen toevoegen, zodat de informatie altijd accuraat en up-to-date blijft.\n\nMet de lancering heeft Nieuwblik een platform opgeleverd dat technologische innovatie naadloos combineert met een subliem, gebruiksvriendelijk design. De combinatie van Elementor, het robuuste maatwerk dashboard, de handige login-functies en de interactieve productfunctionaliteiten zorgt voor een online ervaring die perfect aansluit bij de hoge standaarden van Pride Mobility."
+      goal: "Pride Mobility zocht een oplossing die eenvoudig te beheren was en tegelijk meer kon dan een standaardsite: een afgeschermde omgeving voor gebruikers, gedetailleerde productweergaven en een manier om productinformatie te delen met hun internationale netwerk.",
+      idea: "De site draait op WordPress en is opgebouwd met Elementor. Zo voert het beheerteam zelf aanpassingen door, terwijl lay-out en vormgeving intact blijven.",
+      details: "Nieuwblik is ongelooflijk trots op de lancering van de gloednieuwe website voor Pride Mobility Europe. Pride Mobility had een online platform nodig voor hun scootmobielen en rolstoelen, voor zowel de eindgebruiker als hun dealernetwerk.\n\nEen van de kernonderdelen van dit project was de ontwikkeling van een speciaal op maat gemaakt dashboard, gekoppeld aan een strak geconfigureerde login-omgeving. Via dit portaal kunnen ingelogde gebruikers efficiënt navigeren door een afgeschermde omgeving, ingericht voor specifieke klant- of dealerbehoeften. Het stroomlijnt de achterkant van de website en zorgt ervoor dat gevoelige of exclusieve informatie veilig en overzichtelijk wordt gepresenteerd.\n\nOmdat de mobiliteitsscooters en rolstoelen van Pride Mobility sterk leunen op persoonlijk design en comfort, hebben we een interactieve module geïntegreerd waarmee bezoekers de producten in verschillende kleuropties kunnen bekijken. Zo ziet de bezoeker het product in de kleur die hij zoekt.\n\nDaarnaast hebben we een systeem voor brochures en productspecificaties ontwikkeld. Bezoekers bekijken en downloaden de nieuwste digitale brochures, en beheerders voegen zelf nieuwe documentatie toe.\n\nDe website is gebouwd in WordPress met Elementor, aangevuld met het maatwerk dashboard, de login-omgeving en de interactieve productweergaven."
     },
     credits: {
       intro: "Mede mogelijk gemaakt door",
@@ -255,11 +373,22 @@ export const projects: Project[] = [
     imageSet: puurCaseImgSet,
     url: "https://www.puurinharmonie.nl",
     gallery: [puurCase1Img],
+    kernfeiten: {
+      branche: { label: "Holistische salon", naar: "/website-laten-maken-schoonheidssalon" },
+      plaats: { label: "Midwoud", naar: "/website-laten-maken-medemblik" },
+      diensten: ["Webdesign", "Website-ontwikkeling", "Webshop met Stripe"],
+    },
+    alts: {
+      hero: "Homepage van Puur in Harmonie op een monitor in een salon, met de kop 'Rust uit bij Puur in Harmonie' en de Google-score van de salon",
+      telefoon: "Mobiele website van Puur in Harmonie op een iPhone in de hand, met de kop 'Rust uit bij Puur in Harmonie'",
+      gallery: ["Homepage van Puur in Harmonie op een laptop op een crèmekleurig podium, met de kop 'Rust uit bij Puur in Harmonie'"],
+      extra: "Mobiele website van Puur in Harmonie in de hand, met de kop 'Hallo, ik ben Heleen' en een foto van Heleen",
+    },
     detail: {
       year: "2026",
       goal: "De eigenaresse, Heleen, zocht een online vertaling van haar fysieke salon. Het doel was een platform dat bezoekers direct in de juiste sfeer brengt en professionaliteit uitstraalt.",
       idea: "Een 'Mobile First' aanpak met een minimalistisch designpalet van zandtinten, zacht groen en veel witruimte. We gebruikten elegante serif-lettertypes voor een luxe uitstraling.",
-      details: "Voor Puur in Harmonie creëerden we een digitale ervaring die rust en balans ademt. De oude situatie miste de visuele rust en technische finesse voor mobiele apparaten.\n\nWe realiseerden een razendsnelle frontend die naadloos schaalt van smartphone tot desktop. Met een naadloze Stripe-integratie voor de webshop kunnen klanten nu eenvoudig online bestellen. Het resultaat is een stijging in online boekingen en een website die perfect aansluit bij Heleen's visie: professioneel, warm en toegankelijk."
+      details: "Voor Puur in Harmonie creëerden we een digitale ervaring die rust en balans ademt. De oude situatie miste de visuele rust en technische finesse voor mobiele apparaten.\n\nWe bouwden een frontend die meeschaalt van smartphone tot desktop. Met een Stripe-koppeling voor de webshop kunnen klanten online bestellen. De vormgeving volgt Heleens visie: professioneel, warm en toegankelijk."
     }
   },
   {
@@ -272,6 +401,15 @@ export const projects: Project[] = [
     image: jorddeboerImg,
     imageSet: jorddeboerImgSet,
     url: "https://jorddeboerosteopathie.nl",
+    kernfeiten: {
+      branche: { label: "Osteopathie", naar: "/website-laten-maken-therapeut" },
+      plaats: { label: "Almere Poort", naar: "/website-laten-maken-almere" },
+      diensten: ["Webdesign", "Website-ontwikkeling", "Online afspraken plannen", "Lokale SEO"],
+    },
+    alts: {
+      hero: "Homepage van Jord de Boer Osteopathie op een monitor in een praktijk, met de kop 'Osteopaat Veel Beter: Herstel je bewegingsvrijheid' en een foto van Jord",
+      telefoon: "Mobiele website van Jord de Boer Osteopathie op een iPhone in de hand, met de kop 'Osteopaat Veel Beter: Herstel je bewegingsvrijheid'",
+    },
     detail: {
       year: "2024",
       goal: "Jord de Boer is geregistreerd osteopaat in Almere Poort, afgestudeerd aan het Sutherland College en aangesloten bij het Nederlands Register voor Osteopathie. Wie een osteopaat zoekt, heeft meestal al een tijd last van rug, nek of een blessure en twijfelt over drie dingen: helpt dit bij mijn klacht, heb ik een verwijzing nodig, en wordt het vergoed? De website moest die twijfels wegnemen voordat iemand belt, en de stap naar een eerste afspraak zo klein mogelijk maken. Tegelijk moest de praktijk goed gevonden worden door mensen in Almere die zoeken op hun klacht of op 'osteopaat Almere'.",
@@ -289,11 +427,24 @@ export const projects: Project[] = [
     image: daniquekwakmanImg,
     imageSet: daniquekwakmanImgSet,
     url: "https://daniquekwakman.nl",
+    kernfeiten: {
+      branche: { label: "Orthomoleculaire therapie", naar: "/website-laten-maken-therapeut" },
+      plaats: { label: "Hoorn", naar: "/werkgebied/hoorn" },
+      diensten: ["Webdesign", "Website-ontwikkeling"],
+    },
+    review: {
+      naam: "Danique Kwakman",
+      tekst: "Super fijne samenwerking! Er werd echt geluisterd naar mijn wensen en mijn visie is vertaald naar een professionele en mooie website. Goede communicatie, snelle reacties en een resultaat waar ik heel blij mee ben. Mega aanrader!",
+    },
+    alts: {
+      hero: "Homepage van Danique Kwakman op een Apple Pro Display, met een foto van Danique aan zee en haar uitleg als hormoon- en darmtherapeut in Hoorn",
+      telefoon: "Mobiele website van Danique Kwakman op een iPhone in de hand op het strand, met een foto van Danique",
+    },
     detail: {
       year: "2023",
       goal: "Het doel was om een digitale vertaling te maken van Danique haar holistische benadering. De website moest niet alleen informatief zijn, maar ook een gevoel van rust, balans en professionaliteit uitstralen naar potentiële cliënten.",
       idea: "We hebben gekozen voor een 'luxury minimalism' benadering. Door gebruik te maken van veel witruimte, zachte natuurlijke tinten en hoogwaardige typografie, weerspiegelt de site de rust die een cliënt ervaart tijdens een sessie. De navigatie is intuïtief gehouden om de drempel voor het maken van een afspraak zo laag mogelijk te maken.",
-      details: "Voor Danique Kwakman hebben we een complete digitale transformatie gerealiseerd. Van een initieel concept tot een volledig geoptimaliseerd platform. De uitdaging lag in het combineren van de wetenschappelijke kant van orthomoleculaire therapie met de persoonlijke, warme aanpak van Danique. \n\nHet resultaat is een website die als een online visitekaartje fungeert, maar ook direct converteert door slimme plaatsing van call-to-actions en een heldere dienstenstructuur. We hebben de focus gelegd op snelle laadtijden en een vlekkeloze ervaring op mobiele apparaten, aangezien de meeste cliënten via social media op de site terechtkomen."
+      details: "Voor Danique Kwakman hebben we een complete digitale transformatie gerealiseerd. Van een initieel concept tot een volledig geoptimaliseerd platform. De uitdaging lag in het combineren van de wetenschappelijke kant van orthomoleculaire therapie met de persoonlijke, warme aanpak van Danique. \n\nDe website werkt als online visitekaartje, met duidelijke knoppen om een afspraak te maken en een heldere dienstenstructuur. We hebben de focus gelegd op snelle laadtijden en een goede weergave op mobiele apparaten."
     }
   },
   {
@@ -306,11 +457,20 @@ export const projects: Project[] = [
     image: ericavandijkImg,
     imageSet: ericavandijkImgSet,
     url: "https://ericavandijk.nl",
+    kernfeiten: {
+      branche: { label: "HR interim en advies", naar: "/website-laten-maken-coach" },
+      plaats: { label: "Uitgeest", naar: "/regio/noord-holland" },
+      diensten: ["Webdesign", "Website-ontwikkeling", "SEO"],
+    },
+    alts: {
+      hero: "Homepage van Erica van Dijk op een MacBook Pro, met de kop 'HR Interim & Advies' op een rode achtergrond met haar portret",
+      telefoon: "Mobiele website van Erica van Dijk op een iPhone in de hand, met de kop 'HR Interim & Advies'",
+    },
     detail: {
       year: "2024",
-      goal: "Het neerzetten van een krachtig online platform dat de jarenlange expertise van Erica in HR interim management onderstreept en tegelijkertijd herkenbaar en benaderbaar blijft.",
+      goal: "Een online platform neerzetten dat de jarenlange expertise van Erica in HR interim management onderstreept en tegelijkertijd herkenbaar en benaderbaar blijft.",
       idea: "De focus lag op persoonlijke branding. Door gebruik te maken van professionele fotografie en een strakke, zakelijke kleurstelling met subtiele accenten, straalt de website direct autoriteit en betrouwbaarheid uit.",
-      details: "Erica van Dijk zocht een website die haar professionaliteit in de HR-sector kon dragen. We hebben een maatwerk oplossing geboden waarbij haar diensten helder worden gepresenteerd en haar ervaring direct zichtbaar is. \n\nHet platform is volledig geoptimaliseerd voor zoekmachines (SEO) en biedt een naadloze ervaring voor bedrijven die op zoek zijn naar tijdelijke HR ondersteuning op hoog niveau."
+      details: "Erica van Dijk zocht een website die haar professionaliteit in de HR-sector kon dragen. We hebben een maatwerk oplossing geboden waarbij haar diensten helder worden gepresenteerd en haar ervaring direct zichtbaar is. \n\nHet platform is ingericht op vindbaarheid in zoekmachines (SEO) en richt zich op bedrijven die tijdelijke HR-ondersteuning zoeken."
     }
   },
   {
@@ -323,11 +483,24 @@ export const projects: Project[] = [
     image: bushidoshopImg,
     imageSet: bushidoshopImgSet,
     url: "https://bushidoshop.nl",
+    kernfeiten: {
+      branche: { label: "Japanse zwaarden" },
+      plaats: { label: "Lutjebroek", naar: "/werkgebied/west-friesland" },
+      diensten: [{ label: "Webshop", naar: "/diensten/webshops" }, "Webdesign", "Productfilters"],
+    },
+    review: {
+      naam: "Henk Slok",
+      tekst: "Wat een fijn bedrijf fantastisch om met deze jongens te mogen samenwerken het resultaat een prachtige website en sales de begeleiding is heel prettig en je kan altijd terecht aftersales zijn ook zeer professioneel kan het iedereen aanraden",
+    },
+    alts: {
+      hero: "Homepage van Bushido Shop op een monitor, met de kop 'Exclusive Japanese Swords in Europe' naast een zwart-witportret",
+      telefoon: "Mobiele website van Bushido Shop op een iPhone in de hand, met de kop 'Exclusive Japanese Swords in Europe'",
+    },
     detail: {
       year: "2023",
-      goal: "Het creëren van een moderne webshop die de Japanse vechtkunstcultuur eer aandoet en tegelijkertijd een vlekkeloze e-commerce ervaring biedt voor een breed publiek.",
-      idea: "Een minimalistisch design geïnspireerd op Japanse esthetiek, gecombineerd met krachtige e-commerce functionaliteiten. Focus op productpresentatie en een razendsnel afrekenproces.",
-      details: "Voor Bushido Shop hebben we de volledige online identiteit herzien. De uitdaging was om een grote hoeveelheid producten overzichtelijk te presenteren zonder dat de sfeer van de vechtsport verloren ging. \n\nMet een op maat gemaakt filtersysteem en een geoptimaliseerd checkout-traject hebben we de conversie significant weten te verhogen."
+      goal: "Het creëren van een moderne webshop die de Japanse vechtkunstcultuur eer aandoet en tegelijkertijd overzichtelijk werkt voor een breed publiek.",
+      idea: "Een minimalistisch design geïnspireerd op Japanse esthetiek, gecombineerd met de functies van een webshop. Focus op productpresentatie en een kort afrekenproces.",
+      details: "Voor Bushido Shop hebben we de volledige online identiteit herzien. De uitdaging was om een grote hoeveelheid producten overzichtelijk te presenteren zonder dat de sfeer van de vechtsport verloren ging. \n\nDe webshop kreeg een op maat gemaakt filtersysteem en een eenvoudig afrekentraject."
     }
   },
   {
@@ -340,11 +513,20 @@ export const projects: Project[] = [
     image: carbon6Img,
     imageSet: carbon6ImgSet,
     url: "https://carbon6.nl",
+    kernfeiten: {
+      branche: { label: "Vastgoed", naar: "/website-laten-maken-makelaar" },
+      diensten: ["Platformontwikkeling", "Zoekfunctie met kaarten en filters"],
+    },
+    alts: {
+      hero: "Homepage van Carbon6 op een monitor in een kantoor, met een foto van het Carbon6-gebouw en een knop om de ruimtes te bekijken",
+      telefoon: "Mobiele website van Carbon6 op een iPhone in de hand voor een kantoorgebouw, met de beschikbare ruimtes",
+    },
+    metaBeschrijving: "Het project voor Carbon6 vroeg om een technische hoogstandje. We hebben een platform gebouwd dat enorme hoeveelheden data razendsnel verwerkt.",
     detail: {
       year: "2024",
-      goal: "De vastgoedmarkt in Enschede en ver daarbuiten ontsluiten middels een platform dat zowel voor huurders als beheerders extreem efficiënt werkt.",
-      idea: "Een 'user-first' interface waarbij het zoeken en vinden van woonruimte centraal staat. Door gebruik te maken van slimme kaarten en filters wordt het aanbod direct relevant gepresenteerd.",
-      details: "Het project voor Carbon6 vroeg om een technische hoogstandje. We hebben een platform gebouwd dat enorme hoeveelheden data razendsnel verwerkt. \n\nDe visuele stijl is modern en strak gehouden, passend bij de doelgroep van ambitieuze studenten en starters. Het resultaat is een platform dat rust uitstraalt in een vaak chaotische markt."
+      goal: "De vastgoedmarkt in Enschede en daarbuiten ontsluiten met een platform voor zowel huurders als beheerders.",
+      idea: "Een 'user-first' interface waarbij het zoeken en vinden van ruimte centraal staat. Met kaarten en filters wordt het aanbod overzichtelijk gepresenteerd.",
+      details: "Voor Carbon6 bouwden we een platform met een zoekfunctie, kaarten en filters om het aanbod te doorzoeken. \n\nDe visuele stijl is modern en strak gehouden."
     }
   },
   {
@@ -357,11 +539,21 @@ export const projects: Project[] = [
     image: caspernieskensptImg,
     imageSet: caspernieskensptImgSet,
     url: "https://caspernieskenspt.com",
+    kernfeiten: {
+      branche: { label: "Personal training", naar: "/website-laten-maken-personal-trainer" },
+      plaats: { label: "Enkhuizen", naar: "/website-laten-maken-enkhuizen" },
+      diensten: ["Webdesign", "Website-ontwikkeling", "Logo en huisstijl"],
+    },
+    alts: {
+      hero: "Homepage van Casper Nieskens PT op een laptop in een sportschool, met de kop 'Spierpijn is onze liefdestaal' en een foto van Casper",
+      telefoon: "Mobiele website van Casper Nieskens PT op een iPhone in de hand in een sportschool, met de kop 'Spierpijn is onze liefdestaal'",
+    },
+    metaBeschrijving: "Voor Casper Nieskens hebben we een website ontwikkeld die meer is dan een digitaal portfolio. Het is een conversie-machine.",
     detail: {
       year: "2024",
       goal: "Casper positioneren als de expert op het gebied van personal training en coaching door zijn passie en resultaten visueel tastbaar te maken voor een nieuwe doelgroep.",
       idea: "Een dynamisch design dat energie en beweging uitstraalt. Door het gebruik van video-content en krachtige actie-shots krijgt de bezoeker direct een gevoel bij de trainingen van Casper.",
-      details: "Voor Casper Nieskens hebben we een website ontwikkeld die meer is dan een digitaal portfolio. Het is een conversie-machine. \n\nBezoekers worden via een helder pad geleid van kennismaking naar het boeken van hun eerste sessie. De integratie met zijn coaching tools zorgt voor een naadloze workflow voor zowel Casper als zijn cliënten."
+      details: "Voor Casper Nieskens hebben we een website ontwikkeld die meer is dan een digitaal portfolio. \n\nBezoekers worden via een helder pad geleid van kennismaking naar het boeken van hun eerste sessie. De website is gekoppeld aan de coaching tools die Casper met zijn cliënten gebruikt."
     }
   },
   {
@@ -374,11 +566,20 @@ export const projects: Project[] = [
     image: edventureboatsImg,
     imageSet: edventureboatsImgSet,
     url: "https://edventureboats.com",
+    kernfeiten: {
+      branche: { label: "Boottochten", naar: "/website-laten-maken-evenementenbureau" },
+      plaats: { label: "Enkhuizen", naar: "/website-laten-maken-enkhuizen" },
+      diensten: ["Webdesign", "Website-ontwikkeling", "Online boekingssysteem"],
+    },
+    alts: {
+      hero: "Homepage van Edventure Boats op een laptop aan boord van een zeilboot, met de kop 'Avontuur op het water' en een speedboot op het water",
+      telefoon: "Mobiele website van Edventure Boats op een iPhone in de hand in een jachthaven, met de kop 'Avontuur op het water'",
+    },
     detail: {
       year: "2023",
       goal: "Het vakantiegevoel direct oproepen op het scherm en het boekingsproces voor een bootavontuur net zo soepel maken als de tocht zelf.",
       idea: "Gebruik van panoramische beelden en een levendig kleurenpalet. Het boekingssysteem is volledig geïntegreerd en geoptimaliseerd voor mobiel gebruik, zodat mensen letterlijk aan de kade kunnen boeken.",
-      details: "Edventure Boats zocht een partner die de opwinding van een dag op het water kon vertalen naar het web. We hebben een website gecreëerd die draait om beleving. \n\nSinds de lancering is het aantal directe online boekingen aanzienlijk gestegen, wat de efficiëntie voor de organisatie enorm heeft verbeterd."
+      details: "Edventure Boats zocht een partner die de opwinding van een dag op het water kon vertalen naar het web. We hebben een website gecreëerd die draait om beleving. \n\nHet boekingssysteem zit in de website zelf, zodat bezoekers een tocht direct online boeken."
     }
   },
   {
@@ -391,6 +592,19 @@ export const projects: Project[] = [
     image: esveldinstallatieImg,
     imageSet: esveldinstallatieImgSet,
     url: "https://esveldinstallatie.nl",
+    kernfeiten: {
+      branche: { label: "Installatiebedrijf", naar: "/website-laten-maken-installateur" },
+      plaats: { label: "Dordrecht en Lage Zwaluwe", naar: "/website-laten-maken-dordrecht" },
+      diensten: ["Webdesign", "Website-ontwikkeling", "Lokale SEO", "Pagina per dienst"],
+    },
+    review: {
+      naam: "Niels van Esveld",
+      tekst: "Nieuwblik heeft voor ons bedrijf de website onderhanden genomen, heel fijn en direct contact, handelt snel en luistert niet alleen naar je wens maar neemt ook initiatief.",
+    },
+    alts: {
+      hero: "Homepage van Esveld Installatie op een monitor, met het nummer van de 24/7 nooddienst bovenaan en de kop 'Esveld gebeld is warmte hersteld'",
+      telefoon: "Mobiele website van Esveld Installatie op een iPhone in de hand, met de kop 'Esveld gebeld is warmte hersteld'",
+    },
     detail: {
       year: "2024",
       goal: "Een website die laat zien hoe breed Esveld Installatie werkt, voor particulieren en voor bedrijven, en die in de regio Dordrecht goed te vinden is.",
@@ -431,11 +645,20 @@ export const projects: Project[] = [
     image: karateschoolcorslokImg,
     imageSet: karateschoolcorslokImgSet,
     url: "https://karateschoolcorslok.nl",
+    kernfeiten: {
+      branche: { label: "Karateschool", naar: "/website-laten-maken-sportschool" },
+      plaats: { label: "Wervershoof", naar: "/website-laten-maken-medemblik" },
+      diensten: ["Webdesign", "Website-ontwikkeling", "Online inschrijven"],
+    },
+    alts: {
+      hero: "Homepage van Karate School Cor Slok op een laptop in een dojo, met de kop 'Ontdek de kracht van karate' en een knop voor een gratis proefles",
+      telefoon: "Mobiele website van Karate School Cor Slok op een iPhone in de hand in een dojo, met de kop 'Ontdek de kracht van karate'",
+    },
     detail: {
       year: "2024",
       goal: "De lange traditie van de karateschool moderniseren en de drempel voor nieuwe leden verlagen door een heldere en uitnodigende presentatie.",
       idea: "Balans tussen actie en informatie. De website toont de dynamiek van de dojo terwijl alle praktische informatie over lestijden en locaties direct vindbaar is.",
-      details: "Karateschool Cor Slok had een website nodig die zowel de jeugd als volwassenen aanspreekt. We hebben een community-gevoel gecreëerd door het inzetten van sprekende beelden van eigen leden. \n\nHet inschrijfproces is nu volledig digitaal, wat de administratieve last voor de school heeft gehalveerd."
+      details: "Karateschool Cor Slok had een website nodig die zowel de jeugd als volwassenen aanspreekt. We hebben een community-gevoel gecreëerd door het inzetten van sprekende beelden van eigen leden. \n\nHet inschrijfproces is nu volledig digitaal."
     }
   },
   {
@@ -449,6 +672,15 @@ export const projects: Project[] = [
     image: kyodaioriginalsImg,
     imageSet: kyodaioriginalsImgSet,
     url: "https://www.kyodaioriginals.nl",
+    kernfeiten: {
+      branche: { label: "Galerie voor Japanse zwaarden" },
+      plaats: { label: "Enkhuizen (showroom in Amsterdam)", naar: "/website-laten-maken-enkhuizen" },
+      diensten: [{ label: "Webshop", naar: "/diensten/webshops" }, "Webdesign", "Blog"],
+    },
+    alts: {
+      hero: "Homepage van Kyodai Originals op een monitor in een donkere galerie, met de kop 'Fine Japanese Swords & Samurai Art' boven een katana",
+      telefoon: "Mobiele website van Kyodai Originals op een iPhone in de hand, met de kop 'Fine Japanese Swords & Samurai Art'",
+    },
     detail: {
       year: "2023",
       goal: "Kyodai Originals uit Enkhuizen, de galerie van eigenaar Cor Slok, verhandelt museumwaardige katana's, wakizashi's, tanto's en andere authentieke Japanse zwaarden en wapenrustingen, met stukken tot boven de 48.000 euro. Het hoofddoel van de website is het overbrengen van vertrouwen bij een kritisch publiek van verzamelaars: elk stuk moet overtuigend gepresenteerd worden inclusief de onafhankelijke NBTHK-certificering en levenslange authenticiteitsgarantie die Kyodai biedt. Daarnaast moest de site ruimte bieden voor de verhalen achter de stukken, zodat bezoekers niet alleen een object kopen, maar ook de geschiedenis en het vakmanschap erachter leren kennen.",
@@ -466,11 +698,20 @@ export const projects: Project[] = [
     image: mhbtechniekImg,
     imageSet: mhbtechniekImgSet,
     url: "https://mhbtechniek.nl",
+    kernfeiten: {
+      branche: { label: "Installatietechniek en smart home", naar: "/website-laten-maken-elektricien" },
+      plaats: { label: "Hoogezand", naar: "/website-laten-maken-groningen" },
+      diensten: ["Webdesign", "Website-ontwikkeling", "Offerte- en adviesaanvraag"],
+    },
+    alts: {
+      hero: "Homepage van MHB Techniek op een laptop in een technische ruimte, met de kop 'Slimme techniek voor een duurzamer thuis' en een offerteformulier",
+      telefoon: "Mobiele website van MHB Techniek op een iPhone in de hand in een technische ruimte, met de kop 'Slimme techniek voor een duurzamer thuis'",
+    },
     detail: {
       year: "2024",
       goal: "Complexe technische oplossingen eenvoudig en begeerlijk maken voor de consument door een focus op voordelen en automatisering.",
       idea: "Een 'tech-forward' design dat aansluit bij de diensten die MHB Techniek levert. Veel interactieve elementen die de werking van hun smart-home oplossingen uitleggen.",
-      details: "MHB Techniek zocht een partner die hun innovatieve karakter kon vertalen naar het web. We hebben een platform gebouwd dat fungeert als kenniscentrum en verkoopkanaal in één. \n\nSinds de lancering is de conversie op consultatie-aanvragen verdubbeld."
+      details: "MHB Techniek zocht een partner die hun innovatieve karakter kon vertalen naar het web. We hebben een platform gebouwd dat fungeert als kenniscentrum en verkoopkanaal in één. \n\nBezoekers kunnen via de site een service boeken of een adviesgesprek aanvragen."
     }
   },
   {
@@ -478,16 +719,26 @@ export const projects: Project[] = [
     title: "Feitsma Dakwerken",
     category: "Dakdekkersdiensten",
     filterCategory: "websites",
-    description: "Premium dakdekkersdiensten website met project showcase en consultatieaanvraag.",
+    description: "Website voor dakdekkersbedrijf Feitsma Dakwerken met project showcase en offerteaanvraag.",
     tags: ["Web Design", "Bouw", "Dienstverlening"],
     image: feitsmadakwerkenImg,
     imageSet: feitsmadakwerkenImgSet,
     url: "https://feitsmadakwerken.nl",
+    kernfeiten: {
+      branche: { label: "Dakdekkersbedrijf", naar: "/website-laten-maken-bouwbedrijf" },
+      plaats: { label: "Enkhuizen", naar: "/website-laten-maken-enkhuizen" },
+      diensten: ["Webdesign", "Website-ontwikkeling", "Lokale SEO", "Offertetool"],
+    },
+    alts: {
+      hero: "Homepage van Feitsma Dakwerken op een laptop in een bedrijfsbus, met de kop 'Kwaliteit op hoogte' en knoppen voor een gratis dakinspectie en een lekkagemelding",
+      telefoon: "Mobiele website van Feitsma Dakwerken op een iPhone in de hand boven een pannendak, met de kop 'Kwaliteit op hoogte'",
+    },
+    metaBeschrijving: "Voor Feitsma Dakwerken stond lokale vindbaarheid op één. De website is technisch zo ingericht dat ze optimaal scoren in hun werkgebied.",
     detail: {
       year: "2024",
       goal: "Het vertrouwen van de klant winnen in een concurrerende markt door vakmanschap en transparantie centraal te stellen.",
       idea: "Een eerlijke, robuuste presentatie met een sterke nadruk op gerealiseerde projecten en reviews. De offertetool is zo simpel mogelijk gehouden.",
-      details: "Voor Feitsma Dakwerken stond lokale vindbaarheid op één. De website is technisch zo ingericht dat ze optimaal scoren in hun werkgebied. \n\nHet resultaat is een constante stroom van aanvragen via de website, waardoor ze minder afhankelijk zijn van externe lead-platforms."
+      details: "Voor Feitsma Dakwerken uit Enkhuizen stond lokale vindbaarheid op één. De website is technisch ingericht op de zoekopdrachten in hun werkgebied. \n\nGerealiseerde projecten en reviews staan voorop, en via de offertetool vraagt een bezoeker een offerte aan."
     }
   },
   {
@@ -500,11 +751,20 @@ export const projects: Project[] = [
     image: greenProfitImg,
     imageSet: greenProfitImgSet,
     url: "https://green-profit.nl",
+    kernfeiten: {
+      branche: { label: "Duurzame energie", naar: "/website-laten-maken-bouwbedrijf" },
+      plaats: { label: "Groningen", naar: "/website-laten-maken-groningen" },
+      diensten: ["Webdesign", "Website-ontwikkeling", "Kennisbank"],
+    },
+    alts: {
+      hero: "Homepage van Green Profit op een monitor met uitzicht op zonnepanelen, met de kop 'Wij helpen u met duurzame oplossingen'",
+      telefoon: "Mobiele website van Green Profit op een iPhone in de hand boven een dak met zonnepanelen, met de kop 'Wij helpen u met duurzame oplossingen'",
+    },
     detail: {
       year: "2023",
       goal: "Complexe duurzaamheidsvraagstukken begrijpelijk maken en mensen motiveren om te investeren in een groene toekomst.",
       idea: "Een verfrissend, 'groen' design dat positiviteit uitstraalt. Door gebruik te maken van iconen en heldere menu-structuren worden bezoekers snel naar de juiste informatie geleid.",
-      details: "Green Profit is een bedrijf met een missie. Dat moest de website ademen. We hebben een platform gecreëerd dat zowel informeert als inspireert. \n\nDoor integratie van een kennisbank is de website een autoriteit geworden op het gebied van duurzaam bouwen."
+      details: "Green Profit is een bedrijf met een missie. Dat moest de website ademen. We hebben een platform gecreëerd dat zowel informeert als inspireert. \n\nIn de website is een kennisbank over duurzaam bouwen opgenomen."
     }
   },
   {
@@ -517,11 +777,24 @@ export const projects: Project[] = [
     image: rrsroyalImg,
     imageSet: rrsroyalImgSet,
     url: "https://rrsroyal.nl",
+    kernfeiten: {
+      branche: { label: "Bouwbedrijf", naar: "/website-laten-maken-bouwbedrijf" },
+      plaats: { label: "Purmerend", naar: "/website-laten-maken-purmerend" },
+      diensten: ["Webdesign", "Website-ontwikkeling", "Afgeschermd partnergedeelte"],
+    },
+    review: {
+      naam: "Roy Bakx",
+      tekst: "Justin is een topper altijd snel en behulpzaam!",
+    },
+    alts: {
+      hero: "Homepage van RRS Royal op een MacBook Pro in een badkamer, met de kop 'Uw complete bouwpartner' en twee mannen in RRS-kleding",
+      telefoon: "Mobiele website van RRS Royal op een iPhone in de hand, met de kop 'Uw complete bouwpartner'",
+    },
     detail: {
       year: "2024",
       goal: "Een complex bouwproces overzichtelijk en transparant presenteren naar opdrachtgevers en partners.",
       idea: "Strak, krachtig en no-nonsense. Precies zoals de werkwijze van RRS Royal. De navigatie is gericht op snelle toegang tot deelprojecten en contactpersonen.",
-      details: "RRS Royal werkt aan grote projecten. De website moest op datzelfde niveau communiceren. We hebben een platform gebouwd dat de omvang van hun werkzaamheden eer aandoet. \n\nDoor een afgeschermd partner-gedeelte zorgt de website ook voor een betere samenwerking achter de schermen."
+      details: "RRS Royal werkt aan grote projecten. De website moest op datzelfde niveau communiceren. We hebben een platform gebouwd dat de omvang van hun werkzaamheden eer aandoet. \n\nDaarnaast heeft de website een afgeschermd gedeelte voor partners."
     }
   }
 ];

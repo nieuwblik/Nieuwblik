@@ -16,7 +16,13 @@ import { Sectie, SectieKop } from "@/components/dienst/DienstBlokken";
 import NotFound from "./NotFound";
 
 // Deze drie eerst, aangevuld tot zes met de nieuwste cases.
-const hubCases = kiesCases(["taxi-drechterland", "een-bundel-geluk", "aardingsbedrijf-west-friesland"]);
+const HUB_VOORKEUR = ["taxi-drechterland", "een-bundel-geluk", "aardingsbedrijf-west-friesland"];
+const hubCases = kiesCases(HUB_VOORKEUR);
+// Cases die per hub voorgaan, bijvoorbeeld van klanten uit die regio zonder eigen stadspagina.
+const HUB_CASES: Record<string, string[]> = {
+  // Erica van Dijk zit in Uitgeest.
+  "noord-holland": ["erica-van-dijk", ...HUB_VOORKEUR],
+};
 
 interface RegionHubData {
   slug: string;
@@ -266,7 +272,7 @@ const RegionalHub = () => {
               <h2 className="sectie-kop">Websites die bezoekers omzetten in klanten</h2>
               <p className="mt-6 max-w-2xl text-lg font-light leading-relaxed text-muted-foreground">Een greep uit websites die we recent opleverden. Van webshop tot leadgeneratie, elke case gebouwd voor snelheid, conversie en lokale vindbaarheid.</p>
             </div>
-            <CaseGrid projects={hubCases} />
+            <CaseGrid projects={HUB_CASES[hub.slug] ? kiesCases(HUB_CASES[hub.slug]) : hubCases} />
             <div className="mt-12">
               <AnimatedButton to="/portfolio" size="lg" variant="outline">
                 Bekijk het volledige portfolio

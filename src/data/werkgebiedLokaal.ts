@@ -51,7 +51,7 @@ export const werkgebiedLokaal: Record<string, WerkgebiedLokaal> = {
   hoorn: {
     eigenOpbouw: true,
     intro: `Een website laten maken in Hoorn, met vooraf een vaste prijs en contact met de mensen die hem bouwen. Een Starter-site kost ${STARTER} en staat meestal binnen ${LEVERTIJD.starter} online.`,
-    cases: ["taxi-drechterland", "aardingsbedrijf-west-friesland", "een-bundel-geluk", "vv-madjoe"],
+    cases: ["danique-kwakman", "taxi-drechterland", "aardingsbedrijf-west-friesland", "een-bundel-geluk", "vv-madjoe"],
     lokaal: {
       h2: "Website laten maken in Hoorn",
       alineas: [

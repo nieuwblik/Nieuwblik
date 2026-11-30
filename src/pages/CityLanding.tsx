@@ -1,4 +1,5 @@
-import { kiesCases } from "@/lib/cases";
+import { kiesCases, overigeCases } from "@/lib/cases";
+import CaseVermelding from "@/components/CaseVermelding";
 import { Link } from "@/lib/router-compat";
 import NotFound from "./NotFound";
 import { ArrowRight } from "lucide-react";
@@ -35,11 +36,14 @@ const CityLanding = ({ slug }: { slug: string }) => {
   // alles precies zoals het was.
   const lokaal = getCityLokaal(city.slug);
   const eigenOpbouw = Boolean(lokaal?.eigenOpbouw);
-  const featuredProjects = lokaal?.cases ? kiesCases(lokaal.cases) : standaardCases;
+  const extra = getCityExtra(city.slug);
+  // Cases uit deze plaats: uit de handgeschreven stadstekst, anders uit cityExtras.
+  const voorkeurCases = lokaal?.cases ?? extra?.cases;
+  const featuredProjects = voorkeurCases ? kiesCases(voorkeurCases) : standaardCases;
+  const extraCases = overigeCases(voorkeurCases, featuredProjects);
   const meta = getLandingMeta(city.slug);
   const seoTitle = lokaal?.title ?? meta?.title ?? city.title;
   const seoDescription = lokaal?.metaDescription ?? meta?.metaDescription ?? city.metaDescription;
-  const extra = getCityExtra(city.slug);
   const nearbyCities = (extra?.nearby ?? [])
     .map((s) => getCityBySlug(s))
     .filter((c): c is NonNullable<typeof c> => Boolean(c));
@@ -117,6 +121,7 @@ const CityLanding = ({ slug }: { slug: string }) => {
             <p className="mt-6 max-w-2xl text-lg font-light leading-relaxed text-muted-foreground">{city.section4.intro}</p>
           </div>
           <CaseGrid projects={featuredProjects} />
+          <CaseVermelding projects={extraCases} />
           <div className="mt-12">
             <AnimatedButton to="/portfolio" size="lg" variant="outline">
               Alle projecten bekijken

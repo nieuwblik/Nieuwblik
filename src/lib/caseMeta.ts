@@ -13,6 +13,7 @@ const MAX = 160;
  * Zo wordt er nooit midden in een woord afgebroken.
  */
 export function caseBeschrijving(project: Project): string {
+  if (project.metaBeschrijving) return project.metaBeschrijving;
   const alinea = (project.detail?.details?.split("\n\n")[0] ?? "").trim();
   const zinnen = alinea.match(/[^.!?]+[.!?]+(?=\s|$)/g)?.map((z) => z.trim()) ?? [];
   let tekst = "";

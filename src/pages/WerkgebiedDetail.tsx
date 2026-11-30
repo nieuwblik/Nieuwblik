@@ -23,7 +23,9 @@ import { Strook } from "@/components/dienst/Strook";
 // Deze vier eerst, aangevuld tot zes met de nieuwste cases. Voor West-Friese
 // plaatsen eerst de klanten uit de regio zelf.
 const STANDAARD_CASES = ["puur-in-harmonie", "interieur-studio-laan", "danique-kwakman", "erica-van-dijk"];
-const REGIO_CASES = ["vv-madjoe", "een-bundel-geluk", "taxi-drechterland", "aardingsbedrijf-west-friesland"];
+// Taxi Drechterland (Hoogkarspel), Aardingsbedrijf West-Friesland en Bushido Shop
+// (Lutjebroek) verwijzen vanuit hun case naar /werkgebied/west-friesland.
+const REGIO_CASES = ["taxi-drechterland", "aardingsbedrijf-west-friesland", "bushido-shop", "vv-madjoe", "een-bundel-geluk"];
 
 const WEST_FRIESLAND_KERNEN = [
   'enkhuizen', 'hoorn', 'medemblik', 'bovenkarspel', 'hoogkarspel',
