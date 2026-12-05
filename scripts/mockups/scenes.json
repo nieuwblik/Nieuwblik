@@ -1025,6 +1025,63 @@
         "breedte": 1440,
         "hoogte": 803
       }
+    },
+    "rodee-fashion": {
+      "omschrijving": "Zilveren MacBook Pro open op de zitting van een stoel met lichte bouclé bekleding en een eikenhouten frame, tegen een egaal warmgrijze studiomuur met zacht daglicht (RODÉE Fashion).",
+      "weergave": "laptop",
+      "liggend": {
+        "ar": 1.7777777777777777,
+        "hoeken": [
+          [
+            0.32683533234075046,
+            0.23450279129781126
+          ],
+          [
+            0.6601959072553998,
+            0.23251763156199814
+          ],
+          [
+            0.6621064979670831,
+            0.5786859476258858
+          ],
+          [
+            0.3254623444268929,
+            0.5787154953998276
+          ]
+        ],
+        "verhouding": 1.7252489986699802,
+        "radius": 0.007506809030262416
+      },
+      "staand": {
+        "ar": 0.5625,
+        "hoeken": [
+          [
+            0.19639692666735042,
+            0.5571924773436278
+          ],
+          [
+            0.8061030517604855,
+            0.5560959217099966
+          ],
+          [
+            0.8095505349701464,
+            0.7562034133094501
+          ],
+          [
+            0.1939467535210547,
+            0.7563214589778694
+          ]
+        ],
+        "verhouding": 1.726330602066897,
+        "radius": 0.00729734466495357
+      },
+      "achtergrond": "rgb(166, 160, 161)",
+      "licht": "radial-gradient(ellipse 85% 80% at 50% 48%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.09) 100%)",
+      "donker": false,
+      "venster": {
+        "breedte": 1440,
+        "hoogte": 835
+      }
     }
   },
   "telefoons": {

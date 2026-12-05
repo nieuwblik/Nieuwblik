@@ -114,6 +114,8 @@ const webshopVragen = (platform: string) => [
 ];
 
 export const shopify: DienstpaginaData = {
+  // RODÉE Fashion is een Shopify-webshop van Nieuwblik; die staat voorop in het case-blok (twee cases, zoals op de andere dienstpagina's).
+  cases: ["rodee-fashion", "feigro-dakwerken"],
   slug: "shopify-webshop-laten-maken",
   title: "Shopify webshop laten maken of liever maatwerk? | Nieuwblik",
   description: `Shopify webshop laten maken? Vergelijk maandkosten, transactiekosten en vrijheid met een webshop op maat. Maatwerk vanaf €${PRIJZEN.webshopVanaf}.`,

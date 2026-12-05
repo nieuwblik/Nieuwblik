@@ -91,6 +91,11 @@ import cKyodaiOriginalsLiggendSet from "@/assets/mockup/case-kyodai-originals-li
 import cKyodaiOriginalsStaandSet from "@/assets/mockup/case-kyodai-originals-staand.webp?w=720;1080;1440;2160&format=webp&as=srcset";
 import cKyodaiOriginalsMaskerLiggend from "@/assets/mockup/case-kyodai-originals-liggend-masker.png";
 import cKyodaiOriginalsMaskerStaand from "@/assets/mockup/case-kyodai-originals-staand-masker.png";
+import cRodeeFashionLiggend from "@/assets/mockup/case-rodee-fashion-liggend.webp";
+import cRodeeFashionLiggendSet from "@/assets/mockup/case-rodee-fashion-liggend.webp?w=1280;1920;2880;3840&format=webp&as=srcset";
+import cRodeeFashionStaandSet from "@/assets/mockup/case-rodee-fashion-staand.webp?w=720;1080;1440;2160&format=webp&as=srcset";
+import cRodeeFashionMaskerLiggend from "@/assets/mockup/case-rodee-fashion-liggend-masker.png";
+import cRodeeFashionMaskerStaand from "@/assets/mockup/case-rodee-fashion-staand-masker.png";
 
 /** Toestellen voor de cases met een eigen scène (zie scripts/mockups/README.md). */
 export const caseToestellen = {
@@ -298,5 +303,16 @@ export const caseToestellen = {
     achtergrond: "rgb(35, 20, 10)",
     licht: "radial-gradient(ellipse 85% 80% at 50% 48%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.09) 100%)",
     donker: true,
+  },
+  /* Zilveren MacBook Pro open op de zitting van een stoel met lichte bouclé bekleding en een eikenhouten frame, tegen een egaal warmgrijze studiomuur met zacht daglicht (RODÉE Fashion). */
+  "rodee-fashion": {
+    naam: "laptop",
+    src: cRodeeFashionLiggend,
+    srcSet: cRodeeFashionLiggendSet,
+    srcSetStaand: cRodeeFashionStaandSet,
+    liggend: { masker: cRodeeFashionMaskerLiggend, ar: 1.77778, hoeken: [[0.32684,0.2345],[0.6602,0.23252],[0.66211,0.57869],[0.32546,0.57872]], verhouding: 1.72525, radius: 0.00751 },
+    staand: { masker: cRodeeFashionMaskerStaand, ar: 0.5625, hoeken: [[0.1964,0.55719],[0.8061,0.5561],[0.80955,0.7562],[0.19395,0.75632]], verhouding: 1.72633, radius: 0.0073 },
+    achtergrond: "rgb(166, 160, 161)",
+    licht: "radial-gradient(ellipse 85% 80% at 50% 48%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.09) 100%)",
   },
 } satisfies Record<string, Toestel>;

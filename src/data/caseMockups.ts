@@ -100,6 +100,8 @@ import prideMobilityEurope from "@/assets/cases/pride-mobility-europe-scherm.web
 import prideMobilityEuropeSet from "@/assets/cases/pride-mobility-europe-scherm.webp?w=720;1440;1800&format=webp&as=srcset";
 import prideMobilityEuropeTelefoon from "@/assets/cases/pride-mobility-europe-telefoon.webp";
 import prideMobilityEuropeTelefoonSet from "@/assets/cases/pride-mobility-europe-telefoon.webp?w=800;1200;1600;2160&format=webp&as=srcset";
+import rodeeFashion from "@/assets/cases/rodee-fashion-scherm.webp";
+import rodeeFashionSet from "@/assets/cases/rodee-fashion-scherm.webp?w=720;1440;1800&format=webp&as=srcset";
 
 /**
  * Full-page screenshots per case voor de mockup in de hero (sleutel = slug
@@ -161,6 +163,7 @@ export const caseMockups: Record<string, MockupScherm> = {
   "erica-van-dijk": { src: ericaVanDijk, srcSet: ericaVanDijkSet, breedte: 1800, hoogte: 11163, toestel: "erica-van-dijk" },
   "rrs-royal": { src: rrsRoyal, srcSet: rrsRoyalSet, breedte: 1800, hoogte: 7425, toestel: "rrs-royal" },
   "pride-mobility-europe": { src: prideMobilityEurope, srcSet: prideMobilityEuropeSet, breedte: 1800, hoogte: 14159, toestel: "pride-mobility-europe" },
+  "rodee-fashion": { src: rodeeFashion, srcSet: rodeeFashionSet, breedte: 1800, hoogte: 7048, toestel: "rodee-fashion" },
 };
 
 export interface TelefoonFoto {

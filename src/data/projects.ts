@@ -5,6 +5,7 @@ import daniquekwakmanImg from "@/assets/daniquekwakman.webp";
 import caspernieskensptImg from "@/assets/casper-nieuwe-portfolio.webp";
 import edventureboatsImg from "@/assets/edventureboats-portfolio.webp";
 import esveldinstallatieImg from "@/assets/esveld-nieuwe-portfolio.webp";
+import rodeefashionImg from "@/assets/rodeefashion-portfolio-2026.webp";
 import interieurstudiolaan from "@/assets/interieurstudiolaan-portfolio-2026.webp";
 import karateschoolcorslokImg from "@/assets/karateschoolcorslok-nieuwe-portfolio.webp";
 import kyodaioriginalsImg from "@/assets/kyodai-originals.webp";
@@ -31,6 +32,7 @@ import daniquekwakmanImgSet from "@/assets/daniquekwakman.webp?w=480;800;1200&fo
 import caspernieskensptImgSet from "@/assets/casper-nieuwe-portfolio.webp?w=480;800;1200&format=webp&as=srcset";
 import edventureboatsImgSet from "@/assets/edventureboats-portfolio.webp?w=480;800;1200&format=webp&as=srcset";
 import esveldinstallatieImgSet from "@/assets/esveld-nieuwe-portfolio.webp?w=480;800;1200&format=webp&as=srcset";
+import rodeefashionImgSet from "@/assets/rodeefashion-portfolio-2026.webp?w=480;800;1200&format=webp&as=srcset";
 import interieurstudiolaanSet from "@/assets/interieurstudiolaan-portfolio-2026.webp?w=480;800;1200&format=webp&as=srcset";
 import karateschoolcorslokImgSet from "@/assets/karateschoolcorslok-nieuwe-portfolio.webp?w=480;800;1200&format=webp&as=srcset";
 import kyodaioriginalsImgSet from "@/assets/kyodai-originals.webp?w=480;800;1200&format=webp&as=srcset";
@@ -126,6 +128,31 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    slug: "rodee-fashion",
+    title: "RODÉE Fashion",
+    category: "Dameskleding & Accessoires",
+    filterCategory: "e-commerce",
+    description: "Een Shopify-webshop voor RODÉE Fashion uit Spierdijk: dameskleding, sieraden, tassen en schoenen, met een verlanglijstje, maattabellen en gratis verzending vanaf € 75.",
+    tags: ["Shopify", "Webshop", "Mode", "E-commerce"],
+    image: rodeefashionImg,
+    imageSet: rodeefashionImgSet,
+    url: "https://rodeefashion.com",
+    kernfeiten: {
+      branche: { label: "Dameskleding en accessoires" },
+      plaats: { label: "Spierdijk", naar: "/werkgebied/west-friesland" },
+      diensten: [{ label: "Shopify-webshop", naar: "/shopify-webshop-laten-maken" }, "Webdesign"],
+    },
+    alts: {
+      hero: "Homepage van RODÉE Fashion op een MacBook Pro op een stoel met bouclé bekleding, met de categorieën Nieuw, Kleding, Sieraden, Oorbellen, Tassen en Schoenen in ronde foto's",
+    },
+    detail: {
+      year: "2026",
+      goal: "RODÉE is een nieuw merk, en de webshop is de plek waar klanten het voor het eerst leren kennen. De opdracht was een winkel die net zo zorgvuldig voelt als de collectie zelf: overzichtelijk voor wie snel iets zoekt, met genoeg sfeer om rustig rond te kijken, en met maten, verzending en retourneren op de plek waar je ze verwacht.",
+      idea: "Het ontwerp laat de collectie en de mensen die haar dragen het werk doen: veel wit, het logo in het rood van het merk en grote foto's van de kleding. Elk stuk heeft een eigen naam, zoals de Yse coat en de Léa suède laarzen, en de beschrijvingen geven combinatietips, zodat klanten zelf looks samenstellen.",
+      details: "Voor RODÉE Fashion uit Spierdijk bouwde Nieuwblik in december 2026 een Shopify-webshop voor dameskleding, sieraden, tassen en schoenen.\n\nRODÉE is het merk van Denise. Het gaat haar om items die je het liefst overal bij draagt: een blazer die altijd past, of die ene oorbel die een simpele outfit afmaakt. Bij de eerste collectie lette ze op de kleine dingen, van de kleur van een knoopje tot hoe een stof valt. Die aandacht moest de webshop ook laten zien.\n\nDe homepage opent met de categorieën in ronde foto's: Nieuw, Kleding, Sieraden, Oorbellen, Tassen en Schoenen. Zo zit een bezoeker met één tik in het deel van de collectie dat ze zoekt. Daaronder staan de nieuwste items, met de prijs erbij en een label als iets net binnen is of binnenkort beschikbaar komt.\n\nOp de productpagina kies je een maat, met de maattabel ernaast en de lengte en maat van het model, zodat je ziet hoe een stuk valt. Zijn er nog maar een paar op voorraad, dan staat dat er meteen bij. Onder elk product staat 'Maak je look af' met items die erbij passen, en met het hartje bewaar je favorieten op je verlanglijstje.\n\nVerzenden en retourneren staat helder op de site: verzending met DHL, gratis vanaf € 75, 14 dagen bedenktijd en betalen met iDEAL of creditcard. Wie een vraag heeft, bereikt RODÉE direct via WhatsApp, en wie zich inschrijft voor de nieuwsbrief krijgt 10 procent korting op de eerste bestelling.",
+    },
+  },
   {
     slug: "interieur-studio-laan",
     title: "Interieur Studio Laan",
