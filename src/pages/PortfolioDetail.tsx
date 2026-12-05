@@ -36,7 +36,6 @@ function metStadLink(tekst: string, project: Project): ReactNode {
         </>
     );
 }
-import { cn } from "@/lib/utils";
 
 const PortfolioDetail = () => {
   // Dark CTA band: invert the fixed header while it's under it.
@@ -339,10 +338,7 @@ const PortfolioDetail = () => {
 
             {/* Gallery Section */}
             {project.gallery && project.gallery.length > 0 && (
-                <section className={cn(
-                    "flex flex-col gap-0",
-                    project.slug === "puur-in-harmonie" ? "pb-0" : "pb-20 md:pb-32"
-                )}>
+                <section className="flex flex-col gap-0 pb-20 md:pb-32">
                     {project.gallery.map((img, index) => (
                         <motion.div
                             key={index}
@@ -353,10 +349,7 @@ const PortfolioDetail = () => {
                                 duration: 1,
                                 ease: easings.easeOutExpo
                             }}
-                            className={cn(
-                                "w-full lg:h-screen overflow-hidden",
-                                project.slug === "puur-in-harmonie" && index === 1 && "hidden lg:block lg:mt-32"
-                            )}
+                            className="w-full lg:h-screen overflow-hidden"
                         >
                             <img
                                 src={img}

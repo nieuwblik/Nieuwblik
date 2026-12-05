@@ -13,7 +13,6 @@ import feitsmadakwerkenImg from "@/assets/feitsma-nieuwe-portfolio.webp";
 import greenProfitImg from "@/assets/greenprofit-portfolio-nieuw.webp";
 import rrsroyalImg from "@/assets/rrsroyal-portfolio-nieuw.webp";
 import puurCaseImg from "@/assets/puurinharmonie.webp";
-import puurCase1Img from "@/assets/projects/puurinharmonie-case-1.webp";
 import pridemobilityImg from "@/assets/pridemobility-portfolio-nieuw.webp";
 import quantumrehabImg from "@/assets/quantumrehab-nieuwe-portfolio.webp";
 import aardingsbedrijfImg from "@/assets/aardingsbededrijfwestfriesland-portfolio-nieuw.webp";
@@ -40,7 +39,6 @@ import feitsmadakwerkenImgSet from "@/assets/feitsma-nieuwe-portfolio.webp?w=480
 import greenProfitImgSet from "@/assets/greenprofit-portfolio-nieuw.webp?w=480;800;1200&format=webp&as=srcset";
 import rrsroyalImgSet from "@/assets/rrsroyal-portfolio-nieuw.webp?w=480;800;1200&format=webp&as=srcset";
 import puurCaseImgSet from "@/assets/puurinharmonie.webp?w=480;800;1200&format=webp&as=srcset";
-import puurCase1ImgSet from "@/assets/projects/puurinharmonie-case-1.webp?w=480;800;1200&format=webp&as=srcset";
 import pridemobilityImgSet from "@/assets/pridemobility-portfolio-nieuw.webp?w=480;800;1200&format=webp&as=srcset";
 import quantumrehabImgSet from "@/assets/quantumrehab-nieuwe-portfolio.webp?w=480;800;1200&format=webp&as=srcset";
 import aardingsbedrijfImgSet from "@/assets/aardingsbededrijfwestfriesland-portfolio-nieuw.webp?w=480;800;1200&format=webp&as=srcset";
@@ -373,7 +371,6 @@ export const projects: Project[] = [
     image: puurCaseImg,
     imageSet: puurCaseImgSet,
     url: "https://www.puurinharmonie.nl",
-    gallery: [puurCase1Img],
     kernfeiten: {
       branche: { label: "Holistische salon", naar: "/website-laten-maken-schoonheidssalon" },
       plaats: { label: "Midwoud", naar: "/website-laten-maken-medemblik" },
@@ -382,7 +379,6 @@ export const projects: Project[] = [
     alts: {
       hero: "Homepage van Puur in Harmonie op een monitor in een salon, met de kop 'Rust uit bij Puur in Harmonie' en de Google-score van de salon",
       telefoon: "Mobiele website van Puur in Harmonie op een iPhone in de hand, met de kop 'Rust uit bij Puur in Harmonie'",
-      gallery: ["Homepage van Puur in Harmonie op een laptop op een crèmekleurig podium, met de kop 'Rust uit bij Puur in Harmonie'"],
       extra: "Mobiele website van Puur in Harmonie in de hand, met de kop 'Hallo, ik ben Heleen' en een foto van Heleen",
     },
     detail: {
