@@ -1210,6 +1210,13 @@
       "telefoonHoogte": 0.47,
       "glans": "studio",
       "sleutel": "groen"
+    },
+    "rodee-fashion": {
+      "basis": "basis/telefoon-case-rodee-fashion-9x16.webp",
+      "midden": 0.449,
+      "telefoonHoogte": 0.453,
+      "glans": "warm",
+      "sleutel": "groen"
     }
   }
 }

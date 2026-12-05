@@ -145,6 +145,7 @@ export const projects: Project[] = [
     },
     alts: {
       hero: "Homepage van RODÉE Fashion op een MacBook Pro op een stoel met bouclé bekleding, met de categorieën Nieuw, Kleding, Sieraden, Oorbellen, Tassen en Schoenen in ronde foto's",
+      telefoon: "Mobiele webshop van RODÉE Fashion op een iPhone in de hand, op schoot op een cognackleurige leren bank, met de categorieën en de kop 'Nieuw binnen'",
     },
     detail: {
       year: "2026",

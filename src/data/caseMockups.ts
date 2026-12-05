@@ -102,6 +102,8 @@ import prideMobilityEuropeTelefoon from "@/assets/cases/pride-mobility-europe-te
 import prideMobilityEuropeTelefoonSet from "@/assets/cases/pride-mobility-europe-telefoon.webp?w=800;1200;1600;2160&format=webp&as=srcset";
 import rodeeFashion from "@/assets/cases/rodee-fashion-scherm.webp";
 import rodeeFashionSet from "@/assets/cases/rodee-fashion-scherm.webp?w=720;1440;1800&format=webp&as=srcset";
+import rodeeFashionTelefoon from "@/assets/cases/rodee-fashion-telefoon.webp";
+import rodeeFashionTelefoonSet from "@/assets/cases/rodee-fashion-telefoon.webp?w=800;1200;1600;2160&format=webp&as=srcset";
 
 /**
  * Full-page screenshots per case voor de mockup in de hero (sleutel = slug
@@ -261,6 +263,7 @@ export const caseTelefoons: Record<string, TelefoonFoto> = {
   "interieur-studio-laan": { src: interieurStudioLaanTelefoon, srcSet: interieurStudioLaanTelefoonSet, breedte: 2160, hoogte: 3840, midden: 0.474, telefoonHoogte: 0.438 },
   "rrs-royal": { src: rrsRoyalTelefoon, srcSet: rrsRoyalTelefoonSet, breedte: 2160, hoogte: 3840, midden: 0.449, telefoonHoogte: 0.411 },
   "pride-mobility-europe": { src: prideMobilityEuropeTelefoon, srcSet: prideMobilityEuropeTelefoonSet, breedte: 2160, hoogte: 3840, midden: 0.461, telefoonHoogte: 0.544 },
+  "rodee-fashion": { src: rodeeFashionTelefoon, srcSet: rodeeFashionTelefoonSet, breedte: 2160, hoogte: 3840, midden: 0.449, telefoonHoogte: 0.453 },
 };
 
 /**
