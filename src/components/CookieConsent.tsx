@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Button } from "./ui/button";
 import { Cookie } from "lucide-react";
+import { Link } from "@/lib/router-compat";
 import { OPEN_COOKIEKEUZE, accepteerCookies, leesCookiekeuze, weigerCookies } from "@/lib/consent";
 
 /** Zo lang duurt het wegschuiven; daarna verdwijnt de melding uit de DOM. */
@@ -22,8 +23,9 @@ const CookieConsent = () => {
       setZichtbaar(true);
     };
     window.addEventListener(OPEN_COOKIEKEUZE, open);
-    // Even wachten, zodat de melding niet tegelijk met de pagina binnenkomt.
-    const timer = leesCookiekeuze() ? undefined : window.setTimeout(open, 1500);
+    // Even wachten, zodat de melding niet tegelijk met de pagina binnenkomt, maar
+    // wel in beeld is terwijl de bezoeker zich nog oriënteert.
+    const timer = leesCookiekeuze() ? undefined : window.setTimeout(open, 800);
     return () => {
       window.removeEventListener(OPEN_COOKIEKEUZE, open);
       window.clearTimeout(timer);
@@ -46,7 +48,7 @@ const CookieConsent = () => {
   return (
     <section
       aria-label="Cookiemelding"
-      className="cookie-balk fixed bottom-0 left-0 right-0 z-[70] px-4 py-3 md:py-4 bg-background/95 backdrop-blur-xs border-t border-border shadow-lg"
+      className="cookie-balk fixed bottom-0 left-0 right-0 z-[70] px-4 py-3 md:py-4 bg-background/95 backdrop-blur-xs border-t border-border"
       data-weg={weg ? "" : undefined}
     >
       <div className="container mx-auto max-w-6xl">
@@ -54,9 +56,12 @@ const CookieConsent = () => {
           <div className="flex items-start gap-3 flex-1">
             <Cookie className="cookie-icoon w-5 h-5 md:w-6 md:h-6 text-accent flex-shrink-0 mt-0.5 md:mt-1" aria-hidden="true" />
             <div className="flex-1">
-              <h3 className="text-base font-semibold mb-0.5 md:mb-1">We gebruiken cookies</h3>
+              <h3 className="text-base font-semibold mb-0.5 md:mb-1">Mogen we meten wat werkt?</h3>
               <p className="text-xs leading-snug md:text-sm text-muted-foreground">
-                We gebruiken cookies om je ervaring te verbeteren en onze website te optimaliseren. Door op "Accepteren" te klikken, stem je in met ons gebruik van cookies.
+                Met Google Analytics zien we welke pagina's bezoekers verder helpen, en met Google Ads of onze advertenties aanvragen opleveren. Die cookies plaatsen we alleen met je toestemming.{" "}
+                <Link to="/cookies" className="underline underline-offset-2 text-[hsl(var(--sw-ink))] hover:text-[hsl(var(--sw-green))]">
+                  Meer over cookies
+                </Link>
               </p>
             </div>
           </div>

@@ -73,6 +73,13 @@ const Cookies = () => {
               Wij kunnen Google Ads gebruiken om te meten of onze advertenties werken. Ook deze cookies plaatsen wij alleen als u daarvoor toestemming geeft. Zonder toestemming telt Google een aanvraag alleen anoniem mee, zonder cookies.
             </p>
           </div>
+
+          <div>
+            <h3 className="text-xl font-semibold mb-2">Bezoekersstatistieken zonder cookies</h3>
+            <p className="text-muted-foreground">
+              Wij tellen bezoeken ook met Cloudflare Web Analytics. Dat werkt zonder cookies en zonder u te volgen: er wordt niets in uw browser opgeslagen en wij zien alleen geanonimiseerde totalen, zoals het aantal bezoeken per pagina en hoe snel de pagina's laden.
+            </p>
+          </div>
         </div>
       )
     },
