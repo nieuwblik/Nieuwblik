@@ -687,7 +687,9 @@
   font-family: 'Epilogue', 'Epilogue Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   line-height: 1.3;
   letter-spacing: -0.035em;
-  font-size: clamp(2.4rem, 4.7vw, 5.25rem);
+  /* Ook begrensd door de schermhoogte: op een breed maar laag scherm (laptop met
+     werkbalken) duwde de kop anders de inhoud tegen de navigatie aan. */
+  font-size: clamp(2.4rem, min(4.7vw, 9vh), 5.25rem);
   color: hsl(var(--sw-green));
   mix-blend-mode: multiply;
 }
