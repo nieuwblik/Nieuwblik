@@ -54,7 +54,7 @@ export function useSchermScroll({ vlakRef, siteRef, blobRef, blobBinnenRef, star
     let hover = false;
     let laatste = geopend;
     let aanSinds: number | null = null; // moment waarop het toestel aangaat
-    let muisX = 0, muisY = 0, blobX = 0, blobY = 0;
+    let blobX = 0, blobY = 0;
     let frame = 0;
 
     const max = () => Math.max(0, site.offsetHeight - vlak.clientHeight);
@@ -78,12 +78,6 @@ export function useSchermScroll({ vlakRef, siteRef, blobRef, blobBinnenRef, star
       site.style.transform = `translate3d(0, ${-positie}px, 0)`;
       terugroep.current.naTik?.(positie);
 
-      if (muis) {
-        const volg = reduced ? 1 : 1 - Math.pow(0.000005, dt);
-        blobX += (muisX - blobX) * volg;
-        blobY += (muisY - blobY) * volg;
-        blob.style.transform = `translate3d(${blobX}px, ${blobY}px, 0)`;
-      }
       frame = requestAnimationFrame(tik);
     };
     frame = requestAnimationFrame(tik);
@@ -99,15 +93,17 @@ export function useSchermScroll({ vlakRef, siteRef, blobRef, blobBinnenRef, star
     const opBinnen = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
       hover = true;
-      muisX = blobX = e.clientX;
-      muisY = blobY = e.clientY;
+      blobX = e.clientX;
+      blobY = e.clientY;
       blob.style.transform = `translate3d(${blobX}px, ${blobY}px, 0)`;
       blobBinnen.dataset["zichtbaar"] = "ja";
     };
+    // De blob volgt de muis direct, zonder naloop: een vertraging voelt als een trage muis.
     const opBeweeg = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
-      muisX = e.clientX;
-      muisY = e.clientY;
+      blobX = e.clientX;
+      blobY = e.clientY;
+      blob.style.transform = `translate3d(${blobX}px, ${blobY}px, 0)`;
     };
     const opBuiten = () => {
       hover = false;
