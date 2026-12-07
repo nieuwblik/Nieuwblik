@@ -58,7 +58,7 @@ export const LASTMOD: Record<string, string> = {
   "/portfolio/pride-mobility-europe": "2026-11-30",
   "/portfolio/puur-in-harmonie": "2026-11-30",
   "/portfolio/quantum-rehab-europe": "2026-11-30",
-  "/portfolio/rodee-fashion": "2026-12-05",
+  "/portfolio/rodee-fashion": "2026-12-07",
   "/portfolio/rrs-royal": "2026-11-30",
   "/portfolio/taxi-drechterland": "2026-11-30",
   "/portfolio/vv-madjoe": "2026-11-30",
