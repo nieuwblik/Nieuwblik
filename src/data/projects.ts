@@ -143,6 +143,10 @@ export const projects: Project[] = [
       plaats: { label: "Spierdijk", naar: "/werkgebied/west-friesland" },
       diensten: [{ label: "Shopify-webshop", naar: "/shopify-webshop-laten-maken" }, "Webdesign"],
     },
+    review: {
+      naam: "Denise Koomen",
+      tekst: "Hele fijne samenwerking gehad voor mijn nieuwe webshop Rodée Fashion. Het was allemaal erg last minute van mijn kant maar de jongens hebben het geweldig gedaan en alles was optijd ready voor de lancering. Goede communicatie en denken graag met je mee!",
+    },
     alts: {
       hero: "Homepage van RODÉE Fashion op een MacBook Pro op een stoel met bouclé bekleding, met de categorieën Nieuw, Kleding, Sieraden, Oorbellen, Tassen en Schoenen in ronde foto's",
       telefoon: "Mobiele webshop van RODÉE Fashion op een iPhone in de hand, op schoot op een cognackleurige leren bank, met de categorieën en de kop 'Nieuw binnen'",
