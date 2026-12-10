@@ -66,6 +66,11 @@ const contactSchema = z.object({
   subject: z.string().trim().max(150, "Subject too long").optional(),
 });
 
+/** Geen regeleinden of stuurtekens in een mailkop (voorkomt header-injectie). */
+function kopVeilig(text: string): string {
+  return text.replace(/[\r\n\t\u0000-\u001f\u007f]+/g, " ").trim().slice(0, 150);
+}
+
 function escapeHtml(text: string): string {
   return text
     .replace(/&/g, "&amp;")
@@ -105,7 +110,7 @@ const handler = async (req: Request): Promise<Response> => {
     const clientIp = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
     if (await isRateLimited(clientIp)) {
       return new Response(
-        JSON.stringify({ error: "Too many requests. Please try again later." }),
+        JSON.stringify({ error: "Te veel aanvragen. Probeer het over een uur opnieuw." }),
         { status: 429, headers: { "Content-Type": "application/json", ...corsHeaders } }
       );
     }
@@ -148,7 +153,7 @@ const handler = async (req: Request): Promise<Response> => {
         from: "Nieuwblik Contact <contact@nieuwblik.com>",
         to: ["justin@nieuwblik.com"],
         reply_to: data.email,
-        subject: data.subject || `Nieuw contactformulier van ${data.fullName}${data.companyName ? ' - ' + data.companyName : ''}`,
+        subject: kopVeilig(data.subject || `Nieuw contactformulier van ${data.fullName}${data.companyName ? ' - ' + data.companyName : ''}`),
         html: emailHtml,
       }),
     });

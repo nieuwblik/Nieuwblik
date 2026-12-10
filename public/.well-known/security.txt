@@ -1,0 +1,4 @@
+Contact: mailto:info@nieuwblik.com
+Expires: 2027-12-10T00:00:00.000Z
+Preferred-Languages: nl, en
+Canonical: https://nieuwblik.com/.well-known/security.txt

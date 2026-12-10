@@ -67,9 +67,40 @@ function isH3SwallowedErrorBody(body: string): boolean {
 const PORTAAL_FRAMES =
   "frame-ancestors 'self' https://lovable.dev https://*.lovable.dev";
 
+/**
+ * Publieke pagina's op het echte domein: niet insluitbaar door andere sites,
+ * geen camera/microfoon/locatie, en een CSP die alleen rapporteert (blokkeert
+ * niets) zodat we eerst zien wat er zou breken. Alleen op nieuwblik.com, zodat
+ * de Lovable-preview (in een frame) blijft werken.
+ */
+const PUBLIEK_CSP_RAPPORT = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com https://challenges.cloudflare.com",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src 'self' data: https://fonts.gstatic.com",
+  "img-src 'self' data: blob: https://i.ytimg.com https://storage.googleapis.com https://pub-db1d62b400114ea6902679b432e6b4c7.r2.dev https://www.googletagmanager.com https://*.google-analytics.com",
+  "connect-src 'self' https://rkpfgiaxumwdidpfkqpp.supabase.co wss://rkpfgiaxumwdidpfkqpp.supabase.co https://*.google-analytics.com https://www.googletagmanager.com https://cloudflareinsights.com",
+  "frame-src 'self' https://challenges.cloudflare.com https://www.youtube.com https://www.youtube-nocookie.com",
+  "frame-ancestors 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+].join("; ");
+
 function beschermPortaal(request: Request, response: Response): Response {
-  const pad = new URL(request.url).pathname;
-  if (!/^\/admin(\/|$)/.test(pad)) return response;
+  const url = new URL(request.url);
+  const pad = url.pathname;
+  if (!/^\/admin(\/|$)/.test(pad)) {
+    if (!/(^|\.)nieuwblik\.com$/.test(url.hostname)) return response;
+    const headers = new Headers(response.headers);
+    headers.set("Content-Security-Policy", "frame-ancestors 'self'");
+    headers.set("Content-Security-Policy-Report-Only", PUBLIEK_CSP_RAPPORT);
+    headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+    return new Response(response.body, {
+      status: response.status,
+      statusText: response.statusText,
+      headers,
+    });
+  }
   const headers = new Headers(response.headers);
   headers.set("Content-Security-Policy", PORTAAL_FRAMES);
   return new Response(response.body, {
@@ -208,6 +239,10 @@ async function verwerk(
     // een echte 301 in plaats van een gerenderde pagina.
     if (request.method === "GET" || request.method === "HEAD") {
       const url = new URL(request.url);
+      // Interne bestanden nooit uitleveren.
+      if (url.pathname === "/package.json") {
+        return new Response("Not Found", { status: 404, headers: { "content-type": "text/plain" } });
+      }
       const doel = findRedirect(url.pathname);
       if (doel) {
         return new Response(null, {
