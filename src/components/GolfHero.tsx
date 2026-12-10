@@ -74,7 +74,7 @@ const GolfHero = () => {
                 }
               >
                 Nieuwblik ontwerpt en bouwt websites en webshops die opvallen,
-                razendsnel laden en goed vindbaar zijn, van eerste schets tot
+                snel laden en goed vindbaar zijn, van eerste schets tot
                 livegang. Vanuit Enkhuizen voor ondernemers door heel Nederland.
                 Zelf ondernemer in de stad? Lees meer over{" "}
                 <Link

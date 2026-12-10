@@ -186,7 +186,17 @@ const GoogleReviewMuur = ({
           </div>
         </div>
 
-        {scherm !== "mobiel" && (
+        {/* Voor het scherm bekend is (server-HTML) staat er één muur, zodat elke
+            review maar één keer in de pagina staat: op smal onder elkaar, op breed
+            in drie kolommen. Daarna kiest de browser de juiste lopende muur. */}
+        {scherm === null && (
+          <div className="review-muur flex min-h-0 flex-1 flex-col overflow-hidden lg:grid lg:h-full lg:grid-cols-3 lg:items-start lg:gap-4">
+            <LopendeKolom reviews={KOLOMMEN[0]!} duur={62} lus={false} />
+            <LopendeKolom reviews={KOLOMMEN[1]!} duur={74} omgekeerd lus={false} />
+            <LopendeKolom reviews={KOLOMMEN[2]!} duur={56} lus={false} />
+          </div>
+        )}
+        {scherm === "desktop" && (
           <div className="review-muur hidden h-full grid-cols-3 items-start gap-4 lg:grid" {...status}>
             <LopendeKolom reviews={KOLOMMEN[0]!} duur={62} lus={lus} />
             <LopendeKolom reviews={KOLOMMEN[1]!} duur={74} omgekeerd lus={lus} />
@@ -194,7 +204,7 @@ const GoogleReviewMuur = ({
           </div>
         )}
         {/* Op de telefoon alle vijftien in één kolom. */}
-        {scherm !== "desktop" && (
+        {scherm === "mobiel" && (
           <div className="review-muur min-h-0 flex-1 lg:hidden" {...status}>
             <LopendeKolom reviews={KOLOMMEN.flat()} duur={150} lus={lus} />
           </div>

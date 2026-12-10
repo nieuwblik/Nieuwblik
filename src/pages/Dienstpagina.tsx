@@ -124,7 +124,6 @@ const Dienstpagina = ({ data }: { data: DienstpaginaData }) => {
           </div>
           <CaseGrid
             projects={(data.cases ?? STANDAARD_CASES).flatMap((slug) => projects.filter((p) => p.slug === slug))}
-            zonderOmschrijving
           />
         </Sectie>
 

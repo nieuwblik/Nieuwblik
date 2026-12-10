@@ -737,6 +737,10 @@ const WOORD_DUUR = 0.26;
 // ── Sectie ─────────────────────────────────────────────────────────────────
 
 const AppjeSectie = () => {
+  // Het voorbeeldgesprek is alleen beeld (aria-hidden). Het komt pas in de
+  // browser, zodat de berichten niet meerdere keren in de server-HTML staan.
+  const [inBrowser, setInBrowser] = useState(false);
+  useEffect(() => setInBrowser(true), []);
   const reduce = useReducedMotion();
   const wrapperRef = useRef<HTMLElement>(null);
   const podiumRef = useDarkNavSection<HTMLDivElement>();
@@ -851,9 +855,10 @@ const AppjeSectie = () => {
               aria-hidden="true"
             >
               <div className="appje-orbit-gesprek">
-                {GESPREK.map((b) => (
-                  <OrbitRegel key={b.id} b={b} p={gesprek} />
-                ))}
+                {inBrowser &&
+                  GESPREK.map((b) => (
+                    <OrbitRegel key={b.id} b={b} p={gesprek} />
+                  ))}
               </div>
             </div>
           </div>
@@ -881,7 +886,7 @@ const AppjeSectie = () => {
             }}
           />
 
-          <StapelChat p={gesprek} />
+          {inBrowser && <StapelChat p={gesprek} />}
 
           <div className="appje-tekst pointer-events-none">
             <div className="pointer-events-auto">

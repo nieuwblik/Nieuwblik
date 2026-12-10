@@ -1,5 +1,6 @@
 import { Check } from "lucide-react";
 import Reveal from "@/components/Reveal";
+import { LEVERTIJD } from "@/config/business";
 
 /** Dun laagje om Reveal, zodat de aanroepen hieronder onveranderd blijven. */
 const AnimatedSection = ({
@@ -16,6 +17,13 @@ const AnimatedSection = ({
     </Reveal>
 );
 
+const TIJDLIJN = [
+    { stap: "Kennismaking en briefing", tekst: "We bespreken je doelen, doelgroep en wensen en leggen de planning vast." },
+    { stap: "Ontwerp en feedback", tekst: "Je ziet het ontwerp en geeft feedback tot het klopt." },
+    { stap: "Bouw, teksten en SEO", tekst: "We bouwen de site, zetten de teksten erin en richten de vindbaarheid in." },
+    { stap: "Livegang en nazorg", tekst: "De site gaat live en we blijven aanspreekpunt voor hosting en aanpassingen." },
+];
+
 const problems = [
     "Mijn website ziet er verouderd of amateuristisch uit.",
     "Het kost maanden voordat mijn nieuwe site live staat.",
@@ -26,12 +34,12 @@ const problems = [
 ];
 
 const solutions = [
-    "Moderne, unieke en premium vormgeving die écht bij jouw merk past.",
-    "Snelle realisatie: van strategie tot live in weken, niet maanden.",
+    "Een eigen ontwerp op maat, geen standaardthema, dat écht bij jouw merk past.",
+    `Vaste planning: een standaard website staat binnen ${LEVERTIJD.standaard} live.`,
     "Conversiegerichte websites die bezoekers omzetten in leads en klanten.",
     "Sterke, samenhangende branding & huisstijl die direct herkenbaar en krachtig overkomt.",
     "Alles uit handen: jij geeft input, wij regelen ontwerp, ontwikkeling en oplevering.",
-    "SEO-geoptimaliseerd, razendsnel en perfect op elk apparaat (mobile-first)."
+    "SEO-geoptimaliseerd, met lichte WebP-afbeeldingen en pagina's die vanaf de server laden, voor een snelle site op elk apparaat."
 ];
 
 /**
@@ -149,6 +157,25 @@ export const ProblemSolutionSection = ({ wit = false }: { wit?: boolean }) => {
                             </div>
                         </div>
                     </AnimatedSection>
+                </div>
+
+                {/* Tijdlijn: wat "snel live" concreet betekent. */}
+                <div className={`mt-16 md:mt-20 ${wit ? "" : "max-w-6xl mx-auto"}`}>
+                    <h3 className="text-xl md:text-2xl font-bold text-foreground">
+                        Zo verloopt je project, live binnen {LEVERTIJD.standaard}
+                    </h3>
+                    <p className="mt-2 text-base text-muted-foreground">
+                        Een Starter-website staat binnen {LEVERTIJD.starter} live, grotere projecten duren {LEVERTIJD.complex}.
+                    </p>
+                    <ol className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                        {TIJDLIJN.map((t, i) => (
+                            <li key={t.stap} className="rounded-2xl border border-border/60 bg-white p-6">
+                                <span className="text-sm font-semibold" style={{ color: "hsl(160 84% 30%)" }}>Stap {i + 1}</span>
+                                <p className="mt-2 font-semibold text-foreground">{t.stap}</p>
+                                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t.tekst}</p>
+                            </li>
+                        ))}
+                    </ol>
                 </div>
             </div>
         </section>

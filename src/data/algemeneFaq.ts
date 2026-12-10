@@ -19,7 +19,7 @@ export const ALGEMENE_FAQ: FaqItem[] = [
   },
   {
     question: "Kan ik zelf aanpassingen doen aan mijn website?",
-    answer: "Standaard verzorgen wij het volledige beheer van je website, zodat snelheid, veiligheid en stabiliteit gewaarborgd blijven. Wil je toch zelf teksten en afbeeldingen kunnen aanpassen? Op verzoek kunnen wij hiervoor een CMS op maat maken. Voor overige wijzigingen staan we uiteraard altijd voor je klaar."
+    answer: "Dat kan op verzoek met een CMS op maat. Standaard verzorgen wij het volledige beheer van je website, zodat snelheid, veiligheid en stabiliteit gewaarborgd blijven. Voor overige wijzigingen staan we uiteraard altijd voor je klaar."
   },
   {
     question: "Bieden jullie ook onderhoud en support na oplevering?",
@@ -31,7 +31,7 @@ export const ALGEMENE_FAQ: FaqItem[] = [
   },
   {
     question: "Wat is er nodig om te starten met mijn project?",
-    answer: "Om te starten hebben we allereerst een goed gesprek nodig om jouw wensen en doelen te begrijpen. Daarna maken we een offerte en projectplan. Bij akkoord vragen we om content (teksten, afbeeldingen, logo's) en eventueel een aanbetaling. Vervolgens kunnen we direct aan de slag!"
+    answer: "Je hebt alleen een kennismakingsgesprek nodig om te starten. Daarin leren we jouw wensen en doelen kennen. Daarna maken we een offerte en projectplan. Bij akkoord vragen we om content (teksten, afbeeldingen, logo's) en eventueel een aanbetaling. Vervolgens gaan we direct aan de slag."
   },
   {
     question: "Leveren jullie ook logo's en huisstijl?",
@@ -39,7 +39,7 @@ export const ALGEMENE_FAQ: FaqItem[] = [
   },
   {
     question: "Zijn de websites ook geschikt voor mobiele telefoons?",
-    answer: "Absoluut! Alle websites die wij maken zijn volledig responsive. Dit betekent dat ze perfect werken en er prachtig uitzien op alle apparaten: desktop, tablet én smartphone. Meer dan 60% van het internetverkeer komt tegenwoordig van mobiele apparaten, dus dit is essentieel."
+    answer: "Ja, alle websites die wij maken zijn volledig responsive. Dit betekent dat ze goed werken op desktop, tablet en smartphone. Meer dan 60% van het internetverkeer komt tegenwoordig van mobiele apparaten, dus dit is essentieel."
   }
 ];;
 

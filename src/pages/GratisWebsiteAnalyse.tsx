@@ -151,7 +151,7 @@ const Onderkant = memo(({ onKnop }: { onKnop: () => void }) => (
         Recent werk voor ondernemers in heel Nederland. Van dakdekker tot taxibedrijf: elke site op maat ontworpen, snel
         en goed vindbaar.
       </Inleiding>
-      <CaseGrid projects={cases} zonderOmschrijving />
+      <CaseGrid projects={cases} />
     </Sectie>
 
     <GoogleReviewMuur />
