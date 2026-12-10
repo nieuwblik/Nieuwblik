@@ -15,6 +15,7 @@ import {
 } from "@/components/dienst/DienstBlokken";
 import { companyInfo } from "@/config/company";
 import { industryLinks } from "@/data/industryLinks";
+import SeoPortfolio from "@/components/SeoPortfolio";
 import FAQSection from "@/components/FAQSection";
 import { BeeldSectie, BlokTekst, BlokVinkjes } from "@/components/dienst/BeeldBlok";
 
@@ -153,6 +154,10 @@ const WebsiteLatenMaken = () => {
         </BeeldSectie>
 
         {/* Alle branchepagina's: de footer linkt hiernaartoe (#branches). */}
+        <SeoPortfolio
+          slugs={["pride-mobility-europe", "quantum-rehab-europe", "rodee-fashion", "esveld-installatie", "taxi-drechterland", "interieur-studio-laan", "vv-madjoe", "mhb-techniek"]}
+          intro="Een greep uit de websites die we bouwden voor ondernemers, verenigingen en internationale merken."
+        />
         <section id="branches" className="sw-paper scroll-mt-24 py-16 md:py-24">
           <div className="container mx-auto px-4 sm:px-6">
             <SectieKop titel="Voor welke ondernemers werken wij" />
