@@ -30,7 +30,6 @@ import zelfBouwenImg from "@/assets/blog/pictogram-zelf.webp";
 import conversieImg from "@/assets/blog/pictogram-conversie.webp";
 import onderhoudImg from "@/assets/blog/pictogram-onderhoud.webp";
 import mailImg from "@/assets/blog/pictogram-mail.webp";
-import geenPhpImg from "@/assets/blog/pictogram-geen-php.webp";
 export interface BlogPost {
   slug: string;
   category: BlogCategory;
@@ -59,104 +58,6 @@ export interface BlogPost {
 }
 
 export const blogPosts: BlogPost[] = [
-  {
-    slug: "websites-zonder-php-en-plugins",
-    category: "Techniek en AI",
-    image: geenPhpImg,
-    imageAlt: "Pictogram van losse, gebarsten puzzelstukjes met een pijl naar een browservenster met een groen schild",
-    imageWidth: 768,
-    imageHeight: 432,
-    seoTitle: "Websites zonder PHP en plugins: wat het PHP-lek ons leerde",
-    seoKeywords: "php lek, php kwetsbaarheid 2026, php2shell, wordpress hack, wordpress plugins onveilig, wp rocket lek, website onderhoud, veilige website, website zonder plugins, Nieuwblik",
-    title: {
-      nl: "Waarom wij websites bouwen zonder PHP en plugins",
-      en: "Why we build websites without PHP and plugins"
-    },
-    excerpt: {
-      nl: "Op 21 oktober gingen zelfs Tweakers, de Tweede Kamer en het NCSC uit voorzorg offline. Door een lek in PHP, de techniek onder zo'n 70 procent van alle websites. Waarom wij daar voornamelijk niet op bouwen.",
-      en: "Why we mostly build websites without PHP and plugins."
-    },
-    date: "2026-11-30",
-    readingTime: 6,
-    content: {
-      nl: `Dinsdagavond 20 oktober lekten de details uit van twee ernstige kwetsbaarheden in PHP. Niet nadat er een oplossing was, maar ervoor. De volgende ochtend zag Cloudflare de eerste aanvallen. En nog voordat er een update beschikbaar was, haalden Tweakers, de Tweede Kamer, Security.NL en zelfs het Nationaal Cyber Security Centrum hun eigen website uit voorzorg offline.
-
-Als de organisatie die Nederland adviseert over digitale veiligheid zijn eigen site uitzet, weet je dat het menens is.
-
-Voor de meeste ondernemers ging dat nieuws ongemerkt voorbij. Toch draaide hun website er waarschijnlijk ook op.
-
-## Wat er precies gebeurde
-
-PHP is de programmeertaal waarop het grootste deel van het web draait. Volgens W3Techs gebruikt ongeveer 70 procent van alle websites PHP, waaronder alles wat op WordPress, Joomla of Drupal is gebouwd.
-
-De twee lekken, inmiddels bekend als PHP2Shell, kregen beide een ernstscore van 9,2 op 10. Een aanvaller kon er zonder in te loggen code mee uitvoeren op de server. Via een van de lekken kon bovendien geheugen van de server uitlekken, met daarin mogelijk wachtwoorden, sessies en API-sleutels.
-
-Het venijnige zat in de reikwijdte. Elke PHP-versie sinds 5.4 bleek kwetsbaar, en dat is een versie uit 2012. Op 21 oktober bracht PHP updates uit voor de nieuwste versies. Wie nog op PHP 8.1 of ouder draaide, kreeg geen officiële update en was afhankelijk van zijn hostingpartij. Volgens Cisco was ongeveer de helft van alle PHP-servers op internet te oud voor de officiële oplossing.
-
-Achteraf bleek grootschalig misbruik lastiger dan gevreesd: een aanval vroeg kennis van de specifieke server. Maar dat wist op 21 oktober nog niemand. En dat is precies het punt.
-
-## Het lek is niet het probleem. De afhankelijkheid wel.
-
-Lekken komen voor, in elke techniek. Het verschil zit in de vraag: wie moet wat doen, en hoe snel?
-
-Bij een klassieke PHP-website staat je site op een server waar PHP elke paginaweergave opnieuw uitvoert. Daarop draait WordPress. Daarop een thema. En daarop gemiddeld een stuk of twintig plugins, elk van een andere maker, elk met een eigen updateritme.
-
-Elke laag is een deur. En elke deur moet iemand op slot houden.
-
-Dat bleek een maand later opnieuw. Eind november werd een kritiek lek bekend in WP Rocket, een van de populairste plugins om WordPress sneller te maken. Een aanvaller kon er zonder in te loggen eigen PHP-code mee uitvoeren op de website. Ernstscore: 9,8 op 10. Juist de plugin die je installeert om je site te verbeteren, werd de ingang.
-
-## Het onderhoud houdt nooit op
-
-Wie een WordPress-site heeft, kent het lijstje:
-
-- WordPress zelf bijwerken.
-- Plugins bijwerken, en hopen dat ze elkaar niet in de weg zitten.
-- Het thema bijwerken, en controleren of je aanpassingen er nog in zitten.
-- De PHP-versie bij je hoster in de gaten houden.
-- Een beveiligingsplugin draaien, die zelf ook weer bijgewerkt moet worden.
-
-Sla je een update over, dan loop je risico. Voer je hem uit, dan loop je het risico dat er iets kapotgaat. Veel ondernemers kiezen daarom voor het eerste, en dat is precies waar aanvallers op rekenen.
-
-Een website hoort voor jou te werken. Niet andersom.
-
-## Hoe wij het anders doen
-
-Wij bouwen websites voornamelijk zonder PHP en zonder stapel plugins. We gebruiken moderne webtechniek, en de site draait op het wereldwijde netwerk van Cloudflare in plaats van op een eigen server met PHP.
-
-Wat dat in de praktijk betekent:
-
-- **Geen PHP op de server.** Een lek als PHP2Shell raakt je site simpelweg niet, omdat er geen PHP draait.
-- **Geen plugins van onbekende makers.** Wat je site nodig heeft, zit in de code zelf. Er is geen marktplaats waar een losse uitbreiding je hele site kan openzetten.
-- **Geen inlogpagina voor aanvallers.** Er is geen wp-admin waar bots de hele dag wachtwoorden op uitproberen.
-- **Updates door ons, niet door jou.** Onderdelen die de site gebruikt werken wij centraal bij, en we testen ze voordat ze live gaan. Jij hoeft nergens op te klikken.
-- **Sneller als bonus.** Pagina's worden vanaf het dichtstbijzijnde datacenter geserveerd. Minder lagen betekent minder wachten.
-
-Draait een website die wij bouwen toch op PHP, bijvoorbeeld omdat WordPress voor dat project de beste keuze is? Dan laten we je er niet mee alleen. We verzorgen het onderhoud regelmatig: WordPress, plugins en de PHP-versie houden wij bij, zodat jij daar niet wakker van hoeft te liggen.
-
-Eerlijk is eerlijk: geen enkele website is onkwetsbaar, en ook moderne techniek krijgt soms een update. Maar het verschil is groot. Minder lagen betekent minder deuren, en de deuren die er zijn, houden wij voor je op slot.
-
-## Heb je nu een WordPress-site?
-
-Geen paniek. Er draaien miljoenen goede WordPress-sites. Maar loop deze punten wel na:
-
-- **Vraag je hoster welke PHP-versie je gebruikt.** Na het lek van oktober zijn dat 8.2.35, 8.3.36, 8.4.27 of 8.5.12 en hoger. Draai je op 8.1 of ouder, vraag dan of de hoster zelf een beveiligingsupdate heeft geplaatst.
-- **Werk WordPress en alle plugins bij.** Gebruik je WP Rocket, controleer dan dat je op versie 3.24.2 of nieuwer zit.
-- **Verwijder plugins die je niet gebruikt.** Ook een uitgeschakelde plugin kan een risico zijn.
-- **Zorg voor een recente back-up** die niet op dezelfde server staat.
-
-Lukt dat niet, of wil je weten hoe jouw site ervoor staat? [Vraag een gratis website-analyse aan](/gratis-website-analyse). We kijken naar techniek, snelheid en veiligheid, en vertellen je eerlijk of een overstap zinvol is of dat je huidige site prima volstaat.
-
-Lees ook: [waarom je WordPress website traag is](/blog/waarom-wordpress-website-traag-is) en [wat er na de oplevering gebeurt met onderhoud en hosting](/blog/website-onderhoud-hosting-na-oplevering).
-
-## Bronnen
-
-- [Sansec: PHP2Shell, tijdlijn en getroffen versies](https://sansec.io/research/php2shell)
-- [Patchstack: Major security alert, PHP vulnerable to critical RCE](https://patchstack.com/articles/php-major-vulnerability-alert-10-2026/)
-- [Cybersecurity Dive: Critical PHP vulnerabilities expose most websites](https://www.cybersecuritydive.com/news/php-website-vulnerabilities/833580/)
-- [Patchstack: Critical WP Rocket RCE under active attack](https://patchstack.com/articles/critical-wp-rocket-rce-cve-2026-125812-under-active-attack/)`,
-      en: "Why we mostly build websites without PHP and plugins."
-    },
-  },
   {
     slug: "zelf-website-bouwen-of-laten-maken",
     category: "Website laten maken",

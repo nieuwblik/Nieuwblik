@@ -92,6 +92,7 @@ export const REDIRECTS: Redirect[] = [
 
   // Verwijderde blogs, elk naar de inhoudelijk dichtstbijzijnde opvolger
   { from: "/blog/seo-fundamentals-gevonden-worden", to: "/blog/vindbaar-in-chatgpt-geo-west-friesland", reden: "Gevonden worden: GEO bouwt voort op dezelfde SEO-basis" },
+  { from: "/blog/websites-zonder-php-en-plugins", to: "/blog", reden: "Blog verwijderd 10-12-2026, paste niet bij WordPress-beheer" },
   { from: "/blog/lovable-websites-bouwen", to: "/blog/replit-online-code-editor-ai", reden: "Websites bouwen met AI; opvolger verwijderd 19-10-2026" },
   { from: "/blog/lovable-websites-bouwen-met-ai", to: "/blog/replit-online-code-editor-ai", reden: "Variant van dezelfde slug" },
   { from: "/blog/bolt-new-ai-website-builder", to: "/blog/replit-online-code-editor-ai", reden: "AI-bouwer in de browser; Replit is ook browsergebaseerd, Cursor is een desktopeditor" },
