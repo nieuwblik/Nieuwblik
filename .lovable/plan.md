@@ -26,27 +26,20 @@
   4. Livegang en nazorg
 - De weektermijnen per stap neem ik over van wat jij bevestigt.
 
-## 4. Wie zijn wij, met foto
-- Korte sectie "Wie zit er achter Nieuwblik" onder de reviews, met de bestaande foto van Justin en Job die al op de regiopagina's staat.
-- Twee of drie zinnen per persoon, een knop naar contact of WhatsApp.
-- In de structuurdata Justin en Job als personen aan het bedrijf koppelen, wat vertrouwen bij Google versterkt.
-
-## 5. Cases aanvullen
+## 4. Cases aanvullen
 - Een Bundel Geluk en Pride Mobility Europe krijgen op hun kaart een korte uitleg van wat er gebouwd is en wat het opleverde, net als de andere cases.
 - Op de casepagina zelf een blok met kernresultaten bovenaan, voor wie niet de hele tekst leest.
 
 ## Volgorde
 1. Herhaling wegnemen (snelste winst voor paginalengte)
 2. Beloftes onderbouwen en tijdlijn
-3. Wie zijn wij-sectie
-4. Cases aanvullen
-5. FAQ-verfijning
-6. Controle: live HTML als Googlebot opnieuw ophalen, structuurdata testen, sitemap opnieuw indienen
+3. Cases aanvullen
+4. FAQ-verfijning
+5. Controle: live HTML als Googlebot opnieuw ophalen, structuurdata testen, sitemap opnieuw indienen
 
 ## Technische details
 - FAQ: src/components/FAQSection.tsx, data in src/data/algemeneFaq.ts; antwoorden staan al in de server-HTML.
 - Herhaling: src/components/GoogleReviewMuur.tsx (kopie voor de lus), src/components/AppjeSectie.tsx, menu in de header.
 - Teksten: src/components/GolfHero.tsx en src/components/ProblemSolutionSectionNew.tsx.
-- Team: foto hergebruiken uit RegionalHub, Person-schema via src/lib/structured-data.
 - Cases: src/data/projects.ts (slugs een-bundel-geluk en pride-mobility-europe).
 - Geen em dashes, alles in het Nederlands, zinnen met alleen een hoofdletter aan het begin.
