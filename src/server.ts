@@ -75,11 +75,11 @@ const PORTAAL_FRAMES =
  */
 const PUBLIEK_CSP_RAPPORT = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com https://challenges.cloudflare.com",
+  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com https://challenges.cloudflare.com https://bzrcdn.openai.com",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' data: https://fonts.gstatic.com",
-  "img-src 'self' data: blob: https://i.ytimg.com https://storage.googleapis.com https://pub-db1d62b400114ea6902679b432e6b4c7.r2.dev https://www.googletagmanager.com https://*.google-analytics.com",
-  "connect-src 'self' https://rkpfgiaxumwdidpfkqpp.supabase.co wss://rkpfgiaxumwdidpfkqpp.supabase.co https://*.google-analytics.com https://www.googletagmanager.com https://cloudflareinsights.com",
+  "img-src 'self' data: blob: https://i.ytimg.com https://storage.googleapis.com https://pub-db1d62b400114ea6902679b432e6b4c7.r2.dev https://www.googletagmanager.com https://*.google-analytics.com https://bzr.openai.com",
+  "connect-src 'self' https://rkpfgiaxumwdidpfkqpp.supabase.co wss://rkpfgiaxumwdidpfkqpp.supabase.co https://*.google-analytics.com https://www.googletagmanager.com https://cloudflareinsights.com https://bzr.openai.com https://bzrcdn.openai.com",
   "frame-src 'self' https://challenges.cloudflare.com https://www.youtube.com https://www.youtube-nocookie.com",
   "frame-ancestors 'self'",
   "object-src 'none'",

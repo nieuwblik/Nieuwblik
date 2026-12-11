@@ -15,6 +15,7 @@ type GoogleVenster = Window & {
   laadGoogle?: () => void;
   laadGoogleScript?: () => void;
   gtag?: (...args: unknown[]) => void;
+  oaiq?: (...args: unknown[]) => void;
 } & Record<string, unknown>;
 
 const venster = () => window as unknown as GoogleVenster;
@@ -48,6 +49,7 @@ export function accepteerCookies() {
  */
 export function weigerCookies() {
   bewaar("declined");
+  venster().oaiq?.("consent", false);
   venster().gtag?.("consent", "update", {
     ad_storage: "denied",
     ad_user_data: "denied",
@@ -70,6 +72,8 @@ export function weigerCookies() {
  */
 export function meetAanvraag(formulier: string) {
   stuurMeting("generate_lead", { formulier });
+  // ChatGPT-advertenties: alleen geladen na toestemming, anders bestaat oaiq niet.
+  venster().oaiq?.("measure", "lead_created", { type: "customer_action" });
 }
 
 export type ContactMethode = "telefoon" | "whatsapp" | "email";

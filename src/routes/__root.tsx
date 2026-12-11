@@ -68,7 +68,25 @@ function laadScript() {
   script.async = true;
   document.head.appendChild(script);
 }
+// ChatGPT-advertenties (OpenAI Measurement Pixel): alleen na toestemming.
+function laadOpenAI() {
+  if (window.oaiqLoaded) return;
+  if (/^\\/admin(\\/|$)/.test(location.pathname)) return;
+  window.oaiqLoaded = true;
+  if (!window.oaiq) {
+    var q = function () { q.q.push(arguments); };
+    q.q = [];
+    window.oaiq = q;
+  }
+  window.oaiq('consent', true);
+  window.oaiq('init', { pixelId: '1RRBVicTKHzrGxnuQMRe8B' });
+  var js = document.createElement('script');
+  js.async = true;
+  js.src = 'https://bzrcdn.openai.com/sdk/oaiq.min.js';
+  document.head.appendChild(js);
+}
 function geefToestemming() {
+  laadOpenAI();
   gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
   laadScript();
 }
