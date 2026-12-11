@@ -74,6 +74,9 @@ export function meetAanvraag(formulier: string) {
   stuurMeting("generate_lead", { formulier });
   // ChatGPT-advertenties: alleen geladen na toestemming, anders bestaat oaiq niet.
   venster().oaiq?.("measure", "lead_created", { type: "customer_action" });
+  if (formulier === "website-analyse") {
+    venster().oaiq?.("measure", "custom", { type: "custom" }, { custom_event_name: "websitescanvoltooid" });
+  }
 }
 
 export type ContactMethode = "telefoon" | "whatsapp" | "email";
