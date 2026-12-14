@@ -14,7 +14,7 @@ const SeoPortfolio = ({ stad, slugs = SLUGS, intro }: { stad?: string; slugs?: s
           {intro ?? `Dit bouwden we voor ondernemers die net als jij in ${stad} beter gevonden willen worden.`}
         </p>
       </div>
-      <CaseGrid projects={kiesCases(slugs)} />
+      <CaseGrid projects={kiesCases(slugs, Math.max(6, slugs.length))} />
       <div className="mt-12">
         <AnimatedButton to="/portfolio" size="lg" variant="outline">
           Bekijk het hele portfolio
