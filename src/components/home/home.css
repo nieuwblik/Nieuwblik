@@ -184,7 +184,14 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
 
 
 /* Footer op de homepage in antraciet */
-.hn-voet > footer { background: var(--antraciet-diep) !important; }
+.hn-voet { position: relative; isolation: isolate; overflow: hidden; background: var(--antraciet-diep); }
+.hn-voet > footer { background: none !important; }
+/* Leisteen achter de footer. 'screen' maakt het zwart van de foto gelijk aan het antraciet, zodat er geen rand
+   te zien is; hij is gedempt omdat rechtsonder, waar de foto licht is, kleine links staan. */
+.hn-voet__foto { position: absolute; z-index: -1; right: 0; bottom: 0; width: 100%; max-width: none; height: 100%; object-fit: cover; object-position: 100% 100%; mix-blend-mode: screen; opacity: .5; pointer-events: none; -webkit-mask-image: linear-gradient(transparent, #000 35%); mask-image: linear-gradient(transparent, #000 35%); }
+/* De kleine regels onderaan staan op het lichtste deel van de foto: daar helderder dan in de gewone footer. */
+.hn-voet > footer > .container > :not(:first-child) :is(ul, p, h2) { color: rgb(255 255 255 / .86); }
+@media (max-width: 1023px) { .hn-voet__foto { width: 240%; height: auto; right: -50%; } }
 
 @media (min-width: 640px) { .hn-cases { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 1000px) { .hn-cases { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
