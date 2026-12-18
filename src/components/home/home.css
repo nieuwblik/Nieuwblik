@@ -52,16 +52,16 @@
 .hn :is(a, summary):focus-visible { outline: 2px solid var(--mint); outline-offset: 4px; border-radius: 6px; }
 .hn .hn-knop:focus-visible { border-radius: 99px; }
 
-/* Hoofdknop in de hero: lime met één schuine hoek. In rust zit die rechtsonder, bij hover
+/* Hoofdknop in de hero: Nieuwblik-groen met één schuine hoek. In rust zit die rechtsonder, bij hover
    verspringt hij naar linksboven. Het vlak is een laag achter de tekst, zodat de tekst stilstaat
    en de focusring niet wordt afgeknipt. De veelhoeken hebben evenveel punten en lopen dus in elkaar over. */
 .hn-cta {
   --rust: polygon(0 6px, 0.12px 4.83px, 0.46px 3.7px, 1.01px 2.67px, 1.76px 1.76px, 2.67px 1.01px, 3.7px 0.46px, 4.83px 0.12px, 6px 0, calc(100% - 6px) 0, calc(100% - 4.83px) 0.12px, calc(100% - 3.7px) 0.46px, calc(100% - 2.67px) 1.01px, calc(100% - 1.76px) 1.76px, calc(100% - 1.01px) 2.67px, calc(100% - 0.46px) 3.7px, calc(100% - 0.12px) 4.83px, 100% 6px, 100% calc(100% - 17px), calc(100% - 2.13px) calc(100% - 14.88px), calc(100% - 4.25px) calc(100% - 12.75px), calc(100% - 6.38px) calc(100% - 10.63px), calc(100% - 8.5px) calc(100% - 8.5px), calc(100% - 10.63px) calc(100% - 6.38px), calc(100% - 12.75px) calc(100% - 4.25px), calc(100% - 14.88px) calc(100% - 2.13px), calc(100% - 17px) 100%, 6px 100%, 4.83px calc(100% - 0.12px), 3.7px calc(100% - 0.46px), 2.67px calc(100% - 1.01px), 1.76px calc(100% - 1.76px), 1.01px calc(100% - 2.67px), 0.46px calc(100% - 3.7px), 0.12px calc(100% - 4.83px), 0 calc(100% - 6px));
   --hover: polygon(0 17px, 2.13px 14.88px, 4.25px 12.75px, 6.38px 10.63px, 8.5px 8.5px, 10.63px 6.38px, 12.75px 4.25px, 14.88px 2.13px, 17px 0, calc(100% - 6px) 0, calc(100% - 4.83px) 0.12px, calc(100% - 3.7px) 0.46px, calc(100% - 2.67px) 1.01px, calc(100% - 1.76px) 1.76px, calc(100% - 1.01px) 2.67px, calc(100% - 0.46px) 3.7px, calc(100% - 0.12px) 4.83px, 100% 6px, 100% calc(100% - 6px), calc(100% - 0.12px) calc(100% - 4.83px), calc(100% - 0.46px) calc(100% - 3.7px), calc(100% - 1.01px) calc(100% - 2.67px), calc(100% - 1.76px) calc(100% - 1.76px), calc(100% - 2.67px) calc(100% - 1.01px), calc(100% - 3.7px) calc(100% - 0.46px), calc(100% - 4.83px) calc(100% - 0.12px), calc(100% - 6px) 100%, 6px 100%, 4.83px calc(100% - 0.12px), 3.7px calc(100% - 0.46px), 2.67px calc(100% - 1.01px), 1.76px calc(100% - 1.76px), 1.01px calc(100% - 2.67px), 0.46px calc(100% - 3.7px), 0.12px calc(100% - 4.83px), 0 calc(100% - 6px));
   position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center;
-  padding: 14px 30px; color: #11130c; font-size: 1rem; font-weight: 650; line-height: 1.5rem; letter-spacing: .045em; text-transform: uppercase; white-space: nowrap; cursor: pointer;
+  padding: 14px 30px; color: #fff; font-size: 1rem; font-weight: 650; line-height: 1.5rem; letter-spacing: -.005em; white-space: nowrap; cursor: pointer;
 }
-.hn-cta::before { content: ""; position: absolute; z-index: -1; inset: 0; background: #d6ff00; clip-path: var(--rust); transition: clip-path .4s cubic-bezier(.4, 0, .2, 1), inset .4s cubic-bezier(.4, 0, .2, 1); }
+.hn-cta::before { content: ""; position: absolute; z-index: -1; inset: 0; background: url("../../assets/home/korrel-zacht.png") 0 0 / 200px, radial-gradient(90% 160% at 25% 0%, hsl(158 70% 33%), transparent 75%), hsl(160 84% 21%); clip-path: var(--rust); transition: clip-path .4s cubic-bezier(.4, 0, .2, 1), inset .4s cubic-bezier(.4, 0, .2, 1); }
 .hn-cta span { transform: translateY(.1em); }
 .hn-cta:focus-visible::before { clip-path: var(--hover); inset: 0 -3px; }
 @media (hover: hover) { .hn-cta:hover::before { clip-path: var(--hover); inset: 0 -3px; } }
@@ -73,10 +73,10 @@
 .hn-hero .hn-kop { max-width: 57%; }
 .hn-hero .hn-groot { font-size: clamp(3rem, min(6.5vw, 13vh), 7rem); }
 .hn-duo { position: absolute; right: 0; bottom: 0; height: min(96%, 62vw); aspect-ratio: 1080 / 1350; }
-.hn-duo__lint { inset: 0; width: 100%; height: 100%; }
-.hn-duo__foto { position: relative; width: 100%; height: 100%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 13%); mask-image: linear-gradient(90deg, transparent, #000 13%); }
-/* Waas over foto en lijn samen, zoals op de cover: de shirts lopen over in het antraciet. */
-.hn-duo__waas { position: absolute; inset: 50% 0 -1px -22%; background: linear-gradient(transparent, rgb(29 31 32 / .72) 42%, rgb(29 31 32 / .96) 70%, var(--antraciet)); -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%); mask-image: linear-gradient(90deg, transparent, #000 22%); }
+.hn-golf { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hn-golf--smal { display: none; }
+.hn-duo__foto { position: relative; width: 100%; height: 100%; -webkit-mask-image: linear-gradient(#000 90%, transparent 100%); mask-image: linear-gradient(#000 90%, transparent 100%); }
+.hn-duo__waas { display: none; }
 
 /* Waar sta je nu? */
 .hn-routes { display: grid; gap: 3rem; }
@@ -147,7 +147,6 @@
 .hn-gesprek .hn-gesprek__wij { justify-self: end; border-radius: 1.25rem 1.25rem .3rem 1.25rem; color: #fff; background: url("../../assets/home/korrel-zacht.png") 0 0 / 200px, radial-gradient(90% 130% at 15% 0%, hsl(158 70% 31%), transparent 80%), hsl(160 84% 19%); }
 .hn-gesprek__wij span { display: block; font-size: .85rem; font-weight: 700; }
 
-#werk { scroll-margin-top: 2rem; }
 /* De menubalk boven de homepage: antraciet glas in plaats van het groene. */
 body:has(.hn) .tn-kop[data-donker].gescrold { background: rgb(29 31 32 / .72); }
 
@@ -167,15 +166,17 @@ body:has(.hn) .tn-kop[data-donker].gescrold { background: rgb(29 31 32 / .72); }
   .hn-weg li { position: static !important; width: auto; }
 }
 
-@media (max-width: 899px) {
+@media (max-width: 1099px) {
   .hn { font-size: 1.0625rem; }
   .hn-hero { display: block; min-height: 0; padding-block: calc(var(--header-height) + .25rem) 3rem; }
-  .hn-duo { position: relative; height: auto; width: min(100%, 34rem); margin-inline: auto; margin-bottom: -38%; }
+  .hn-duo { position: relative; height: auto; width: min(100%, 34rem); margin-inline: auto; margin-bottom: calc(min(100%, 34rem) * -.38); }
   .hn-hero .hn-kop { max-width: 38rem; }
+  .hn-golf--breed { display: none; }
+  .hn-golf--smal { display: block; }
   .hn-hero .hn-groot { font-size: clamp(2.9rem, 14.2vw, 5.5rem); }
   .hn-lead { margin-top: 1.1rem; }
   .hn-acties { margin-top: 1.5rem; }
-  .hn-duo__waas { inset: 36% -30% -1px; background: linear-gradient(transparent, rgb(29 31 32 / .8) 42%, rgb(29 31 32 / .98) 60% 88%, transparent); -webkit-mask-image: none; mask-image: none; }
+  .hn-duo__waas { display: block; position: absolute; inset: 36% -70% -1px; background: linear-gradient(transparent, rgb(29 31 32 / .8) 42%, rgb(29 31 32 / .98) 60% 88%, transparent); -webkit-mask-image: none; mask-image: none; }
   .hn-duo__foto { -webkit-mask-image: linear-gradient(#000 55%, transparent 82%); mask-image: linear-gradient(#000 55%, transparent 82%); }
   .hn-route { grid-template-columns: 1fr 1.75rem; }
   .hn-route__antwoord { grid-row: 2; }
@@ -187,7 +188,7 @@ body:has(.hn) .tn-kop[data-donker].gescrold { background: rgb(29 31 32 / .72); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Eén moment bij binnenkomst: de lijn loopt achter Justin en Job langs. Alleen een masker, geen verschuiving. */
-  .hn-duo__lint { animation: hn-lijn 1.5s cubic-bezier(.22, 1, .36, 1) both; }
-  @keyframes hn-lijn { from { clip-path: inset(-20% 120% -20% -30%); } to { clip-path: inset(-20% -100% -20% -30%); } }
+  /* Verborgen tot GSAP de golf tekent (Golf.tsx). Laadt GSAP niet, dan staat hij er na 3 seconden alsnog. */
+  .hn-golf { visibility: hidden; animation: hn-golf-vangnet 0s 3s forwards; }
+  @keyframes hn-golf-vangnet { to { visibility: visible; } }
 }

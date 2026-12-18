@@ -46,8 +46,8 @@ const BREED = maak(
   { vlak: [2000, 1045], vlekken: [[180, 1020, 420], [820, 900, 420], [1230, 640, 430, true], [1640, 560, 420], [1930, 300, 460, true]] },
 );
 const SMAL = maak(
-  [[-480, 800], [-60, 735], [280, 600], [600, 360], [960, 190], [1600, 110]],
-  [[-480, 960], [-60, 925], [320, 850], [680, 720], [1040, 610], [1600, 540]],
+  [[-640, 830], [-60, 735], [280, 600], [600, 360], [960, 190], [1720, 90]],
+  [[-640, 980], [-60, 925], [320, 850], [680, 720], [1040, 610], [1720, 530]],
   { vlak: [1080, 1350], vlekken: [[60, 800, 380], [470, 560, 380, true], [1000, 380, 420, true]] },
 );
 
@@ -116,8 +116,8 @@ const Golf = ({ smal = false, className }: { smal?: boolean; className: string }
             <stop offset="0.85" stopColor={helder ? "hsl(158 62% 42%)" : "hsl(160 84% 29%)"} stopOpacity="0" />
           </radialGradient>
         ))}
-        <pattern id={`${id}k`} patternUnits="userSpaceOnUse" width="240" height="240">
-          <image href={korrel} width="240" height="240" />
+        <pattern id={`${id}k`} patternUnits="userSpaceOnUse" width="170" height="170">
+          <image href={korrel} width="170" height="170" />
         </pattern>
       </defs>
       <g clipPath={`url(#${id}c)`}>

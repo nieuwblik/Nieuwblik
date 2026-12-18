@@ -5,6 +5,7 @@ import { useDarkNavSection } from "@/components/TabNav";
 import { companyInfo } from "@/config/company";
 import { LEVERTIJD, PRIJZEN, REVIEWS, euroTeken } from "@/config/business";
 import { ALGEMENE_FAQ } from "@/data/algemeneFaq";
+import Golf from "@/components/home/Golf";
 import Lint from "@/components/home/Lint";
 import "@/components/home/home.css";
 
@@ -70,24 +71,20 @@ const HomeNieuw = () => {
     <main className="hn">
       <div ref={boven}>
         <section className="hn-hero">
+          <Golf className="hn-golf hn-golf--breed" />
           <div className="hn-duo">
-            <Lint
-              className="hn-duo__lint"
-              vlak={[1080, 1350]}
-              breed={220}
-              d="M187 1037C169 1024 107 988 77 957C46 926 22 889 7 850C-9 811 -17 768 -17 724C-17 681 -9 634 6 590C22 545 46 499 76 457C106 415 145 373 187 336C229 299 278 265 329 236C380 208 437 183 493 165C548 148 608 135 664 129C721 123 778 123 831 130C884 136 935 150 980 168C1025 186 1013 182 1099 240C1186 299 1380 413 1500 520C1620 627 1767 820 1820 880"
-              vlekken={[[-10, 700, 330], [187, 336, 290], [700, 128, 330, true], [1099, 240, 280], [1420, 450, 330, true]]}
-            />
+            <Golf smal className="hn-golf hn-golf--smal" />
             <img
               className="hn-duo__foto"
               src={duo1200}
               srcSet={`${duo720} 720w, ${duo1200} 1200w`}
-              sizes="(max-width: 899px) 100vw, 50vw"
+              sizes="(max-width: 1099px) 34rem, 50vw"
               width={1200}
               height={1500}
               alt="Justin en Job van Nieuwblik, in zwarte shirts met het Nieuwblik-logo"
               fetchPriority="high"
             />
+            {/* Alleen op smalle schermen: daar loopt de tekst over de foto. */}
             <div className="hn-duo__waas" />
           </div>
           <div className="container mx-auto px-5 sm:px-6 hn-hero__inhoud">
@@ -99,11 +96,11 @@ const HomeNieuw = () => {
             </p>
             <div className="hn-acties">
               <Link to="/contact" className="hn-cta">
-                <span>Contact us</span>
+                <span>Start je project</span>
               </Link>
-              <a href="#werk" className="hn-tekstlink">
-                Bekijk ons werk
-              </a>
+              <Link to="/gratis-website-analyse" className="hn-tekstlink">
+                Gratis website-analyse
+              </Link>
             </div>
           </div>
         </section>
@@ -127,7 +124,7 @@ const HomeNieuw = () => {
           </div>
         </section>
 
-        <section className="hn-sectie hn-werk" id="werk">
+        <section className="hn-sectie hn-werk">
           <Lint
             className="hn-werk__lint"
             vlak={[1440, 800]}
@@ -149,7 +146,7 @@ const HomeNieuw = () => {
               ))}
             </ul>
             <Link to="/portfolio" className="hn-knop hn-knop--rand">
-              Alle projecten <ArrowRight aria-hidden="true" />
+              Alle projecten bekijken <ArrowRight aria-hidden="true" />
             </Link>
           </div>
         </section>
@@ -201,9 +198,9 @@ const HomeNieuw = () => {
                 Trijntje Laan, <Link to="/portfolio/interieur-studio-laan">Interieurstudio Laan</Link>
               </figcaption>
             </figure>
-            <Link to="/reviews" className="hn-tekstlink">
-              Lees alle {REVIEWS.aantalLabel.trim()} reviews
-            </Link>
+            <a href={REVIEWS.profielUrl} target="_blank" rel="noopener noreferrer" className="hn-tekstlink">
+              Bekijk op Google
+            </a>
           </div>
         </section>
       </div>
@@ -223,7 +220,7 @@ const HomeNieuw = () => {
             </ul>
             <p className="hn-klein-letter">Prijzen zijn exclusief btw.</p>
             <Link to="/prijzen" className="hn-knop">
-              Bekijk wat erin zit <ArrowRight aria-hidden="true" />
+              Bekijk alle pakketten <ArrowRight aria-hidden="true" />
             </Link>
           </div>
           <div>
@@ -258,9 +255,9 @@ const HomeNieuw = () => {
               <a href={companyInfo.whatsapp} target="_blank" rel="noopener noreferrer" className="hn-knop">
                 Stuur een appje <ArrowRight aria-hidden="true" />
               </a>
-              <Link to="/contact" className="hn-tekstlink">
-                Liever een formulier
-              </Link>
+              <a href={`tel:${companyInfo.phone.replace(/\s/g, "")}`} className="hn-tekstlink">
+                of bel {companyInfo.phone}
+              </a>
             </div>
           </div>
           <div className="hn-gesprek" aria-label="Voorbeeld van een gesprek">
