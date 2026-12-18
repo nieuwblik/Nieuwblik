@@ -216,8 +216,8 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
   .hn-golf { visibility: hidden; animation: hn-golf-vangnet 0s 3s forwards; }
 
   /* Entree van de hero: kort en na elkaar, klaar binnen een seconde. Eerst de twee regels van de kop
-     (achter een lijn vandaan omhoog), dan het lichte vlak, de tekst en de knoppen. Daarna pas trekt GSAP
-     de golf (Golf.tsx). De foto staat er meteen en komt alleen heel licht naar voren; belichten en infaden
+     (achter een lijn vandaan omhoog), dan het lichte vlak, de tekst en de knoppen. GSAP trekt de golf
+     vanaf het moment dat het vlak opengaat (Golf.tsx). De foto staat er meteen en komt alleen heel licht naar voren; belichten en infaden
      zijn geprobeerd en afgekeurd, en infaden kost LCP. Curves: expo en (foto) soft uit d3motion-pro. In CSS, en alleen transform en opacity:
      dan loopt alles gelijk door terwijl de pagina zijn scripts laadt (clip-path viel daar stil). */
   .hn-hero { --expo: cubic-bezier(.16, 1, .3, 1); }
