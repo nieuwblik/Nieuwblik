@@ -52,7 +52,6 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
 }
 .hn-cta::before { content: ""; position: absolute; z-index: -1; inset: 0; background: url("../../assets/home/korrel-fijn.png") 0 0 / 200px, radial-gradient(90% 160% at 25% 0%, hsl(158 70% 33%), transparent 75%), hsl(160 84% 21%); clip-path: var(--rust); transition: clip-path .4s cubic-bezier(.4, 0, .2, 1), inset .4s cubic-bezier(.4, 0, .2, 1); }
 .hn-cta span { transform: translateY(.1em); }
-.hn-werk__kop .hn-cta { margin-top: 1.5rem; }
 .hn-cta:focus-visible::before { clip-path: var(--hover); inset: 0 -3px; }
 @media (hover: hover) { .hn-cta:hover::before { clip-path: var(--hover); inset: 0 -3px; } }
 @media (prefers-reduced-motion: reduce) { .hn-cta::before { transition: none; } }
@@ -80,10 +79,9 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
 .hn-route:hover .hn-pijl { transform: translate(.25rem, .25rem); }
 .hn-route:hover .hn-route__vraag { transform: translateX(.4rem); }
 
-/* Werk: kop links, toelichting en knop rechts, daaronder een strak raster van zes */
+/* Werk: kop links, knop rechts op de onderste regel van de kop, daaronder een strak raster van zes */
 .hn-werk { color: var(--antraciet); background: #e6e9e9; }
-.hn-werk__kop { display: grid; gap: 2rem clamp(1rem, 1.5vw, 2.5rem); align-items: start; }
-.hn-werk__kop p { max-width: 27rem; font-weight: 500; text-wrap: pretty; }
+.hn-werk__kop { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1.5rem 3rem; }
 .hn-cases { display: grid; gap: 3rem clamp(1rem, 1.5vw, 2.5rem); margin-top: clamp(2rem, 3.2vw, 3rem); }
 .hn-case { display: block; }
 .hn-case__beeld { --snee: 0%; position: relative; display: block; overflow: hidden; aspect-ratio: 1200 / 928; border-radius: 3px; background: #d5dada; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--snee)), calc(100% - var(--snee)) 100%, 0 100%); transition: clip-path .5s cubic-bezier(.22, 1, .36, 1); }
@@ -158,7 +156,7 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
 .hn-voet > footer { background: var(--antraciet-diep) !important; }
 
 @media (min-width: 640px) { .hn-cases { grid-template-columns: 1fr 1fr; } }
-@media (min-width: 1000px) { .hn-cases, .hn-werk__kop { grid-template-columns: repeat(3, minmax(0, 1fr)); } .hn-werk__kop > .hn-kop { grid-column: span 2; } .hn-werk__kop > div { padding-top: .55rem; } }
+@media (min-width: 1000px) { .hn-cases { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 1024px) { .hn-licht__raster, .hn-eind__inhoud { grid-template-columns: 1.05fr 1fr; gap: 6rem; } }
 
 @media (max-width: 1023px) {

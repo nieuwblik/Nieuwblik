@@ -132,14 +132,9 @@ const HomeNieuw = () => {
         <div className="container">
           <div className="hn-werk__kop">
             <h2 className="hn-kop">Recent werk voor ondernemers in heel Nederland.</h2>
-            <div>
-              <p>
-                Van dakdekker tot volleybalclub en van therapiepraktijk tot webshop in Japanse kunst: elke site op maat ontworpen, snel en goed vindbaar.
-              </p>
-              <Link to="/portfolio" className="hn-cta">
-                <span>Alle projecten bekijken</span>
-              </Link>
-            </div>
+            <Link to="/portfolio" className="hn-cta">
+              <span>Alle projecten bekijken</span>
+            </Link>
           </div>
           <ul className="hn-cases">
             {CASES.map((c) => (
