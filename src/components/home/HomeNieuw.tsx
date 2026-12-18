@@ -1,4 +1,3 @@
-import type { ReactNode } from "react";
 import { ArrowRight, Plus, Star } from "lucide-react";
 import { Link } from "@/lib/router-compat";
 import { useDarkNavSection } from "@/components/TabNav";
@@ -32,11 +31,11 @@ import kyodaiSet from "@/assets/home/werk-kyodai-originals.webp?w=480;800;1200&f
  * volgende stap. De groene lijn loopt als route door de pagina.
  */
 
-/** Kop uit de merkstijl: klein schuin begin, groot vervolg. Samen één zin. */
-const Kop = ({ als: Tag = "h2", klein, children, id }: { als?: "h1" | "h2"; klein: string; children: ReactNode; id?: string }) => (
-  <Tag className="hn-kop" id={id}>
-    <span className="hn-klein">{klein}</span> <span className="hn-groot">{children}</span>
-  </Tag>
+/** De pijl van de merkstijl: stevig, met rechte uiteinden, schuin naar rechtsonder. */
+const Pijl = () => (
+  <svg className="hn-pijl" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="3.4" aria-hidden="true" focusable="false">
+    <path d="M3 3l12.6 12.6M16.3 4.6v11.7H4.6" />
+  </svg>
 );
 
 const ROUTES = [
@@ -97,9 +96,9 @@ const HomeNieuw = () => {
             <div className="hn-duo__waas" />
           </div>
           <div className="container mx-auto px-5 sm:px-6 hn-hero__inhoud">
-            <Kop als="h1" klein="webdesignbureau in Enkhuizen">
-              voor je nieuwe website.
-            </Kop>
+            <h1 className="hn-kop">
+              Webdesignbureau <span>in Enkhuizen</span>
+            </h1>
             <p className="hn-lead">
               Wij ontwerpen en bouwen websites en webshops op maat. Een standaard website staat binnen {LEVERTIJD.standaard} live.
             </p>
@@ -116,16 +115,16 @@ const HomeNieuw = () => {
 
         <section className="hn-sectie" aria-labelledby="hn-routes">
           <div className="container mx-auto px-5 sm:px-6 hn-routes">
-            <Kop klein="waar kunnen we" id="hn-routes">
-              je mee helpen?
-            </Kop>
+            <h2 className="hn-kop" id="hn-routes">
+              Waar kunnen we je mee helpen?
+            </h2>
             <ul>
               {ROUTES.map((r) => (
                 <li key={r.naar}>
                   <Link to={r.naar} className="hn-route">
+                    <Pijl />
                     <span className="hn-route__vraag">{r.vraag}</span>
                     <span className="hn-route__antwoord">{r.antwoord}</span>
-                    <ArrowRight aria-hidden="true" />
                   </Link>
                 </li>
               ))}
@@ -136,15 +135,15 @@ const HomeNieuw = () => {
       </div>
 
       <section className="hn-sectie hn-werk">
-        <div className="container mx-auto px-5 sm:px-6">
+        <div className="hn-werk__breed">
           <div className="hn-werk__kop">
-            <Kop klein="recent werk voor">ondernemers in heel Nederland.</Kop>
+            <h2 className="hn-kop">Recent werk voor ondernemers in heel Nederland.</h2>
             <div>
               <p>
                 Van dakdekker tot volleybalclub en van therapiepraktijk tot webshop in Japanse kunst: elke site op maat ontworpen, snel en goed vindbaar.
               </p>
               <Link to="/portfolio" className="hn-alles">
-                Alle projecten bekijken <ArrowRight aria-hidden="true" />
+                Alle projecten bekijken <Pijl />
               </Link>
             </div>
           </div>
@@ -153,7 +152,7 @@ const HomeNieuw = () => {
               <li key={c.slug}>
                 <Link to={`/portfolio/${c.slug}`} className="hn-case">
                   <span className="hn-case__beeld">
-                    <img src={c.beeld} srcSet={c.set} sizes="(max-width: 639px) 92vw, (max-width: 999px) 46vw, 30vw" alt={`Website van ${c.naam} op een ${c.toestel}`} width={1200} height={928} loading="lazy" decoding="async" />
+                    <img src={c.beeld} srcSet={c.set} sizes="(max-width: 639px) 92vw, (max-width: 999px) 48vw, 32vw" alt={`Website van ${c.naam} op een ${c.toestel}`} width={1200} height={928} loading="lazy" decoding="async" />
                     <span className="hn-case__pijl">
                       <ArrowRight aria-hidden="true" />
                     </span>
@@ -172,7 +171,7 @@ const HomeNieuw = () => {
       <div ref={midden}>
         <section className="hn-sectie hn-hoe">
           <div className="container mx-auto px-5 sm:px-6">
-            <Kop klein={`binnen ${LEVERTIJD.standaard}`}>ben je live.</Kop>
+            <h2 className="hn-kop">Binnen {LEVERTIJD.standaard} ben je live.</h2>
           </div>
           <div className="hn-weg">
             <Lint
@@ -227,7 +226,7 @@ const HomeNieuw = () => {
       <section className="hn-sectie hn-licht">
         <div className="container mx-auto px-5 sm:px-6 hn-licht__raster">
           <div>
-            <Kop klein="en dit is">wat het kost.</Kop>
+            <h2 className="hn-kop">Dit is wat het kost.</h2>
             <ul className="hn-prijzen">
               {PRIJSREGELS.map((p) => (
                 <li key={p.naam}>
@@ -239,7 +238,7 @@ const HomeNieuw = () => {
             </ul>
             <p className="hn-klein-letter">Prijzen zijn exclusief btw.</p>
             <Link to="/prijzen" className="hn-knop">
-              Bekijk alle pakketten <ArrowRight aria-hidden="true" />
+              Bekijk alle pakketten <Pijl />
             </Link>
           </div>
           <div>
@@ -268,11 +267,11 @@ const HomeNieuw = () => {
         />
         <div className="container mx-auto px-5 sm:px-6 hn-eind__inhoud">
           <div>
-            <Kop klein="en">nu jij.</Kop>
+            <h2 className="hn-kop">En nu jij.</h2>
             <p className="hn-lead">Stuur ons een berichtje, meestal heb je dezelfde dag antwoord.</p>
             <div className="hn-acties">
               <a href={companyInfo.whatsapp} target="_blank" rel="noopener noreferrer" className="hn-knop">
-                Stuur een appje <ArrowRight aria-hidden="true" />
+                Stuur een appje <Pijl />
               </a>
               <a href={`tel:${companyInfo.phone.replace(/\s/g, "")}`} className="hn-tekstlink">
                 of bel {companyInfo.phone}
