@@ -1,4 +1,6 @@
 import { LEVERTIJD } from "@/config/business";
+import { PREVIEW, PREVIEW_PAGINAS } from "@/config/preview";
+import { SITE_URL } from "@/config/site";
 import type { QueryClient } from "@tanstack/react-query";
 import { QueryClientProvider } from "@tanstack/react-query";
 import {
@@ -140,9 +142,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "author", content: "Nieuwblik" },
       {
         name: "robots",
-        content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+        content: PREVIEW
+          ? "noindex, nofollow"
+          : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
       },
-      { name: "googlebot", content: "index, follow" },
+      { name: "googlebot", content: PREVIEW ? "noindex, nofollow" : "index, follow" },
       { name: "google-site-verification", content: "rEXgT_nkNkrPYHa_iXNnG8zHse4wBfAq2BgJJ81JKMM" },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "Nieuwblik" },
@@ -166,10 +170,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "dns-prefetch", href: "https://www.googletagmanager.com" },
       { rel: "dns-prefetch", href: "https://i.ytimg.com" },
     ],
-    scripts: [
-      { children: GA_SCRIPT },
-      { children: CF_SCRIPT },
-    ],
+    scripts: PREVIEW
+      ? []
+      : [
+          { children: GA_SCRIPT },
+          { children: CF_SCRIPT },
+        ],
   }),
   shellComponent: RootShell,
   component: RootComponent,
@@ -201,7 +207,7 @@ function RootComponent() {
     }
     // ported from main.tsx — eigen (hand-geschreven) service worker, alleen
     // in productie. public/sw.js is bewust ongewijzigd gelaten.
-    if (import.meta.env.PROD && "serviceWorker" in navigator) {
+    if (import.meta.env.PROD && !PREVIEW && "serviceWorker" in navigator) {
       const register = () => {
         navigator.serviceWorker.register("/sw.js").catch(() => {
           // no-op: SW is een extraatje; de site werkt ook zonder
@@ -210,6 +216,22 @@ function RootComponent() {
       if (document.readyState === "complete") register();
       else window.addEventListener("load", register, { once: true });
     }
+  }, []);
+
+  // Preview: alleen de omgebouwde pagina's staan hier, de rest opent op de echte site.
+  useEffect(() => {
+    if (!PREVIEW) return;
+    const opKlik = (e: MouseEvent) => {
+      const link = e.target instanceof Element ? e.target.closest("a") : null;
+      if (!link?.href) return;
+      const url = new URL(link.href);
+      if (url.origin !== location.origin || PREVIEW_PAGINAS.includes(url.pathname)) return;
+      e.preventDefault();
+      e.stopPropagation();
+      window.open(SITE_URL + url.pathname + url.search + url.hash, e.ctrlKey || e.metaKey || link.target === "_blank" ? "_blank" : "_self");
+    };
+    document.addEventListener("click", opKlik, true);
+    return () => document.removeEventListener("click", opKlik, true);
   }, []);
 
   return (

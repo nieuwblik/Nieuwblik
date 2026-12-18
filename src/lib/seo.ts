@@ -1,4 +1,5 @@
 import { companyInfo } from "@/config/company";
+import { PREVIEW } from "@/config/preview";
 
 /**
  * Server-side kop-metadata per route.
@@ -35,14 +36,15 @@ type LinkEntry = { rel: string; href: string; hrefLang?: string };
 
 export function buildHead(seo: HeadSeo): { meta: MetaEntry[]; links: LinkEntry[] } {
   const ogImage = seo.ogImage ?? `${companyInfo.url}/og-image.webp`;
-  const canonical = seo.canonical;
+  const noIndex = PREVIEW || seo.noIndex;
+  const canonical = PREVIEW ? undefined : seo.canonical;
 
   const meta: MetaEntry[] = [
     { title: seo.title },
     { name: "description", content: seo.description },
     {
       name: "robots",
-      content: seo.noIndex
+      content: noIndex
         ? "noindex, nofollow"
         : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
     },

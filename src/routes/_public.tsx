@@ -4,6 +4,7 @@ import { lazy, Suspense } from "react";
 import ZwevendeKnoppen from "@/components/ZwevendeKnoppen";
 import ContactKlikMeting from "@/components/ContactKlikMeting";
 import TabNav from "@/components/TabNav";
+import { PREVIEW } from "@/config/preview";
 
 // De cookiemelding doet pas na de eerste tekening iets; apart geladen blijft
 // framer-motion uit de hoofdbundel. De analyse-pop-up zit nu in ZwevendeKnoppen.
@@ -24,7 +25,7 @@ function PublicLayout() {
       <ContactKlikMeting />
       <ClientOnly fallback={null}>
         <Suspense fallback={null}>
-          <CookieConsent />
+          {!PREVIEW && <CookieConsent />}
         </Suspense>
       </ClientOnly>
       <TabNav>

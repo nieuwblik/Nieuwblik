@@ -1,0 +1,50 @@
+/**
+ * Worker voor preview.nieuwblik.com: serveert alleen de homepage uit de rebrand-branch.
+ * noindex staat op elk antwoord (ook beelden). Het CSP laat niets naar buiten: geen
+ * Google, geen Supabase, dus een test kan nooit als echte aanvraag of bezoek meetellen.
+ */
+const ECHT = "https://nieuwblik.com";
+const PAGINAS = { "/": "/index.html" };
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline'",
+  "font-src 'self' data:",
+  "img-src 'self' data: blob: https://i.ytimg.com https://storage.googleapis.com https://pub-db1d62b400114ea6902679b432e6b4c7.r2.dev",
+  "media-src 'self' blob: https://pub-db1d62b400114ea6902679b432e6b4c7.r2.dev",
+  "connect-src 'self'",
+  "worker-src 'self' blob:",
+  "frame-src https://www.youtube.com https://www.youtube-nocookie.com",
+  "frame-ancestors 'self'",
+  "form-action 'none'",
+  "object-src 'none'",
+  "base-uri 'self'",
+].join("; ");
+
+const metKoppen = (antwoord, extra = {}) => {
+  const uit = new Response(antwoord.body, antwoord);
+  for (const [k, v] of Object.entries({ "X-Robots-Tag": "noindex, nofollow", "X-Content-Type-Options": "nosniff", "Referrer-Policy": "strict-origin-when-cross-origin", ...extra })) uit.headers.set(k, v);
+  return uit;
+};
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    if (request.method !== "GET" && request.method !== "HEAD") return metKoppen(new Response("Niet beschikbaar op de preview", { status: 405, headers: { Allow: "GET, HEAD" } }));
+    // Crawlen mag: alleen dan ziet Google de noindex.
+    if (url.pathname === "/robots.txt") return metKoppen(new Response("User-agent: *\nAllow: /\n", { headers: { "Content-Type": "text/plain; charset=utf-8" } }));
+
+    const pagina = PAGINAS[url.pathname];
+    if (pagina) {
+      const html = await env.ASSETS.fetch(new Request(new URL(pagina, url), request));
+      return metKoppen(html, { "Content-Security-Policy": CSP, "Cache-Control": "no-cache" });
+    }
+    const bestand = await env.ASSETS.fetch(request);
+    if (bestand.status !== 404) {
+      return metKoppen(bestand, url.pathname.startsWith("/assets/") ? { "Cache-Control": "public, max-age=31536000, immutable" } : {});
+    }
+    // Een pagina die hier (nog) niet staat: naar de echte site. Ontbrekende bestanden blijven 404.
+    if (/\.[a-z0-9]+$/i.test(url.pathname) || url.pathname.startsWith("/api/")) return metKoppen(bestand);
+    return metKoppen(new Response(null, { status: 302, headers: { Location: ECHT + url.pathname + url.search } }));
+  },
+};

@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useLocation } from "@/lib/router-compat";
 import { companyInfo } from "@/config/company";
+import { PREVIEW } from "@/config/preview";
 import { buildGraph, type BreadcrumbItem } from "@/lib/structured-data";
 
 interface SEOHeadProps {
@@ -34,8 +35,9 @@ const SEOHead = ({
   articlePublishedTime,
   articleModifiedTime,
   articleAuthor,
-  noIndex = false,
+  noIndex: noIndexProp = false,
 }: SEOHeadProps) => {
+  const noIndex = PREVIEW || noIndexProp;
   const location = useLocation();
   
   // Generate canonical URL if not provided

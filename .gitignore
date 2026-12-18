@@ -33,3 +33,6 @@ dist-ssr
 
 # Screenshots voor de hero-telefoon (opnieuw te maken met scripts/mockups/hero-telefoon.mjs)
 scripts/mockups/basis/hero-scherm-*.png
+
+# Losse homepage voor preview.nieuwblik.com (scripts/preview/bouw.mjs)
+.preview/

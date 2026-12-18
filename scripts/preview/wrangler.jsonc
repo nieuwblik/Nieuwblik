@@ -1,0 +1,12 @@
+{
+  // preview.nieuwblik.com. Bouwen en publiceren: node scripts/preview/bouw.mjs, daarna
+  // npx wrangler deploy -c scripts/preview/wrangler.jsonc
+  "name": "nieuwblik-preview",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "account_id": "8c23308cf8c40df2a3e72fbd90521d4c",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "preview.nieuwblik.com", "custom_domain": true }],
+  "assets": { "directory": "../../.preview", "binding": "ASSETS", "run_worker_first": true, "html_handling": "none", "not_found_handling": "none" }
+}
