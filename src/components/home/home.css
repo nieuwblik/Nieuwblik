@@ -217,11 +217,15 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
 
   /* Entree van de hero: kort en na elkaar, klaar binnen een seconde. Eerst de twee regels van de kop
      (achter een lijn vandaan omhoog), dan het lichte vlak, de tekst en de knoppen. Daarna pas trekt GSAP
-     de golf (Golf.tsx). De foto staat er meteen en beweegt niet: belichten en infaden zijn geprobeerd en
-     afgekeurd, en infaden kost LCP. Curve: expo uit d3motion-pro. In CSS, en alleen transform en opacity:
+     de golf (Golf.tsx). De foto staat er meteen en komt alleen heel licht naar voren; belichten en infaden
+     zijn geprobeerd en afgekeurd, en infaden kost LCP. Curves: expo en (foto) soft uit d3motion-pro. In CSS, en alleen transform en opacity:
      dan loopt alles gelijk door terwijl de pagina zijn scripts laadt (clip-path viel daar stil). */
   .hn-hero { --expo: cubic-bezier(.16, 1, .3, 1); }
   @supports (animation-timing-function: linear(0, 1)) { .hn-hero { --expo: linear(0, 0.2511, 0.4392, 0.5801, 0.6857, 0.7648, 0.824, 0.8684, 0.9017, 0.9266, 0.9452, 0.9592, 0.9697, 0.9775, 0.9834, 0.9878, 0.9911, 0.9936, 0.9954, 0.9968, 0.9979, 0.9987, 0.9992, 0.9997, 1); } }
+  /* vast punt rechtsonder: daar ligt de foto tegen de schermrand */
+  .hn-duo__foto { transform-origin: 100% 100%; animation: hn-zoom 1.1s cubic-bezier(.3, .05, .2, 1) backwards; }
+  @supports (animation-timing-function: linear(0, 1)) { .hn-duo__foto { animation-timing-function: linear(0, 0.0267, 0.0909, 0.1746, 0.2662, 0.358, 0.4454, 0.526, 0.5984, 0.6623, 0.7179, 0.7659, 0.8067, 0.8413, 0.8705, 0.8948, 0.9151, 0.9319, 0.9458, 0.9572, 0.9666, 0.9743, 0.9806, 0.9857, 0.9899, 0.9933, 0.996, 0.9982, 1); } }
+  @keyframes hn-zoom { from { transform: scale(.955); } }
   .hn-h1__groot { animation: hn-regel .6s var(--expo) .04s backwards; }
   .hn-h1__rij .hn-h1__groot { animation-delay: .14s; }
   .hn-h1__blok { animation: hn-venster .55s var(--expo) .28s backwards; }
