@@ -11,6 +11,7 @@ import "@/components/home/home.css";
 
 import duo720 from "@/assets/home/duo-720.webp";
 import duo1200 from "@/assets/home/duo-1200.webp";
+import duo1648 from "@/assets/home/duo-1648.webp";
 import rodee from "@/assets/home/werk-rodee-fashion.webp";
 import rodeeSet from "@/assets/home/werk-rodee-fashion.webp?w=480;800;1200&format=webp&as=srcset";
 import feigro from "@/assets/home/werk-feigro-dakwerken.webp";
@@ -79,7 +80,7 @@ const HomeNieuw = () => {
             <img
               className="hn-duo__foto"
               src={duo1200}
-              srcSet={`${duo720} 720w, ${duo1200} 1200w`}
+              srcSet={`${duo720} 720w, ${duo1200} 1200w, ${duo1648} 1648w`}
               sizes="(max-width: 1099px) 34rem, 50vw"
               width={1200}
               height={1500}

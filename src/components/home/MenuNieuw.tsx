@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
+import type gsapType from "gsap";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { Link } from "@/lib/router-compat";
 import Pijl from "@/components/home/Pijl";
@@ -19,6 +20,9 @@ import blog from "@/assets/menu/blog.webp";
  * rechts los de contactknop. Portfolio, Diensten en Over ons klappen uit naar een
  * paneel met beelden. Boven een donkere sectie is alles wit op antraciet glas, boven
  * een lichte sectie antraciet op wit glas (TabNav houdt bij welke sectie eronder zit).
+ *
+ * Er is één paneel: wie van Portfolio naar Diensten gaat, ziet het vlak staan terwijl de
+ * inhoud in de looprichting wisselt en de pil in de balk meeglijdt (GSAP).
  *
  * Alle links staan in de HTML van de server; de beelden laden pas als iemand naar het
  * menu beweegt of de pagina tot rust is, zodat ze de hero niet ophouden.
@@ -85,38 +89,72 @@ const GROEPEN: Groep[] = [
   },
 ];
 
+type Gsap = typeof gsapType;
+const paneelId = (titel: string) => `mn-${titel.toLowerCase().replace(" ", "-")}`;
+const minderBeweging = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 const Logo = () => (
   <svg viewBox="0 0 392 436.8" fill="currentColor" aria-hidden="true" focusable="false">
     <path d="M0 0L133.3 0L258.7 222.9L258.7 0L392 0L392 436.8L358.7 423.2L325.4 412.1L292 403.6L258.7 397.6L133.3 174.7L133.3 397.6L100 403.6L66.6 412.1L33.3 423.2L0 436.8Z" />
   </svg>
 );
 
+/** De beweging. Alles op transform en opacity, behalve de breedte van de kleine pil. */
+const ZACHT = "power3.out";
+const OPEN = 0.5;
+const WISSEL = 0.42;
+const DICHT = 0.3;
+
 const MenuNieuw = ({ kopRef, donker }: { kopRef: RefObject<HTMLElement | null>; donker: boolean }) => {
   const [open, setOpen] = useState<string | null>(null);
+  /** Het item onder de muis; de pil staat daar, ook bij Prijzen dat geen paneel heeft. */
+  const [over, setOver] = useState<string | null>(null);
   const [mobiel, setMobiel] = useState(false);
   const [beelden, setBeelden] = useState(false);
+  const [gsap, setGsap] = useState<Gsap | null>(null);
   const timer = useRef(0);
+  const openRef = useRef<string | null>(null);
+  openRef.current = open;
+
+  const navRef = useRef<HTMLElement>(null);
+  const pilRef = useRef<HTMLSpanElement>(null);
+  const paneelRef = useRef<HTMLDivElement>(null);
+  const vlakRef = useRef<HTMLDivElement>(null);
+  const mobielRef = useRef<HTMLElement>(null);
 
   // Kort wachten bij binnenkomst (overvliegen opent niets), iets langer bij weggaan
-  // (de muis mag de ruimte naar het paneel oversteken). Is er al iets open, dan meteen wisselen.
+  // (de muis mag de ruimte naar het paneel oversteken).
   const straks = useCallback((naar: string | null, ms: number) => {
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => setOpen(naar), ms);
   }, []);
-  useEffect(() => () => window.clearTimeout(timer.current), []);
 
   useEffect(() => {
+    let weg = false;
+    // De hero laadt GSAP ook; hier komt het dus uit de cache.
+    void import("gsap").then((m) => !weg && setGsap(() => m.default));
     const t = window.setTimeout(() => setBeelden(true), 4000);
-    return () => window.clearTimeout(t);
+    return () => {
+      weg = true;
+      window.clearTimeout(t);
+      window.clearTimeout(timer.current);
+    };
   }, []);
 
   useEffect(() => {
     const dicht = () => {
       window.clearTimeout(timer.current);
       setOpen(null);
+      setOver(null);
       setMobiel(false);
     };
-    const opToets = (e: KeyboardEvent) => e.key === "Escape" && dicht();
+    const opToets = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      // Wie met het toetsenbord in het paneel zat, komt terug op de knop die het opende.
+      if (paneelRef.current?.contains(document.activeElement))
+        navRef.current?.querySelector<HTMLElement>(`[data-item="${openRef.current}"] button`)?.focus();
+      dicht();
+    };
     const opDruk = (e: PointerEvent) => {
       if (!(e.target as Element).closest?.(".mn-balk, .mn-mobiel")) dicht();
     };
@@ -133,82 +171,214 @@ const MenuNieuw = ({ kopRef, donker }: { kopRef: RefObject<HTMLElement | null>; 
     return () => document.documentElement.classList.remove("tn-vast");
   }, [mobiel]);
 
+  // ── De pil glijdt mee met het actieve item ──────────────────────────────
+  const actief = over ?? open;
+  const pilZichtbaar = useRef(false);
+  useEffect(() => {
+    const pil = pilRef.current;
+    const doel = actief && navRef.current?.querySelector<HTMLElement>(`[data-item="${actief}"]`);
+    if (!pil || !gsap) return;
+    const t = minderBeweging() ? 0 : 1;
+    if (!doel) {
+      pilZichtbaar.current = false;
+      gsap.to(pil, { opacity: 0, duration: 0.25 * t, ease: "power2.out", overwrite: "auto" });
+      return;
+    }
+    const plek = { x: doel.offsetLeft, width: doel.offsetWidth };
+    // Was hij weg, dan verschijnt hij op zijn plek; anders glijdt hij van het vorige item.
+    if (!pilZichtbaar.current) gsap.set(pil, plek);
+    pilZichtbaar.current = true;
+    gsap.to(pil, { ...plek, opacity: 1, duration: WISSEL * t, ease: ZACHT, overwrite: true });
+  }, [actief, gsap]);
+
+  // ── Het paneel: één vlak dat open blijft terwijl de inhoud wisselt ───────
+  const vorig = useRef<string | null>(null);
+  useEffect(() => {
+    const paneel = paneelRef.current;
+    const vlak = vlakRef.current;
+    if (!paneel || !vlak || !gsap) return;
+    const was = vorig.current;
+    vorig.current = open;
+    if (was === open) return;
+    const t = minderBeweging() ? 0 : 1;
+    const inhoud = (naam: string) => vlak.querySelector<HTMLElement>(`[data-inhoud="${naam}"]`);
+    const stukken = (el: HTMLElement) => ({
+      tekst: [...el.querySelectorAll(".mn-tekst > *")],
+      kaarten: [...el.querySelectorAll(".mn-kaart")],
+    });
+
+    if (!open) {
+      // Dicht: de openbeweging terug, iets sneller. De inhoud blijft staan tot het vlak weg is.
+      gsap.to(vlak, { opacity: 0, scale: 0.97, y: -10, duration: DICHT * t, ease: "power2.in", overwrite: true, onComplete: () => void gsap.set(paneel, { visibility: "hidden" }) });
+      return;
+    }
+
+    const nieuw = inhoud(open);
+    if (!nieuw) return;
+    const { tekst, kaarten } = stukken(nieuw);
+    const wasWeg = getComputedStyle(paneel).visibility === "hidden";
+    const wissel = !!was && !wasWeg;
+    const richting = wissel ? Math.sign(GROEPEN.findIndex((g) => g.titel === open) - GROEPEN.findIndex((g) => g.titel === was)) : 0;
+
+    // Het vlak groeit vanuit het item dat het opent.
+    if (wasWeg) {
+      const item = navRef.current?.querySelector<HTMLElement>(`[data-item="${open}"]`);
+      const midden = item ? item.offsetLeft + item.offsetWidth / 2 + (navRef.current?.offsetLeft ?? 0) : 0;
+      gsap.set(vlak, { opacity: 0, scale: 0.97, y: -12, transformOrigin: `${midden}px 0px` });
+    }
+    gsap.set(paneel, { visibility: "visible" });
+    gsap.to(vlak, { opacity: 1, scale: 1, y: 0, duration: OPEN * t, ease: ZACHT, overwrite: true });
+
+    for (const g of GROEPEN) {
+      if (g.titel === open) continue;
+      const el = inhoud(g.titel);
+      if (el) gsap.to(el, { autoAlpha: 0, x: wissel ? -18 * richting : 0, duration: (wissel ? 0.16 : 0) * t, ease: "power1.out", overwrite: true });
+    }
+    gsap.set(nieuw, { autoAlpha: 1, x: 0, overwrite: true });
+    // Bij een wissel schuift de inhoud mee met de richting van de pil; bij openen komt hij van onderen.
+    const uit = wissel ? { opacity: 0, x: 22 * richting, y: 0 } : { opacity: 0, x: 0, y: 10 };
+    const inn = { opacity: 1, x: 0, y: 0, scale: 1, ease: ZACHT, overwrite: true };
+    gsap.fromTo(tekst, uit, { ...inn, duration: WISSEL * t, stagger: 0.035 * t, delay: (wissel ? 0.1 : 0.08) * t });
+    gsap.fromTo(
+      richting < 0 ? [...kaarten].reverse() : kaarten,
+      { ...uit, y: wissel ? 0 : 16, scale: 0.95 },
+      { ...inn, duration: OPEN * t, stagger: 0.065 * t, delay: (wissel ? 0.09 : 0.12) * t },
+    );
+  }, [open, gsap]);
+
+  // ── Mobiel: korter en eenvoudiger ───────────────────────────────────────
+  const mobielWas = useRef(false);
+  useEffect(() => {
+    const el = mobielRef.current;
+    if (!el || !gsap || mobielWas.current === mobiel) return;
+    mobielWas.current = mobiel;
+    const t = minderBeweging() ? 0 : 1;
+    if (!mobiel) {
+      gsap.to(el, { autoAlpha: 0, scale: 0.98, y: -8, duration: 0.2 * t, ease: "power2.in", overwrite: true });
+      return;
+    }
+    gsap.fromTo(el, { autoAlpha: 0, scale: 0.98, y: -10 }, { autoAlpha: 1, scale: 1, y: 0, duration: 0.34 * t, ease: ZACHT, transformOrigin: "0 0", overwrite: true });
+    gsap.fromTo([...el.children], { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.32 * t, ease: ZACHT, stagger: 0.035 * t, delay: 0.04 * t, overwrite: true });
+  }, [mobiel, gsap]);
+
+  // Bij het verlaten van de homepage niets laten doorlopen.
+  useEffect(() => {
+    if (!gsap) return;
+    const kop = kopRef.current;
+    return () => {
+      if (kop) gsap.killTweensOf([kop, ...kop.querySelectorAll("*")]);
+    };
+  }, [gsap, kopRef]);
+
   return (
     <header ref={kopRef} className="mn" data-donker={donker ? "" : undefined} data-mobiel={mobiel ? "" : undefined}>
-      <div className="mn-balk" onPointerEnter={() => setBeelden(true)}>
+      <div
+        className="mn-balk"
+        onPointerEnter={() => setBeelden(true)}
+        onPointerLeave={(e) => {
+          if (e.pointerType !== "mouse") return;
+          setOver(null);
+          straks(null, 240);
+        }}
+      >
         <Link to="/" className="mn-logo" aria-label="Nieuwblik, naar de homepage">
           <Logo />
         </Link>
-        <nav className="mn-nav" aria-label="Hoofdnavigatie">
+        <nav ref={navRef} className="mn-nav" aria-label="Hoofdnavigatie">
+          <span ref={pilRef} className="mn-pil" aria-hidden="true" />
           {GROEPEN.map((g) => {
             const is = open === g.titel;
-            const id = `mn-${g.titel.toLowerCase().replace(" ", "-")}`;
             return (
               <div
                 key={g.titel}
-                className="mn-item"
+                data-item={g.titel}
+                className="mn-knop"
                 data-open={is ? "" : undefined}
-                onPointerEnter={(e) => e.pointerType === "mouse" && straks(g.titel, open ? 0 : 110)}
-                onPointerLeave={(e) => e.pointerType === "mouse" && straks(null, 220)}
+                onPointerEnter={(e) => {
+                  if (e.pointerType !== "mouse") return;
+                  setOver(g.titel);
+                  straks(g.titel, open ? 50 : 110);
+                }}
               >
-                <div className="mn-knop">
-                  <Link to={g.naar}>{g.titel}</Link>
-                  <button
-                    type="button"
-                    aria-label={`${g.titel} ${is ? "inklappen" : "uitklappen"}`}
-                    aria-expanded={is}
-                    aria-controls={id}
-                    onClick={() => {
-                      window.clearTimeout(timer.current);
-                      setBeelden(true);
-                      setOpen(is ? null : g.titel);
-                    }}
-                  >
-                    <ChevronDown aria-hidden="true" />
-                  </button>
-                </div>
-                <div id={id} className="mn-paneel">
-                  <div className="mn-paneel__vlak">
-                    <div className="mn-tekst">
-                      <p>{g.intro}</p>
-                      <ul>
-                        {g.links.map((l) => (
-                          <li key={l.naar}>
-                            <Link to={l.naar}>{l.titel}</Link>
-                          </li>
-                        ))}
-                      </ul>
-                      <Link to={g.alles.naar} className="mn-alles">
-                        {g.alles.titel} <Pijl />
-                      </Link>
-                    </div>
-                    {g.kaarten.map((k) => (
-                      <Link key={k.naar} to={k.naar} className="mn-kaart">
-                        {beelden && <img src={k.beeld} alt="" width={480} height={640} decoding="async" fetchPriority="low" />}
-                        <span>{k.titel}</span>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
+                <Link to={g.naar}>{g.titel}</Link>
+                <button
+                  type="button"
+                  aria-label={`${g.titel} ${is ? "inklappen" : "uitklappen"}`}
+                  aria-expanded={is}
+                  aria-controls={paneelId(g.titel)}
+                  onClick={(e) => {
+                    window.clearTimeout(timer.current);
+                    setBeelden(true);
+                    setOpen(is ? null : g.titel);
+                    // Met het toetsenbord (detail 0) meteen door naar de eerste link in het paneel.
+                    if (!is && e.detail === 0)
+                      window.setTimeout(() => document.getElementById(paneelId(g.titel))?.querySelector<HTMLElement>("a")?.focus({ preventScroll: true }), 60);
+                  }}
+                >
+                  <ChevronDown aria-hidden="true" />
+                </button>
               </div>
             );
           })}
-          <div className="mn-item">
-            <div className="mn-knop mn-knop--los">
-              <Link to="/prijzen">Prijzen</Link>
-            </div>
+          <div
+            data-item="Prijzen"
+            className="mn-knop mn-knop--los"
+            onPointerEnter={(e) => {
+              if (e.pointerType !== "mouse") return;
+              setOver("Prijzen");
+              straks(null, 160);
+            }}
+          >
+            <Link to="/prijzen">Prijzen</Link>
           </div>
         </nav>
         <button type="button" className="mn-open" aria-label={mobiel ? "Sluit menu" : "Menu"} aria-expanded={mobiel} aria-controls="mn-mobiel" onClick={() => setMobiel((m) => !m)}>
           {mobiel ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
         </button>
+
+        <div
+          ref={paneelRef}
+          className="mn-paneel"
+          style={!open ? { pointerEvents: "none" } : undefined}
+          onPointerEnter={(e) => {
+            if (e.pointerType !== "mouse" || !openRef.current) return;
+            window.clearTimeout(timer.current);
+            setOver(openRef.current);
+          }}
+        >
+          <div ref={vlakRef} className="mn-paneel__vlak">
+            {GROEPEN.map((g) => (
+              <div key={g.titel} id={paneelId(g.titel)} data-inhoud={g.titel} className="mn-inhoud">
+                <div className="mn-tekst">
+                  <p>{g.intro}</p>
+                  <ul>
+                    {g.links.map((l) => (
+                      <li key={l.naar}>
+                        <Link to={l.naar}>{l.titel}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                  <Link to={g.alles.naar} className="mn-alles">
+                    {g.alles.titel} <Pijl />
+                  </Link>
+                </div>
+                {g.kaarten.map((k) => (
+                  <Link key={k.naar} to={k.naar} className="mn-kaart">
+                    {beelden && <img src={k.beeld} alt="" width={480} height={640} decoding="async" fetchPriority="low" />}
+                    <span>{k.titel}</span>
+                  </Link>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
 
       <Link to="/contact" className="hn-cta mn-contact">
         <span>Contact</span>
       </Link>
 
-      <nav id="mn-mobiel" className="mn-mobiel" aria-label="Menu" inert={!mobiel}>
+      <nav ref={mobielRef} id="mn-mobiel" className="mn-mobiel" aria-label="Menu" inert={!mobiel}>
         {GROEPEN.map((g) => (
           <div key={g.titel}>
             <Link to={g.naar} className="mn-mobiel__kop">
