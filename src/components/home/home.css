@@ -22,6 +22,8 @@
   letter-spacing: -.015em;
 }
 .hn svg[class$="__lint"] { position: absolute; pointer-events: none; }
+/* Eén breedte voor alles: menu, secties en footer lopen bijna tot de schermrand en beginnen op dezelfde lijn. */
+body:has(.hn) :is(.hn, .hn-voet, .tn-kop) .container { width: 100%; max-width: 160rem; margin-inline: auto; padding-inline: clamp(1.25rem, 1.5vw, 2.5rem); }
 .hn-sectie { position: relative; padding-block: clamp(5rem, 10vw, 9.5rem); }
 
 /* De algemene kopregel in styles.css zet elke kop met !important op Epilogue 600; hier geldt de merkletter. */
@@ -80,8 +82,6 @@
 
 /* Werk: kop links, toelichting en knop rechts, daaronder een strak raster van zes */
 .hn-werk { color: var(--antraciet); background: #e6e9e9; }
-/* Bijna tot de schermrand, breder dan de andere secties: de beelden mogen de ruimte pakken. */
-.hn-werk__breed { max-width: 160rem; margin-inline: auto; padding-inline: clamp(1.25rem, 1.5vw, 2.5rem); }
 .hn-werk__kop { display: grid; gap: 2rem clamp(1rem, 1.5vw, 2.5rem); align-items: start; }
 .hn-werk__kop p { max-width: 27rem; font-weight: 500; text-wrap: pretty; }
 .hn-cases { display: grid; gap: 3rem clamp(1rem, 1.5vw, 2.5rem); margin-top: clamp(2rem, 3.2vw, 3rem); }
@@ -196,3 +196,7 @@ body:has(.hn) .tn-kop[data-donker].gescrold { background: rgb(29 31 32 / .72); }
   .hn-golf { visibility: hidden; animation: hn-golf-vangnet 0s 3s forwards; }
   @keyframes hn-golf-vangnet { to { visibility: visible; } }
 }
+
+/* De juridische regel houdt ruimte vrij voor de zwevende knoppen rechtsonder. */
+.hn-voet > footer > .container > :last-child { padding-bottom: 5.5rem; }
+@media (min-width: 768px) { .hn-voet > footer > .container > :last-child { padding-right: 9rem; padding-bottom: 1.25rem; } }

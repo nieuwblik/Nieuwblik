@@ -95,7 +95,7 @@ const HomeNieuw = () => {
             {/* Alleen op smalle schermen: daar loopt de tekst over de foto. */}
             <div className="hn-duo__waas" />
           </div>
-          <div className="container mx-auto px-5 sm:px-6 hn-hero__inhoud">
+          <div className="container hn-hero__inhoud">
             <h1 className="hn-kop">
               Webdesignbureau <span>in Enkhuizen</span>
             </h1>
@@ -114,7 +114,7 @@ const HomeNieuw = () => {
         </section>
 
         <section className="hn-sectie" aria-labelledby="hn-routes">
-          <div className="container mx-auto px-5 sm:px-6 hn-routes">
+          <div className="container hn-routes">
             <h2 className="hn-kop" id="hn-routes">
               Waar kunnen we je mee helpen?
             </h2>
@@ -135,7 +135,7 @@ const HomeNieuw = () => {
       </div>
 
       <section className="hn-sectie hn-werk">
-        <div className="hn-werk__breed">
+        <div className="container">
           <div className="hn-werk__kop">
             <h2 className="hn-kop">Recent werk voor ondernemers in heel Nederland.</h2>
             <div>
@@ -170,7 +170,7 @@ const HomeNieuw = () => {
 
       <div ref={midden}>
         <section className="hn-sectie hn-hoe">
-          <div className="container mx-auto px-5 sm:px-6">
+          <div className="container">
             <h2 className="hn-kop">Binnen {LEVERTIJD.standaard} ben je live.</h2>
           </div>
           <div className="hn-weg">
@@ -201,7 +201,7 @@ const HomeNieuw = () => {
             d="M2300 -60C2217 -47 1962 -12 1800 20C1638 52 1470 67 1330 130C1190 193 1048 288 960 400C872 512 813 667 800 800C787 933 858 1060 880 1200C902 1340 920 1507 930 1640C940 1773 938 1940 940 2000"
             vlekken={[[1500, 80, 340], [960, 400, 360, true], [810, 860, 280], [900, 1300, 340, true]]}
           />
-          <div className="container mx-auto px-5 sm:px-6 relative">
+          <div className="container relative">
             <h2 className="hn-cijfer">
               <span>{REVIEWS.scoreLabel}</span> op Google.
             </h2>
@@ -224,7 +224,7 @@ const HomeNieuw = () => {
       </div>
 
       <section className="hn-sectie hn-licht">
-        <div className="container mx-auto px-5 sm:px-6 hn-licht__raster">
+        <div className="container hn-licht__raster">
           <div>
             <h2 className="hn-kop">Dit is wat het kost.</h2>
             <ul className="hn-prijzen">
@@ -265,7 +265,7 @@ const HomeNieuw = () => {
           d="M-210 1100C-185 1020 -145 760 -60 620C25 480 170 342 300 260C430 178 580 128 720 130C860 132 1013 185 1140 270C1267 355 1403 502 1480 640C1557 778 1580 1023 1600 1100"
           vlekken={[[-60, 620, 380], [330, 245, 340], [820, 140, 400, true], [1440, 580, 380]]}
         />
-        <div className="container mx-auto px-5 sm:px-6 hn-eind__inhoud">
+        <div className="container hn-eind__inhoud">
           <div>
             <h2 className="hn-kop">En nu jij.</h2>
             <p className="hn-lead">Stuur ons een berichtje, meestal heb je dezelfde dag antwoord.</p>
