@@ -82,7 +82,8 @@ const ZwevendeKnoppen = () => {
   const [bovenaan, setBovenaan] = useState(true);
   const [open, setOpen] = useState(false);
 
-  const metAnalyse = !HIDDEN_ON.some((pad) => pathname.startsWith(pad));
+  // Op de homepage staat de analyse al bij de vier routes; daar geen tweede aanbod eroverheen.
+  const metAnalyse = pathname !== "/" && !HIDDEN_ON.some((pad) => pathname.startsWith(pad));
 
   useEffect(() => {
     const opScroll = () => setBovenaan(window.scrollY < 300);

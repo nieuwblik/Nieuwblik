@@ -289,7 +289,8 @@ export default function TabNav({ children }: { children: ReactNode }) {
   const allesRef = useRef<HTMLDivElement>(null);
 
   const [gescrold, setGescrold] = useState(false);
-  const [donker, setDonker] = useState(false);
+  // De homepage begint donker: dan staat het logo al in de server-HTML in het wit.
+  const [donker, setDonker] = useState(pathname === "/");
   const [allesOpen, setAllesOpen] = useState(false);
   // Open door hover in plaats van een klik: dan geen scrollslot en geen focus
   // naar het paneel, want de bezoeker kijkt alleen even.
