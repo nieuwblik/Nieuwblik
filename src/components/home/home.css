@@ -102,6 +102,13 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
 .hn-route:hover .hn-pijl { transform: translate(.25rem, .25rem); }
 .hn-route:hover .hn-route__vraag { transform: translateX(.4rem); }
 
+/* Overgang donker naar licht (Heuvel.tsx). De strook is de ruimte waarin de heuvel omhoogkomt; daarom hebben
+   de secties erboven en eronder aan die kant minder ruimte. */
+.hn-heuvel { position: relative; height: 24vh; height: 24svh; margin-bottom: -1px; color: #e6e9e9; pointer-events: none; }
+.hn-heuvel svg { display: block; width: 100%; height: 100%; overflow: visible; fill: currentColor; }
+.hn-vraag { padding-bottom: clamp(1.5rem, 4vw, 3.75rem); }
+.hn-heuvel + .hn-sectie { padding-top: clamp(2rem, 3.5vw, 3.25rem); }
+
 /* Werk: kop links, knop rechts op de onderste regel van de kop, daaronder een strak raster van zes */
 .hn-werk { color: var(--antraciet); background: #e6e9e9; }
 .hn-werk__kop { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1.5rem 3rem; }

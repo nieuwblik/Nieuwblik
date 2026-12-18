@@ -5,6 +5,7 @@ import { companyInfo } from "@/config/company";
 import { LEVERTIJD, PRIJZEN, REVIEWS, euroTeken } from "@/config/business";
 import { ALGEMENE_FAQ } from "@/data/algemeneFaq";
 import Golf from "@/components/home/Golf";
+import Heuvel from "@/components/home/Heuvel";
 import Lint from "@/components/home/Lint";
 import Pijl from "@/components/home/Pijl";
 import "@/components/home/home.css";
@@ -118,7 +119,7 @@ const HomeNieuw = () => {
           </div>
         </section>
 
-        <section className="hn-sectie" aria-labelledby="hn-routes">
+        <section className="hn-sectie hn-vraag" aria-labelledby="hn-routes">
           <div className="container hn-routes">
             <h2 className="hn-kop" id="hn-routes">
               Waar kunnen we je mee helpen?
@@ -139,6 +140,7 @@ const HomeNieuw = () => {
 
       </div>
 
+      <Heuvel />
       <section className="hn-sectie hn-werk">
         <div className="container">
           <div className="hn-werk__kop">
