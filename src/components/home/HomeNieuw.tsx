@@ -46,14 +46,15 @@ const ROUTES = [
   { vraag: "Niemand vindt mij online", antwoord: "Beter zichtbaar, van Google tot ChatGPT.", naar: "/seo-noord-holland" },
 ];
 
-// Namen en categorieën zoals op de huidige homepage, het jaar uit src/data/projects.ts. Nieuwste eerst, maximaal zes.
+// Namen en categorieën zoals op de huidige homepage, het jaar uit src/data/projects.ts. Maximaal zes. De beelden wisselen
+// af tussen telefoon, tablet en monitor (uit de hero of telefoonfoto van de case) en tussen licht, warm en donker.
 const CASES = [
-  { naam: "RODÉE Fashion", wat: "Dameskleding & Accessoires", jaar: "2026", beeld: rodee, set: rodeeSet, slug: "rodee-fashion" },
-  { naam: "Feigro Dakwerken", wat: "Dakdekkersdiensten", jaar: "2026", beeld: feigro, set: feigroSet, slug: "feigro-dakwerken" },
-  { naam: "Taxi Drechterland", wat: "Taxi & Personenvervoer", jaar: "2026", beeld: taxi, set: taxiSet, slug: "taxi-drechterland" },
-  { naam: "VV Madjoe", wat: "Sportvereniging", jaar: "2025", beeld: madjoe, set: madjoeSet, slug: "vv-madjoe" },
-  { naam: "Danique Kwakman", wat: "Orthomoleculaire Therapie", jaar: "2023", beeld: danique, set: daniqueSet, slug: "danique-kwakman" },
-  { naam: "Kyodai Originals", wat: "Japanse Kunst & Antiek", jaar: "2023", beeld: kyodai, set: kyodaiSet, slug: "kyodai-originals" },
+  { naam: "RODÉE Fashion", wat: "Dameskleding & Accessoires", jaar: "2026", beeld: rodee, set: rodeeSet, slug: "rodee-fashion", toestel: "telefoon" },
+  { naam: "Feigro Dakwerken", wat: "Dakdekkersdiensten", jaar: "2026", beeld: feigro, set: feigroSet, slug: "feigro-dakwerken", toestel: "tablet" },
+  { naam: "VV Madjoe", wat: "Sportvereniging", jaar: "2025", beeld: madjoe, set: madjoeSet, slug: "vv-madjoe", toestel: "monitor" },
+  { naam: "Taxi Drechterland", wat: "Taxi & Personenvervoer", jaar: "2026", beeld: taxi, set: taxiSet, slug: "taxi-drechterland", toestel: "monitor" },
+  { naam: "Danique Kwakman", wat: "Orthomoleculaire Therapie", jaar: "2023", beeld: danique, set: daniqueSet, slug: "danique-kwakman", toestel: "telefoon" },
+  { naam: "Kyodai Originals", wat: "Japanse Kunst & Antiek", jaar: "2023", beeld: kyodai, set: kyodaiSet, slug: "kyodai-originals", toestel: "monitor" },
 ];
 
 // Zelfde stappen en woorden als in de gepinde Instagram-post.
@@ -152,7 +153,7 @@ const HomeNieuw = () => {
               <li key={c.slug}>
                 <Link to={`/portfolio/${c.slug}`} className="hn-case">
                   <span className="hn-case__beeld">
-                    <img src={c.beeld} srcSet={c.set} sizes="(max-width: 639px) 92vw, (max-width: 999px) 46vw, 30vw" alt={`Website van ${c.naam} op een telefoon`} width={1200} height={928} loading="lazy" decoding="async" />
+                    <img src={c.beeld} srcSet={c.set} sizes="(max-width: 639px) 92vw, (max-width: 999px) 46vw, 30vw" alt={`Website van ${c.naam} op een ${c.toestel}`} width={1200} height={928} loading="lazy" decoding="async" />
                     <span className="hn-case__pijl">
                       <ArrowRight aria-hidden="true" />
                     </span>
