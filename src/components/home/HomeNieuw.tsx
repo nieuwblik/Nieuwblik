@@ -92,7 +92,7 @@ const HomeNieuw = () => {
           </div>
           <div className="container hn-hero__inhoud">
             <h1 className="hn-kop hn-h1">
-              <span className="hn-h1__klein">jouw</span> <span className="hn-h1__groot">webdesignbureau</span>{" "}
+              <span className="hn-h1__groot">Webdesignbureau</span>{" "}
               <span className="hn-h1__rij">
                 <span className="hn-h1__groot">in</span> <span className="hn-h1__blok">Enkhuizen.</span>
               </span>

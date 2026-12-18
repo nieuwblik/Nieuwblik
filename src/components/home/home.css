@@ -74,11 +74,10 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
 .hn-hero { position: relative; display: flex; align-items: center; min-height: min(100svh, 62rem); padding-block: calc(var(--header-height) + 2rem) 4rem; background: radial-gradient(60% 70% at 78% 35%, rgb(255 255 255 / .07), transparent 70%); }
 .hn-hero__inhoud { position: relative; }
 .hn .hn-hero .hn-kop { max-width: none; font-size: clamp(2.6rem, min(5.3vw, 11.5vh), 6.25rem); font-weight: 800 !important; line-height: .94; letter-spacing: -.055em; }
-/* De h1 in de stijl van de Instagram-posts: klein schuin begin, groot vervolg, laatste woord in een licht
-   vlak. Alleen hier; gewone koppen blijven één zin in één formaat. Maten in em, uit typo.css van de post. */
+/* De h1 in de stijl van de Instagram-posts: groot en vet, het laatste woord in een licht vlak. Alleen hier;
+   gewone koppen hebben geen vlak. Maten in em, uit typo.css van de post. */
 .hn .hn-hero .hn-h1 { letter-spacing: -.06em; line-height: 1; }
 .hn-h1 > span { display: block; }
-.hn-h1__klein { margin: 0 0 -.14em .05em; font-size: .4em; font-style: italic; font-weight: 500; letter-spacing: -.035em; color: #eceeee; }
 .hn-h1__groot { background: linear-gradient(180deg, #f5f6f6 20%, #c4c9cb 95%); -webkit-background-clip: text; background-clip: text; color: transparent; padding: 0 .06em .24em 0; margin-bottom: -.24em; width: fit-content; }
 .hn-h1 > .hn-h1__rij { display: flex; align-items: baseline; gap: .19em; margin-top: .14em; }
 .hn-h1__blok { padding: .278em .145em .042em .125em; line-height: .74; color: var(--antraciet); background: linear-gradient(180deg, #f5f6f6, #c1c7ca); }
