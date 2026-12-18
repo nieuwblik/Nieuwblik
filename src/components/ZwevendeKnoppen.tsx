@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { ArrowUp, FileText, Gauge, Palette, Plus, Search, Smartphone } from "lucide-react";
+import { useRouterState } from "@tanstack/react-router";
 import { useLocation } from "@/lib/router-compat";
 import { companyInfo } from "@/config/company";
 import { AnimatedButton } from "@/components/ui/animated-button";
@@ -79,11 +80,12 @@ const WhatsAppIcoon = () => (
  */
 const ZwevendeKnoppen = () => {
   const { pathname } = useLocation();
+  const nietGevonden = useRouterState({ select: (r) => r.matches.some((x) => x.status === "notFound") });
   const [bovenaan, setBovenaan] = useState(true);
   const [open, setOpen] = useState(false);
 
   // Op de homepage staat de analyse al bij de vier routes; daar geen tweede aanbod eroverheen.
-  const metAnalyse = pathname !== "/" && !HIDDEN_ON.some((pad) => pathname.startsWith(pad));
+  const metAnalyse = pathname !== "/" && !nietGevonden && !HIDDEN_ON.some((pad) => pathname.startsWith(pad));
 
   useEffect(() => {
     const opScroll = () => setBovenaan(window.scrollY < 300);
