@@ -142,8 +142,8 @@ const HomeNieuw = () => {
               <p>
                 Van dakdekker tot volleybalclub en van therapiepraktijk tot webshop in Japanse kunst: elke site op maat ontworpen, snel en goed vindbaar.
               </p>
-              <Link to="/portfolio" className="hn-alles">
-                Alle projecten bekijken <Pijl />
+              <Link to="/portfolio" className="hn-cta">
+                <span>Alle projecten bekijken</span>
               </Link>
             </div>
           </div>
@@ -237,8 +237,8 @@ const HomeNieuw = () => {
               ))}
             </ul>
             <p className="hn-klein-letter">Prijzen zijn exclusief btw.</p>
-            <Link to="/prijzen" className="hn-knop">
-              Bekijk alle pakketten <Pijl />
+            <Link to="/prijzen" className="hn-cta">
+              <span>Bekijk alle pakketten</span>
             </Link>
           </div>
           <div>
@@ -270,8 +270,8 @@ const HomeNieuw = () => {
             <h2 className="hn-kop">En nu jij.</h2>
             <p className="hn-lead">Stuur ons een berichtje, meestal heb je dezelfde dag antwoord.</p>
             <div className="hn-acties">
-              <a href={companyInfo.whatsapp} target="_blank" rel="noopener noreferrer" className="hn-knop">
-                Stuur een appje <Pijl />
+              <a href={companyInfo.whatsapp} target="_blank" rel="noopener noreferrer" className="hn-cta">
+                <span>Stuur een appje</span>
               </a>
               <a href={`tel:${companyInfo.phone.replace(/\s/g, "")}`} className="hn-tekstlink">
                 of bel {companyInfo.phone}
