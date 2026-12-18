@@ -53,7 +53,7 @@
 .mn-tekst p { font-weight: 450; line-height: 1.4; color: var(--mn-zacht); text-wrap: pretty; }
 .mn-tekst ul { margin: .9rem 0 1.25rem; }
 .mn-tekst li a { display: inline-block; padding-block: .22rem; }
-.mn-tekst li a:hover, .mn-mobiel li a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.mn-tekst li a:hover { text-decoration: underline; text-underline-offset: .25em; }
 .mn-alles { display: inline-flex; align-items: center; gap: .65rem; margin-top: auto; margin-left: -.1rem; padding: .62rem .85rem .5rem; border-radius: 4px; background: var(--mn-hover); white-space: nowrap; }
 .mn-alles .hn-pijl { width: .72rem; height: .72rem; margin-top: -.12rem; color: hsl(160 84% 24%); transition: transform .3s cubic-bezier(.22, 1, .36, 1); }
 .mn[data-donker] .mn-alles .hn-pijl, .mn[data-mobiel] .mn-alles .hn-pijl { color: hsl(158 62% 50%); }
@@ -66,21 +66,42 @@
 
 .mn-open, .mn-mobiel { display: none; }
 
+/* Telefoon: logo links, menuknop rechts. Het menu is een vlak over het hele scherm met grote regels;
+   de balk blijft er als glas bovenop staan. Openen en sluiten doet GSAP (MenuNieuw.tsx). */
 @media (max-width: 819px) {
-  .mn-nav, .mn-paneel { display: none; }
-  .mn-logo { padding-inline: .8rem .55rem; }
-  .mn-open { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; }
-  .mn-open svg { width: 1.45rem; height: 1.45rem; }
+  .mn-nav, .mn-paneel, .mn .mn-contact { display: none; }
+  .mn-balk { flex: 1; justify-content: space-between; z-index: 1; padding-inline: .2rem .25rem; }
+  .mn-logo { padding-inline: .8rem; }
+  .mn-open { position: relative; display: block; width: 2.75rem; height: 2.75rem; }
+  .mn-open span { position: absolute; left: 50%; top: 50%; width: 1.4rem; height: 2px; margin: -1px 0 0 -.7rem; background: currentColor; transition: transform .3s cubic-bezier(.22, 1, .36, 1); }
+  .mn-open span:first-child { transform: translateY(-4px); }
+  .mn-open span:last-child { transform: translateY(4px); }
+  .mn-open[aria-expanded="true"] span:first-child { transform: rotate(45deg); }
+  .mn-open[aria-expanded="true"] span:last-child { transform: rotate(-45deg); }
+
   .mn-mobiel {
-    position: absolute; top: calc(100% - .25rem); left: var(--hn-rand); right: var(--hn-rand); display: grid; gap: 1.35rem;
-    max-height: calc(100dvh - 6rem); overflow-y: auto; overscroll-behavior: contain; padding: 1.4rem 1.25rem 1.25rem; border-radius: 6px;
-    background: var(--mn-vlak); outline: 1px solid var(--mn-rand); outline-offset: -1px;
-    visibility: hidden; opacity: 0;
-    -webkit-backdrop-filter: blur(30px) saturate(1.4); backdrop-filter: blur(30px) saturate(1.4);
+    position: fixed; inset: 0; display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain;
+    padding: calc(var(--mn-hoog) + 1.75rem) var(--hn-rand) calc(1.25rem + env(safe-area-inset-bottom));
+    background: #1d1f20 url("../../assets/home/korrel-fijn.png") 0 0 / 200px;
+    visibility: hidden;
   }
-  .mn-mobiel__kop { display: inline-block; font-size: 1.5rem; font-weight: 650; letter-spacing: -.04em; }
-  .mn-mobiel ul { display: flex; flex-wrap: wrap; gap: 0 1.1rem; margin-top: .25rem; color: var(--mn-zacht); }
-  .mn-mobiel li a { display: inline-block; padding-block: .4rem; }
-  .mn-mobiel .mn-alles { justify-self: start; margin: 0; }
+  .mn-mobiel[data-open] { visibility: visible; }
+  .mn-regel { border-bottom: 1px solid var(--mn-rand); }
+  .mn-regel__kop { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; min-height: 4.5rem; text-align: left; font-size: 2rem; font-weight: 650; line-height: 1.1; letter-spacing: -.045em; }
+  .mn-regel__kop span { transform: translateY(.07em); }
+  .mn-regel__kop svg { flex: none; width: 1.5rem; height: 1.5rem; color: hsl(158 62% 50%); transition: transform .3s cubic-bezier(.22, 1, .36, 1); }
+  .mn-regel__kop .hn-pijl { width: 1.05rem; height: 1.05rem; margin-right: .22rem; }
+  .mn-regel__kop[aria-expanded="true"] svg { transform: rotate(180deg); }
+  /* Uitklappen via de rijhoogte, zodat de regels eronder vloeiend meeschuiven. */
+  .mn-sub { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s cubic-bezier(.22, 1, .36, 1); }
+  .mn-sub[data-open] { grid-template-rows: 1fr; }
+  .mn-sub > div { min-height: 0; overflow: hidden; }
+  .mn-sub__kaarten { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; padding-top: .15rem; }
+  .mn-sub .mn-kaart { min-height: 0; aspect-ratio: 4 / 5; }
+  .mn-sub .mn-kaart span { padding: .6rem .6rem .5rem; font-size: 1rem; letter-spacing: -.025em; }
+  .mn-sub ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: .5rem; padding-block: .6rem 1.1rem; color: var(--mn-zacht); }
+  .mn-sub li a { display: flex; align-items: center; min-height: 2.75rem; padding-block: .35rem; line-height: 1.2; }
+  .mn-acties { display: grid; gap: .65rem; margin-top: auto; padding-top: 2rem; }
+  .mn-acties .hn-cta { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { .mn * { transition: none !important; } }

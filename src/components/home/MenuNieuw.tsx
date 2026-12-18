@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
 import type gsapType from "gsap";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { Link } from "@/lib/router-compat";
 import Pijl from "@/components/home/Pijl";
 import "@/components/home/menu.css";
@@ -23,6 +23,9 @@ import blog from "@/assets/menu/blog.webp";
  *
  * Er is één paneel: wie van Portfolio naar Diensten gaat, ziet het vlak staan terwijl de
  * inhoud in de looprichting wisselt en de pil in de balk meeglijdt (GSAP).
+ *
+ * Op de telefoon staat het logo links en de menuknop rechts. Het menu is daar een vlak over het
+ * hele scherm met grote regels die uitklappen, en onderaan de twee knoppen uit de hero.
  *
  * Alle links staan in de HTML van de server; de beelden laden pas als iemand naar het
  * menu beweegt of de pagina tot rust is, zodat ze de hero niet ophouden.
@@ -110,6 +113,8 @@ const MenuNieuw = ({ kopRef, donker }: { kopRef: RefObject<HTMLElement | null>; 
   /** Het item onder de muis; de pil staat daar, ook bij Prijzen dat geen paneel heeft. */
   const [over, setOver] = useState<string | null>(null);
   const [mobiel, setMobiel] = useState(false);
+  /** De uitgeklapte regel in het mobiele menu. */
+  const [regel, setRegel] = useState<string | null>(null);
   const [beelden, setBeelden] = useState(false);
   const [gsap, setGsap] = useState<Gsap | null>(null);
   const timer = useRef(0);
@@ -120,7 +125,8 @@ const MenuNieuw = ({ kopRef, donker }: { kopRef: RefObject<HTMLElement | null>; 
   const pilRef = useRef<HTMLSpanElement>(null);
   const paneelRef = useRef<HTMLDivElement>(null);
   const vlakRef = useRef<HTMLDivElement>(null);
-  const mobielRef = useRef<HTMLElement>(null);
+  const mobielRef = useRef<HTMLDivElement>(null);
+  const mobielKnopRef = useRef<HTMLButtonElement>(null);
 
   // Kort wachten bij binnenkomst (overvliegen opent niets), iets langer bij weggaan
   // (de muis mag de ruimte naar het paneel oversteken).
@@ -153,6 +159,7 @@ const MenuNieuw = ({ kopRef, donker }: { kopRef: RefObject<HTMLElement | null>; 
       // Wie met het toetsenbord in het paneel zat, komt terug op de knop die het opende.
       if (paneelRef.current?.contains(document.activeElement))
         navRef.current?.querySelector<HTMLElement>(`[data-item="${openRef.current}"] button`)?.focus();
+      if (mobielRef.current?.contains(document.activeElement)) mobielKnopRef.current?.focus();
       dicht();
     };
     const opDruk = (e: PointerEvent) => {
@@ -166,10 +173,33 @@ const MenuNieuw = ({ kopRef, donker }: { kopRef: RefObject<HTMLElement | null>; 
     };
   }, []);
 
+  // Met het mobiele menu open: de pagina erachter staat vast, Tab blijft binnen kop en menu, en wie
+  // het scherm breder maakt dan de telefoonweergave krijgt de gewone balk terug.
   useEffect(() => {
-    document.documentElement.classList.toggle("tn-vast", mobiel);
-    return () => document.documentElement.classList.remove("tn-vast");
-  }, [mobiel]);
+    if (!mobiel) {
+      setRegel(null);
+      return;
+    }
+    const html = document.documentElement;
+    html.classList.add("tn-vast");
+    const opTab = (e: KeyboardEvent) => {
+      if (e.key !== "Tab") return;
+      const alle = [...(kopRef.current?.querySelectorAll<HTMLElement>("a[href], button") ?? [])].filter((el) => el.checkVisibility() && !el.closest("[inert]"));
+      const [eerste, laatste] = [alle[0], alle[alle.length - 1]];
+      if (document.activeElement !== (e.shiftKey ? eerste : laatste)) return;
+      e.preventDefault();
+      (e.shiftKey ? laatste : eerste)?.focus();
+    };
+    const breed = window.matchMedia("(min-width: 820px)");
+    const opBreed = () => breed.matches && setMobiel(false);
+    window.addEventListener("keydown", opTab);
+    breed.addEventListener("change", opBreed);
+    return () => {
+      html.classList.remove("tn-vast");
+      window.removeEventListener("keydown", opTab);
+      breed.removeEventListener("change", opBreed);
+    };
+  }, [mobiel, kopRef]);
 
   // ── De pil glijdt mee met het actieve item ──────────────────────────────
   const actief = over ?? open;
@@ -246,20 +276,31 @@ const MenuNieuw = ({ kopRef, donker }: { kopRef: RefObject<HTMLElement | null>; 
     );
   }, [open, gsap]);
 
-  // ── Mobiel: korter en eenvoudiger ───────────────────────────────────────
-  const mobielWas = useRef(false);
+  // ── Mobiel: het vlak rolt van boven open, dan komen de regels na elkaar ──
+  // Zonder GSAP of met minder beweging gaat het direct open en dicht (data-open in menu.css).
+  const tijdlijn = useRef<ReturnType<Gsap["timeline"]> | null>(null);
   useEffect(() => {
     const el = mobielRef.current;
-    if (!el || !gsap || mobielWas.current === mobiel) return;
-    mobielWas.current = mobiel;
-    const t = minderBeweging() ? 0 : 1;
-    if (!mobiel) {
-      gsap.to(el, { autoAlpha: 0, scale: 0.98, y: -8, duration: 0.2 * t, ease: "power2.in", overwrite: true });
-      return;
-    }
-    gsap.fromTo(el, { autoAlpha: 0, scale: 0.98, y: -10 }, { autoAlpha: 1, scale: 1, y: 0, duration: 0.34 * t, ease: ZACHT, transformOrigin: "0 0", overwrite: true });
-    gsap.fromTo([...el.children], { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.32 * t, ease: ZACHT, stagger: 0.035 * t, delay: 0.04 * t, overwrite: true });
-  }, [mobiel, gsap]);
+    if (!el || !gsap || minderBeweging()) return;
+    gsap.set(el, { autoAlpha: 0 });
+    const tl = gsap
+      .timeline({ paused: true, defaults: { ease: ZACHT } })
+      .set(el, { autoAlpha: 1, immediateRender: false })
+      .fromTo(el, { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.45, ease: "power3.inOut" })
+      .from(el.querySelectorAll(".mn-regel"), { y: 18, autoAlpha: 0, duration: 0.4, stagger: 0.045 }, 0.15)
+      .from(el.querySelectorAll(".mn-acties > *"), { y: 18, autoAlpha: 0, duration: 0.4, stagger: 0.045 }, 0.3);
+    // Was het menu al open voordat GSAP er was, dan staat het er meteen.
+    if (el.hasAttribute("data-open")) tl.progress(1);
+    tijdlijn.current = tl;
+    return () => {
+      tl.revert();
+      tijdlijn.current = null;
+    };
+  }, [gsap]);
+  useEffect(() => {
+    if (mobiel) tijdlijn.current?.timeScale(1).play();
+    else tijdlijn.current?.timeScale(1.6).reverse();
+  }, [mobiel]);
 
   // Bij het verlaten van de homepage niets laten doorlopen.
   useEffect(() => {
@@ -281,7 +322,7 @@ const MenuNieuw = ({ kopRef, donker }: { kopRef: RefObject<HTMLElement | null>; 
           straks(null, 240);
         }}
       >
-        <Link to="/" className="mn-logo" aria-label="Nieuwblik, naar de homepage">
+        <Link to="/" className="mn-logo" aria-label="Nieuwblik, naar de homepage" onClick={() => setMobiel(false)}>
           <Logo />
         </Link>
         <nav ref={navRef} className="mn-nav" aria-label="Hoofdnavigatie">
@@ -332,8 +373,20 @@ const MenuNieuw = ({ kopRef, donker }: { kopRef: RefObject<HTMLElement | null>; 
             <Link to="/prijzen">Prijzen</Link>
           </div>
         </nav>
-        <button type="button" className="mn-open" aria-label={mobiel ? "Sluit menu" : "Menu"} aria-expanded={mobiel} aria-controls="mn-mobiel" onClick={() => setMobiel((m) => !m)}>
-          {mobiel ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+        <button
+          ref={mobielKnopRef}
+          type="button"
+          className="mn-open"
+          aria-label={mobiel ? "Sluit menu" : "Menu"}
+          aria-expanded={mobiel}
+          aria-controls="mn-mobiel"
+          onClick={() => {
+            setBeelden(true);
+            setMobiel((m) => !m);
+          }}
+        >
+          <span />
+          <span />
         </button>
 
         <div
@@ -378,30 +431,61 @@ const MenuNieuw = ({ kopRef, donker }: { kopRef: RefObject<HTMLElement | null>; 
         <span>Contact</span>
       </Link>
 
-      <nav ref={mobielRef} id="mn-mobiel" className="mn-mobiel" aria-label="Menu" inert={!mobiel}>
-        {GROEPEN.map((g) => (
-          <div key={g.titel}>
-            <Link to={g.naar} className="mn-mobiel__kop">
-              {g.titel}
-            </Link>
-            <ul>
-              {[...g.kaarten, ...g.links].filter((l) => l.naar !== g.naar).slice(0, 5).map((l) => (
-                <li key={l.naar}>
-                  <Link to={l.naar}>{l.titel}</Link>
+      <div ref={mobielRef} id="mn-mobiel" className="mn-mobiel" data-open={mobiel ? "" : undefined} inert={!mobiel}>
+        <nav aria-label="Menu">
+          <ul>
+            {GROEPEN.map((g) => {
+              const is = regel === g.titel;
+              const sub = `${paneelId(g.titel)}-mobiel`;
+              return (
+                <li key={g.titel} className="mn-regel">
+                  <button type="button" className="mn-regel__kop" aria-expanded={is} aria-controls={sub} onClick={() => setRegel(is ? null : g.titel)}>
+                    <span>{g.titel}</span>
+                    <ChevronDown aria-hidden="true" />
+                  </button>
+                  <div id={sub} className="mn-sub" data-open={is ? "" : undefined} inert={!is}>
+                    <div>
+                      <div className="mn-sub__kaarten">
+                        {g.kaarten.map((k) => (
+                          <Link key={k.naar} to={k.naar} className="mn-kaart" onClick={() => setMobiel(false)}>
+                            {beelden && <img src={k.beeld} alt="" width={480} height={640} decoding="async" fetchPriority="low" />}
+                            <span>{k.titel}</span>
+                          </Link>
+                        ))}
+                      </div>
+                      <ul>
+                        {[...g.links, g.alles]
+                          .filter((l) => l.naar !== "/gratis-website-analyse")
+                          .map((l) => (
+                            <li key={l.naar}>
+                              <Link to={l.naar} onClick={() => setMobiel(false)}>
+                                {l.titel}
+                              </Link>
+                            </li>
+                          ))}
+                      </ul>
+                    </div>
+                  </div>
                 </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-        <div>
-          <Link to="/prijzen" className="mn-mobiel__kop">
-            Prijzen
+              );
+            })}
+            <li className="mn-regel">
+              <Link to="/prijzen" className="mn-regel__kop" onClick={() => setMobiel(false)}>
+                <span>Prijzen</span>
+                <Pijl />
+              </Link>
+            </li>
+          </ul>
+        </nav>
+        <div className="mn-acties">
+          <Link to="/contact" className="hn-cta" onClick={() => setMobiel(false)}>
+            <span>Start je project</span>
+          </Link>
+          <Link to="/gratis-website-analyse" className="hn-cta hn-cta--lijn" onClick={() => setMobiel(false)}>
+            <span>Gratis website-analyse</span>
           </Link>
         </div>
-        <Link to="/gratis-website-analyse" className="mn-alles">
-          Gratis website-analyse <Pijl />
-        </Link>
-      </nav>
+      </div>
     </header>
   );
 };
