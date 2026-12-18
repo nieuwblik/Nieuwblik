@@ -22,8 +22,11 @@
   letter-spacing: -.015em;
 }
 .hn svg[class$="__lint"] { position: absolute; pointer-events: none; }
-/* Eén breedte voor alles: menu, secties en footer lopen bijna tot de schermrand en beginnen op dezelfde lijn. */
-body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; margin-inline: auto; padding-inline: clamp(1.25rem, 1.5vw, 2.5rem); }
+/* Eén breedte voor alles: menu, secties en footer beginnen en eindigen op dezelfde lijn. Vanaf tablet
+   is de inhoud 8% smaller dan tot aan de basisrand (4% van de breedte extra aan elke kant). */
+:root { --hn-rand: clamp(1.25rem, 1.5vw, 2.5rem); }
+@media (min-width: 820px) { :root { --hn-rand: calc(4vw + .92 * clamp(1.25rem, 1.5vw, 2.5rem)); } }
+body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; margin-inline: auto; padding-inline: var(--hn-rand); }
 .hn-sectie { position: relative; padding-block: clamp(5rem, 10vw, 9.5rem); }
 
 /* De algemene kopregel in styles.css zet elke kop met !important op Epilogue 600; hier geldt de merkletter. */
