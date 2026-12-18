@@ -53,7 +53,7 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
   position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center;
   padding: 14px 30px; color: #fff; font-size: 1rem; font-weight: 650; line-height: 1.5rem; letter-spacing: -.005em; white-space: nowrap; cursor: pointer;
 }
-.hn-cta::before { content: ""; position: absolute; z-index: -1; inset: 0; background: url("../../assets/home/korrel-fijn.png") 0 0 / 200px, radial-gradient(90% 160% at 25% 0%, hsl(158 70% 33%), transparent 75%), hsl(160 84% 21%); clip-path: var(--rust); transition: clip-path .4s cubic-bezier(.4, 0, .2, 1), inset .4s cubic-bezier(.4, 0, .2, 1); }
+.hn-cta::before { content: ""; position: absolute; z-index: -1; inset: 0; background: radial-gradient(90% 160% at 25% 0%, hsl(158 70% 33%), transparent 75%), hsl(160 84% 21%); clip-path: var(--rust); transition: clip-path .2s cubic-bezier(.3, 0, .2, 1), inset .2s cubic-bezier(.3, 0, .2, 1); }
 .hn-cta span { transform: translateY(.1em); }
 .hn-cta:focus-visible::before { clip-path: var(--hover); inset: 0 -3px; }
 @media (hover: hover) { .hn-cta:hover::before { clip-path: var(--hover); inset: 0 -3px; } }
