@@ -8,7 +8,7 @@
   --mn-zacht: rgb(29 31 32 / .72);
   --mn-hoog: 3.25rem;
   position: fixed; inset: 0 0 auto; z-index: 100; display: flex; justify-content: space-between; align-items: flex-start;
-  max-width: 160rem; margin-inline: auto; padding: clamp(.75rem, 1vw, 1.25rem) var(--hn-rand);
+  padding: clamp(.75rem, 1vw, 1.25rem) var(--hn-rand);
   color: var(--mn-inkt); pointer-events: none;
   font-family: "Epilogue Merk", "Epilogue Fallback", "Segoe UI", sans-serif; font-size: 1rem; font-weight: 550; line-height: 1.3; letter-spacing: -.015em;
 }

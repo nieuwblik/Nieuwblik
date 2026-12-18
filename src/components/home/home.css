@@ -23,10 +23,10 @@
 }
 .hn svg[class$="__lint"] { position: absolute; pointer-events: none; }
 /* Eén breedte voor alles: menu, secties en footer beginnen en eindigen op dezelfde lijn. Vanaf tablet
-   is de inhoud 8% smaller dan tot aan de basisrand (4% van de breedte extra aan elke kant). */
+   86% van het scherm, tot hooguit 1600 px. Breder of smaller maken gebeurt alleen hier. */
 :root { --hn-rand: clamp(1.25rem, 1.5vw, 2.5rem); }
-@media (min-width: 820px) { :root { --hn-rand: calc(4vw + .92 * clamp(1.25rem, 1.5vw, 2.5rem)); } }
-body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; margin-inline: auto; padding-inline: var(--hn-rand); }
+@media (min-width: 820px) { :root { --hn-rand: max(7%, (100% - 100rem) / 2); } }
+body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: none; margin-inline: auto; padding-inline: var(--hn-rand); }
 .hn-sectie { position: relative; padding-block: clamp(5rem, 10vw, 9.5rem); }
 
 /* De algemene kopregel in styles.css zet elke kop met !important op Epilogue 600; hier geldt de merkletter. */
@@ -110,10 +110,11 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
 .hn-weg { position: relative; aspect-ratio: 1440 / 640; width: 100%; margin-top: -1rem; }
 .hn-weg__lint { left: 0; top: 0; width: 100%; height: auto; }
 .hn-weg li { position: absolute; width: 21%; }
-.hn-weg li:nth-child(1) { left: 8%; top: 75%; }
+/* de eerste en laatste stap blijven binnen de marges, maar wel bij hun halte op de lijn */
+.hn-weg li:nth-child(1) { left: min(var(--hn-rand), 9.5%); top: 75%; }
 .hn-weg li:nth-child(2) { left: 31%; bottom: 72%; }
 .hn-weg li:nth-child(3) { left: 53.5%; top: 75%; }
-.hn-weg li:nth-child(4) { left: 76.5%; bottom: 72%; }
+.hn-weg li:nth-child(4) { left: 76.5%; bottom: 72%; width: max(14.5%, 13rem); }
 .hn-weg h3 { font: inherit; font-size: clamp(1.35rem, 2vw, 1.9rem); font-weight: 700; line-height: 1.1; letter-spacing: -.04em; color: inherit; margin-bottom: .4rem; }
 .hn-weg p { color: var(--wit-zacht); font-weight: 500; text-wrap: pretty; }
 
