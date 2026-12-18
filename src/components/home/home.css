@@ -211,6 +211,25 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
 @media (prefers-reduced-motion: no-preference) {
   /* Verborgen tot GSAP de golf tekent (Golf.tsx). Laadt GSAP niet, dan staat hij er na 3 seconden alsnog. */
   .hn-golf { visibility: hidden; animation: hn-golf-vangnet 0s 3s forwards; }
+
+  /* Entree van de hero. Curve: soft uit d3motion-pro (kritisch gedempt: begint zonder schok, schiet niet
+     door). In CSS, zodat hij vanaf de eerste weergave loopt en niet op JavaScript wacht. Volgorde: foto en
+     eerste regel samen, dan schuift het lichte vlak open, daarna de tekst en de knoppen. De golf (GSAP)
+     trekt er ondertussen achterlangs. */
+  .hn-hero { --soft: cubic-bezier(.3, .05, .2, 1); }
+  @supports (animation-timing-function: linear(0, 1)) { .hn-hero { --soft: linear(0, 0.0267, 0.0909, 0.1746, 0.2662, 0.358, 0.4454, 0.526, 0.5984, 0.6623, 0.7179, 0.7659, 0.8067, 0.8413, 0.8705, 0.8948, 0.9151, 0.9319, 0.9458, 0.9572, 0.9666, 0.9743, 0.9806, 0.9857, 0.9899, 0.9933, 0.996, 0.9982, 1); } }
+  .hn-h1 > .hn-h1__groot, .hn-h1__rij > .hn-h1__groot { animation: hn-regel .95s var(--soft) .08s backwards; }
+  .hn-h1__rij > .hn-h1__groot { animation-delay: .2s; }
+  .hn-h1__blok { animation: hn-vlak .9s var(--soft) .36s backwards; }
+  .hn-hero .hn-lead { animation: hn-op .85s var(--soft) .5s backwards; }
+  .hn-hero .hn-cta { animation: hn-op .8s var(--soft) .64s backwards; }
+  .hn-hero .hn-cta + .hn-cta { animation-delay: .74s; }
+  .hn-duo__foto { animation: hn-foto 1.2s var(--soft) .12s backwards; }
+  @keyframes hn-regel { from { opacity: 0; transform: translateY(.42em); } }
+  @keyframes hn-vlak { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+  @keyframes hn-op { from { opacity: 0; transform: translateY(16px); } }
+  /* De foto vervaagt niet in maar wordt belicht: met opacity 0 telt Google hem pas na de animatie (LCP 1,5 s in plaats van 0,25 s). */
+  @keyframes hn-foto { from { filter: brightness(.06); transform: translateY(28px); } to { filter: brightness(1); } }
   @keyframes hn-golf-vangnet { to { visibility: visible; } }
 }
 
