@@ -91,8 +91,11 @@ const HomeNieuw = () => {
             <div className="hn-duo__waas" />
           </div>
           <div className="container hn-hero__inhoud">
-            <h1 className="hn-kop">
-              Webdesignbureau <span>in Enkhuizen</span>
+            <h1 className="hn-kop hn-h1">
+              <span className="hn-h1__klein">jouw</span> <span className="hn-h1__groot">webdesignbureau</span>{" "}
+              <span className="hn-h1__rij">
+                <span className="hn-h1__groot">in</span> <span className="hn-h1__blok">Enkhuizen.</span>
+              </span>
             </h1>
             <p className="hn-lead">
               Wij ontwerpen en bouwen websites en webshops op maat. Een standaard website staat binnen {LEVERTIJD.standaard} live.
