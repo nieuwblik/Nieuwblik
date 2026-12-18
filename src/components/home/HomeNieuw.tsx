@@ -11,14 +11,18 @@ import "@/components/home/home.css";
 
 import duo720 from "@/assets/home/duo-720.webp";
 import duo1200 from "@/assets/home/duo-1200.webp";
-import rodee from "@/assets/rodeefashion-portfolio-2026.webp";
-import rodeeSet from "@/assets/rodeefashion-portfolio-2026.webp?w=480;800;1200&format=webp&as=srcset";
-import feigro from "@/assets/feigro-project-nieuwblik.webp";
-import feigroSet from "@/assets/feigro-project-nieuwblik.webp?w=480;800;1200&format=webp&as=srcset";
-import danique from "@/assets/daniquekwakman.webp";
-import daniqueSet from "@/assets/daniquekwakman.webp?w=480;800;1200&format=webp&as=srcset";
-import taxi from "@/assets/taxidrechterland.webp";
-import taxiSet from "@/assets/taxidrechterland.webp?w=480;800;1200&format=webp&as=srcset";
+import rodee from "@/assets/home/werk-rodee-fashion.webp";
+import rodeeSet from "@/assets/home/werk-rodee-fashion.webp?w=480;800;1200&format=webp&as=srcset";
+import feigro from "@/assets/home/werk-feigro-dakwerken.webp";
+import feigroSet from "@/assets/home/werk-feigro-dakwerken.webp?w=480;800;1200&format=webp&as=srcset";
+import taxi from "@/assets/home/werk-taxi-drechterland.webp";
+import taxiSet from "@/assets/home/werk-taxi-drechterland.webp?w=480;800;1200&format=webp&as=srcset";
+import madjoe from "@/assets/home/werk-vv-madjoe.webp";
+import madjoeSet from "@/assets/home/werk-vv-madjoe.webp?w=480;800;1200&format=webp&as=srcset";
+import danique from "@/assets/home/werk-danique-kwakman.webp";
+import daniqueSet from "@/assets/home/werk-danique-kwakman.webp?w=480;800;1200&format=webp&as=srcset";
+import kyodai from "@/assets/home/werk-kyodai-originals.webp";
+import kyodaiSet from "@/assets/home/werk-kyodai-originals.webp?w=480;800;1200&format=webp&as=srcset";
 
 /**
  * De homepage in de nieuwe merkstijl (antraciet, korrelig groen, Epilogue extra vet).
@@ -42,11 +46,14 @@ const ROUTES = [
   { vraag: "Niemand vindt mij online", antwoord: "Beter zichtbaar, van Google tot ChatGPT.", naar: "/seo-noord-holland" },
 ];
 
+// Namen en categorieën zoals op de huidige homepage, het jaar uit src/data/projects.ts. Nieuwste eerst, maximaal zes.
 const CASES = [
-  { naam: "RODÉE Fashion", wat: "Webshop voor dameskleding", beeld: rodee, set: rodeeSet, slug: "rodee-fashion" },
-  { naam: "Feigro Dakwerken", wat: "Website voor een dakdekker", beeld: feigro, set: feigroSet, slug: "feigro-dakwerken" },
-  { naam: "Danique Kwakman", wat: "Website voor een therapeut", beeld: danique, set: daniqueSet, slug: "danique-kwakman" },
-  { naam: "Taxi Drechterland", wat: "Website voor een taxibedrijf", beeld: taxi, set: taxiSet, slug: "taxi-drechterland" },
+  { naam: "RODÉE Fashion", wat: "Dameskleding & Accessoires", jaar: "2026", beeld: rodee, set: rodeeSet, slug: "rodee-fashion" },
+  { naam: "Feigro Dakwerken", wat: "Dakdekkersdiensten", jaar: "2026", beeld: feigro, set: feigroSet, slug: "feigro-dakwerken" },
+  { naam: "Taxi Drechterland", wat: "Taxi & Personenvervoer", jaar: "2026", beeld: taxi, set: taxiSet, slug: "taxi-drechterland" },
+  { naam: "VV Madjoe", wat: "Sportvereniging", jaar: "2025", beeld: madjoe, set: madjoeSet, slug: "vv-madjoe" },
+  { naam: "Danique Kwakman", wat: "Orthomoleculaire Therapie", jaar: "2023", beeld: danique, set: daniqueSet, slug: "danique-kwakman" },
+  { naam: "Kyodai Originals", wat: "Japanse Kunst & Antiek", jaar: "2023", beeld: kyodai, set: kyodaiSet, slug: "kyodai-originals" },
 ];
 
 // Zelfde stappen en woorden als in de gepinde Instagram-post.
@@ -65,6 +72,7 @@ const PRIJSREGELS = [
 
 const HomeNieuw = () => {
   const boven = useDarkNavSection<HTMLDivElement>();
+  const midden = useDarkNavSection<HTMLDivElement>();
   const onder = useDarkNavSection<HTMLElement>();
 
   return (
@@ -124,33 +132,43 @@ const HomeNieuw = () => {
           </div>
         </section>
 
-        <section className="hn-sectie hn-werk">
-          <Lint
-            className="hn-werk__lint"
-            vlak={[1440, 800]}
-            breed={170}
-            d="M1640 20C1597 32 1473 38 1380 90C1287 142 1183 258 1080 330C977 402 877 497 760 520C643 543 497 463 380 470C263 477 163 502 60 560C-43 618 -190 777 -240 820"
-            vlekken={[[1330, 120, 300, true], [1000, 390, 280], [640, 505, 300], [120, 530, 320, true]]}
-          />
-          <div className="container mx-auto px-5 sm:px-6 relative">
-            <Kop klein="dit hebben we">al gemaakt.</Kop>
-            <ul className="hn-cases">
-              {CASES.map((c) => (
-                <li key={c.slug}>
-                  <Link to={`/portfolio/${c.slug}`} className="hn-case">
-                    <img src={c.beeld} srcSet={c.set} sizes="(max-width: 767px) 92vw, 46vw" alt={`Website van ${c.naam}`} width={1200} height={750} loading="lazy" decoding="async" />
-                    <span className="hn-case__naam">{c.naam}</span>
-                    <span className="hn-case__wat">{c.wat}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <Link to="/portfolio" className="hn-knop hn-knop--rand">
-              Alle projecten bekijken <ArrowRight aria-hidden="true" />
-            </Link>
-          </div>
-        </section>
+      </div>
 
+      <section className="hn-sectie hn-werk">
+        <div className="container mx-auto px-5 sm:px-6">
+          <div className="hn-werk__kop">
+            <Kop klein="recent werk voor">ondernemers in heel Nederland.</Kop>
+            <div>
+              <p>
+                Van dakdekker tot volleybalclub en van therapiepraktijk tot webshop in Japanse kunst: elke site op maat ontworpen, snel en goed vindbaar.
+              </p>
+              <Link to="/portfolio" className="hn-alles">
+                Alle projecten bekijken <ArrowRight aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+          <ul className="hn-cases">
+            {CASES.map((c) => (
+              <li key={c.slug}>
+                <Link to={`/portfolio/${c.slug}`} className="hn-case">
+                  <span className="hn-case__beeld">
+                    <img src={c.beeld} srcSet={c.set} sizes="(max-width: 639px) 92vw, (max-width: 999px) 46vw, 30vw" alt={`Website van ${c.naam} op een telefoon`} width={1200} height={928} loading="lazy" decoding="async" />
+                    <span className="hn-case__pijl">
+                      <ArrowRight aria-hidden="true" />
+                    </span>
+                  </span>
+                  <h3>{c.naam}</h3>
+                  <span className="hn-case__wat">
+                    {c.wat} · {c.jaar}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <div ref={midden}>
         <section className="hn-sectie hn-hoe">
           <div className="container mx-auto px-5 sm:px-6">
             <Kop klein={`binnen ${LEVERTIJD.standaard}`}>ben je live.</Kop>
