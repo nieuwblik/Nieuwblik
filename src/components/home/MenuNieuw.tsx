@@ -453,17 +453,24 @@ const MenuNieuw = ({ kopRef, donker }: { kopRef: RefObject<HTMLElement | null>; 
                           </Link>
                         ))}
                       </div>
-                      <ul>
-                        {[...g.links, g.alles]
-                          .filter((l) => l.naar !== "/gratis-website-analyse")
-                          .map((l) => (
-                            <li key={l.naar}>
-                              <Link to={l.naar} onClick={() => setMobiel(false)}>
-                                {l.titel}
-                              </Link>
-                            </li>
-                          ))}
-                      </ul>
+                      {/* Portfolio: de drie beelden zijn genoeg, de rest staat op de portfoliopagina. */}
+                      {g.naar === "/portfolio" ? (
+                        <Link to="/portfolio" className="mn-alles" aria-label="Bekijk alles in het portfolio" onClick={() => setMobiel(false)}>
+                          Bekijk alles <Pijl />
+                        </Link>
+                      ) : (
+                        <ul>
+                          {[...g.links, g.alles]
+                            .filter((l) => l.naar !== "/gratis-website-analyse")
+                            .map((l) => (
+                              <li key={l.naar}>
+                                <Link to={l.naar} onClick={() => setMobiel(false)}>
+                                  {l.titel}
+                                </Link>
+                              </li>
+                            ))}
+                        </ul>
+                      )}
                     </div>
                   </div>
                 </li>

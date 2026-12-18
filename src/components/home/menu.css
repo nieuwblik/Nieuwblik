@@ -101,6 +101,7 @@
   .mn-sub .mn-kaart span { padding: .6rem .6rem .5rem; font-size: 1rem; letter-spacing: -.025em; }
   .mn-sub ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: .5rem; padding-block: .6rem 1.1rem; color: var(--mn-zacht); }
   .mn-sub li a { display: flex; align-items: center; min-height: 2.75rem; padding-block: .35rem; line-height: 1.2; }
+  .mn-sub .mn-alles { display: flex; justify-content: space-between; min-height: 3rem; margin: .5rem 0 1.25rem; }
   .mn-acties { display: grid; gap: .65rem; margin-top: auto; padding-top: 2rem; }
   .mn-acties .hn-cta { width: 100%; }
 }
