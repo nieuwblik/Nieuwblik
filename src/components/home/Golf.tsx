@@ -1,0 +1,134 @@
+import { useEffect, useId, useRef } from "react";
+import korrel from "@/assets/home/korrel.png";
+
+/**
+ * De groene golf in de hero: één brede baan die van linksonder naar rechtsboven achter
+ * Justin en Job langsgaat, smal links en breed rechts.
+ *
+ * Boven- en onderrand zijn twee vloeiende lijnen. Bij binnenkomst tekent GSAP de baan als
+ * één penseelstreek: de kop loopt spits vooruit en de baan erachter zwelt naar zijn volle
+ * breedte. De server levert de eindvorm; home.css houdt die verborgen tot de animatie
+ * begint en toont hem alsnog als GSAP niet laadt.
+ */
+type Punt = [number, number];
+const STAPPEN = 120;
+/** Deel van de baan waarover de kop uitdijt; groter is een langere, zachtere punt. */
+const KOP = 0.42;
+
+/** Gelijkmatige punten op een vloeiende lijn (Catmull-Rom) door de gegeven punten. */
+const bemonster = (p: Punt[]): Punt[] =>
+  Array.from({ length: STAPPEN + 1 }, (_, n) => {
+    const plek = (n / STAPPEN) * (p.length - 1);
+    const i = Math.min(p.length - 2, Math.floor(plek));
+    const t = plek - i;
+    const b = p[i]!;
+    const c = p[i + 1]!;
+    const a = p[i - 1] ?? b;
+    const d = p[i + 2] ?? c;
+    const as = (k: 0 | 1) =>
+      0.5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t ** 3);
+    return [as(0), as(1)];
+  });
+
+interface Vorm {
+  vlak: Punt;
+  boven: Punt[];
+  onder: Punt[];
+  /** Lichte vlekken: x, y, straal en of hij helder is. */
+  vlekken: [number, number, number, boolean?][];
+}
+
+const maak = (boven: Punt[], onder: Punt[], v: Omit<Vorm, "boven" | "onder">) => ({ ...v, boven: bemonster(boven), onder: bemonster(onder) });
+
+const BREED = maak(
+  [[-80, 950], [280, 928], [660, 846], [1010, 668], [1350, 385], [1680, 208], [2080, 156]],
+  [[-80, 1108], [280, 1098], [660, 1060], [1040, 1000], [1400, 862], [1740, 738], [2080, 668]],
+  { vlak: [2000, 1045], vlekken: [[180, 1020, 420], [820, 900, 420], [1230, 640, 430, true], [1640, 560, 420], [1930, 300, 460, true]] },
+);
+const SMAL = maak(
+  [[-480, 800], [-60, 735], [280, 600], [600, 360], [960, 190], [1600, 110]],
+  [[-480, 960], [-60, 925], [320, 850], [680, 720], [1040, 610], [1600, 540]],
+  { vlak: [1080, 1350], vlekken: [[60, 800, 380], [470, 560, 380, true], [1000, 380, 420, true]] },
+);
+
+/** De omtrek bij voortgang 0 (niets) tot 1 (de hele baan). */
+const omtrek = (v: Vorm, voortgang: number) => {
+  const heen: string[] = [];
+  const terug: string[] = [];
+  for (let n = 0; n <= STAPPEN; n++) {
+    const u = Math.min(1, Math.max(0, (voortgang * (1 + KOP) - n / STAPPEN) / KOP));
+    const w = 1 - (1 - u) ** 2;
+    const [bx, by] = v.boven[n]!;
+    const [ox, oy] = v.onder[n]!;
+    const mx = (bx + ox) / 2;
+    const my = (by + oy) / 2;
+    heen.push(`${(mx + (bx - mx) * w).toFixed(1)} ${(my + (by - my) * w).toFixed(1)}`);
+    terug.push(`${(mx + (ox - mx) * w).toFixed(1)} ${(my + (oy - my) * w).toFixed(1)}`);
+  }
+  return `M${heen.join("L")}L${terug.reverse().join("L")}Z`;
+};
+
+const Golf = ({ smal = false, className }: { smal?: boolean; className: string }) => {
+  const v = smal ? SMAL : BREED;
+  const id = useId().replace(/[^a-zA-Z0-9]/g, "");
+  const svg = useRef<SVGSVGElement>(null);
+  const pad = useRef<SVGPathElement>(null);
+
+  useEffect(() => {
+    const el = svg.current;
+    const lijn = pad.current;
+    // De variant voor de andere schermbreedte staat op display: none en hoeft niets te doen.
+    if (!el || !lijn || el.getClientRects().length === 0) return;
+    let weg = false;
+    let opruimen = () => {};
+    void import("gsap").then(({ default: gsap }) => {
+      if (weg) return;
+      const mm = gsap.matchMedia();
+      opruimen = () => mm.revert();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const stand = { p: 0 };
+        const teken = () => lijn.setAttribute("d", omtrek(v, stand.p));
+        teken();
+        gsap.set(el, { animation: "none", visibility: "visible" });
+        // Rustig op gang, dan in één haal door en zacht uitlopen achter Job.
+        gsap.to(stand, { p: 1, duration: 1.9, delay: 0.15, ease: "power2.inOut", onUpdate: teken });
+        return () => lijn.setAttribute("d", omtrek(v, 1));
+      });
+    });
+    return () => {
+      weg = true;
+      opruimen();
+    };
+  }, [v]);
+
+  const [b, h] = v.vlak;
+  const doek = { x: -b * 0.6, y: 0, width: b * 2.2, height: h * 1.2 };
+
+  return (
+    <svg ref={svg} className={className} viewBox={`0 0 ${b} ${h}`} preserveAspectRatio="none" overflow="visible" aria-hidden="true" focusable="false">
+      <defs>
+        <clipPath id={`${id}c`}>
+          <path ref={pad} d={omtrek(v, 1)} />
+        </clipPath>
+        {v.vlekken.map(([x, y, r, helder], i) => (
+          <radialGradient key={i} id={`${id}v${i}`} gradientUnits="userSpaceOnUse" cx={x} cy={y} r={r}>
+            <stop offset="0" stopColor={helder ? "hsl(158 62% 42%)" : "hsl(160 84% 29%)"} stopOpacity="0.95" />
+            <stop offset="0.85" stopColor={helder ? "hsl(158 62% 42%)" : "hsl(160 84% 29%)"} stopOpacity="0" />
+          </radialGradient>
+        ))}
+        <pattern id={`${id}k`} patternUnits="userSpaceOnUse" width="240" height="240">
+          <image href={korrel} width="240" height="240" />
+        </pattern>
+      </defs>
+      <g clipPath={`url(#${id}c)`}>
+        <rect {...doek} fill="hsl(160 84% 16%)" />
+        {v.vlekken.map((_, i) => (
+          <rect key={i} {...doek} fill={`url(#${id}v${i})`} />
+        ))}
+        <rect {...doek} fill={`url(#${id}k)`} />
+      </g>
+    </svg>
+  );
+};
+
+export default Golf;

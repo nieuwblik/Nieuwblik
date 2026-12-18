@@ -98,8 +98,8 @@ const HomeNieuw = () => {
               Wij ontwerpen en bouwen websites en webshops op maat. Een standaard website staat binnen {LEVERTIJD.standaard} live.
             </p>
             <div className="hn-acties">
-              <Link to="/contact" className="hn-knop">
-                Start je project <ArrowRight aria-hidden="true" />
+              <Link to="/contact" className="hn-cta">
+                <span>Contact us</span>
               </Link>
               <a href="#werk" className="hn-tekstlink">
                 Bekijk ons werk
