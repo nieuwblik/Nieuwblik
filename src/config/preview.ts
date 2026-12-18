@@ -11,4 +11,4 @@
 export const PREVIEW = import.meta.env?.["VITE_PREVIEW"] === "1";
 
 /** Pagina's die op de preview zelf staan; elke andere interne link gaat naar de echte site. */
-export const PREVIEW_PAGINAS = ["/"];
+export const PREVIEW_PAGINAS = ["/", "/404"];

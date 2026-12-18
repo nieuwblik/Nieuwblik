@@ -34,6 +34,10 @@ try {
     [!html.includes('rel="canonical"'), "canonical staat er nog in"],
   ]) if (!goed) throw new Error(melding);
   writeFileSync(".preview/index.html", html);
+  const weg = await fetch(`http://localhost:${POORT}/404`);
+  const wegHtml = await weg.text();
+  if (weg.status !== 404 || !wegHtml.includes("noindex")) throw new Error("De 404-pagina klopt niet");
+  writeFileSync(".preview/404.html", wegHtml);
   // Bestanden levert Cloudflare rechtstreeks, zonder de Worker: via de Worker bleef een paar
   // procent van de verzoeken hangen. Daarom komt noindex voor de bestanden uit _headers.
   writeFileSync(

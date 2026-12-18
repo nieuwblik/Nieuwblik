@@ -67,7 +67,6 @@ const SEO = [
 ];
 
 const VOLG = [
-  { label: "LinkedIn", href: companyInfo.social.linkedin },
   { label: "WhatsApp", href: companyInfo.whatsapp },
   { label: "Google-reviews", href: REVIEWS.profielUrl },
 ];

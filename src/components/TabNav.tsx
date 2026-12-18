@@ -30,6 +30,7 @@ import {
   Users,
   ArrowRight,
 } from "lucide-react";
+import { useRouterState } from "@tanstack/react-router";
 import { Link, useLocation } from "@/lib/router-compat";
 import { companyInfo } from "@/config/company";
 import { SITE_URL } from "@/config/site";
@@ -204,7 +205,6 @@ const CATEGORIEEN: [string, Pagina[]][] = [
 ];
 
 const KLEIN: { label: string; href: string }[] = [
-  { label: "LinkedIn ↗", href: companyInfo.social.linkedin },
   { label: "Privacybeleid", href: "/privacy" },
   { label: "Algemene voorwaarden", href: "/algemene-voorwaarden" },
   { label: "Cookies", href: "/cookies" },
@@ -284,14 +284,17 @@ function Duim({
 
 export default function TabNav({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
+  // De homepage en de 404 hebben al de stijl van de rebrand; de andere pagina's volgen later.
+  const nietGevonden = useRouterState({ select: (s) => s.matches.some((m) => m.status === "notFound") });
+  const nieuw = pathname === "/" || nietGevonden;
 
   const kopRef = useRef<HTMLElement>(null);
   const tabsRef = useRef<HTMLElement>(null);
   const allesRef = useRef<HTMLDivElement>(null);
 
   const [gescrold, setGescrold] = useState(false);
-  // De homepage begint donker: dan staat het logo al in de server-HTML in het wit.
-  const [donker, setDonker] = useState(pathname === "/");
+  // Die beginnen donker: dan staat het logo al in de server-HTML in het wit.
+  const [donker, setDonker] = useState(nieuw);
   const [allesOpen, setAllesOpen] = useState(false);
   // Open door hover in plaats van een klik: dan geen scrollslot en geen focus
   // naar het paneel, want de bezoeker kijkt alleen even.
@@ -548,8 +551,7 @@ export default function TabNav({ children }: { children: ReactNode }) {
 
   const licht = donker && !mobielOpen;
 
-  // De homepage heeft al het zwevende menu van de rebrand; de andere pagina's volgen later.
-  if (pathname === "/") {
+  if (nieuw) {
     return (
       <>
         <MenuNieuw kopRef={kopRef} donker={donker} />

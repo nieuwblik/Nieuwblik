@@ -1,11 +1,11 @@
 /**
- * Worker voor preview.nieuwblik.com: serveert alleen de homepage uit de rebrand-branch.
+ * Worker voor preview.nieuwblik.com: serveert de homepage en de 404 (/404) uit de rebrand-branch.
  * Alleen de homepage en onbekende adressen komen hier; bestaande bestanden levert Cloudflare
  * rechtstreeks, met noindex uit _headers (zie bouw.mjs). Het CSP laat niets naar buiten: geen
  * Google, geen Supabase, dus een test kan nooit als echte aanvraag of bezoek meetellen.
  */
 const ECHT = "https://nieuwblik.com";
-const PAGINAS = { "/": "/index.html" };
+const PAGINAS = { "/": "/index.html", "/404": "/404.html" };
 const CSP = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline'",
@@ -38,7 +38,7 @@ export default {
     const pagina = PAGINAS[url.pathname];
     if (pagina) {
       const html = await env.ASSETS.fetch(new Request(new URL(pagina, url), request));
-      return metKoppen(html, { "Content-Security-Policy": CSP, "Cache-Control": "no-cache" });
+      return metKoppen(url.pathname === "/404" ? new Response(html.body, { status: 404, headers: html.headers }) : html, { "Content-Security-Policy": CSP, "Cache-Control": "no-cache" });
     }
     const bestand = await env.ASSETS.fetch(request);
     if (bestand.status !== 404) {
