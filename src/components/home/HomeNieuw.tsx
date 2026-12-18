@@ -242,7 +242,7 @@ const HomeNieuw = () => {
             </Link>
           </div>
           <div>
-            <h2 className="hn-vragen-kop">Nog een vraag?</h2>
+            <h2 className="hn-kop">Nog een vraag?</h2>
             <div className="hn-vragen">
               {ALGEMENE_FAQ.map((f) => (
                 <details key={f.question} name="hn-vraag">
