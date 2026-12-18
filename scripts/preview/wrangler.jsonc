@@ -8,5 +8,5 @@
   "workers_dev": false,
   "preview_urls": false,
   "routes": [{ "pattern": "preview.nieuwblik.com", "custom_domain": true }],
-  "assets": { "directory": "../../.preview", "binding": "ASSETS", "run_worker_first": true, "html_handling": "none", "not_found_handling": "none" }
+  "assets": { "directory": "../../.preview", "binding": "ASSETS", "run_worker_first": false, "html_handling": "none", "not_found_handling": "none" }
 }

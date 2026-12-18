@@ -23,7 +23,7 @@
 }
 .hn svg[class$="__lint"] { position: absolute; pointer-events: none; }
 /* Eén breedte voor alles: menu, secties en footer lopen bijna tot de schermrand en beginnen op dezelfde lijn. */
-body:has(.hn) :is(.hn, .hn-voet, .tn-kop) .container { width: 100%; max-width: 160rem; margin-inline: auto; padding-inline: clamp(1.25rem, 1.5vw, 2.5rem); }
+body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; margin-inline: auto; padding-inline: clamp(1.25rem, 1.5vw, 2.5rem); }
 .hn-sectie { position: relative; padding-block: clamp(5rem, 10vw, 9.5rem); }
 
 /* De algemene kopregel in styles.css zet elke kop met !important op Epilogue 600; hier geldt de merkletter. */
@@ -153,8 +153,6 @@ body:has(.hn) :is(.hn, .hn-voet, .tn-kop) .container { width: 100%; max-width: 1
 .hn-gesprek .hn-gesprek__wij { justify-self: end; border-radius: 1.25rem 1.25rem .3rem 1.25rem; color: #fff; background: url("../../assets/home/korrel-fijn.png") 0 0 / 200px, radial-gradient(90% 130% at 15% 0%, hsl(158 70% 31%), transparent 80%), hsl(160 84% 19%); }
 .hn-gesprek__wij span { display: block; font-size: .85rem; font-weight: 700; }
 
-/* De menubalk boven de homepage: antraciet glas in plaats van het groene. */
-body:has(.hn) .tn-kop[data-donker].gescrold { background: rgb(29 31 32 / .72); }
 
 /* Footer op de homepage in antraciet */
 .hn-voet > footer { background: var(--antraciet-diep) !important; }

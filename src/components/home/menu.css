@@ -1,0 +1,81 @@
+/* Zwevend menu van de rebrand (MenuNieuw.tsx). Afronding gelijk aan de heroknop: 6px. */
+.mn {
+  --mn-inkt: #1d1f20;
+  --mn-glas: rgb(250 251 251 / .78);
+  --mn-vlak: #f7f8f8;
+  --mn-rand: rgb(29 31 32 / .1);
+  --mn-hover: rgb(29 31 32 / .08);
+  --mn-zacht: rgb(29 31 32 / .72);
+  --mn-hoog: 3.25rem;
+  position: fixed; inset: 0 0 auto; z-index: 100; display: flex; justify-content: space-between; align-items: flex-start;
+  max-width: 160rem; margin-inline: auto; padding: clamp(.75rem, 1vw, 1.25rem) clamp(1.25rem, 1.5vw, 2.5rem);
+  color: var(--mn-inkt); pointer-events: none;
+  font-family: "Epilogue Merk", "Epilogue Fallback", "Segoe UI", sans-serif; font-size: 1rem; font-weight: 550; line-height: 1.3; letter-spacing: -.015em;
+}
+.mn[data-donker], .mn[data-mobiel] {
+  --mn-inkt: #f5f6f6;
+  --mn-glas: rgb(42 45 46 / .72);
+  --mn-vlak: #26292a;
+  --mn-rand: rgb(255 255 255 / .12);
+  --mn-hover: rgb(255 255 255 / .12);
+  --mn-zacht: rgb(245 246 246 / .76);
+}
+.mn > * { pointer-events: auto; }
+.mn-balk {
+  position: relative; display: flex; align-items: center; height: var(--mn-hoog); padding-inline: .35rem .45rem; border-radius: 6px;
+  background: var(--mn-glas); -webkit-backdrop-filter: blur(18px) saturate(1.3); backdrop-filter: blur(18px) saturate(1.3);
+  outline: 1px solid var(--mn-rand); outline-offset: -1px; transition: background-color .3s, color .3s;
+}
+.mn-logo { display: grid; place-items: center; height: 100%; padding-inline: .8rem 1.1rem; color: inherit; }
+.mn-logo svg { height: 1.5rem; width: auto; }
+.mn-nav { display: flex; align-items: center; gap: .15rem; height: 100%; }
+.mn-item { display: flex; align-items: center; height: 100%; }
+.mn-knop { display: flex; align-items: center; border-radius: 4px; transition: background-color .2s; }
+.mn-knop a { padding: .62rem 0 .5rem .85rem; white-space: nowrap; }
+.mn-knop--los a { padding-right: .85rem; }
+.mn-knop button { display: grid; place-items: center; width: 2rem; height: 2.3rem; }
+.mn-knop svg { width: .95rem; height: .95rem; stroke-width: 2.25; transition: transform .25s cubic-bezier(.22, 1, .36, 1); }
+.mn-item:hover .mn-knop, .mn-item[data-open] .mn-knop { background: var(--mn-hover); }
+.mn-item[data-open] .mn-knop svg { transform: rotate(180deg); }
+.mn :is(a, button):focus-visible { outline: 2px solid hsl(158 62% 46%); outline-offset: 2px; border-radius: 4px; }
+.mn-contact { height: var(--mn-hoog); }
+
+/* Uitklappaneel: tekst links, drie staande beelden rechts. De bovenrand overbrugt het gat met de balk. */
+.mn-paneel { position: absolute; left: 0; top: 100%; padding-top: .5rem; visibility: hidden; opacity: 0; transform: translateY(-6px); transition: opacity .14s, transform .14s, visibility 0s .14s; }
+.mn-item[data-open] .mn-paneel { visibility: visible; opacity: 1; transform: none; z-index: 1; transition: opacity .2s, transform .32s cubic-bezier(.22, 1, .36, 1), visibility 0s; }
+.mn-paneel__vlak { display: grid; grid-template-columns: 15rem repeat(3, 10.5rem); gap: .5rem; padding: .5rem; border-radius: 6px; background: var(--mn-vlak); outline: 1px solid var(--mn-rand); outline-offset: -1px; }
+.mn-tekst { display: flex; flex-direction: column; align-items: flex-start; padding: .9rem .9rem .35rem .75rem; }
+.mn-tekst p { font-weight: 450; line-height: 1.4; color: var(--mn-zacht); text-wrap: pretty; }
+.mn-tekst ul { margin: .9rem 0 1.25rem; }
+.mn-tekst li a { display: inline-block; padding-block: .22rem; }
+.mn-tekst li a:hover, .mn-mobiel li a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.mn-alles { display: inline-flex; align-items: center; gap: .65rem; margin-top: auto; margin-left: -.1rem; padding: .62rem .85rem .5rem; border-radius: 4px; background: var(--mn-hover); white-space: nowrap; }
+.mn-alles .hn-pijl { width: .72rem; height: .72rem; margin-top: -.12rem; color: hsl(160 84% 24%); transition: transform .3s cubic-bezier(.22, 1, .36, 1); }
+.mn[data-donker] .mn-alles .hn-pijl, .mn[data-mobiel] .mn-alles .hn-pijl { color: hsl(158 62% 50%); }
+.mn-alles:hover .hn-pijl { transform: translate(.15rem, .15rem); }
+.mn-kaart { position: relative; display: flex; align-items: flex-end; overflow: hidden; min-height: 14rem; border-radius: 4px; background: #2a2d2e; color: #fff; }
+.mn-kaart img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
+.mn-kaart::after { content: ""; position: absolute; inset: 50% 0 0; background: linear-gradient(transparent, rgb(13 15 15 / .82)); }
+.mn-kaart span { position: relative; z-index: 1; padding: .8rem .85rem .7rem; font-size: 1.1rem; font-weight: 650; line-height: 1.12; letter-spacing: -.03em; }
+.mn-kaart:hover img { transform: scale(1.05); }
+
+.mn-open, .mn-mobiel { display: none; }
+
+@media (max-width: 819px) {
+  .mn-nav { display: none; }
+  .mn-logo { padding-inline: .8rem .55rem; }
+  .mn-open { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; }
+  .mn-open svg { width: 1.45rem; height: 1.45rem; }
+  .mn-mobiel {
+    position: absolute; top: calc(100% - .25rem); left: clamp(1.25rem, 1.5vw, 2.5rem); right: clamp(1.25rem, 1.5vw, 2.5rem); display: grid; gap: 1.35rem;
+    max-height: calc(100dvh - 6rem); overflow-y: auto; overscroll-behavior: contain; padding: 1.4rem 1.25rem 1.25rem; border-radius: 6px;
+    background: var(--mn-vlak); outline: 1px solid var(--mn-rand); outline-offset: -1px;
+    visibility: hidden; opacity: 0; transform: translateY(-6px); transition: opacity .16s, transform .16s, visibility 0s .16s;
+  }
+  .mn[data-mobiel] .mn-mobiel { visibility: visible; opacity: 1; transform: none; transition: opacity .2s, transform .32s cubic-bezier(.22, 1, .36, 1), visibility 0s; }
+  .mn-mobiel__kop { display: inline-block; font-size: 1.5rem; font-weight: 650; letter-spacing: -.04em; }
+  .mn-mobiel ul { display: flex; flex-wrap: wrap; gap: 0 1.1rem; margin-top: .25rem; color: var(--mn-zacht); }
+  .mn-mobiel li a { display: inline-block; padding-block: .4rem; }
+  .mn-mobiel .mn-alles { justify-self: start; margin: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .mn *, .mn-paneel { transition: none !important; } }

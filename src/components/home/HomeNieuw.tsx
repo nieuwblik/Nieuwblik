@@ -6,6 +6,7 @@ import { LEVERTIJD, PRIJZEN, REVIEWS, euroTeken } from "@/config/business";
 import { ALGEMENE_FAQ } from "@/data/algemeneFaq";
 import Golf from "@/components/home/Golf";
 import Lint from "@/components/home/Lint";
+import Pijl from "@/components/home/Pijl";
 import "@/components/home/home.css";
 
 import duo720 from "@/assets/home/duo-720.webp";
@@ -30,13 +31,6 @@ import kyodaiSet from "@/assets/home/werk-kyodai-originals.webp?w=480;800;1200&f
  * het, klopt het, wat kost het, en dan een appje. Per scherm één boodschap en één
  * volgende stap. De groene lijn loopt als route door de pagina.
  */
-
-/** De pijl van de merkstijl: stevig, met rechte uiteinden, schuin naar rechtsonder. */
-const Pijl = () => (
-  <svg className="hn-pijl" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="3.4" aria-hidden="true" focusable="false">
-    <path d="M3 3l12.6 12.6M16.3 4.6v11.7H4.6" />
-  </svg>
-);
 
 const ROUTES = [
   { vraag: "Ik heb nog geen website", antwoord: `Die maken wij voor je, vanaf ${euroTeken(PRIJZEN.starter)}.`, naar: "/website-laten-maken" },

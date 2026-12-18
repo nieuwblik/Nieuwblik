@@ -1,6 +1,7 @@
 /**
  * Worker voor preview.nieuwblik.com: serveert alleen de homepage uit de rebrand-branch.
- * noindex staat op elk antwoord (ook beelden). Het CSP laat niets naar buiten: geen
+ * Alleen de homepage en onbekende adressen komen hier; bestaande bestanden levert Cloudflare
+ * rechtstreeks, met noindex uit _headers (zie bouw.mjs). Het CSP laat niets naar buiten: geen
  * Google, geen Supabase, dus een test kan nooit als echte aanvraag of bezoek meetellen.
  */
 const ECHT = "https://nieuwblik.com";
@@ -44,7 +45,7 @@ export default {
       return metKoppen(bestand, url.pathname.startsWith("/assets/") ? { "Cache-Control": "public, max-age=31536000, immutable" } : {});
     }
     // Een pagina die hier (nog) niet staat: naar de echte site. Ontbrekende bestanden blijven 404.
-    if (/\.[a-z0-9]+$/i.test(url.pathname) || url.pathname.startsWith("/api/")) return metKoppen(bestand);
+    if (/\.[a-z0-9]+$/i.test(url.pathname) || url.pathname.startsWith("/api/")) return metKoppen(bestand, { "Cache-Control": "no-store" });
     return metKoppen(new Response(null, { status: 302, headers: { Location: ECHT + url.pathname + url.search } }));
   },
 };

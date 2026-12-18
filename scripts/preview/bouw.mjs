@@ -34,6 +34,19 @@ try {
     [!html.includes('rel="canonical"'), "canonical staat er nog in"],
   ]) if (!goed) throw new Error(melding);
   writeFileSync(".preview/index.html", html);
+  // Bestanden levert Cloudflare rechtstreeks, zonder de Worker: via de Worker bleef een paar
+  // procent van de verzoeken hangen. Daarom komt noindex voor de bestanden uit _headers.
+  writeFileSync(
+    ".preview/_headers",
+    [
+      "/*",
+      "  X-Robots-Tag: noindex, nofollow",
+      "  X-Content-Type-Options: nosniff",
+      "/assets/*",
+      "  Cache-Control: public, max-age=31536000, immutable",
+      "",
+    ].join("\n"),
+  );
 } finally {
   server.kill();
 }

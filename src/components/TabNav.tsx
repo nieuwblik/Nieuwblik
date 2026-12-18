@@ -33,6 +33,7 @@ import {
 import { Link, useLocation } from "@/lib/router-compat";
 import { companyInfo } from "@/config/company";
 import { SITE_URL } from "@/config/site";
+import MenuNieuw from "@/components/home/MenuNieuw";
 import logoSrc from "@/assets/logo.webp";
 import golfBeeld from "@/assets/hero/golf-desktop.webp";
 import feigroDuim from "@/assets/feigro-project-nieuwblik.webp?w=480&format=webp";
@@ -546,6 +547,18 @@ export default function TabNav({ children }: { children: ReactNode }) {
   );
 
   const licht = donker && !mobielOpen;
+
+  // De homepage heeft al het zwevende menu van de rebrand; de andere pagina's volgen later.
+  if (pathname === "/") {
+    return (
+      <>
+        <MenuNieuw kopRef={kopRef} donker={donker} />
+        <main className="relative" style={{ overflow: "clip" }}>
+          <DarkSectionContext.Provider value={registerDarkSection}>{children}</DarkSectionContext.Provider>
+        </main>
+      </>
+    );
+  }
 
   return (
     <>
