@@ -101,8 +101,8 @@ const HomeNieuw = () => {
               <Link to="/contact" className="hn-cta">
                 <span>Start je project</span>
               </Link>
-              <Link to="/gratis-website-analyse" className="hn-tekstlink">
-                Gratis website-analyse
+              <Link to="/gratis-website-analyse" className="hn-cta hn-cta--lijn">
+                <span>Gratis website-analyse</span>
               </Link>
             </div>
           </div>
@@ -206,8 +206,8 @@ const HomeNieuw = () => {
                 Trijntje Laan, <Link to="/portfolio/interieur-studio-laan">Interieurstudio Laan</Link>
               </figcaption>
             </figure>
-            <a href={REVIEWS.profielUrl} target="_blank" rel="noopener noreferrer" className="hn-tekstlink">
-              Bekijk op Google
+            <a href={REVIEWS.profielUrl} target="_blank" rel="noopener noreferrer" className="hn-cta hn-cta--lijn">
+              <span>Bekijk op Google</span>
             </a>
           </div>
         </section>
@@ -263,8 +263,8 @@ const HomeNieuw = () => {
               <a href={companyInfo.whatsapp} target="_blank" rel="noopener noreferrer" className="hn-cta">
                 <span>Stuur een appje</span>
               </a>
-              <a href={`tel:${companyInfo.phone.replace(/\s/g, "")}`} className="hn-tekstlink">
-                of bel {companyInfo.phone}
+              <a href={`tel:${companyInfo.phone.replace(/\s/g, "")}`} className="hn-cta hn-cta--lijn">
+                <span>Bel {companyInfo.phone}</span>
               </a>
             </div>
           </div>
