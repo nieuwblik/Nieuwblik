@@ -78,9 +78,12 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
    gewone koppen hebben geen vlak. Maten in em, uit typo.css van de post. */
 .hn .hn-hero .hn-h1 { letter-spacing: -.06em; line-height: 1; }
 .hn-h1 > span { display: block; }
-.hn-h1__groot { background: linear-gradient(180deg, #f5f6f6 20%, #c4c9cb 95%); -webkit-background-clip: text; background-clip: text; color: transparent; padding: 0 .06em .24em 0; margin-bottom: -.24em; width: fit-content; }
+/* __lijn en __blok zijn de vensters voor de entree: de inhoud schuift erin, het venster knipt af. */
+.hn-h1__lijn { display: block; width: fit-content; overflow: clip; padding: .08em .06em .24em 0; margin: -.08em 0 -.24em; }
+.hn-h1__groot { display: block; padding-bottom: .24em; margin-bottom: -.24em; background: linear-gradient(180deg, #f5f6f6 20%, #c4c9cb 95%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .hn-h1 > .hn-h1__rij { display: flex; align-items: baseline; gap: .19em; margin-top: .14em; }
-.hn-h1__blok { padding: .278em .145em .042em .125em; line-height: .74; color: var(--antraciet); background: linear-gradient(180deg, #f5f6f6, #c1c7ca); }
+.hn-h1__blok { display: block; overflow: clip; }
+.hn-h1__blok > span { display: block; padding: .278em .145em .042em .125em; line-height: .74; color: var(--antraciet); background: linear-gradient(180deg, #f5f6f6, #c1c7ca); }
 .hn-duo { position: absolute; right: 0; bottom: 0; height: min(96%, 62vw); aspect-ratio: 1080 / 1350; }
 .hn-golf { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .hn-golf--smal { display: none; }
@@ -212,24 +215,25 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
   /* Verborgen tot GSAP de golf tekent (Golf.tsx). Laadt GSAP niet, dan staat hij er na 3 seconden alsnog. */
   .hn-golf { visibility: hidden; animation: hn-golf-vangnet 0s 3s forwards; }
 
-  /* Entree van de hero. Curve: soft uit d3motion-pro (kritisch gedempt: begint zonder schok, schiet niet
-     door). In CSS, zodat hij vanaf de eerste weergave loopt en niet op JavaScript wacht. Volgorde: foto en
-     eerste regel samen, dan schuift het lichte vlak open, daarna de tekst en de knoppen. De golf (GSAP)
-     trekt er ondertussen achterlangs. */
-  .hn-hero { --soft: cubic-bezier(.3, .05, .2, 1); }
-  @supports (animation-timing-function: linear(0, 1)) { .hn-hero { --soft: linear(0, 0.0267, 0.0909, 0.1746, 0.2662, 0.358, 0.4454, 0.526, 0.5984, 0.6623, 0.7179, 0.7659, 0.8067, 0.8413, 0.8705, 0.8948, 0.9151, 0.9319, 0.9458, 0.9572, 0.9666, 0.9743, 0.9806, 0.9857, 0.9899, 0.9933, 0.996, 0.9982, 1); } }
-  .hn-h1 > .hn-h1__groot, .hn-h1__rij > .hn-h1__groot { animation: hn-regel .95s var(--soft) .08s backwards; }
-  .hn-h1__rij > .hn-h1__groot { animation-delay: .2s; }
-  .hn-h1__blok { animation: hn-vlak .9s var(--soft) .36s backwards; }
-  .hn-hero .hn-lead { animation: hn-op .85s var(--soft) .5s backwards; }
-  .hn-hero .hn-cta { animation: hn-op .8s var(--soft) .64s backwards; }
-  .hn-hero .hn-cta + .hn-cta { animation-delay: .74s; }
-  .hn-duo__foto { animation: hn-foto 1.2s var(--soft) .12s backwards; }
-  @keyframes hn-regel { from { opacity: 0; transform: translateY(.42em); } }
-  @keyframes hn-vlak { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-  @keyframes hn-op { from { opacity: 0; transform: translateY(16px); } }
-  /* De foto vervaagt niet in maar wordt belicht: met opacity 0 telt Google hem pas na de animatie (LCP 1,5 s in plaats van 0,25 s). */
-  @keyframes hn-foto { from { filter: brightness(.06); transform: translateY(28px); } to { filter: brightness(1); } }
+  /* Entree van de hero: kort en na elkaar, klaar binnen een seconde. Eerst de twee regels van de kop
+     (achter een lijn vandaan omhoog), dan het lichte vlak, de tekst en de knoppen. Daarna pas trekt GSAP
+     de golf (Golf.tsx). De foto staat er meteen en beweegt niet: belichten en infaden zijn geprobeerd en
+     afgekeurd, en infaden kost LCP. Curve: expo uit d3motion-pro. In CSS, en alleen transform en opacity:
+     dan loopt alles gelijk door terwijl de pagina zijn scripts laadt (clip-path viel daar stil). */
+  .hn-hero { --expo: cubic-bezier(.16, 1, .3, 1); }
+  @supports (animation-timing-function: linear(0, 1)) { .hn-hero { --expo: linear(0, 0.2511, 0.4392, 0.5801, 0.6857, 0.7648, 0.824, 0.8684, 0.9017, 0.9266, 0.9452, 0.9592, 0.9697, 0.9775, 0.9834, 0.9878, 0.9911, 0.9936, 0.9954, 0.9968, 0.9979, 0.9987, 0.9992, 0.9997, 1); } }
+  .hn-h1__groot { animation: hn-regel .6s var(--expo) .04s backwards; }
+  .hn-h1__rij .hn-h1__groot { animation-delay: .14s; }
+  .hn-h1__blok { animation: hn-venster .55s var(--expo) .28s backwards; }
+  .hn-h1__blok > span { animation: hn-tegen .55s var(--expo) .28s backwards; }
+  .hn-hero .hn-lead { animation: hn-op .5s var(--expo) .42s backwards; }
+  .hn-hero .hn-cta { animation: hn-op .45s var(--expo) .54s backwards; }
+  .hn-hero .hn-cta + .hn-cta { animation-delay: .62s; }
+  @keyframes hn-regel { from { transform: translateY(105%); } }
+  /* Venster en inhoud schuiven even ver tegen elkaar in: de inhoud staat dus stil en wordt van links naar rechts zichtbaar. */
+  @keyframes hn-venster { from { transform: translateX(-101%); } }
+  @keyframes hn-tegen { from { transform: translateX(101%); } }
+  @keyframes hn-op { from { opacity: 0; transform: translateY(12px); } }
   @keyframes hn-golf-vangnet { to { visibility: visible; } }
 }
 

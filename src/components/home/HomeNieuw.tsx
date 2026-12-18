@@ -92,9 +92,16 @@ const HomeNieuw = () => {
           </div>
           <div className="container hn-hero__inhoud">
             <h1 className="hn-kop hn-h1">
-              <span className="hn-h1__groot">Webdesignbureau</span>{" "}
+              <span className="hn-h1__lijn">
+                <span className="hn-h1__groot">Webdesignbureau</span>
+              </span>{" "}
               <span className="hn-h1__rij">
-                <span className="hn-h1__groot">in</span> <span className="hn-h1__blok">Enkhuizen.</span>
+                <span className="hn-h1__lijn">
+                  <span className="hn-h1__groot">in</span>
+                </span>{" "}
+                <span className="hn-h1__blok">
+                  <span>Enkhuizen.</span>
+                </span>
               </span>
             </h1>
             <p className="hn-lead">

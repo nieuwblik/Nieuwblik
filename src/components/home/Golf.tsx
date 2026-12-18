@@ -14,6 +14,8 @@ type Punt = [number, number];
 const STAPPEN = 120;
 /** Deel van de baan waarover de kop uitdijt; groter is een langere, zachtere punt. */
 const KOP = 0.42;
+/** Zoveel ms na de eerste weergave begint de golf; de tekst en knoppen staan er dan (home.css). */
+const NA_TEKST = 700;
 
 /** Gelijkmatige punten op een vloeiende lijn (Catmull-Rom) door de gegeven punten. */
 const bemonster = (p: Punt[]): Punt[] =>
@@ -90,8 +92,11 @@ const Golf = ({ smal = false, className }: { smal?: boolean; className: string }
         const teken = () => lijn.setAttribute("d", omtrek(v, stand.p));
         teken();
         gsap.set(el, { animation: "none", visibility: "visible" });
-        // Rustig op gang, dan in één haal door en zacht uitlopen achter Job.
-        gsap.to(stand, { p: 1, duration: 1.9, delay: 0.15, ease: "power2.inOut", onUpdate: teken });
+        // De golf is het slot van de entree: hij begint als de tekst er bijna staat. Hoe ver die is, zegt de
+        // animatie van de kop zelf; is die al klaar (trage verbinding), dan begint de golf meteen.
+        const kop = el.closest(".hn-hero")?.querySelector(".hn-h1__blok");
+        const verstreken = Number(kop?.getAnimations?.()[0]?.currentTime ?? NA_TEKST) / 1000;
+        gsap.to(stand, { p: 1, duration: 1.15, delay: Math.max(0, NA_TEKST / 1000 - verstreken), ease: "power2.inOut", onUpdate: teken });
         return () => lijn.setAttribute("d", omtrek(v, 1));
       });
     });
