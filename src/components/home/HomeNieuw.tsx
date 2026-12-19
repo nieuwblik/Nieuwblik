@@ -1,9 +1,10 @@
-import { ArrowRight, Plus } from "lucide-react";
+import { ArrowRight, Check, Plus, X } from "lucide-react";
 import { Link } from "@/lib/router-compat";
 import { useDarkNavSection } from "@/components/TabNav";
 import { companyInfo } from "@/config/company";
 import { LEVERTIJD, PRIJZEN, euroTeken } from "@/config/business";
 import { ALGEMENE_FAQ } from "@/data/algemeneFaq";
+import { FOUTEN } from "@/data/fouten";
 import Golf from "@/components/home/Golf";
 import Heuvel from "@/components/home/Heuvel";
 import Lint from "@/components/home/Lint";
@@ -168,6 +169,38 @@ const HomeNieuw = () => {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      {/* Kop, inleiding en lijsten zoals op de oude homepage (SEO). Op een breed scherm staat elke oplossing naast haar probleem. */}
+      <section className="hn-sectie hn-fouten">
+        <div className="container">
+          <h2 className="hn-kop">Waar de meeste websites klanten laten liggen</h2>
+          <p className="hn-lead">De bekende fouten naast elkaar, en hoe Nieuwblik ze voorkomt.</p>
+          <div className="hn-fouten__raster">
+            <div className="hn-fouten__kant">
+              <h3>Probleem bij ondernemers</h3>
+              <ul>
+                {FOUTEN.map((f) => (
+                  <li key={f.probleem}>
+                    <X aria-hidden="true" />
+                    {f.probleem}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="hn-fouten__kant hn-fouten__kant--wij">
+              <h3>Nieuwblik oplossing</h3>
+              <ul>
+                {FOUTEN.map((f) => (
+                  <li key={f.oplossing}>
+                    <Check aria-hidden="true" />
+                    {f.oplossing}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </div>
       </section>
 

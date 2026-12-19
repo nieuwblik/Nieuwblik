@@ -1,6 +1,7 @@
 import { Check } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import { LEVERTIJD } from "@/config/business";
+import { FOUTEN } from "@/data/fouten";
 
 /** Dun laagje om Reveal, zodat de aanroepen hieronder onveranderd blijven. */
 const AnimatedSection = ({
@@ -24,23 +25,8 @@ const TIJDLIJN = [
     { stap: "Livegang en nazorg", tekst: "De site gaat live en we blijven aanspreekpunt voor hosting en aanpassingen." },
 ];
 
-const problems = [
-    "Mijn website ziet er verouderd of amateuristisch uit.",
-    "Het kost maanden voordat mijn nieuwe site live staat.",
-    "Ik weet niet hoe ik meer leads en klanten via mijn website binnenkrijg.",
-    "Mijn huisstijl en branding voelen niet consistent of professioneel aan.",
-    "Ik moet zelf eindeloos aanpassingen doen of freelancers constant najagen.",
-    "Mijn website scoort slecht in Google en is traag op mobiel."
-];
-
-const solutions = [
-    "Een eigen ontwerp op maat, geen standaardthema, dat écht bij jouw merk past.",
-    `Vaste planning: een standaard website staat binnen ${LEVERTIJD.standaard} live.`,
-    "Conversiegerichte websites die bezoekers omzetten in leads en klanten.",
-    "Sterke, samenhangende branding & huisstijl die direct herkenbaar en krachtig overkomt.",
-    "Alles uit handen: jij geeft input, wij regelen ontwerp, ontwikkeling en oplevering.",
-    "SEO-geoptimaliseerd, met lichte WebP-afbeeldingen en pagina's die vanaf de server laden, voor een snelle site op elk apparaat."
-];
+const problems = FOUTEN.map((f) => f.probleem);
+const solutions = FOUTEN.map((f) => f.oplossing);
 
 /**
  * `wit`: de variant voor de stads- en branchepagina's, in de stijl van de

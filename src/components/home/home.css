@@ -139,6 +139,23 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
 @media (hover: none) { .hn-case__pijl { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .hn-case *, .hn-case__beeld { transition: none; } .hn-case:hover img { transform: none; } }
 
+/* Fouten en oplossingen: hoort bij het lichte vlak van het werk erboven. Links op het vlak zelf, rechts in het
+   Nieuwblik-groen met de schuine hoek van de knoppen. Op breed delen beide kanten hun rijen (subgrid). */
+.hn-fouten { padding-top: 0; color: var(--antraciet); background: #e6e9e9; }
+.hn-fouten .hn-lead { max-width: 42rem; margin-top: 1rem; color: #42494b; }
+.hn-fouten__raster { display: grid; gap: 1.5rem; margin-top: clamp(2rem, 3.2vw, 3rem); }
+.hn-fouten__kant { --lijn: rgb(29 31 32 / .16); }
+.hn .hn-fouten h3 { margin-bottom: 1.1rem; font-size: clamp(1.35rem, 2vw, 1.75rem); line-height: 1.15; letter-spacing: -.04em; color: inherit; }
+.hn-fouten li { display: grid; grid-template-columns: 1.35rem 1fr; gap: 1rem; align-items: start; padding-block: 1.15rem 1rem; border-top: 1px solid var(--lijn); font-weight: 500; line-height: 1.4; text-wrap: pretty; }
+.hn-fouten li svg { width: 1.35rem; height: 1.35rem; margin-top: .02em; stroke-width: 2.5; }
+.hn-fouten__kant--wij { --lijn: rgb(255 255 255 / .18); --snee: clamp(1.75rem, 3vw, 2.75rem); padding: clamp(1.5rem, 2.6vw, 2.75rem) clamp(1.4rem, 2.6vw, 2.75rem) clamp(2rem, 2.8vw, 3rem); border-radius: 6px; color: #fff; background: url("../../assets/home/korrel-zacht.png") 0 0 / 160px, radial-gradient(60% 45% at 88% 12%, hsl(158 62% 36%), transparent), radial-gradient(70% 50% at 8% 78%, hsl(160 84% 25%), transparent), hsl(160 84% 16%); clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--snee)), calc(100% - var(--snee)) 100%, 0 100%); }
+.hn-fouten__kant--wij li svg { color: hsl(158 62% 62%); }
+@media (min-width: 1024px) {
+  .hn-fouten__raster { grid-template-columns: 1fr 1.12fr; grid-template-rows: repeat(7, auto); gap: 0 clamp(2.5rem, 4vw, 5rem); }
+  .hn-fouten__kant { display: grid; grid-row: 1 / -1; grid-template-rows: subgrid; padding-block: clamp(1.5rem, 2.6vw, 2.75rem) clamp(2rem, 2.8vw, 3rem); }
+  .hn-fouten__kant ul { display: grid; grid-row: 2 / -1; grid-template-rows: subgrid; }
+}
+
 /* Hoe het gaat: de vier stappen liggen langs de groene lijn */
 .hn-hoe { padding-bottom: 0; }
 .hn-weg { position: relative; aspect-ratio: 1440 / 640; width: 100%; margin-top: -1rem; }
