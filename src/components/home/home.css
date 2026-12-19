@@ -182,8 +182,12 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
 .hn-muur[data-kolommen="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .hn-muur__kolom--lus { animation: review-loop 60s linear infinite; will-change: transform; }
 @media (hover: hover) { .hn-muur:hover .hn-muur__kolom--lus { animation-play-state: paused; } }
-/* Een kaart heeft dezelfde schuine hoek als de knoppen. */
-.hn-review { margin-bottom: 1rem; padding: 1.35rem 1.4rem 1.2rem; border-radius: 6px; background: #2a2d2e; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 17px), calc(100% - 17px) 100%, 0 100%); }
+/* Een kaart heeft dezelfde schuine hoek als de knoppen. Onder de muis licht hij zacht groen op, met een dunne rand
+   die meeloopt (plek uit Reviews.tsx). De rand is de kaart zelf; ::before ligt er 1 px binnen als het vlak. */
+@property --gloed { syntax: "<number>"; inherits: true; initial-value: 0; }
+.hn-review { margin-bottom: 1rem; padding: 1.35rem 1.4rem 1.2rem; border-radius: 6px; background: radial-gradient(13rem at var(--gx, -99rem) var(--gy, -99rem), hsl(158 62% 46% / calc(var(--gloed) * .5)), transparent), #2a2d2e; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 17px), calc(100% - 17px) 100%, 0 100%); position: relative; isolation: isolate; transition: --gloed .35s ease-out; -webkit-user-select: none; user-select: none; }
+.hn-review::before { content: ""; position: absolute; z-index: -1; inset: 1px; border-radius: 5px; background: radial-gradient(17rem at calc(var(--gx, -99rem) - 1px) calc(var(--gy, -99rem) - 1px), hsl(158 62% 46% / calc(var(--gloed) * .1)), transparent), #2a2d2e; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 16.4px), calc(100% - 16.4px) 100%, 0 100%); }
+@media (hover: hover) { .hn-muur:hover .hn-review { --gloed: 1; } }
 .hn-review__kop { display: flex; align-items: center; justify-content: space-between; }
 .hn-review p { margin-top: .9rem; font-size: 1rem; line-height: 1.5; color: var(--wit-zacht); overflow-wrap: break-word; }
 .hn-review strong { display: block; margin-top: .9rem; font-size: 1rem; font-weight: 700; line-height: 1.3; }

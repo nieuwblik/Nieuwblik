@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { Link } from "@/lib/router-compat";
 import { ONDERNEMERS_GEHOLPEN, REVIEWS } from "@/config/business";
 import { googleReviews, type GoogleReview } from "@/data/googleReviews";
@@ -45,7 +45,29 @@ const Kaarten = ({ reviews, kopie }: { reviews: GoogleReview[]; kopie?: boolean 
   </ul>
 );
 
+/**
+ * De gloed op de kaarten: elke kaart krijgt de plek van de muis in zijn eigen maten (--gx, --gy), zodat de
+ * gloed over de naden heen doorloopt op de kaarten ernaast. Hooguit één keer per beeld; home.css doet de rest.
+ */
+const useGloed = () => {
+  const beeld = useRef(0);
+  useEffect(() => () => cancelAnimationFrame(beeld.current), []);
+  return (e: PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse") return;
+    const { currentTarget: muur, clientX, clientY } = e;
+    cancelAnimationFrame(beeld.current);
+    beeld.current = requestAnimationFrame(() => {
+      const kaarten = [...muur.querySelectorAll<HTMLElement>(".hn-review")].map((k) => [k, k.getBoundingClientRect()] as const);
+      for (const [k, r] of kaarten) {
+        k.style.setProperty("--gx", `${Math.round(clientX - r.left)}px`);
+        k.style.setProperty("--gy", `${Math.round(clientY - r.top)}px`);
+      }
+    });
+  };
+};
+
 const Reviews = () => {
+  const gloed = useGloed();
   // null: server en eerste weergave. Dan staan er drie kolommen stil; home.css zet ze op een smal scherm onder elkaar.
   const [aantal, setAantal] = useState<number | null>(null);
   const [beweging, setBeweging] = useState(false);
@@ -92,7 +114,7 @@ const Reviews = () => {
       </div>
 
       <div className="hn-muur__vak">
-        <div className="hn-muur" data-kolommen={aantal ?? undefined}>
+        <div className="hn-muur" data-kolommen={aantal ?? undefined} onPointerMove={gloed}>
           {verdeel(aantal ?? 3).map((reviews, i) => (
             <div
               key={i}
