@@ -26,6 +26,9 @@ export const REVIEWS = {
   schrijfUrl: "https://share.google/VvooqtbIEOETdNs3J",
 } as const;
 
+/** Aantal geholpen ondernemers, opgegeven door Nieuwblik op 19-12-2026. */
+export const ONDERNEMERS_GEHOLPEN = "80+";
+
 export const PRIJZEN = {
   /** Instapprijs voor een website: het Starter-pakket. */
   starter: 990,

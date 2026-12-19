@@ -1,13 +1,14 @@
-import { ArrowRight, Plus, Star } from "lucide-react";
+import { ArrowRight, Plus } from "lucide-react";
 import { Link } from "@/lib/router-compat";
 import { useDarkNavSection } from "@/components/TabNav";
 import { companyInfo } from "@/config/company";
-import { LEVERTIJD, PRIJZEN, REVIEWS, euroTeken } from "@/config/business";
+import { LEVERTIJD, PRIJZEN, euroTeken } from "@/config/business";
 import { ALGEMENE_FAQ } from "@/data/algemeneFaq";
 import Golf from "@/components/home/Golf";
 import Heuvel from "@/components/home/Heuvel";
 import Lint from "@/components/home/Lint";
 import Pijl from "@/components/home/Pijl";
+import Reviews from "@/components/home/Reviews";
 import "@/components/home/home.css";
 
 import duo720 from "@/assets/home/duo-720.webp";
@@ -203,25 +204,7 @@ const HomeNieuw = () => {
             d="M2300 -60C2217 -47 1962 -12 1800 20C1638 52 1470 67 1330 130C1190 193 1048 288 960 400C872 512 813 667 800 800C787 933 858 1060 880 1200C902 1340 920 1507 930 1640C940 1773 938 1940 940 2000"
             vlekken={[[1500, 80, 340], [960, 400, 360, true], [810, 860, 280], [900, 1300, 340, true]]}
           />
-          <div className="container relative">
-            <h2 className="hn-cijfer">
-              <span>{REVIEWS.scoreLabel}</span> op Google.
-            </h2>
-            <div className="hn-sterren" aria-hidden="true">
-              {[0, 1, 2, 3, 4].map((i) => (
-                <Star key={i} />
-              ))}
-            </div>
-            <figure>
-              <blockquote>“Professioneel, stijlvol met mijn eigen handschrift. En dat is precies wat ik voor ogen had.”</blockquote>
-              <figcaption>
-                Trijntje Laan, <Link to="/portfolio/interieur-studio-laan">Interieurstudio Laan</Link>
-              </figcaption>
-            </figure>
-            <a href={REVIEWS.profielUrl} target="_blank" rel="noopener noreferrer" className="hn-cta hn-cta--lijn">
-              <span>Bekijk op Google</span>
-            </a>
-          </div>
+          <Reviews />
         </section>
       </div>
 
