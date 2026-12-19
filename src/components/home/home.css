@@ -151,7 +151,7 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
 .hn-fouten__kant--wij { --lijn: rgb(255 255 255 / .18); --snee: clamp(1.75rem, 3vw, 2.75rem); padding: clamp(1.5rem, 2.6vw, 2.75rem) clamp(1.4rem, 2.6vw, 2.75rem) clamp(2rem, 2.8vw, 3rem); border-radius: 6px; color: #fff; background: url("../../assets/home/korrel-zacht.png") 0 0 / 160px, radial-gradient(60% 45% at 88% 12%, hsl(158 62% 36%), transparent), radial-gradient(70% 50% at 8% 78%, hsl(160 84% 25%), transparent), hsl(160 84% 16%); clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--snee)), calc(100% - var(--snee)) 100%, 0 100%); }
 .hn-fouten__kant--wij li svg { color: hsl(158 62% 62%); }
 @media (min-width: 1024px) {
-  .hn-fouten__raster { grid-template-columns: 1fr 1.12fr; grid-template-rows: repeat(7, auto); gap: 0 clamp(2.5rem, 4vw, 5rem); }
+  .hn-fouten__raster { grid-template-columns: 1fr 1.12fr; grid-template-rows: repeat(5, auto); gap: 0 clamp(2.5rem, 4vw, 5rem); }
   .hn-fouten__kant { display: grid; grid-row: 1 / -1; grid-template-rows: subgrid; padding-block: clamp(1.5rem, 2.6vw, 2.75rem) clamp(2rem, 2.8vw, 3rem); }
   .hn-fouten__kant ul { display: grid; grid-row: 2 / -1; grid-template-rows: subgrid; }
 }
