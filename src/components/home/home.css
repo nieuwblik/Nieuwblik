@@ -104,10 +104,12 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
 
 /* Overgang donker naar licht (Heuvel.tsx). De strook is de ruimte waarin de heuvel omhoogkomt; daarom hebben
    de secties erboven en eronder aan die kant minder ruimte. */
-.hn-heuvel { position: relative; height: 24vh; height: 24svh; margin-bottom: -1px; overflow: hidden; overflow: clip; color: #e6e9e9; pointer-events: none; }
-/* De kromme is 2,143 keer zo breed als het scherm (2 x UIT x BASIS in Heuvel.tsx) en wordt alleen geschaald;
+.hn-heuvel { position: relative; height: 24vh; height: 24svh; margin-bottom: -1px; overflow: hidden; overflow: clip; pointer-events: none; }
+/* De kromme is 2,143 keer zo breed als het scherm (BASIS / SMALST in Heuvel.tsx) en wordt alleen geschaald;
    --smal maakt hem op een kleiner scherm naar verhouding breder. */
-.hn-heuvel svg { --b: calc(214.3% * var(--smal, 1)); position: absolute; bottom: 0; left: calc((100% - var(--b)) / 2); display: block; width: var(--b); max-width: none; height: 100%; fill: currentColor; transform-origin: 50% 100%; will-change: transform; }
+.hn-heuvel svg { display: block; width: 100%; height: 100%; }
+.hn-heuvel[data-beweegt] svg, .hn-heuvel:not([data-beweegt]) canvas { visibility: hidden; }
+.hn-heuvel canvas { --b: calc(214.3% * var(--smal, 1)); position: absolute; bottom: 0; left: calc((100% - var(--b)) / 2); display: block; width: var(--b); max-width: none; height: 100%; transform-origin: 50% 100%; will-change: transform; }
 @media (max-width: 1099px) { .hn-heuvel { --smal: 1.3; } }
 @media (max-width: 699px) { .hn-heuvel { --smal: 1.9; } }
 .hn-vraag { padding-bottom: clamp(1.5rem, 4vw, 3.75rem); }
