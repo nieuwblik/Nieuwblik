@@ -74,8 +74,8 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
 .hn-hero { position: relative; display: flex; align-items: center; min-height: min(100svh, 62rem); padding-block: calc(var(--header-height) + 2rem) 4rem; background: radial-gradient(60% 70% at 78% 35%, rgb(255 255 255 / .07), transparent 70%); }
 .hn-hero__inhoud { position: relative; }
 .hn .hn-hero .hn-kop { max-width: none; font-size: clamp(2.6rem, min(5.3vw, 11.5vh), 6.25rem); font-weight: 800 !important; line-height: .94; letter-spacing: -.055em; }
-/* De h1 in de stijl van de Instagram-posts: groot en vet, het laatste woord in een licht vlak. Alleen hier;
-   gewone koppen hebben geen vlak. Maten in em, uit typo.css van de post. */
+/* De h1 in de stijl van de Instagram-posts: groot en vet, het laatste woord in een licht vlak. Alleen hier
+   en om 80+ bij de reviews; andere koppen hebben geen vlak. Maten in em, uit typo.css van de post. */
 .hn .hn-hero .hn-h1 { letter-spacing: -.06em; line-height: 1; }
 .hn-h1 > span { display: block; }
 /* __lijn en __blok zijn de vensters voor de entree: de inhoud schuift erin, het venster knipt af. */
@@ -155,7 +155,8 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
 /* Bewijs */
 .hn-bewijs__lint { right: 0; top: 0; height: 100%; width: auto; }
 .hn .hn-cijfer { font-family: inherit; font-size: clamp(2rem, 3.1vw, 3.4rem); line-height: 1.04; letter-spacing: -.045em; color: inherit; }
-.hn-cijfer span { display: block; font-size: 4.6em; font-weight: 800; letter-spacing: -.06em; line-height: .86; margin: 0 0 -.02em -.04em; }
+/* Het getal in hetzelfde lichte vlak als "Enkhuizen." in de hero. */
+.hn-cijfer span { display: block; width: fit-content; margin-bottom: .16em; padding: .245em .13em .055em .11em; font-size: 2.5em; font-weight: 800; letter-spacing: -.06em; line-height: .74; color: var(--antraciet); background: linear-gradient(180deg, #f5f6f6, #c1c7ca); }
 .hn-cijfer b { font-weight: inherit; margin-left: -.08em; }
 .hn-bewijs { padding-block: 0; }
 .hn-bewijs__raster { position: relative; display: grid; gap: clamp(2rem, 5vw, 3.5rem); padding-top: clamp(5rem, 10vw, 9.5rem); }
@@ -168,11 +169,6 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
 .hn-bewijs blockquote { max-width: 21em; margin-top: clamp(1.75rem, 3vw, 2.75rem); font-size: clamp(1.3rem, 1.75vw, 1.75rem); font-weight: 600; line-height: 1.28; letter-spacing: -.035em; text-indent: -.42em; text-wrap: pretty; }
 .hn-bewijs figcaption { margin-top: 1rem; color: var(--wit-zacht); }
 .hn-bewijs figcaption a { text-decoration: underline; text-underline-offset: .25em; }
-.hn-pauze { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding-inline: .5rem; font-size: 1rem; font-weight: 550; color: var(--wit); cursor: pointer; }
-.hn-pauze svg { width: 1rem; height: 1rem; }
-.hn-pauze span { transform: translateY(.1em); }
-.hn-pauze:hover { text-decoration: underline; text-underline-offset: .25em; }
-.hn-pauze:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; border-radius: 6px; }
 
 /* De muur: vaste hoogte, dus de pagina verspringt niet als de browser het aantal kolommen kiest. Boven en onder
    lopen kaarten én baan uit in de achtergrond van de pagina. Dat is een laag erover en geen masker op de kaarten:
@@ -184,7 +180,6 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
 .hn-muur { display: grid; align-items: start; gap: 0 1rem; height: 100%; overflow: hidden; }
 .hn-muur[data-kolommen="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .hn-muur__kolom--lus { animation: review-loop 60s linear infinite; will-change: transform; }
-.hn-muur[data-gepauzeerd] .hn-muur__kolom--lus { animation-play-state: paused; }
 @media (hover: hover) { .hn-muur:hover .hn-muur__kolom--lus { animation-play-state: paused; } }
 /* Een kaart heeft dezelfde schuine hoek als de knoppen. */
 .hn-review { margin-bottom: 1rem; padding: 1.35rem 1.4rem 1.2rem; border-radius: 6px; background: #2a2d2e; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 17px), calc(100% - 17px) 100%, 0 100%); }
@@ -271,7 +266,6 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
   .hn-route { grid-template-columns: auto 1fr; }
   .hn-route__antwoord { grid-area: 2 / 2; }
   .hn-bewijs__lint { right: -12%; top: auto; bottom: 0; height: 38rem; }
-  .hn-cijfer span { font-size: 4.2em; }
   .hn-eind__lint { width: 170%; left: -35%; transform: translateY(48%); }
 }
 

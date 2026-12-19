@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { Pause, Play } from "lucide-react";
 import { Link } from "@/lib/router-compat";
 import { ONDERNEMERS_GEHOLPEN, REVIEWS } from "@/config/business";
 import { googleReviews, type GoogleReview } from "@/data/googleReviews";
@@ -8,7 +7,7 @@ import { googleReviews, type GoogleReview } from "@/data/googleReviews";
  * De reviewmuur van de oude site (GoogleReviewMuur.tsx) in de nieuwe merkstijl: links het bewijs in
  * het kort, rechts letterlijke Google-reviews in kolommen die rustig voorbijschuiven.
  *
- * De beweging stopt bij aanwijzen en met de knop (WCAG 2.2.2). De tweede helft van een kolom is een
+ * De beweging stopt bij aanwijzen; een pauzeknop is er op verzoek niet. De tweede helft van een kolom is een
  * kopie voor de lus: alleen beeld, en pas in de browser. Zonder JavaScript of bij "minder beweging"
  * staan de kolommen stil en staat elke review er één keer.
  */
@@ -50,7 +49,6 @@ const Reviews = () => {
   // null: server en eerste weergave. Dan staan er drie kolommen stil; home.css zet ze op een smal scherm onder elkaar.
   const [aantal, setAantal] = useState<number | null>(null);
   const [beweging, setBeweging] = useState(false);
-  const [gepauzeerd, setGepauzeerd] = useState(false);
 
   useEffect(() => {
     const drie = window.matchMedia("(min-width: 1360px)");
@@ -94,17 +92,11 @@ const Reviews = () => {
           <a href={REVIEWS.profielUrl} target="_blank" rel="noopener noreferrer" className="hn-cta hn-cta--lijn">
             <span>Bekijk op Google</span>
           </a>
-          {beweging && (
-            <button type="button" className="hn-pauze" onClick={() => setGepauzeerd((p) => !p)}>
-              {gepauzeerd ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
-              <span>{gepauzeerd ? "Afspelen" : "Pauzeren"}</span>
-            </button>
-          )}
         </div>
       </div>
 
       <div className="hn-muur__vak">
-        <div className="hn-muur" data-kolommen={aantal ?? undefined} data-gepauzeerd={gepauzeerd ? "" : undefined}>
+        <div className="hn-muur" data-kolommen={aantal ?? undefined}>
           {verdeel(aantal ?? 3).map((reviews, i) => (
             <div
               key={i}
