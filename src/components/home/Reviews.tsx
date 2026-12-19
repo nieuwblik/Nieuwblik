@@ -68,11 +68,7 @@ const Reviews = () => {
     <div className="container hn-bewijs__raster">
       <div className="hn-bewijs__kort">
         <h2 className="hn-cijfer">
-          <span>
-            {ONDERNEMERS_GEHOLPEN.replace("+", "")}
-            <b>+</b>
-          </span>{" "}
-          ondernemers geholpen.
+          <span>{ONDERNEMERS_GEHOLPEN}</span> ondernemers geholpen.
         </h2>
         <div className="hn-google">
           <span className="review-g" aria-hidden="true" />
