@@ -159,11 +159,12 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
 .hn-cijfer span { display: inline-block; margin-right: .06em; padding: .26em .14em .08em .12em; font-weight: 800; letter-spacing: -.06em; line-height: .74; color: var(--antraciet); background: linear-gradient(180deg, #f5f6f6, #c1c7ca); }
 .hn-bewijs { padding-block: 0; }
 .hn-bewijs__raster { position: relative; display: grid; gap: clamp(2rem, 5vw, 3.5rem); padding-top: clamp(5rem, 10vw, 9.5rem); }
-.hn-google { display: flex; align-items: center; gap: .9rem; margin-top: 1.9rem; }
-.hn-google .review-g { width: 2.1rem; height: 2.1rem; }
-.hn-google p { display: flex; flex-wrap: wrap; align-items: center; gap: .1rem .7rem; line-height: 1.3; }
-.hn-google strong { font-size: 1.2rem; font-weight: 700; letter-spacing: -.03em; }
-.hn-google__basis { flex-basis: 100%; font-size: 1rem; color: var(--wit-zacht); }
+.hn-google { display: flex; align-items: center; gap: .7rem; }
+.hn-google .review-g { width: 1.6rem; height: 1.6rem; }
+.hn-google p { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0 .5rem; line-height: 1.3; white-space: nowrap; }
+.hn-google strong { font-size: 1rem; font-weight: 650; letter-spacing: -.02em; }
+.hn-google .hn-review__sterren { width: 62px; height: 11.2px; background-size: 12.4px 11.2px; }
+.hn-google__basis { grid-column: 1 / -1; font-size: .9375rem; color: var(--wit-zacht); }
 .hn-review__sterren { display: block; width: 78px; height: 14px; transform: translateY(-.08em); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26.6 24'%3E%3Cpath fill='%23f5f6f6' d='M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z'/%3E%3C/svg%3E") 0 0 / 15.5px 14px repeat-x; }
 .hn-bewijs blockquote { max-width: 21em; margin-top: clamp(1.75rem, 3vw, 2.75rem); font-size: clamp(1.3rem, 1.75vw, 1.75rem); font-weight: 600; line-height: 1.28; letter-spacing: -.035em; text-indent: -.42em; text-wrap: pretty; }
 .hn-bewijs figcaption { margin-top: 1rem; color: var(--wit-zacht); }

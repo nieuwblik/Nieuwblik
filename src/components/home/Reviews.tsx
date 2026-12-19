@@ -70,14 +70,6 @@ const Reviews = () => {
         <h2 className="hn-cijfer">
           <span>{ONDERNEMERS_GEHOLPEN}</span> ondernemers geholpen.
         </h2>
-        <div className="hn-google">
-          <span className="review-g" aria-hidden="true" />
-          <p>
-            <strong>{REVIEWS.scoreLabel} op Google</strong>
-            <span className="hn-review__sterren" aria-hidden="true" />
-            <span className="hn-google__basis">op basis van {REVIEWS.aantalLabel}reviews</span>
-          </p>
-        </div>
         <figure>
           <blockquote>“Professioneel, stijlvol met mijn eigen handschrift. En dat is precies wat ik voor ogen had.”</blockquote>
           <figcaption>
@@ -85,9 +77,17 @@ const Reviews = () => {
           </figcaption>
         </figure>
         <div className="hn-acties">
-          <a href={REVIEWS.profielUrl} target="_blank" rel="noopener noreferrer" className="hn-cta hn-cta--lijn">
+          <a href={REVIEWS.profielUrl} target="_blank" rel="noopener noreferrer" className="hn-cta">
             <span>Bekijk op Google</span>
           </a>
+          <div className="hn-google">
+            <span className="review-g" aria-hidden="true" />
+            <p>
+              <strong>{REVIEWS.scoreLabel} op Google</strong>
+              <span className="hn-review__sterren" aria-hidden="true" />
+              <span className="hn-google__basis">op basis van {REVIEWS.aantalLabel}reviews</span>
+            </p>
+          </div>
         </div>
       </div>
 
