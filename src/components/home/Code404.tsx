@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { CODE, LETTER, RUIS } from "@/components/home/code-tekens";
 
 /**
  * De 404 van broncode. De cijfers zijn een masker: alleen waar een cijfer staat, staat een teken.
@@ -8,14 +9,8 @@ import { useEffect, useRef } from "react";
  * Puur versiering (aria-hidden); de kop van de pagina staat gewoon in de HTML. Tekent hooguit
  * 30 keer per seconde en alleen als hij in beeld is. Met minder beweging staat hij stil.
  */
-const CODE = [
-  "GET /pagina 404 ", "const pagina = null; ", "if (!gevonden) return; ", "<main class=\"leeg\"> ", "zoek(link) // niets ",
-  "status: 404, ", "await nieuwblik.zoek(url); ", "export default Justin; ", "import { Job } from \"./enkhuizen\"; ", "</main> ", "throw nietGevonden(); ", "404 === waar ",
-].join("").replace(/ /g, "_");
-const RUIS = "01<>/{}[]()=+*#$%&?!;:_nieuwblik404";
 /** Ruimte onder de cijfers waarin losse tekens vallen, als deel van de hoogte. */
 const VAL = 0.45;
-const LETTER = '"Cascadia Mono", "SF Mono", Menlo, Consolas, "Courier New", monospace';
 
 const Code404 = ({ className = "" }: { className?: string }) => {
   const doek = useRef<HTMLCanvasElement>(null);

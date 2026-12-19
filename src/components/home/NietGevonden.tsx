@@ -1,6 +1,7 @@
 import { Link } from "@/lib/router-compat";
 import { useDarkNavSection } from "@/components/TabNav";
 import Code404 from "@/components/home/Code404";
+import Scan from "@/components/home/Scan";
 import VoetNieuw from "@/components/home/VoetNieuw";
 import justin from "@/assets/home/scan-justin.webp";
 import job from "@/assets/home/scan-job.webp";
@@ -18,10 +19,10 @@ const NietGevonden = () => {
         <div className="ng-raster">
           <Code404 className="ng-code" />
           <div className="ng-figuur ng-figuur--justin">
-            <img src={justin} width={513} height={1108} alt="3D-scan van Justin, met zijn armen half omlaag" decoding="async" />
+            <Scan src={justin} width={513} height={1108} alt="3D-scan van Justin, met zijn armen half omlaag" beurt={0} />
           </div>
           <div className="ng-figuur ng-figuur--job">
-            <img src={job} width={524} height={1106} alt="3D-scan van Job, met zijn armen half omlaag" decoding="async" />
+            <Scan src={job} width={524} height={1106} alt="3D-scan van Job, met zijn armen half omlaag" beurt={1} />
           </div>
           <div className="ng-tekst">
             <h1 className="hn-kop">

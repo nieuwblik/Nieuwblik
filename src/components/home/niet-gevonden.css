@@ -7,16 +7,21 @@
 .ng-figuur { position: relative; display: flex; align-items: flex-end; justify-content: center; height: min(74svh, 46rem); align-self: center; }
 .ng-figuur--justin { grid-area: justin; }
 .ng-figuur--job { grid-area: job; }
-.ng-figuur img { position: relative; width: auto; max-width: none; height: 100%; }
+.ng-scan { position: relative; flex: none; height: 100%; }
+.ng-scan img { display: block; width: 100%; max-width: none; height: 100%; }
+/* Scan.tsx: tekent alleen tijdens een beweging; de rand links en rechts is RAND in dat bestand. */
+.ng-scan canvas { position: absolute; top: 0; left: -28px; width: calc(100% + 56px); height: 100%; pointer-events: none; }
+.ng-scan[data-scan="bezig"] img { opacity: 0; }
 /* Donkere plek onder de voeten, zodat ze staan en niet zweven. */
 .ng-figuur::before { content: ""; position: absolute; left: 50%; bottom: -1%; width: 17rem; height: 5.5rem; transform: translateX(-50%); background: radial-gradient(closest-side, rgb(0 0 0 / .5), transparent); }
 .ng-tekst { grid-area: tekst; display: grid; justify-items: center; align-content: start; margin-top: -3.25rem; text-align: center; }
 .ng-tekst p { max-width: 31rem; margin-top: 1rem; color: var(--wit-zacht); text-wrap: pretty; }
 .ng-tekst .hn-acties { justify-content: center; margin-top: 1.6rem; }
 @media (prefers-reduced-motion: no-preference) {
-  .ng-figuur { animation: ng-op .7s cubic-bezier(.16, 1, .3, 1) .1s backwards; }
-  .ng-figuur--job { --van: 2rem; }
-  @keyframes ng-op { from { opacity: 0; transform: translateX(var(--van, -2rem)); } }
+  /* De code schrijft het figuur (Scan.tsx). Start dat script niet op tijd, dan komt het beeld vanzelf. */
+  .ng-scan:not([data-scan]) img { animation: ng-toon .4s 2.5s backwards; }
+  .ng-figuur::before { animation: ng-toon .8s .5s backwards; }
+  @keyframes ng-toon { from { opacity: 0; } }
 }
 @media (max-width: 1099px) {
   .hn.ng { padding-top: 5.75rem; }
