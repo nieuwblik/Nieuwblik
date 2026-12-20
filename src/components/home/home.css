@@ -22,6 +22,11 @@
   letter-spacing: -.015em;
 }
 .hn svg[class$="__lint"] { position: absolute; pointer-events: none; }
+/* Achter de pagina: antraciet in plaats van wit. Safari laat die kleur zien als je verder trekt dan het begin of eind, en
+   naast de pagina als een iPhone op zijn kant ligt. */
+html:has(.hn), body:has(.hn) { background-color: #1d1f20; }
+/* Geen grijs tikvlak over de schuine hoeken; de knop reageert zelf (zie :active). */
+:is(.hn, .hn-voet) { -webkit-tap-highlight-color: transparent; }
 /* Eén breedte voor alles: menu, secties en footer beginnen en eindigen op dezelfde lijn. Vanaf tablet
    ongeveer 89% van het scherm. Smaller (hooguit 1600 px) is geprobeerd en afgekeurd. Aanpassen gebeurt alleen hier. */
 :root { --hn-rand: clamp(1.25rem, 1.5vw, 2.5rem); }
@@ -65,8 +70,10 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
 .hn-cta--lijn:focus-visible::after { opacity: 1; clip-path: var(--hover); inset: 0 -3px; }
 @media (hover: hover) { .hn-cta--lijn:hover::after { opacity: 1; clip-path: var(--hover); inset: 0 -3px; } }
 .hn-cta:focus-visible::before { clip-path: var(--hover); inset: 0 -3px; }
+.hn-cta:active::before { clip-path: var(--hover); inset: 0 -3px; }
 @media (hover: hover) { .hn-cta:hover::before { clip-path: var(--hover); inset: 0 -3px; } }
 .hn-cta--lijn:focus-visible::before { clip-path: var(--ring-hover); }
+.hn-cta--lijn:active::before { clip-path: var(--ring-hover); }
 @media (hover: hover) { .hn-cta--lijn:hover::before { clip-path: var(--ring-hover); } }
 @media (prefers-reduced-motion: reduce) { .hn-cta::before, .hn-cta::after { transition: none; } }
 
@@ -100,8 +107,13 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
 .hn-route .hn-pijl { width: clamp(1.1rem, 1.5vw, 1.4rem); height: auto; margin-top: -.15rem; color: var(--mint); transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
 .hn-route__vraag { font-size: clamp(1.35rem, 2.1vw, 1.95rem); font-weight: 550; line-height: 1.15; letter-spacing: -.03em; transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
 .hn-route__antwoord { color: var(--wit-zacht); }
-.hn-route:hover .hn-pijl { transform: translate(.25rem, .25rem); }
-.hn-route:hover .hn-route__vraag { transform: translateX(.4rem); }
+/* :active voor de vinger, :hover alleen met een muis: op een iPhone blijft hover na het tikken staan. */
+.hn-route:active .hn-pijl { transform: translate(.25rem, .25rem); }
+.hn-route:active .hn-route__vraag { transform: translateX(.4rem); }
+@media (hover: hover) {
+  .hn-route:hover .hn-pijl { transform: translate(.25rem, .25rem); }
+  .hn-route:hover .hn-route__vraag { transform: translateX(.4rem); }
+}
 
 /* Overgang donker naar licht (Heuvel.tsx). De strook is de ruimte waarin de heuvel omhoogkomt; daarom hebben
    de secties erboven en eronder aan die kant minder ruimte. */
@@ -262,7 +274,10 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
 /* De buitenste 2 px blijft leeg: bij schermvergroting valt de laag op een halve pixel en kiert er anders tekst langs. */
 .hn-muur { display: grid; align-items: start; gap: 0 1rem; height: 100%; overflow: hidden; clip-path: inset(2px 0); }
 .hn-muur[data-kolommen="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.hn-muur__kolom--lus { animation: review-loop 60s linear infinite; will-change: transform; }
+.hn-muur__kolom--lus { animation: review-loop 60s linear infinite; }
+/* Buiten beeld staat de muur stil en geeft hij zijn grafisch geheugen terug: twee keer alle reviews is op een telefoon een grote laag. */
+.hn-muur:not([data-in-beeld]) .hn-muur__kolom--lus { animation-play-state: paused; }
+.hn-muur[data-in-beeld] .hn-muur__kolom--lus { will-change: transform; }
 @media (hover: hover) { .hn-muur:hover .hn-muur__kolom--lus { animation-play-state: paused; } }
 /* Een kaart heeft dezelfde schuine hoek als de knoppen. Onder de muis licht hij zacht groen op, met een dunne rand
    die meeloopt (plek uit Reviews.tsx). De rand is de kaart zelf; ::before ligt er 1 px binnen als het vlak. */
@@ -287,12 +302,12 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
 
 /* Prijs en vragen: het lichte vlak */
 .hn-licht { color: var(--antraciet); background: linear-gradient(180deg, #f5f6f6, #dfe3e4); }
-.hn-licht__raster { display: grid; gap: 5rem; }
+.hn-licht__raster { display: grid; grid-template-columns: minmax(0, 1fr); gap: 5rem; }
 .hn-prijzen { margin-top: 2.5rem; border-top: 1px solid rgb(29 31 32 / .2); }
-.hn-prijzen li { display: grid; grid-template-columns: 1fr auto; gap: .1rem 1.5rem; padding-block: 1.35rem 1.1rem; border-bottom: 1px solid rgb(29 31 32 / .2); }
-.hn-prijzen h3 { font: inherit; font-size: 1.5rem; font-weight: 700; line-height: 1.2; letter-spacing: -.04em; color: inherit; }
+.hn-prijzen li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .1rem 1rem; padding-block: 1.35rem 1.1rem; border-bottom: 1px solid rgb(29 31 32 / .2); }
+.hn-prijzen h3 { font: inherit; font-size: clamp(1.2rem, 6.2vw, 1.5rem); font-weight: 700; line-height: 1.2; letter-spacing: -.04em; color: inherit; }
 .hn-prijzen p { grid-column: 1; }
-.hn-prijzen strong { grid-area: 1 / 2; font-size: 1.5rem; font-weight: 700; line-height: 1.2; letter-spacing: -.04em; color: var(--groen); white-space: nowrap; }
+.hn-prijzen strong { grid-area: 1 / 2; font-size: clamp(1.2rem, 6.2vw, 1.5rem); font-weight: 700; line-height: 1.2; letter-spacing: -.04em; color: var(--groen); white-space: nowrap; }
 .hn-klein-letter { margin: 1rem 0 2rem; font-size: .95rem; }
 .hn-vragen { margin-top: 1.75rem; border-top: 1px solid rgb(29 31 32 / .2); }
 .hn-vragen details { border-bottom: 1px solid rgb(29 31 32 / .2); }
@@ -300,7 +315,7 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
 .hn-vragen summary::-webkit-details-marker { display: none; }
 .hn-vragen summary svg { flex: none; width: 1.35rem; height: 1.35rem; transition: transform .3s cubic-bezier(.22, 1, .36, 1); }
 .hn-vragen details[open] summary svg { transform: rotate(45deg); }
-.hn-vragen summary:hover { color: hsl(160 84% 20%); }
+@media (hover: hover) { .hn-vragen summary:hover { color: hsl(160 84% 20%); } }
 .hn-vragen details p { max-width: 60ch; padding-bottom: 1.4rem; font-size: 1.0625rem; }
 
 /* En nu jij */
@@ -344,7 +359,7 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
   .hn-duo { position: relative; height: auto; width: min(100%, 34rem); margin-inline: auto; margin-bottom: calc(min(100%, 34rem) * -.38); }
   .hn-golf--breed { display: none; }
   .hn-golf--smal { display: block; }
-  .hn .hn-hero .hn-kop { font-size: clamp(2.2rem, 10.1vw, 5rem); }
+  .hn .hn-hero .hn-kop { font-size: clamp(1.75rem, 10.1vw, 5rem); }
   .hn-lead { margin-top: 1.1rem; }
   .hn-acties { margin-top: 1.5rem; }
   .hn-duo__waas { display: block; position: absolute; inset: 36% -70% -1px; background: linear-gradient(transparent, rgb(29 31 32 / .5) 20%, rgb(29 31 32 / .94) 39%, rgb(29 31 32 / .99) 50% 88%, transparent); -webkit-mask-image: none; mask-image: none; }
@@ -354,6 +369,29 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
   .hn-route__antwoord { grid-area: 2 / 2; }
   .hn-bewijs__lint { right: -12%; top: auto; bottom: 0; height: 38rem; }
   .hn-eind__lint { width: 170%; left: -35%; transform: translateY(48%); }
+}
+
+/* Telefoon op zijn kant: breed maar heel laag. Dan staat de foto weer naast de tekst, zodat de kop en de knoppen meteen in
+   beeld zijn, en staat Justin naast zijn kop in plaats van eronder. */
+@media (min-width: 560px) and (max-width: 1099px) and (max-height: 500px) {
+  .hn-hero { display: flex; min-height: 100svh; padding-block: calc(var(--header-height) + .85rem) .9rem; }
+  .hn-golf--breed { display: block; }
+  .hn-golf--smal { display: none; }
+  .hn-duo { position: absolute; right: 0; bottom: 0; width: auto; height: min(88svh, 24rem); margin: 0; }
+  .hn-duo__waas { display: none; }
+  .hn-duo__foto { -webkit-mask-image: linear-gradient(#000 93%, transparent 100%); mask-image: linear-gradient(#000 93%, transparent 100%); }
+  .hn .hn-hero .hn-kop { font-size: clamp(2rem, min(5.8vw, 12.5svh), 3.4rem); }
+  .hn-hero .hn-lead { max-width: 52vw; margin-top: .8rem; font-size: 1.0625rem; line-height: 1.38; }
+  .hn-hero .hn-acties { margin-top: .9rem; }
+  .hn-sectie { padding-block: 4rem; }
+  .hn-eind { padding-bottom: 20rem; }
+  .hn-heuvel + .hn-sectie { padding-top: 2rem; }
+  .hn-fouten { padding-bottom: 1rem; }
+  .hn-bewijs { padding-block: 0; }
+  .hn-keuze { display: grid; grid-template-columns: 1fr 17rem; gap: 0 2rem; align-items: center; }
+  .hn-keuze__tekst { display: block; grid-area: 1 / 1; }
+  .hn-keuze__vlak { grid-area: 1 / 2; margin: 0; align-self: start; }
+  .hn-lijst { margin-top: 1.5rem; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -389,3 +427,13 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
 /* De juridische regel houdt ruimte vrij voor de zwevende knoppen rechtsonder. */
 .hn-voet > footer > .container > :last-child { padding-bottom: 5.5rem; }
 @media (min-width: 768px) { .hn-voet > footer > .container > :last-child { padding-right: 9rem; padding-bottom: 1.25rem; } }
+
+/* Vinger in plaats van muis: de links in de footer krijgen een ruimer tikvlak, zonder dat er iets verschuift. */
+@media (pointer: coarse) {
+  .hn-voet footer :is(li, address, p) > a { position: relative; }
+  .hn-voet footer :is(li, address, p) > a::after { content: ""; position: absolute; inset: -.5rem -.6rem; }
+  .hn-bewijs figcaption a { position: relative; }
+  .hn-bewijs figcaption a::after { content: ""; position: absolute; inset: -.6rem -.4rem; }
+}
+/* De rijen met plaatsen en branches staan te dicht op elkaar voor een vinger. */
+@media (max-width: 767px) { .hn-voet footer ul.flex-wrap { row-gap: .9rem; } }

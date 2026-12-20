@@ -22,8 +22,8 @@ export const Route = createFileRoute("/_public/")({
         })),
     };
   },
-  head: () =>
-    buildHead({
+  head: () => {
+    const kop = buildHead({
       title: "Webdesign Bureau Enkhuizen | Websites & Webshops - Nieuwblik",
       description: companyInfo.description,
       // Met slash: dat is de URL die de homepage echt serveert en die in de sitemap staat.
@@ -34,6 +34,9 @@ export const Route = createFileRoute("/_public/")({
       // Gemeten; stond eerder op het standaard 1200×630, wat voor dit beeld niet klopte.
       ogImageWidth: 1024,
       ogImageHeight: 630,
-    }),
+    });
+    // De statusbalk van Safari in het antraciet van de pagina; de rest van de site houdt het groen uit __root.tsx.
+    return { ...kop, meta: [...kop.meta, { name: "theme-color", content: "#1d1f20" }] };
+  },
   component: Index,
 });

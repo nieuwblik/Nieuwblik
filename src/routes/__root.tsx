@@ -133,6 +133,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1.0, minimum-scale=1.0" },
       { name: "theme-color", content: "#0f4c3a" },
+      // Anders maakt Safari op de iPhone van het KvK-nummer een telefoonlink. Onze eigen nummers zijn gewone tel:-links.
+      { name: "format-detection", content: "telephone=no" },
       { title: "Webdesign Bureau Enkhuizen | Websites & Webshops - Nieuwblik" },
       {
         name: "description",

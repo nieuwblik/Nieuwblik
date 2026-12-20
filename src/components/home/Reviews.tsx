@@ -71,6 +71,14 @@ const Reviews = () => {
   // null: server en eerste weergave. Dan staan er drie kolommen stil; home.css zet ze op een smal scherm onder elkaar.
   const [aantal, setAantal] = useState<number | null>(null);
   const [beweging, setBeweging] = useState(false);
+  const [inBeeld, setInBeeld] = useState(false);
+  const muur = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const kijker = new IntersectionObserver(([e]) => setInBeeld(!!e?.isIntersecting), { rootMargin: "25% 0px" });
+    if (muur.current) kijker.observe(muur.current);
+    return () => kijker.disconnect();
+  }, []);
 
   useEffect(() => {
     const drie = window.matchMedia("(min-width: 1360px)");
@@ -114,7 +122,7 @@ const Reviews = () => {
       </div>
 
       <div className="hn-muur__vak">
-        <div className="hn-muur" data-kolommen={aantal ?? undefined} onPointerMove={gloed}>
+        <div ref={muur} className="hn-muur" data-in-beeld={inBeeld ? "" : undefined} data-kolommen={aantal ?? undefined} onPointerMove={gloed}>
           {verdeel(aantal ?? 3).map((reviews, i) => (
             <div
               key={i}
