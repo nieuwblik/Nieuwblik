@@ -148,6 +148,9 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
 .hn-lijst { margin-top: clamp(1.5rem, 2.2vw, 2.25rem); }
 .hn-fouten ul { border-bottom: 1px solid var(--lijn); }
 .hn-fouten li { border-top: 1px solid var(--lijn); }
+/* Onder het lichte vlak geen lijn: die zou in de schuine hoek doorlopen. */
+.hn-fouten li[data-actief] + li { border-top-color: transparent; }
+.hn-fouten li[data-actief]:last-child, .hn-fouten ul:has(> li[data-actief]:last-child) { border-bottom-color: transparent !important; }
 .hn .hn-fouten h3, .hn-licht-vlak { font-size: clamp(1.0625rem, 1.15vw, 1.5rem); font-weight: 600 !important; line-height: 1.2; letter-spacing: -.02em; color: inherit; }
 .hn-fouten button { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 1.25rem; width: 100%; padding-block: .95rem .8rem; text-align: left; color: rgb(245 246 246 / .86); cursor: pointer; transition: color .25s; }
 .hn-fouten button .hn-pijl { width: 1.05em; height: auto; margin-top: -.15em; color: hsl(160 84% 24%); opacity: 0; transform: translate(-.35em, -.35em); transition: opacity .25s, transform .35s cubic-bezier(.22, 1, .36, 1); }
@@ -199,15 +202,21 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
   .hn-keuze__vlak { order: 1; max-width: 36rem; margin: 2.5rem auto 0; }
   .hn-lijst { order: 2; margin-top: 0; }
   .hn-licht-vlak { display: none; }
-  .hn-fouten li { --uit: .75rem; position: relative; isolation: isolate; }
-  .hn-fouten li[data-actief]::before { content: ""; position: absolute; z-index: -1; inset: -1px calc(-1 * var(--uit)); }
-  .hn-fouten button, .hn-fouten li:not([data-actief]) .hn-pijl { transition: none; }
+  /* Vlak en lijnen lopen gelijk met de kolom; de tekst staat in elke rij even ver naar binnen, dus er verspringt niets. */
+  .hn-fouten li { --in: 1.125rem; position: relative; isolation: isolate; }
+  .hn-fouten button { padding: 1.1rem var(--in) 1rem; }
+  .hn-fouten button span { text-wrap: pretty; }
+  .hn-fouten li[data-actief]::before { content: ""; position: absolute; z-index: -1; inset: -1px 0; }
+  .hn-fouten button { transition: none; }
+  /* De pijl staat op elke rij, zodat je ziet dat je kunt tikken: naar rechts als hij dicht is, naar beneden als hij open is. */
+  .hn-fouten button .hn-pijl { margin-top: 0; color: var(--mint); opacity: 1; transform: rotate(-45deg); transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
+  .hn-fouten [data-actief] button .hn-pijl { color: hsl(160 84% 24%); transform: rotate(45deg); }
   .hn-fouten [data-actief] button { color: var(--antraciet); }
   /* De onderste lijn hoort bij de laatste rij, zodat hij meeschuift. */
   .hn-fouten ul { border-bottom: 0; }
   .hn-fouten li:last-child { border-bottom: 1px solid var(--lijn); }
-  .hn-antwoord { display: none; padding: 0 1rem 1.6rem 0; color: #3a4143; }
-  .hn-antwoord .hn-antwoord__kop { color: hsl(160 84% 21%); }
+  .hn-antwoord { display: none; margin-inline: var(--in); padding-block: 1.05rem 1.25rem; border-top: 1px solid rgb(29 31 32 / .16); color: #3a4143; }
+  .hn-antwoord .hn-antwoord__kop { margin-bottom: .3em; font-size: 1.375rem; color: hsl(160 84% 21%); }
   [data-actief] .hn-antwoord { display: block; }
 }
 @media (prefers-reduced-motion: reduce) { .hn-fouten :is(button, .hn-pijl, .hn-licht-vlak, .hn-licht-vlak > div, .hn-antwoord, .hn-helpen span, .hn-keuze__foto) { transition: none !important; } }
