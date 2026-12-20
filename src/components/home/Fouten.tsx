@@ -2,9 +2,9 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useDarkNavSection } from "@/components/TabNav";
 import Pijl from "@/components/home/Pijl";
 import { FOUTEN_KORT } from "@/data/fouten";
-import justin600 from "@/assets/home/justin-wijst-600.webp";
-import justin1000 from "@/assets/home/justin-wijst-1000.webp";
-import justin1400 from "@/assets/home/justin-wijst-1400.webp";
+import justin600 from "@/assets/home/justin-helpt-600.webp";
+import justin1000 from "@/assets/home/justin-helpt-1000.webp";
+import justin1400 from "@/assets/home/justin-helpt-1400.webp";
 
 /**
  * Links de kop en vijf herkenbare problemen, rechts Justin met groot "Wij helpen je" achter zich en het antwoord op het
@@ -23,54 +23,129 @@ const Fouten = () => {
   const [actief, setActief] = useState(0);
   const [inBeeld, setInBeeld] = useState(false);
   const sectie = useDarkNavSection<HTMLElement>();
-  const vlak = useRef<HTMLDivElement>(null);
+  const foto = useRef<HTMLImageElement>(null);
+  const licht = useRef<HTMLDivElement>(null);
   const zelfGekozen = useRef(false);
-  /** Smal scherm: de aangetikte knop en zijn plek, zodat die onder de vinger blijft als er erboven iets dichtklapt. */
-  const anker = useRef<{ knop: HTMLElement; top: number } | null>(null);
+  /** Smal scherm: waar alles stond vlak voor het tikken, om van daaruit naar de nieuwe plek te schuiven. */
+  const vorige = useRef<{ knop: HTMLElement; delen: Map<HTMLElement, DOMRect> } | null>(null);
+
+  const delen = () => [...sectie.current!.querySelectorAll<HTMLElement>(".hn-kop, .hn-lead, .hn-keuze__vlak, li")];
 
   const kies = (i: number, knop?: HTMLElement) => {
     zelfGekozen.current = true;
-    if (knop && !window.matchMedia(BREED).matches) anker.current = { knop, top: knop.getBoundingClientRect().top };
+    if (i === actief) return;
+    if (knop && !window.matchMedia(BREED).matches) vorige.current = { knop, delen: new Map(delen().map((d) => [d, d.getBoundingClientRect()])) };
     setActief(i);
   };
 
+  // Breed scherm: het lichte vlak is één laag die naar de gekozen rij glijdt. De donkere tekst erin schuift precies even
+  // ver de andere kant op en blijft dus stilstaan. Alleen transforms, zodat de browser onderweg niets hoeft te tekenen.
   useIsoLayoutEffect(() => {
-    const a = anker.current;
-    anker.current = null;
-    if (a) window.scrollBy({ top: a.knop.getBoundingClientRect().top - a.top, behavior: "instant" });
+    const el = licht.current;
+    const lijst = el?.closest(".hn-lijst");
+    if (!el || !lijst) return;
+    const leg = () => {
+      const rij = lijst.querySelectorAll("li")[actief]!.getBoundingClientRect();
+      el.style.setProperty("--y", `${rij.top - lijst.getBoundingClientRect().top}px`);
+      el.style.setProperty("--h", `${rij.height}px`);
+    };
+    leg();
+    const kijker = new ResizeObserver(leg);
+    kijker.observe(lijst);
+    return () => kijker.disconnect();
   }, [actief]);
 
+  // Smal scherm: de nieuwe indeling staat er meteen, en alles glijdt van zijn oude naar zijn nieuwe plek. De aangetikte
+  // regel blijft onder de vinger; het antwoord komt tevoorschijn in hetzelfde tempo als de regels eronder opschuiven.
+  useIsoLayoutEffect(() => {
+    const v = vorige.current;
+    vorige.current = null;
+    if (!v) return;
+    for (const d of v.delen.keys()) d.getAnimations().forEach((a) => a.cancel());
+    const rij = v.knop.closest("li")!;
+    window.scrollBy({ top: rij.getBoundingClientRect().top - v.delen.get(rij)!.top, behavior: "instant" });
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const tempo = { duration: 420, easing: "cubic-bezier(.22, 1, .36, 1)" };
+    for (const [d, oud] of v.delen) {
+      const nu = d.getBoundingClientRect();
+      const dy = oud.top - nu.top;
+      if (d === rij) d.animate([{ clipPath: `inset(-1px -1rem ${Math.max(0, nu.height - oud.height)}px)` }, { clipPath: "inset(-1px -1rem -1px)" }], tempo);
+      else if (Math.abs(dy) > 0.5 && Math.min(oud.top, nu.top) < window.innerHeight && Math.max(oud.bottom, nu.bottom) > 0) d.animate([{ transform: `translateY(${dy}px)` }, { transform: "none" }], tempo);
+    }
+  }, [actief]);
+
+  // De foto wordt al uitgepakt voordat hij in beeld komt; anders hapert juist het moment waarop hij verschijnt.
   useEffect(() => {
-    const el = sectie.current;
+    const beeld = foto.current;
+    if (!beeld) return;
+    let weg = false;
+    const bijna = new IntersectionObserver(
+      ([e]) => {
+        if (!e?.isIntersecting) return;
+        bijna.disconnect();
+        beeld.loading = "eager";
+        beeld.decode().catch(() => {}).then(() => {
+          if (!weg) binnen.observe(beeld.parentElement!);
+        });
+      },
+      { rootMargin: "120% 0px" },
+    );
+    const binnen = new IntersectionObserver(
+      ([e]) => {
+        // Ook als de bezoeker er al voorbij is: dan staat alles gewoon klaar.
+        if (!e || (!e.isIntersecting && e.boundingClientRect.top > 0)) return;
+        binnen.disconnect();
+        setInBeeld(true);
+      },
+      { rootMargin: "0px 0px -25% 0px" },
+    );
+    bijna.observe(beeld.parentElement!);
+    return () => {
+      weg = true;
+      bijna.disconnect();
+      binnen.disconnect();
+    };
+  }, []);
+
+  // Wie zelf niets kiest, ziet de problemen tijdens het scrollen voorbijkomen. Er wordt alleen gemeten zolang de sectie
+  // in beeld is; daarbuiten kost dit niets.
+  useEffect(() => {
+    const el = sectie.current?.querySelector(".hn-keuze");
     if (!el) return;
     const breed = window.matchMedia(BREED);
     let beeld = 0;
     const meet = () => {
       beeld = 0;
-      const lijst = el.querySelector(".hn-keuze")?.getBoundingClientRect();
-      if (!lijst) return;
-      const h = window.innerHeight;
-      if (vlak.current && vlak.current.getBoundingClientRect().top < h * 0.75) setInBeeld(true);
-      if (lijst.bottom < 0 || lijst.top > h) {
-        zelfGekozen.current = false;
-        return;
-      }
       if (zelfGekozen.current || !breed.matches) return;
+      const { top, bottom } = el.getBoundingClientRect();
       // Van "het midden van de sectie staat op 72% van het scherm" tot "op 22%".
-      const midden = (lijst.top + lijst.bottom) / 2 / h;
+      const midden = (top + bottom) / 2 / window.innerHeight;
       const deel = Math.min(0.999, Math.max(0, (0.72 - midden) / 0.5));
       setActief(Math.floor(deel * FOUTEN_KORT.length));
     };
     const plan = () => {
       beeld ||= requestAnimationFrame(meet);
     };
-    plan();
-    window.addEventListener("scroll", plan, { passive: true });
-    window.addEventListener("resize", plan);
-    return () => {
+    const stop = () => {
       cancelAnimationFrame(beeld);
+      beeld = 0;
       window.removeEventListener("scroll", plan);
       window.removeEventListener("resize", plan);
+    };
+    const kijker = new IntersectionObserver(([e]) => {
+      stop();
+      if (!e?.isIntersecting) {
+        zelfGekozen.current = false;
+        return;
+      }
+      plan();
+      window.addEventListener("scroll", plan, { passive: true });
+      window.addEventListener("resize", plan);
+    });
+    kijker.observe(el);
+    return () => {
+      kijker.disconnect();
+      stop();
     };
   }, [sectie]);
 
@@ -80,35 +155,47 @@ const Fouten = () => {
         <div className="hn-keuze__tekst">
           <h2 className="hn-kop">Waar de meeste websites klanten laten liggen</h2>
           <p className="hn-lead">De bekende fouten naast elkaar, en hoe Nieuwblik ze voorkomt.</p>
-          <ul>
-            {FOUTEN_KORT.map((f, i) => (
-              <li key={f.probleem} data-actief={i === actief ? "" : undefined}>
-                <h3>
-                  <button
-                    type="button"
-                    data-tekst={f.probleem}
-                    aria-expanded={i === actief}
-                    aria-controls={`hn-antwoord-${i}`}
-                    onClick={(e) => kies(i, e.currentTarget)}
-                    onFocus={(e) => e.currentTarget.matches(":focus-visible") && window.matchMedia(BREED).matches && kies(i)}
-                    onPointerMove={(e) => {
-                      // Alleen als de muis echt beweegt: bij scrollen schuift de lijst eronderdoor en telt het niet.
-                      if (e.pointerType === "mouse" && (e.movementX || e.movementY) && i !== actief && window.matchMedia(BREED).matches) kies(i);
-                    }}
-                  >
-                    <span>{f.probleem}</span>
-                    <Pijl />
-                  </button>
-                </h3>
-                <div className="hn-antwoord" id={`hn-antwoord-${i}`}>
-                  <p className="hn-antwoord__kop">{f.kop}</p>
-                  <p>{f.tekst}</p>
+          <div className="hn-lijst">
+            {/* Een houder zonder hoogte: de antwoorden in de lijst richten zich op .hn-keuze en mogen hier niet aan vastzitten. */}
+            <div className="hn-licht-houder">
+              <div ref={licht} className="hn-licht-vlak" aria-hidden="true">
+                <div>
+                  {FOUTEN_KORT.map((f) => (
+                    <p key={f.probleem} data-tekst={f.probleem} />
+                  ))}
                 </div>
-              </li>
-            ))}
-          </ul>
+                <Pijl />
+              </div>
+            </div>
+            <ul>
+              {FOUTEN_KORT.map((f, i) => (
+                <li key={f.probleem} data-actief={i === actief ? "" : undefined}>
+                  <h3>
+                    <button
+                      type="button"
+                      aria-expanded={i === actief}
+                      aria-controls={`hn-antwoord-${i}`}
+                      onClick={(e) => kies(i, e.currentTarget)}
+                      onFocus={(e) => e.currentTarget.matches(":focus-visible") && window.matchMedia(BREED).matches && kies(i)}
+                      onPointerMove={(e) => {
+                        // Alleen als de muis echt beweegt: bij scrollen schuift de lijst eronderdoor en telt het niet.
+                        if (e.pointerType === "mouse" && (e.movementX || e.movementY) && i !== actief && window.matchMedia(BREED).matches) kies(i);
+                      }}
+                    >
+                      <span>{f.probleem}</span>
+                      <Pijl />
+                    </button>
+                  </h3>
+                  <div className="hn-antwoord" id={`hn-antwoord-${i}`}>
+                    <p className="hn-antwoord__kop">{f.kop}</p>
+                    <p>{f.tekst}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
-        <div ref={vlak} className="hn-keuze__vlak">
+        <div className="hn-keuze__vlak">
           <p className="hn-helpen">
             <span>
               <span>Wij</span>
@@ -121,6 +208,7 @@ const Fouten = () => {
             </span>
           </p>
           <img
+            ref={foto}
             className="hn-keuze__foto"
             src={justin1000}
             srcSet={`${justin600} 600w, ${justin1000} 1000w, ${justin1400} 1400w`}
