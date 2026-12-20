@@ -188,7 +188,6 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
   .hn-licht-vlak p { padding: calc(.95rem + 1px) calc(var(--uit) + 1.05em + 1.25rem) .8rem var(--uit); }
   .hn-licht-vlak p::before { content: attr(data-tekst); }
   .hn-licht-vlak .hn-pijl { position: absolute; top: calc(50% - .52em); right: var(--uit); width: 1.05em; height: auto; color: hsl(160 84% 24%); }
-  .hn-lijst:has(button:focus-visible) .hn-licht-vlak { outline: 2px solid hsl(160 84% 24%); outline-offset: -5px; }
   .hn-keuze__vlak { max-width: 35rem; justify-self: end; padding-bottom: 5.5rem; align-self: end; }
   .hn-antwoord { position: absolute; z-index: 1; bottom: 0; right: var(--hn-rand); width: var(--vlak); min-height: 6.5rem; pointer-events: none; visibility: hidden; opacity: 0; transform: translateY(.6rem); transition: opacity .12s linear, transform 0s .12s, visibility 0s .12s; }
   [data-actief] .hn-antwoord { visibility: visible; opacity: 1; transform: none; transition: opacity .3s .08s, transform .5s .08s cubic-bezier(.22, 1, .36, 1), visibility 0s; }
