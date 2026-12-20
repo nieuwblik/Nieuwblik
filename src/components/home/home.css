@@ -75,7 +75,7 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
 .hn-hero__inhoud { position: relative; }
 .hn .hn-hero .hn-kop { max-width: none; font-size: clamp(2.6rem, min(5.3vw, 11.5vh), 6.25rem); font-weight: 800 !important; line-height: .94; letter-spacing: -.055em; }
 /* De h1 in de stijl van de Instagram-posts: groot en vet, het laatste woord in een licht vlak. Alleen hier
-   en om 80+ bij de reviews; andere koppen hebben geen vlak. Maten in em, uit typo.css van de post. */
+   en om 80+ bij de reviews en om "helpen" bij Justin; andere koppen hebben geen vlak. Maten in em, uit typo.css van de post. */
 .hn .hn-hero .hn-h1 { letter-spacing: -.06em; line-height: 1; }
 .hn-h1 > span { display: block; }
 /* __lijn en __blok zijn de vensters voor de entree: de inhoud schuift erin, het venster knipt af. */
@@ -139,49 +139,61 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
 @media (hover: none) { .hn-case__pijl { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .hn-case *, .hn-case__beeld { transition: none; } .hn-case:hover img { transform: none; } }
 
-/* Fouten en oplossingen (Fouten.tsx): hoort bij het lichte vlak van het werk erboven. Links kiest de bezoeker zijn
-   probleem, rechts staat het antwoord in het Nieuwblik-groen. De antwoorden staan in de lijst; op een breed scherm
-   liggen ze over het groene vlak, op een smal scherm klappen ze uit onder het probleem. */
-.hn-fouten { --lijn: rgb(29 31 32 / .16); padding-top: 0; color: var(--antraciet); background: #e6e9e9; }
-.hn-fouten .hn-lead { max-width: 42rem; margin-top: 1rem; color: #42494b; }
+/* Fouten en oplossingen (Fouten.tsx), donker. Links de kop en de problemen, rechts Justin met groot "Wij helpen je" achter
+   zich en het antwoord eronder. Op een smal scherm staat Justin tussen de kop en de lijst en klapt het antwoord uit onder
+   het probleem. De hele rechterkant schaalt mee met zijn eigen breedte (cqw). */
+.hn-fouten { --lijn: rgb(255 255 255 / .18); padding-bottom: clamp(1rem, 2vw, 2.5rem); }
+.hn-fouten .hn-lead { max-width: 42rem; margin-top: 1rem; }
 .hn-fouten ul { margin-top: clamp(1.75rem, 2.8vw, 2.75rem); border-bottom: 1px solid var(--lijn); }
 .hn-fouten li { border-top: 1px solid var(--lijn); }
-.hn .hn-fouten h3 { font-size: clamp(1.25rem, 1.65vw, 1.75rem); font-weight: 550 !important; line-height: 1.25; letter-spacing: -.03em; color: inherit; }
-.hn-fouten button { display: grid; grid-template-columns: auto 1fr; align-items: start; width: 100%; padding-block: 1.15rem .95rem; text-align: left; color: #565d5f; cursor: pointer; transition: color .25s; }
-.hn-fouten button .hn-pijl { width: 1.05em; height: auto; margin: .1em .75em 0 0; color: hsl(160 84% 24%); opacity: 0; transform: translate(-.35em, -.35em); transition: opacity .25s, transform .35s cubic-bezier(.22, 1, .36, 1); }
-.hn-fouten button span { text-wrap: pretty; }
-.hn-fouten [data-actief] button { color: var(--antraciet); }
+.hn .hn-fouten h3 { font-size: clamp(1.25rem, 1.75vw, 2.35rem); font-weight: 550 !important; line-height: 1.25; letter-spacing: -.03em; color: inherit; }
+.hn-fouten button { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 1.25rem; width: 100%; padding-block: 1.35rem 1.15rem; text-align: left; color: rgb(245 246 246 / .66); cursor: pointer; transition: color .25s; }
+.hn-fouten button .hn-pijl { width: 1.05em; height: auto; margin-top: -.15em; color: var(--mint); opacity: 0; transform: translate(-.35em, -.35em); transition: opacity .25s, transform .35s cubic-bezier(.22, 1, .36, 1); }
+.hn-fouten button span { text-wrap: balance; }
+.hn-fouten [data-actief] button { color: var(--wit); }
 .hn-fouten [data-actief] .hn-pijl { opacity: 1; transform: none; }
-.hn-fouten button:focus-visible { outline: 2px solid hsl(160 84% 24%); outline-offset: 2px; border-radius: 6px; }
-@media (hover: hover) { .hn-fouten button:hover { color: var(--antraciet); } }
-.hn-antwoord { color: #fff; font-weight: 500; line-height: 1.35; }
+.hn-fouten button:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; border-radius: 6px; }
+@media (hover: hover) { .hn-fouten button:hover { color: var(--wit); } }
+.hn-antwoord { font-weight: 500; line-height: 1.35; color: var(--wit-zacht); }
 .hn-antwoord p { font-size: clamp(1.0625rem, 1.2vw, 1.3rem); text-wrap: pretty; }
-.hn-antwoord .hn-antwoord__kop { margin-bottom: .45em; font-size: clamp(1.7rem, 2.5vw, 2.75rem); font-weight: 700; line-height: 1.04; letter-spacing: -.045em; text-wrap: balance; }
-.hn-keuze__vlak, .hn-antwoord { background: url("../../assets/home/korrel-zacht.png") 0 0 / 160px, radial-gradient(60% 45% at 88% 12%, hsl(158 62% 36%), transparent), radial-gradient(70% 50% at 8% 78%, hsl(160 84% 25%), transparent), hsl(160 84% 16%); }
-.hn-keuze__foto { position: absolute; right: 0; bottom: 0; max-width: none; object-fit: contain; object-position: 100% 100%; }
+.hn-antwoord .hn-antwoord__kop { margin-bottom: .35em; font-size: clamp(1.35rem, 2.5vw, 2.75rem); font-weight: 700; line-height: 1.04; letter-spacing: -.045em; color: var(--wit); }
+
+.hn-keuze__vlak { container-type: inline-size; position: relative; width: 100%; }
+.hn-keuze__vlak::before { content: ""; position: absolute; inset: 8% -8% 0; background: radial-gradient(50% 50% at 52% 50%, rgb(255 255 255 / .17), transparent); }
+.hn-helpen { position: relative; display: flex; gap: .17em; align-items: baseline; justify-content: center; font-size: 16cqw; font-weight: 800; line-height: 1; letter-spacing: -.06em; white-space: nowrap; }
+/* Elk woord schuift in zijn eigen venster omhoog; het venster is ruim genoeg voor de staart van de j. */
+.hn-helpen > span { display: block; overflow: hidden; overflow: clip; padding: .06em .07em .26em 0; margin-bottom: -.26em; }
+.hn-helpen > span > span { display: block; transform: translateY(125%); transition: transform .8s cubic-bezier(.22, 1, .36, 1); }
+.hn-helpen > .hn-helpen__blok { padding: 0; margin: 0; }
+.hn-helpen > .hn-helpen__blok > span { padding: .278em .16em .06em .125em; line-height: .74; color: var(--antraciet); background: linear-gradient(180deg, #f5f6f6, #c1c7ca); transition-delay: .09s; }
+.hn-helpen > span:last-child > span { transition-delay: .18s; }
+.hn-fouten[data-in] .hn-helpen > span > span { transform: none; }
+/* Zijn haar valt net over de onderkant van "helpen"; zijn hoofd staat onder het midden van dat woord. */
+.hn-keuze__foto { position: relative; display: block; width: 78cqw; max-width: none; height: auto; margin: -6.4cqw 0 -7cqw -1cqw; opacity: 0; transform: translateY(6%); transition: transform .9s .12s cubic-bezier(.22, 1, .36, 1), opacity .35s .12s; -webkit-mask-image: linear-gradient(#000 70%, transparent 92%); mask-image: linear-gradient(#000 70%, transparent 92%); }
+.hn-fouten[data-in] .hn-keuze__foto { opacity: 1; transform: none; }
 
 @media (min-width: 1100px) {
-  .hn-keuze { --gat: clamp(2.5rem, 4vw, 5rem); display: grid; grid-template-columns: 1.08fr 1fr; gap: var(--gat); }
-  .hn-keuze__tekst { display: flow-root; }
-  .hn-keuze__vlak { --snee: 2.75rem; position: relative; min-height: 38rem; border-radius: 6px;  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--snee)), calc(100% - var(--snee)) 100%, 0 100%); }
-  .hn-keuze__vlak .hn-keuze__foto { width: 84%; height: 91%; }
-  .hn-keuze { position: relative; }
-  /* Precies over het groene vlak: de rechterkolom van het raster hierboven. */
-  .hn-antwoord { position: absolute; z-index: 1; top: 0; right: var(--hn-rand); width: calc((100% - 2 * var(--hn-rand) - var(--gat)) / 2.08); padding: clamp(1.75rem, 2.8vw, 3.25rem); pointer-events: none; background: none; visibility: hidden; opacity: 0; transform: translateY(.75rem); transition: opacity .15s, transform 0s .15s, visibility 0s .15s; }
-  .hn-antwoord .hn-keuze__foto { display: none; }
+  .hn-keuze { --gat: clamp(2.5rem, 4vw, 5rem); --vlak: min((100% - 2 * var(--hn-rand) - var(--gat)) / 2.08, 52rem); position: relative; display: grid; grid-template-columns: 1.08fr 1fr; gap: var(--gat); }
+  /* De kop begint op de hoogte van "Wij helpen je" en de vijf rijen verdelen de rest, zodat links en rechts gelijk eindigen. */
+  .hn-keuze__tekst { display: flex; flex-direction: column; }
+  .hn-fouten ul { flex: 1; display: flex; flex-direction: column; }
+  .hn-fouten li { flex: 1 1 auto; display: flex; }
+  .hn-fouten h3 { flex: 1; }
+  .hn-fouten button { height: 100%; }
+  .hn-keuze__vlak { max-width: 52rem; justify-self: end; padding-bottom: 5.5rem; align-self: end; }
+  .hn-antwoord { position: absolute; z-index: 1; bottom: 0; right: var(--hn-rand); width: var(--vlak); min-height: 6.5rem; pointer-events: none; visibility: hidden; opacity: 0; transform: translateY(.75rem); transition: opacity .15s, transform 0s .15s, visibility 0s .15s; }
   [data-actief] .hn-antwoord { visibility: visible; opacity: 1; transform: none; transition: opacity .35s .1s, transform .5s cubic-bezier(.22, 1, .36, 1) .1s, visibility 0s; }
 }
-@media (min-width: 1360px) { .hn-antwoord p { max-width: 54%; } }
 @media (max-width: 1099px) {
   .hn-fouten { overflow-anchor: none; }
-  .hn-keuze__vlak { display: none; }
-  .hn-antwoord { --snee: 1.75rem; display: none; position: relative; min-height: 25rem; margin-bottom: 1.5rem; padding: 1.5rem; border-radius: 6px;  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--snee)), calc(100% - var(--snee)) 100%, 0 100%); }
-  .hn-antwoord p { max-width: 22rem; }
+  .hn-keuze { display: flex; flex-direction: column; }
+  .hn-keuze__tekst { display: contents; }
+  .hn-keuze__vlak { order: 1; max-width: 36rem; margin: 2.5rem auto 0; }
+  .hn-fouten ul { order: 2; margin-top: 0; position: relative; }
+  .hn-antwoord { display: none; padding-bottom: 1.6rem; }
   [data-actief] .hn-antwoord { display: block; }
-  .hn-antwoord .hn-keuze__foto { width: 72%; height: 68%; }
 }
-@media (min-width: 640px) and (max-width: 1099px) { .hn-antwoord { min-height: 22rem; padding: 2rem; } .hn-antwoord p { max-width: 46%; } .hn-antwoord .hn-keuze__foto { width: 50%; height: 93%; } }
-@media (prefers-reduced-motion: reduce) { .hn-fouten :is(button, .hn-pijl, .hn-antwoord) { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .hn-fouten :is(button, .hn-pijl, .hn-antwoord, .hn-helpen span, .hn-keuze__foto) { transition: none !important; } }
 
 /* Hoe het gaat: de vier stappen liggen langs de groene lijn */
 .hn-hoe { padding-bottom: 0; }

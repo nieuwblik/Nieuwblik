@@ -1,12 +1,14 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useDarkNavSection } from "@/components/TabNav";
 import Pijl from "@/components/home/Pijl";
 import { FOUTEN_KORT } from "@/data/fouten";
 import justin600 from "@/assets/home/justin-wijst-600.webp";
 import justin1000 from "@/assets/home/justin-wijst-1000.webp";
+import justin1400 from "@/assets/home/justin-wijst-1400.webp";
 
 /**
- * Eén herkenbaar probleem met één antwoord tegelijk. Links kiest de bezoeker zijn probleem, rechts staat het
- * antwoord groot in het groen, met Justin erbij. Alle antwoorden staan altijd in de pagina (SEO).
+ * Links de kop en vijf herkenbare problemen, rechts Justin met groot "Wij helpen je" achter zich en het antwoord op het
+ * gekozen probleem. Alle antwoorden staan altijd in de pagina (SEO).
  *
  * Breed scherm: aanwijzen, klikken of tabben wisselt het antwoord. Wie niets doet, ziet het tijdens het scrollen
  * vanzelf opschuiven; na een eigen keuze stopt dat tot de sectie uit beeld is.
@@ -15,25 +17,13 @@ import justin1000 from "@/assets/home/justin-wijst-1000.webp";
  */
 const BREED = "(min-width: 1100px)";
 
-const Foto = () => (
-  <img
-    className="hn-keuze__foto"
-    src={justin1000}
-    srcSet={`${justin600} 600w, ${justin1000} 1000w`}
-    sizes="(min-width: 1100px) 32rem, 60vw"
-    width={1000}
-    height={1247}
-    alt="Justin van Nieuwblik wijst lachend naar je"
-    loading="lazy"
-    decoding="async"
-  />
-);
-
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 const Fouten = () => {
   const [actief, setActief] = useState(0);
-  const sectie = useRef<HTMLElement>(null);
+  const [inBeeld, setInBeeld] = useState(false);
+  const sectie = useDarkNavSection<HTMLElement>();
+  const vlak = useRef<HTMLDivElement>(null);
   const zelfGekozen = useRef(false);
   /** Smal scherm: de aangetikte knop en zijn plek, zodat die onder de vinger blijft als er erboven iets dichtklapt. */
   const anker = useRef<{ knop: HTMLElement; top: number } | null>(null);
@@ -60,6 +50,7 @@ const Fouten = () => {
       const lijst = el.querySelector(".hn-keuze")?.getBoundingClientRect();
       if (!lijst) return;
       const h = window.innerHeight;
+      if (vlak.current && vlak.current.getBoundingClientRect().top < h * 0.75) setInBeeld(true);
       if (lijst.bottom < 0 || lijst.top > h) {
         zelfGekozen.current = false;
         return;
@@ -81,10 +72,10 @@ const Fouten = () => {
       window.removeEventListener("scroll", plan);
       window.removeEventListener("resize", plan);
     };
-  }, []);
+  }, [sectie]);
 
   return (
-    <section ref={sectie} className="hn-sectie hn-fouten">
+    <section ref={sectie} className="hn-sectie hn-fouten" data-in={inBeeld ? "" : undefined}>
       <div className="container hn-keuze">
         <div className="hn-keuze__tekst">
           <h2 className="hn-kop">Waar de meeste websites klanten laten liggen</h2>
@@ -104,21 +95,41 @@ const Fouten = () => {
                       if (e.pointerType === "mouse" && (e.movementX || e.movementY) && i !== actief && window.matchMedia(BREED).matches) kies(i);
                     }}
                   >
-                    <Pijl />
                     <span>{f.probleem}</span>
+                    <Pijl />
                   </button>
                 </h3>
                 <div className="hn-antwoord" id={`hn-antwoord-${i}`}>
                   <p className="hn-antwoord__kop">{f.kop}</p>
                   <p>{f.tekst}</p>
-                  {i === actief && <Foto />}
                 </div>
               </li>
             ))}
           </ul>
         </div>
-        <div className="hn-keuze__vlak">
-          <Foto />
+        <div ref={vlak} className="hn-keuze__vlak">
+          <p className="hn-helpen">
+            <span>
+              <span>Wij</span>
+            </span>{" "}
+            <span className="hn-helpen__blok">
+              <span>helpen</span>
+            </span>{" "}
+            <span>
+              <span>je</span>
+            </span>
+          </p>
+          <img
+            className="hn-keuze__foto"
+            src={justin1000}
+            srcSet={`${justin600} 600w, ${justin1000} 1000w, ${justin1400} 1400w`}
+            sizes="(min-width: 1100px) min(36rem, 34vw), min(28rem, 72vw)"
+            width={1000}
+            height={1246}
+            alt="Justin van Nieuwblik wijst lachend naar je"
+            loading="lazy"
+            decoding="async"
+          />
         </div>
       </div>
     </section>
