@@ -13,8 +13,8 @@ import justin1400 from "@/assets/home/justin-helpt-1400.webp";
  * Er klapt nergens iets open: alle antwoorden liggen op één vaste plek op elkaar, zo hoog als het langste. Bij het
  * wisselen verschuift er dus niets. Alle antwoorden staan altijd in de pagina (SEO).
  *
- * Aanwijzen, tikken of tabben wisselt het antwoord. Wie niets doet, ziet het tijdens het scrollen vanzelf opschuiven;
- * na een eigen keuze stopt dat tot de sectie uit beeld is.
+ * Aanwijzen, tikken of tabben wisselt het antwoord. Op een breed scherm schuift het tijdens het scrollen ook vanzelf op,
+ * tot de bezoeker zelf kiest. Op een telefoon niet: daar staat het antwoord boven de lijst en is het dan al uit beeld.
  */
 const BREED = "(min-width: 1100px)";
 
@@ -86,18 +86,16 @@ const Fouten = () => {
   // in beeld is; daarbuiten kost dit niets.
   useEffect(() => {
     const el = sectie.current?.querySelector(".hn-keuze");
-    const lijst = el?.querySelector(".hn-lijst");
-    if (!el || !lijst) return;
+    if (!el) return;
     const breed = window.matchMedia(BREED);
     let beeld = 0;
     const meet = () => {
       beeld = 0;
-      if (zelfGekozen.current) return;
-      // Breed scherm: van "het midden van de sectie staat op 72% van het scherm" tot "op 22%". Smal scherm is de sectie hoger
-      // dan het scherm; daar telt het midden van de lijst, van 80% tot 35%.
-      const { top, bottom } = (breed.matches ? el : lijst).getBoundingClientRect();
+      if (zelfGekozen.current || !breed.matches) return;
+      // Van "het midden van de sectie staat op 72% van het scherm" tot "op 22%".
+      const { top, bottom } = el.getBoundingClientRect();
       const midden = (top + bottom) / 2 / window.innerHeight;
-      const deel = Math.min(0.999, Math.max(0, breed.matches ? (0.72 - midden) / 0.5 : (0.8 - midden) / 0.45));
+      const deel = Math.min(0.999, Math.max(0, (0.72 - midden) / 0.5));
       setActief(Math.floor(deel * FOUTEN_KORT.length));
     };
     const plan = () => {
