@@ -10,11 +10,11 @@ export const FOUTEN = [
   { probleem: "Mijn website scoort slecht in Google en is traag op mobiel.", oplossing: "SEO-geoptimaliseerd, met lichte WebP-afbeeldingen en pagina's die vanaf de server laden, voor een snelle site op elk apparaat." },
 ];
 
-/** De compacte versie voor de homepage: website en huisstijl zijn samengevoegd tot één regel. */
+/** De homepage (Fouten.tsx): per probleem een antwoord met een korte kop en één regel uitleg. Website en huisstijl staan samen in één regel. */
 export const FOUTEN_KORT = [
-  { probleem: "Mijn website en huisstijl zien er verouderd of amateuristisch uit.", oplossing: "Een eigen ontwerp op maat en één sterke huisstijl die bij jouw merk past." },
-  FOUTEN[1]!,
-  FOUTEN[4]!,
-  FOUTEN[2]!,
-  { probleem: "Mijn website scoort slecht in Google en is traag op mobiel.", oplossing: "SEO-geoptimaliseerd en snel op elk apparaat." },
+  { probleem: "Mijn website en huisstijl zien er verouderd of amateuristisch uit.", kop: "Een eigen ontwerp op maat", tekst: "Met één sterke huisstijl die bij jouw merk past." },
+  { probleem: "Het kost maanden voordat mijn nieuwe site live staat.", kop: "Vaste planning", tekst: `Een standaard website staat binnen ${LEVERTIJD.standaard} live.` },
+  { probleem: "Ik moet zelf eindeloos aanpassingen doen.", kop: "Alles uit handen", tekst: "Jij geeft input, wij regelen ontwerp, ontwikkeling en oplevering." },
+  { probleem: "Ik weet niet hoe ik meer leads en klanten via mijn website binnenkrijg.", kop: "Conversiegerichte websites", tekst: "Die zetten bezoekers om in leads en klanten." },
+  { probleem: "Mijn website scoort slecht in Google en is traag op mobiel.", kop: "SEO-geoptimaliseerd", tekst: "En snel op elk apparaat." },
 ];
