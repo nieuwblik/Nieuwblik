@@ -152,29 +152,35 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
 @media (prefers-reduced-motion: reduce) { .hn-case *, .hn-case__beeld { transition: none; } .hn-case:hover img { transform: none; } }
 
 /* Fouten en oplossingen (Fouten.tsx), donker. Links de kop en de problemen, rechts Justin met groot "Wij helpen je" achter
-   zich en het antwoord eronder. Op een smal scherm staat Justin tussen de kop en de lijst en klapt het antwoord uit onder
-   het probleem. De hele rechterkant schaalt mee met zijn eigen breedte (cqw). */
+   zich en het antwoord eronder. Op een smal scherm staat Justin met het antwoord tussen de kop en de lijst. Niets klapt open:
+   de antwoorden liggen op één plek op elkaar, dus bij het wisselen verschuift er niets. De hele rechterkant schaalt mee met zijn eigen breedte (cqw). */
 .hn-fouten { --lijn: rgb(255 255 255 / .18); padding-bottom: clamp(1rem, 2vw, 2.5rem); }
 .hn-fouten .hn-lead { max-width: 42rem; margin-top: 1rem; }
-.hn-licht-houder { position: relative; z-index: 1; height: 0; }
-.hn-lijst { margin-top: clamp(1.5rem, 2.2vw, 2.25rem); }
+/* --uit: hoe ver het lichte vlak buiten de kolom steekt; --in: hoe ver de tekst in een rij naar binnen staat. */
+.hn-lijst { --uit: 1rem; --in: 0rem; --boven: .95rem; --onder: .8rem; position: relative; margin-top: clamp(1.5rem, 2.2vw, 2.25rem); }
 .hn-fouten ul { border-bottom: 1px solid var(--lijn); }
 .hn-fouten li { border-top: 1px solid var(--lijn); }
 /* Onder het lichte vlak geen lijn: die zou in de schuine hoek doorlopen. */
 .hn-fouten li[data-actief] + li { border-top-color: transparent; }
 .hn-fouten li[data-actief]:last-child, .hn-fouten ul:has(> li[data-actief]:last-child) { border-bottom-color: transparent !important; }
 .hn .hn-fouten h3, .hn-licht-vlak { font-size: clamp(1.0625rem, 1.15vw, 1.5rem); font-weight: 600 !important; line-height: 1.2; letter-spacing: -.02em; color: inherit; }
-.hn-fouten button { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 1.25rem; width: 100%; padding-block: .95rem .8rem; text-align: left; color: rgb(245 246 246 / .86); cursor: pointer; transition: color .25s; }
-.hn-fouten button .hn-pijl { width: 1.05em; height: auto; margin-top: -.15em; color: hsl(160 84% 24%); opacity: 0; transform: translate(-.35em, -.35em); transition: opacity .25s, transform .35s cubic-bezier(.22, 1, .36, 1); }
+.hn-fouten button { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 1.25rem; width: 100%; padding: var(--boven) var(--in) var(--onder); text-align: left; color: rgb(245 246 246 / .86); cursor: pointer; transition: color .25s; }
+.hn-fouten button .hn-pijl { width: 1.05em; height: auto; visibility: hidden; }
 .hn-fouten button span, .hn-licht-vlak p { text-wrap: balance; }
-/* Het gekozen probleem krijgt hetzelfde lichte vlak als "helpen" rechts. Het steekt iets buiten de kolom, zodat de tekst op
-   één lijn met de kop blijft. Breed scherm: .hn-licht-vlak, één laag die van rij naar rij glijdt. Smal scherm: het vlak
-   zit op de rij zelf en ligt ook achter het antwoord. */
-.hn-licht-vlak, .hn-fouten li::before { --snee: .8rem; border-radius: 4px; background: linear-gradient(180deg, #f5f6f6, #d3d8da); clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--snee)), calc(100% - var(--snee)) 100%, 0 100%); }
-.hn-fouten [data-actief] .hn-pijl { opacity: 1; transform: none; }
+/* Het gekozen probleem krijgt hetzelfde lichte vlak als "helpen": één laag die van rij naar rij glijdt. Het vlak draagt alle
+   regels nog eens in het donker. Vlak en regels schuiven even ver tegen elkaar in, dus de tekst staat stil en kleurt om
+   precies waar het vlak langskomt. --y en --h komen uit Fouten.tsx. */
+.hn-licht-vlak { --snee: .8rem; --glij: .5s cubic-bezier(.22, 1, .36, 1); position: absolute; z-index: 1; top: 0; right: calc(-1 * var(--uit)); left: calc(-1 * var(--uit)); height: calc(var(--h, 0px) + 1px); overflow: hidden; border-radius: 4px; color: var(--antraciet); background: linear-gradient(180deg, #f5f6f6, #d3d8da); clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--snee)), calc(100% - var(--snee)) 100%, 0 100%); pointer-events: none; transform: translateY(var(--y, 0)); transition: transform var(--glij), height var(--glij); will-change: transform; contain: strict; }
+.hn-licht-vlak > div { position: absolute; top: 0; right: 0; left: 0; transform: translateY(calc(-1 * var(--y, 0px))); transition: transform var(--glij); will-change: transform; }
+.hn-licht-vlak p { padding: calc(var(--boven) + 1px) calc(var(--uit) + var(--in) + 1.05em + 1.25rem) var(--onder) calc(var(--uit) + var(--in)); }
+.hn-licht-vlak p::before { content: attr(data-tekst); }
+.hn-licht-vlak .hn-pijl { position: absolute; top: calc(50% - .52em); right: calc(var(--uit) + var(--in)); width: 1.05em; height: auto; color: hsl(160 84% 24%); }
 .hn-fouten button:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; border-radius: 6px; }
 @media (hover: hover) { .hn-fouten li:not([data-actief]) button:hover { color: #fff; } }
-.hn-antwoord { font-weight: 500; line-height: 1.35; color: var(--wit-zacht); }
+/* Alle antwoorden in één vak op elkaar: het vak is altijd zo hoog als het langste antwoord. */
+.hn-antwoorden { position: relative; display: grid; }
+.hn-antwoord { grid-area: 1 / 1; font-weight: 500; line-height: 1.35; color: var(--wit-zacht); visibility: hidden; opacity: 0; transform: translateY(.6rem); transition: opacity .12s linear, transform 0s .12s, visibility 0s .12s; }
+.hn-antwoord[data-actief] { visibility: visible; opacity: 1; transform: none; transition: opacity .3s .08s, transform .5s .08s cubic-bezier(.22, 1, .36, 1), visibility 0s; }
 .hn-antwoord p { font-size: clamp(1.0625rem, 1.2vw, 1.3rem); text-wrap: pretty; }
 .hn-antwoord .hn-antwoord__kop { margin-bottom: .35em; font-size: clamp(1.3rem, 2vw, 2.4rem); font-weight: 700; line-height: 1.04; letter-spacing: -.045em; color: var(--wit); }
 
@@ -193,43 +199,21 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
 .hn-fouten[data-in] .hn-keuze__foto { opacity: 1; transform: none; }
 
 @media (min-width: 1100px) {
-  .hn-keuze { --gat: clamp(2.5rem, 4vw, 5rem); --vlak: min((100% - 2 * var(--hn-rand) - var(--gat)) / 2.5, 35rem); position: relative; display: grid; grid-template-columns: 1.5fr 1fr; gap: var(--gat); }
+  .hn-keuze { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(2.5rem, 4vw, 5rem); }
   .hn-keuze__tekst { display: flow-root; align-self: center; }
-  .hn-fouten button .hn-pijl { visibility: hidden; }
-  /* Het vlak draagt alle regels nog eens in het donker. Vlak en regels schuiven even ver tegen elkaar in, dus de tekst staat
-     stil en kleurt om precies waar het vlak langskomt. --y en --h komen uit Fouten.tsx. */
-  .hn-licht-vlak { --uit: 1rem; --glij: .5s cubic-bezier(.22, 1, .36, 1); position: absolute; top: 0; right: calc(-1 * var(--uit)); left: calc(-1 * var(--uit)); height: calc(var(--h, 0px) + 1px); overflow: hidden; color: var(--antraciet); pointer-events: none; transform: translateY(var(--y, 0)); transition: transform var(--glij), height var(--glij); will-change: transform; contain: strict; }
-  .hn-licht-vlak > div { position: absolute; top: 0; right: 0; left: 0; transform: translateY(calc(-1 * var(--y, 0px))); transition: transform var(--glij); will-change: transform; }
-  .hn-licht-vlak p { padding: calc(.95rem + 1px) calc(var(--uit) + 1.05em + 1.25rem) .8rem var(--uit); }
-  .hn-licht-vlak p::before { content: attr(data-tekst); }
-  .hn-licht-vlak .hn-pijl { position: absolute; top: calc(50% - .52em); right: var(--uit); width: 1.05em; height: auto; color: hsl(160 84% 24%); }
-  .hn-keuze__vlak { max-width: 35rem; justify-self: end; padding-bottom: 5.5rem; align-self: end; }
-  .hn-antwoord { position: absolute; z-index: 1; bottom: 0; right: var(--hn-rand); width: var(--vlak); min-height: 6.5rem; pointer-events: none; visibility: hidden; opacity: 0; transform: translateY(.6rem); transition: opacity .12s linear, transform 0s .12s, visibility 0s .12s; }
-  [data-actief] .hn-antwoord { visibility: visible; opacity: 1; transform: none; transition: opacity .3s .08s, transform .5s .08s cubic-bezier(.22, 1, .36, 1), visibility 0s; }
+  .hn-keuze__vlak { max-width: 35rem; justify-self: end; align-self: end; }
 }
 @media (max-width: 1099px) {
-  .hn-fouten { overflow-anchor: none; }
   .hn-keuze { display: flex; flex-direction: column; }
   .hn-keuze__tekst { display: contents; }
   .hn-keuze__vlak { order: 1; max-width: 36rem; margin: 2.5rem auto 0; }
-  .hn-lijst { order: 2; margin-top: 0; }
-  .hn-licht-vlak { display: none; }
-  /* Vlak en lijnen lopen gelijk met de kolom; de tekst staat in elke rij even ver naar binnen, dus er verspringt niets. */
-  .hn-fouten li { --in: 1.125rem; position: relative; isolation: isolate; }
-  .hn-fouten button { padding: 1.1rem var(--in) 1rem; }
-  .hn-fouten button span { text-wrap: pretty; }
-  .hn-fouten li[data-actief]::before { content: ""; position: absolute; z-index: -1; inset: -1px 0; }
-  .hn-fouten button { transition: none; }
-  /* De pijl staat op elke rij, zodat je ziet dat je kunt tikken: naar rechts als hij dicht is, naar beneden als hij open is. */
-  .hn-fouten button .hn-pijl { margin-top: 0; color: var(--mint); opacity: 1; transform: rotate(-45deg); transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
-  .hn-fouten [data-actief] button .hn-pijl { color: hsl(160 84% 24%); transform: rotate(45deg); }
-  .hn-fouten [data-actief] button { color: var(--antraciet); }
-  /* De onderste lijn hoort bij de laatste rij, zodat hij meeschuift. */
-  .hn-fouten ul { border-bottom: 0; }
-  .hn-fouten li:last-child { border-bottom: 1px solid var(--lijn); }
-  .hn-antwoord { display: none; margin-inline: var(--in); padding-block: 1.05rem 1.25rem; border-top: 1px solid rgb(29 31 32 / .16); color: #3a4143; }
-  .hn-antwoord .hn-antwoord__kop { margin-bottom: .3em; font-size: 1.375rem; color: hsl(160 84% 21%); }
-  [data-actief] .hn-antwoord { display: block; }
+  .hn-antwoord .hn-antwoord__kop { font-size: 1.6rem; }
+  /* Vlak en lijnen lopen gelijk met de kolom; de tekst staat in elke rij even ver naar binnen. */
+  .hn-lijst { --uit: 0rem; --in: 1.125rem; --boven: 1.1rem; --onder: 1rem; order: 2; margin-top: 1.5rem; }
+  .hn-fouten button span, .hn-licht-vlak p { text-wrap: pretty; }
+  /* Een pijl op elke rij, zodat je ziet dat je kunt tikken. In het lichte vlak wijst hij omhoog, naar het antwoord. */
+  .hn-fouten button .hn-pijl { visibility: visible; color: var(--mint); transform: rotate(-45deg); }
+  .hn-licht-vlak .hn-pijl { transform: rotate(-135deg); }
 }
 @media (prefers-reduced-motion: reduce) { .hn-fouten :is(button, .hn-pijl, .hn-licht-vlak, .hn-licht-vlak > div, .hn-antwoord, .hn-helpen span, .hn-keuze__foto) { transition: none !important; } }
 
@@ -371,6 +355,20 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
   .hn-eind__lint { width: 170%; left: -35%; transform: translateY(48%); }
 }
 
+/* Telefoon: de twee knoppen van de hero naast elkaar, samen precies zo breed als de tekst. De letter schaalt mee met het scherm. */
+@media (min-width: 350px) and (max-width: 559px) {
+  .hn-hero .hn-acties { flex-wrap: nowrap; gap: .5rem; }
+  .hn-hero .hn-cta { flex: 1 1 auto; padding-inline: .5rem; font-size: clamp(.8125rem, 3.75vw, 1rem); letter-spacing: -.015em; }
+}
+@media (max-width: 559px) {
+  /* De foto heeft boven de hoofden veel lege ruimte; iets hoger, dan staan de knoppen meteen in beeld. */
+  .hn-duo { margin-top: -3rem; }
+  /* Het zwevende knopje zou bovenaan over de rechterknop liggen. Het komt na wat scrollen, samen met de pijl. */
+  body:has(.hn) .zwevend-rechts { transition: opacity .35s, transform .5s cubic-bezier(.22, 1, .36, 1), visibility 0s; }
+  body:has(.hn-hero) .zwevend-rechts[data-bovenaan] { opacity: 0; transform: translateY(1rem); visibility: hidden; transition: opacity .2s, transform .2s, visibility 0s .2s; }
+}
+@media (max-width: 559px) and (max-height: 600px) { .hn-duo { margin-top: -5rem; } }
+
 /* Telefoon op zijn kant: breed maar heel laag. Dan staat de foto weer naast de tekst, zodat de kop en de knoppen meteen in
    beeld zijn, en staat Justin naast zijn kop in plaats van eronder. */
 @media (min-width: 560px) and (max-width: 1099px) and (max-height: 500px) {
@@ -391,7 +389,7 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
   .hn-keuze { display: grid; grid-template-columns: 1fr 17rem; gap: 0 2rem; align-items: center; }
   .hn-keuze__tekst { display: block; grid-area: 1 / 1; }
   .hn-keuze__vlak { grid-area: 1 / 2; margin: 0; align-self: start; }
-  .hn-lijst { margin-top: 1.5rem; }
+  .hn-licht-vlak .hn-pijl { transform: rotate(-45deg); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
