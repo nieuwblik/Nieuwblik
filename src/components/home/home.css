@@ -66,9 +66,12 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
   font-weight: 600;
 }
 .hn-cta--lijn::before { background: rgb(245 246 246 / .62); clip-path: var(--ring-rust); }
-.hn-cta--lijn::after { content: ""; position: absolute; z-index: -2; inset: 0; background: rgb(245 246 246 / .12); opacity: 0; clip-path: var(--rust); transition: opacity .2s, clip-path .2s cubic-bezier(.3, 0, .2, 1), inset .2s cubic-bezier(.3, 0, .2, 1); }
-.hn-cta--lijn:focus-visible::after { opacity: 1; clip-path: var(--hover); inset: 0 -3px; }
-@media (hover: hover) { .hn-cta--lijn:hover::after { opacity: 1; clip-path: var(--hover); inset: 0 -3px; } }
+/* Bij hover vult de knop zich met het lichte vlak van de markering ("Enkhuizen.", "helpen") en wordt de tekst antraciet. */
+.hn-cta--lijn { transition: color .2s; }
+.hn-cta--lijn::after { content: ""; position: absolute; z-index: -2; inset: 0; background: linear-gradient(180deg, #f5f6f6, #c1c7ca); opacity: 0; clip-path: var(--rust); transition: opacity .2s, clip-path .2s cubic-bezier(.3, 0, .2, 1), inset .2s cubic-bezier(.3, 0, .2, 1); }
+.hn-cta--lijn:is(:focus-visible, :active) { color: var(--antraciet); }
+.hn-cta--lijn:is(:focus-visible, :active)::after { opacity: 1; clip-path: var(--hover); inset: 0 -3px; }
+@media (hover: hover) { .hn-cta--lijn:hover { color: var(--antraciet); } .hn-cta--lijn:hover::after { opacity: 1; clip-path: var(--hover); inset: 0 -3px; } }
 .hn-cta:focus-visible::before { clip-path: var(--hover); inset: 0 -3px; }
 .hn-cta:active::before { clip-path: var(--hover); inset: 0 -3px; }
 @media (hover: hover) { .hn-cta:hover::before { clip-path: var(--hover); inset: 0 -3px; } }
