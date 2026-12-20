@@ -147,13 +147,13 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
 .hn-fouten .hn-lead { max-width: 42rem; margin-top: 1rem; }
 .hn-fouten ul { margin-top: clamp(1.75rem, 2.8vw, 2.75rem); border-bottom: 1px solid var(--lijn); }
 .hn-fouten li { border-top: 1px solid var(--lijn); }
-.hn .hn-fouten h3 { font-size: clamp(1.35rem, 1.95vw, 2.5rem); font-weight: 600 !important; line-height: 1.18; letter-spacing: -.03em; color: inherit; }
-.hn-fouten button { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 1.25rem; width: 100%; padding-block: 1.35rem 1.15rem; text-align: left; color: rgb(245 246 246 / .86); cursor: pointer; transition: color .25s; }
+.hn .hn-fouten h3 { font-size: clamp(1.2rem, 1.5vw, 1.9rem); font-weight: 600 !important; line-height: 1.2; letter-spacing: -.03em; color: inherit; }
+.hn-fouten button { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 1.25rem; width: 100%; padding-block: 1.1rem .95rem; text-align: left; color: rgb(245 246 246 / .86); cursor: pointer; transition: color .25s; }
 .hn-fouten button .hn-pijl { width: 1.05em; height: auto; margin-top: -.15em; color: hsl(160 84% 24%); opacity: 0; transform: translate(-.35em, -.35em); transition: opacity .25s, transform .35s cubic-bezier(.22, 1, .36, 1); }
 .hn-fouten button span { text-wrap: balance; }
 /* Het gekozen probleem krijgt hetzelfde lichte vlak als "helpen" rechts. Het steekt iets buiten de kolom, zodat de tekst
    op één lijn met de kop blijft, en veegt van links naar rechts in beeld. Op een smal scherm ligt het ook achter het antwoord. */
-.hn-fouten :is(li, button)::before { --snee: 1.15rem; position: absolute; z-index: -1; inset: -1px calc(-1 * var(--uit)); border-radius: 4px; background: linear-gradient(180deg, #f5f6f6, #d3d8da); clip-path: polygon(0 0, 0 0, 0 calc(100% - var(--snee)), 0 100%, 0 100%); opacity: 0; transition: opacity .15s, clip-path 0s .15s; }
+.hn-fouten :is(li, button)::before { --snee: .95rem; position: absolute; z-index: -1; inset: -1px calc(-1 * var(--uit)); border-radius: 4px; background: linear-gradient(180deg, #f5f6f6, #d3d8da); clip-path: polygon(0 0, 0 0, 0 calc(100% - var(--snee)), 0 100%, 0 100%); opacity: 0; transition: opacity .15s, clip-path 0s .15s; }
 .hn-fouten li[data-actief]::before, .hn-fouten [data-actief] button::before { clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--snee)), calc(100% - var(--snee)) 100%, 0 100%); opacity: 1; transition: clip-path .5s cubic-bezier(.22, 1, .36, 1); }
 .hn-fouten [data-actief] button { color: var(--antraciet); }
 .hn-fouten [data-actief] .hn-pijl { opacity: 1; transform: none; }
@@ -179,12 +179,8 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
 
 @media (min-width: 1100px) {
   .hn-keuze { --gat: clamp(2.5rem, 4vw, 5rem); --vlak: min((100% - 2 * var(--hn-rand) - var(--gat)) / 2.24, 50rem); position: relative; display: grid; grid-template-columns: 1.24fr 1fr; gap: var(--gat); }
-  /* De kop begint op de hoogte van "Wij helpen je" en de vijf rijen verdelen de rest, zodat links en rechts gelijk eindigen. */
-  .hn-keuze__tekst { display: flex; flex-direction: column; }
-  .hn-fouten ul { flex: 1; display: flex; flex-direction: column; }
-  .hn-fouten li { flex: 1 1 auto; display: flex; }
-  .hn-fouten h3 { flex: 1; }
-  .hn-fouten button { position: relative; isolation: isolate; height: 100%; --uit: 1.5rem; }
+  .hn-keuze__tekst { display: flow-root; align-self: center; }
+  .hn-fouten button { position: relative; isolation: isolate; --uit: 1.25rem; }
   .hn-fouten button::before { content: ""; }
   .hn-keuze__vlak { max-width: 50rem; justify-self: end; padding-bottom: 5.5rem; align-self: end; }
   .hn-antwoord { position: absolute; z-index: 1; bottom: 0; right: var(--hn-rand); width: var(--vlak); min-height: 6.5rem; pointer-events: none; visibility: hidden; opacity: 0; transform: translateY(.75rem); transition: opacity .15s, transform 0s .15s, visibility 0s .15s; }
