@@ -86,6 +86,7 @@ const Fouten = () => {
                 <h3>
                   <button
                     type="button"
+                    data-tekst={f.probleem}
                     aria-expanded={i === actief}
                     aria-controls={`hn-antwoord-${i}`}
                     onClick={(e) => kies(i, e.currentTarget)}
