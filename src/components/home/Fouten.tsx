@@ -13,10 +13,11 @@ import justin1400 from "@/assets/home/justin-helpt-1400.webp";
  * Er klapt nergens iets open: alle antwoorden liggen op één vaste plek op elkaar, zo hoog als het langste. Bij het
  * wisselen verschuift er dus niets. Alle antwoorden staan altijd in de pagina (SEO).
  *
- * Aanwijzen, tikken of tabben wisselt het antwoord. Op een breed scherm schuift het tijdens het scrollen ook vanzelf op,
- * tot de bezoeker zelf kiest. Op een telefoon niet: daar staat het antwoord boven de lijst en is het dan al uit beeld.
+ * Zolang de lijst in beeld is, gaat hij vanzelf de problemen langs; een lijntje onderin het lichte vlak loopt mee. Met de muis
+ * op de lijst staat hij stil, na een eigen keuze even, en bij "minder beweging" helemaal. Aanwijzen, tikken of tabben kiest.
  */
-const BREED = "(min-width: 1100px)";
+/** Na een eigen keuze blijft die zo lang staan voordat de lijst weer zelf verder gaat. */
+const RUST_NA_KEUZE = 10000;
 
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
@@ -26,11 +27,37 @@ const Fouten = () => {
   const sectie = useDarkNavSection<HTMLElement>();
   const foto = useRef<HTMLImageElement>(null);
   const licht = useRef<HTMLDivElement>(null);
-  const zelfGekozen = useRef(false);
+  const [lijstInBeeld, setLijstInBeeld] = useState(false);
+  const [muisErop, setMuisErop] = useState(false);
+  const [rustTot, setRustTot] = useState(0);
+  const [rustig, setRustig] = useState(true);
   const kies = (i: number) => {
-    zelfGekozen.current = true;
+    setRustTot(Date.now() + RUST_NA_KEUZE);
     setActief(i);
   };
+  const speelt = lijstInBeeld && !muisErop && !rustig && rustTot === 0;
+
+  // Na een eigen keuze: even wachten, dan weer verder.
+  useEffect(() => {
+    if (!rustTot) return;
+    const t = window.setTimeout(() => setRustTot(0), Math.max(0, rustTot - Date.now()));
+    return () => window.clearTimeout(t);
+  }, [rustTot]);
+
+  // Alleen spelen als de lijst echt te zien is, en niet bij "minder beweging".
+  useEffect(() => {
+    const lijst = licht.current?.closest(".hn-lijst");
+    const minder = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const zet = () => setRustig(minder.matches);
+    zet();
+    minder.addEventListener("change", zet);
+    const kijker = new IntersectionObserver(([e]) => setLijstInBeeld(!!e?.isIntersecting), { threshold: 0.6 });
+    if (lijst) kijker.observe(lijst);
+    return () => {
+      minder.removeEventListener("change", zet);
+      kijker.disconnect();
+    };
+  }, []);
 
   // Het lichte vlak is één laag die naar de gekozen rij glijdt. De donkere tekst erin schuift precies even
   // ver de andere kant op en blijft dus stilstaan. Alleen transforms, zodat de browser onderweg niets hoeft te tekenen.
@@ -82,55 +109,18 @@ const Fouten = () => {
     };
   }, []);
 
-  // Wie zelf niets kiest, ziet de problemen tijdens het scrollen voorbijkomen. Er wordt alleen gemeten zolang de sectie
-  // in beeld is; daarbuiten kost dit niets.
-  useEffect(() => {
-    const el = sectie.current?.querySelector(".hn-keuze");
-    if (!el) return;
-    const breed = window.matchMedia(BREED);
-    let beeld = 0;
-    const meet = () => {
-      beeld = 0;
-      if (zelfGekozen.current || !breed.matches) return;
-      // Van "het midden van de sectie staat op 72% van het scherm" tot "op 22%".
-      const { top, bottom } = el.getBoundingClientRect();
-      const midden = (top + bottom) / 2 / window.innerHeight;
-      const deel = Math.min(0.999, Math.max(0, (0.72 - midden) / 0.5));
-      setActief(Math.floor(deel * FOUTEN_KORT.length));
-    };
-    const plan = () => {
-      beeld ||= requestAnimationFrame(meet);
-    };
-    const stop = () => {
-      cancelAnimationFrame(beeld);
-      beeld = 0;
-      window.removeEventListener("scroll", plan);
-      window.removeEventListener("resize", plan);
-    };
-    const kijker = new IntersectionObserver(([e]) => {
-      stop();
-      if (!e?.isIntersecting) {
-        zelfGekozen.current = false;
-        return;
-      }
-      plan();
-      window.addEventListener("scroll", plan, { passive: true });
-      window.addEventListener("resize", plan);
-    });
-    kijker.observe(el);
-    return () => {
-      kijker.disconnect();
-      stop();
-    };
-  }, [sectie]);
-
   return (
     <section ref={sectie} className="hn-sectie hn-fouten" data-in={inBeeld ? "" : undefined}>
       <div className="container hn-keuze">
         <div className="hn-keuze__tekst">
           <h2 className="hn-kop">Waar de meeste websites klanten laten liggen</h2>
           <p className="hn-lead">De bekende fouten naast elkaar, en hoe Nieuwblik ze voorkomt.</p>
-          <div className="hn-lijst">
+          <div
+            className="hn-lijst"
+            data-speelt={speelt ? "" : undefined}
+            onPointerEnter={(e) => e.pointerType === "mouse" && setMuisErop(true)}
+            onPointerLeave={() => setMuisErop(false)}
+          >
             <div ref={licht} className="hn-licht-vlak" aria-hidden="true">
               <div>
                 {FOUTEN_KORT.map((f) => (
@@ -138,6 +128,8 @@ const Fouten = () => {
                 ))}
               </div>
               <Pijl />
+              {/* Loopt vol in de tijd dat dit probleem blijft staan; is hij vol, dan komt het volgende. */}
+              <span key={actief} className="hn-voortgang" onAnimationEnd={() => setActief((a) => (a + 1) % FOUTEN_KORT.length)} />
             </div>
             <ul>
               {FOUTEN_KORT.map((f, i) => (

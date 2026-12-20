@@ -175,6 +175,11 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
 .hn-licht-vlak p { padding: calc(var(--boven) + 1px) calc(var(--uit) + var(--in) + 1.05em + 1.25rem) var(--onder) calc(var(--uit) + var(--in)); }
 .hn-licht-vlak p::before { content: attr(data-tekst); }
 .hn-licht-vlak .hn-pijl { position: absolute; top: calc(50% - .52em); right: calc(var(--uit) + var(--in)); width: 1.05em; height: auto; color: hsl(160 84% 24%); }
+/* Hoe lang dit probleem nog blijft staan. Alleen transform, en hij loopt alleen als de lijst speelt (Fouten.tsx). */
+.hn-voortgang { position: absolute; bottom: 0; left: 0; width: calc(100% - var(--snee)); height: 3px; background: hsl(160 84% 24% / .8); transform: scaleX(0); transform-origin: 0 50%; animation: hn-voortgang 4.5s linear forwards paused; }
+.hn-lijst[data-speelt] .hn-voortgang { animation-play-state: running; }
+@keyframes hn-voortgang { to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .hn-voortgang { display: none; } }
 .hn-fouten button:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; border-radius: 6px; }
 @media (hover: hover) { .hn-fouten li:not([data-actief]) button:hover { color: #fff; } }
 /* Alle antwoorden in één vak op elkaar: het vak is altijd zo hoog als het langste antwoord. */
