@@ -4,6 +4,7 @@ import { lazy, Suspense } from "react";
 import ZwevendeKnoppen from "@/components/ZwevendeKnoppen";
 import ContactKlikMeting from "@/components/ContactKlikMeting";
 import TabNav from "@/components/TabNav";
+import ZachtScrollen from "@/components/ZachtScrollen";
 import { PREVIEW } from "@/config/preview";
 
 // De cookiemelding doet pas na de eerste tekening iets; apart geladen blijft
@@ -23,6 +24,7 @@ function PublicLayout() {
     <>
       <ZwevendeKnoppen />
       <ContactKlikMeting />
+      <ZachtScrollen />
       <ClientOnly fallback={null}>
         <Suspense fallback={null}>
           {!PREVIEW && <CookieConsent />}
