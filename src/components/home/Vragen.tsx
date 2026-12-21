@@ -4,7 +4,8 @@ import { ALGEMENE_FAQ } from "@/data/algemeneFaq";
 
 /**
  * Nog een vraag? Gewone <details>, zodat alles zonder JavaScript werkt en de antwoorden in de pagina staan. Met JavaScript
- * schuift een antwoord zacht open en dicht in plaats van te verspringen, en sluit een open vraag als je een andere opent.
+ * schuift een antwoord zacht open en dicht in plaats van te verspringen. Andere open vragen blijven open: als die tegelijk
+ * dichtgingen, schoof alles eronder op en sprong de vraag die je net aanklikte mee.
  */
 const TEMPO = { duration: 420, easing: "cubic-bezier(.22, 1, .36, 1)" };
 
@@ -13,6 +14,8 @@ const Vragen = () => {
   const rustig = useRef(false);
   useEffect(() => {
     rustig.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Vanaf hier bepaalt data-open het witte vlak, zodat het al vervaagt terwijl het antwoord dichtschuift.
+    lijst.current?.setAttribute("data-js", "");
   }, []);
 
   /** Van de huidige hoogte naar de nieuwe; een animatie die al loopt, gaat gewoon vanaf waar hij is verder. */
@@ -39,12 +42,12 @@ const Vragen = () => {
     const vraag = e.currentTarget.parentElement as HTMLDetailsElement;
     e.preventDefault();
     const openen = !("open" in vraag.dataset);
-    if (openen) lijst.current?.querySelectorAll<HTMLDetailsElement>("details[data-open]").forEach((andere) => andere !== vraag && schuif(andere, false));
     schuif(vraag, openen);
   };
 
   return (
-    <div ref={lijst} className="hn-vragen">
+    // De focusrand alleen bij het toetsenbord; een klik met muis of vinger hoort hem niet te geven.
+    <div ref={lijst} className="hn-vragen" onPointerDown={() => lijst.current?.setAttribute("data-wijzer", "")} onKeyDown={() => lijst.current?.removeAttribute("data-wijzer")}>
       {ALGEMENE_FAQ.map((f) => (
         <details key={f.question}>
           <summary onClick={klik}>
