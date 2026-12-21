@@ -16,7 +16,6 @@ import film1240 from "@/assets/home/trijntje-1240.mp4";
  */
 const Trijntje = () => {
   const film = useRef<HTMLVideoElement>(null);
-  const [laden, setLaden] = useState(false);
   const [loopt, setLoopt] = useState(false);
 
   useEffect(() => {
@@ -25,15 +24,46 @@ const Trijntje = () => {
     if (!el || zuinig || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     // React zet het attribuut muted niet in de HTML; zonder weigert Safari om vanzelf te spelen.
     el.muted = true;
-    const bijna = new IntersectionObserver(([e]) => e?.isIntersecting && setLaden(true), { rootMargin: "60% 0px" });
-    const inBeeld = new IntersectionObserver(([e]) => (e?.isIntersecting ? void el.play().catch(() => {}) : el.pause()), { threshold: 0.15 });
+    const stop = new AbortController();
+    let adres = "";
+    let zichtbaar = false;
+    const speel = () => {
+      if (adres && zichtbaar) void el.play().catch(() => {});
+    };
+    const bijna = new IntersectionObserver(
+      ([e]) => {
+        if (!e?.isIntersecting) return;
+        bijna.disconnect();
+        // In één keer ophalen. Safari op de iPhone vraagt een video in stukjes op en speelt hem niet als de server dat niet
+        // kan (die van de preview kan het niet); vanuit het geheugen werkt het altijd.
+        fetch(window.matchMedia("(min-width: 1000px)").matches ? film1240 : film760, { signal: stop.signal })
+          .then((r) => (r.ok ? r.blob() : Promise.reject(new Error(String(r.status)))))
+          .then((stuk) => {
+            adres = URL.createObjectURL(new Blob([stuk], { type: "video/mp4" }));
+            el.src = adres;
+            speel();
+          })
+          .catch(() => {}); // Lukt het niet, dan blijft de foto staan.
+      },
+      { rootMargin: "60% 0px" },
+    );
+    const inBeeld = new IntersectionObserver(
+      ([e]) => {
+        zichtbaar = !!e?.isIntersecting;
+        if (zichtbaar) speel();
+        else el.pause();
+      },
+      { threshold: 0.15 },
+    );
     bijna.observe(el);
-    if (laden) inBeeld.observe(el);
+    inBeeld.observe(el);
     return () => {
+      stop.abort();
       bijna.disconnect();
       inBeeld.disconnect();
+      if (adres) URL.revokeObjectURL(adres);
     };
-  }, [laden]);
+  }, []);
 
   return (
     <section className="hn-sectie hn-trijntje">
@@ -50,10 +80,7 @@ const Trijntje = () => {
             loading="lazy"
             decoding="async"
           />
-          <video ref={film} data-loopt={loopt ? "" : undefined} onPlaying={() => setLoopt(true)} muted loop playsInline disablePictureInPicture preload={laden ? "auto" : "none"} tabIndex={-1} aria-hidden="true">
-            {laden && <source src={film760} type="video/mp4" media="(max-width: 999px)" />}
-            {laden && <source src={film1240} type="video/mp4" />}
-          </video>
+          <video ref={film} data-loopt={loopt ? "" : undefined} onPlaying={() => setLoopt(true)} muted loop playsInline disablePictureInPicture preload="none" tabIndex={-1} aria-hidden="true" />
         </div>
         <figure>
           <blockquote>“Professioneel, stijlvol met mijn eigen handschrift. En dat is precies wat ik voor ogen had.”</blockquote>
