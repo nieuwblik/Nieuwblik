@@ -1,7 +1,6 @@
 import { ArrowRight, Plus } from "lucide-react";
 import { Link } from "@/lib/router-compat";
 import { useDarkNavSection } from "@/components/TabNav";
-import { companyInfo } from "@/config/company";
 import { LEVERTIJD, PRIJZEN, euroTeken } from "@/config/business";
 import { ALGEMENE_FAQ } from "@/data/algemeneFaq";
 import Fouten from "@/components/home/Fouten";
@@ -10,6 +9,7 @@ import Heuvel from "@/components/home/Heuvel";
 import Lint from "@/components/home/Lint";
 import Pijl from "@/components/home/Pijl";
 import Reviews from "@/components/home/Reviews";
+import Samenwerken from "@/components/home/Samenwerken";
 import Trijntje from "@/components/home/Trijntje";
 import "@/components/home/home.css";
 
@@ -64,7 +64,6 @@ const PRIJSREGELS = [
 const HomeNieuw = () => {
   const boven = useDarkNavSection<HTMLDivElement>();
   const midden = useDarkNavSection<HTMLDivElement>();
-  const onder = useDarkNavSection<HTMLElement>();
 
   return (
     <main className="hn">
@@ -216,37 +215,7 @@ const HomeNieuw = () => {
         </div>
       </section>
 
-      <section ref={onder} className="hn-sectie hn-eind">
-        <Lint
-          className="hn-eind__lint"
-          vlak={[1440, 900]}
-          breed={240}
-          d="M-210 1100C-185 1020 -145 760 -60 620C25 480 170 342 300 260C430 178 580 128 720 130C860 132 1013 185 1140 270C1267 355 1403 502 1480 640C1557 778 1580 1023 1600 1100"
-          vlekken={[[-60, 620, 380], [330, 245, 340], [820, 140, 400, true], [1440, 580, 380]]}
-        />
-        <div className="container hn-eind__inhoud">
-          <div>
-            <h2 className="hn-kop">En nu jij.</h2>
-            <p className="hn-lead">Stuur ons een berichtje, meestal heb je dezelfde dag antwoord.</p>
-            <div className="hn-acties">
-              <a href={companyInfo.whatsapp} target="_blank" rel="noopener noreferrer" className="hn-cta">
-                <span>Stuur een appje</span>
-              </a>
-              <a href={`tel:${companyInfo.phone.replace(/\s/g, "")}`} className="hn-cta hn-cta--lijn">
-                <span>Bel {companyInfo.phone}</span>
-              </a>
-            </div>
-          </div>
-          <div className="hn-gesprek" aria-label="Voorbeeld van een gesprek">
-            <p>Hoi! Ik wil een nieuwe website voor mijn kapsalon. Kunnen jullie dat?</p>
-            <p>Mijn site is oud en niet te vinden in Google 😅</p>
-            <p className="hn-gesprek__wij">
-              <span>Justin van Nieuwblik</span>
-              Herkenbaar. Zullen we even videobellen? Dan laten we zien wat kan.
-            </p>
-          </div>
-        </div>
-      </section>
+      <Samenwerken />
     </main>
   );
 };
