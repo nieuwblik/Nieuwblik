@@ -325,7 +325,10 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
    aan weerszijden de vraag en de knoppen. Job loopt onderaan uit, de vraag ligt over die uitloop heen. Het lichte vlak is
    dat van de hero. */
 .hn-samen { padding-block: clamp(3rem, 5vw, 4.5rem); background: radial-gradient(28% 42% at 50% 42%, rgb(255 255 255 / .075), transparent); }
-.hn-samen__beeld img { position: relative; left: 1.5%; display: block; width: min(56vw, 18rem); height: auto; margin-inline: auto; }
+.hn-samen { overflow: clip; }
+.hn-samen__beeld { --job: min(56vw, 18rem); position: relative; isolation: isolate; }
+.hn-samen__beeld img { position: relative; left: 1.5%; display: block; width: var(--job); height: auto; margin-inline: auto; }
+.hn .hn-samen__lint { z-index: -1; top: 0; left: 50%; width: calc(var(--job) * 7.955); height: auto; transform: translateX(-50%); }
 .hn-samen__vraag { position: relative; margin-top: max(-28vw, -7rem); }
 /* Het vlak met "samenwerken?" is 7,36 em breed: op een telefoon vult het precies de kolom. */
 .hn .hn-samen h2 { width: fit-content; font-size: min((100vw - 2 * var(--hn-rand)) / 7.4, 3.75rem); font-weight: 800 !important; line-height: 1; letter-spacing: -.065em; color: var(--wit); }
@@ -335,7 +338,7 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
 .hn-samen .hn-lead { margin-top: 1.25rem; text-wrap: balance; }
 @media (min-width: 1180px) {
   .hn-samen .container { position: relative; }
-  .hn-samen__beeld img { width: 22rem; }
+  .hn-samen__beeld { --job: 22rem; }
   /* De vraag en de knoppen liggen onderaan over de uitloop van de foto, op de lijnen van de kolom. */
   .hn-samen__vraag { position: absolute; right: var(--hn-rand); bottom: 0; left: var(--hn-rand); display: flex; justify-content: space-between; align-items: flex-end; gap: 3rem; margin: 0; }
   .hn .hn-samen h2 { font-size: clamp(3rem, 3.5vw, 4.5rem); }

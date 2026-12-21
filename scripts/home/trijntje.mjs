@@ -52,7 +52,7 @@ const { width: b, height: h } = KADER, vlak = (id) => veel(b, h, `<defs>${id ===
 const MONITOR = "505,1352 530,1336 3066,1455 3092,1478 3120,3000 3096,3024 575,3210 540,3196";
 const VOET = "1462,3130 2090,3090 2052,3482 2342,3606 2342,3644 1744,3708 1396,3572 1396,3524 1434,3516";
 const muur = veel(b, h, `<defs><filter id="s" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="2.5"/></filter><filter id="z" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="60"/></filter></defs>
-<rect width="${b}" height="${h}" fill="#fff" fill-opacity=".42"/><g transform="translate(${-KADER.left} ${-KADER.top})"><polygon points="-200,3680 3400,3330 3900,3420 3900,4800 -200,4800" fill="#fff" fill-opacity=".7" filter="url(#z)"/><g fill="#fff" filter="url(#s)"><polygon points="${MONITOR}"/><polygon points="${VOET}"/></g></g>`);
+<rect width="${b}" height="${h}" fill="#fff" fill-opacity=".16"/><g transform="translate(${-KADER.left} ${-KADER.top})"><polygon points="-200,3680 3400,3330 3900,3420 3900,4800 -200,4800" fill="#fff" fill-opacity=".5" filter="url(#z)"/><g fill="#fff" filter="url(#s)"><polygon points="${MONITOR}"/><polygon points="${VOET}"/></g></g>`);
 const af = await sharp(await sharp(foto).extract(KADER).ensureAlpha().png().toBuffer()).composite([{ input: vlak("x"), blend: "dest-in" }, { input: vlak("y"), blend: "dest-in" }, { input: muur, blend: "dest-in" }]).png().toBuffer();
 for (const w of [800, 1400, 2200]) await sharp(af).resize(w).webp({ quality: 80, alphaQuality: 85 }).toFile(uit(`trijntje-${w}.webp`));
 rmSync(tijdelijk, { recursive: true, force: true });

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useDarkNavSection } from "@/components/TabNav";
 import { companyInfo } from "@/config/company";
+import Lint from "@/components/home/Lint";
 import job550 from "@/assets/home/job-samen-550.webp";
 import job1100 from "@/assets/home/job-samen-1100.webp";
 
@@ -37,6 +38,16 @@ const Samenwerken = () => {
     <section ref={sectie} className="hn-sectie hn-samen" data-wacht={wacht ? "" : undefined}>
       <div className="container">
         <div ref={beeld} className="hn-samen__beeld">
+          {/* De groene baan uit de hero komt achter Jobs schouders vandaan en loopt naar rechtsboven het beeld uit. Maten in
+              die van Job (352 breed): het midden van het vlak is zijn midden, 0 is de bovenkant van de foto. Hij begint
+              hoog genoeg om nergens achter de uitloop van zijn shirt te vallen. */}
+          <Lint
+            className="hn-samen__lint"
+            vlak={[2800, 1000]}
+            breed={78}
+            d="M1430 200C1520 186 1600 158 1710 122S1965 44 2290 -18S2700 -92 2950 -130"
+            vlekken={[[1520, 165, 210], [1880, 70, 260, true], [2380, -30, 300]]}
+          />
           <img src={job550} srcSet={`${job550} 550w, ${job1100} 1100w`} sizes="(min-width: 1180px) 22rem, (min-width: 640px) 18rem, 56vw" width={1100} height={1334} alt="Job van Nieuwblik, met zijn armen over elkaar en een glimlach" loading="lazy" decoding="async" />
         </div>
         <div className="hn-samen__vraag">
