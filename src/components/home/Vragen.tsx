@@ -4,8 +4,8 @@ import { ALGEMENE_FAQ } from "@/data/algemeneFaq";
 
 /**
  * Nog een vraag? Gewone <details>, zodat alles zonder JavaScript werkt en de antwoorden in de pagina staan. Met JavaScript
- * schuift een antwoord zacht open en dicht in plaats van te verspringen. Andere open vragen blijven open: als die tegelijk
- * dichtgingen, schoof alles eronder op en sprong de vraag die je net aanklikte mee.
+ * schuift een antwoord zacht open en dicht in plaats van te verspringen, en gaat een andere open vraag dicht. Sluit die
+ * boven de aangeklikte, dan schuift de pagina mee, zodat de vraag waar je op klikte op zijn plek blijft staan.
  */
 const TEMPO = { duration: 420, easing: "cubic-bezier(.22, 1, .36, 1)" };
 
@@ -14,7 +14,7 @@ const Vragen = () => {
   const rustig = useRef(false);
   useEffect(() => {
     rustig.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    // Vanaf hier bepaalt data-open het witte vlak, zodat het al vervaagt terwijl het antwoord dichtschuift.
+    // Vanaf hier bepaalt data-open het donkere vlak, zodat het al vervaagt terwijl het antwoord dichtschuift.
     lijst.current?.setAttribute("data-js", "");
   }, []);
 
@@ -38,11 +38,44 @@ const Vragen = () => {
     };
   };
 
+  /** Houdt de aangeklikte kop op dezelfde plek in beeld zolang de vraag erboven dichtschuift; stopt zodra je zelf scrolt. */
+  const houVast = (kop: HTMLElement, plek: number) => {
+    let los = false;
+    const stop = () => (los = true);
+    const opties = { once: true, passive: true } as const;
+    window.addEventListener("wheel", stop, opties);
+    window.addEventListener("touchstart", stop, opties);
+    window.addEventListener("keydown", stop, opties);
+    const tot = performance.now() + (rustig.current ? 0 : TEMPO.duration + 60);
+    const stap = () => {
+      if (los) return;
+      const verschil = kop.getBoundingClientRect().top - plek;
+      if (Math.abs(verschil) >= 0.5) window.scrollBy({ top: verschil, behavior: "instant" });
+      if (performance.now() < tot) requestAnimationFrame(stap);
+      else {
+        window.removeEventListener("wheel", stop);
+        window.removeEventListener("touchstart", stop);
+        window.removeEventListener("keydown", stop);
+      }
+    };
+    stap();
+  };
+
   const klik = (e: MouseEvent<HTMLElement>) => {
-    const vraag = e.currentTarget.parentElement as HTMLDetailsElement;
+    const kop = e.currentTarget;
+    const vraag = kop.parentElement as HTMLDetailsElement;
     e.preventDefault();
     const openen = !("open" in vraag.dataset);
+    const plek = kop.getBoundingClientRect().top;
+    let erboven = false;
+    if (openen)
+      lijst.current?.querySelectorAll<HTMLDetailsElement>("details[data-open]").forEach((andere) => {
+        if (andere === vraag) return;
+        if (andere.compareDocumentPosition(vraag) & Node.DOCUMENT_POSITION_FOLLOWING) erboven = true;
+        schuif(andere, false);
+      });
     schuif(vraag, openen);
+    if (erboven) houVast(kop, plek);
   };
 
   return (
