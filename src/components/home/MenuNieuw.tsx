@@ -311,8 +311,17 @@ const MenuNieuw = ({ kopRef, donker }: { kopRef: RefObject<HTMLElement | null>; 
     };
   }, [gsap, kopRef]);
 
+  // Bovenaan de pagina staat de balk op een telefoon zonder vlak (menu.css); het glas komt pas bij het scrollen.
+  const [boven, setBoven] = useState(true);
+  useEffect(() => {
+    const zet = () => setBoven(window.scrollY < 8);
+    zet();
+    window.addEventListener("scroll", zet, { passive: true });
+    return () => window.removeEventListener("scroll", zet);
+  }, []);
+
   return (
-    <header ref={kopRef} className="mn" data-donker={donker ? "" : undefined} data-mobiel={mobiel ? "" : undefined}>
+    <header ref={kopRef} className="mn" data-boven={boven ? "" : undefined} data-donker={donker ? "" : undefined} data-mobiel={mobiel ? "" : undefined}>
       <div
         className="mn-balk"
         onPointerEnter={() => setBeelden(true)}
