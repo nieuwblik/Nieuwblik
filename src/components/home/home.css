@@ -225,20 +225,29 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
 }
 @media (prefers-reduced-motion: reduce) { .hn-fouten :is(button, .hn-pijl, .hn-licht-vlak, .hn-licht-vlak > div, .hn-antwoord, .hn-helpen span, .hn-keuze__foto) { transition: none !important; } }
 
-/* Hoe het gaat (Stappen.tsx): vier even grote schermen naast elkaar, van lijntekening tot live, met de tekst recht eronder.
-   Op een telefoon twee aan twee. Alleen het laatste scherm heeft de schuine hoek: daar is hij af. */
-.hn-hoe { padding-bottom: clamp(3rem, 5vw, 5.5rem); }
-.hn-stappen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.25rem 1rem; margin-top: clamp(2rem, 3.2vw, 3rem); }
-.hn-stap__scherm { position: relative; overflow: hidden; aspect-ratio: 480 / 676; border-radius: 6px; background: #2a2d2e; }
-.hn-stap__scherm img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hn-stappen li:last-child .hn-stap__scherm { --snee: clamp(.75rem, 1.45vw, 1.75rem); clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--snee)), calc(100% - var(--snee)) 100%, 0 100%); }
-.hn .hn-stappen h3 { margin-top: 1.1rem; font-size: clamp(1.125rem, 1.6vw, 1.75rem); line-height: 1.1; letter-spacing: -.035em; color: inherit; text-wrap: balance; }
-.hn-stappen p { margin-top: .45rem; font-size: clamp(1rem, 1.1vw, 1.2rem); font-weight: 500; line-height: 1.4; color: var(--wit-zacht); text-wrap: balance; }
-@media (min-width: 640px) { .hn-stappen { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(1rem, 1.5vw, 2.5rem); } }
-/* Elke volgende fase veegt van boven naar beneden over de vorige heen. */
-.hn-stappen:not([data-stand="klaar"]) img + img { clip-path: inset(0 0 100% 0); }
-.hn-stappen[data-stand="bouwt"] img + img { animation: hn-bouw .75s cubic-bezier(.65, 0, .35, 1) forwards; }
-@keyframes hn-bouw { to { clip-path: inset(0); } }
+/* Zo bouwden we de website van Trijntje (Trijntje.tsx): de slide van de Instagram-post. De randen van de foto lopen in het
+   bestand zelf uit, dus de studio gaat zonder kader over in de achtergrond. De film ligt precies op het scherm van de
+   monitor; plek en omtrek komen uit scripts/home/trijntje.mjs. */
+.hn-trijntje { overflow: clip; padding-block: clamp(3.5rem, 6vw, 5rem) clamp(1rem, 3vw, 3rem); }
+.hn-trijntje__beeld { position: relative; width: 128vw; margin: -13vw 0 -11vw calc(-14vw - var(--hn-rand)); pointer-events: none; }
+.hn-trijntje__beeld img { display: block; width: 100%; max-width: none; height: auto; }
+.hn-trijntje__beeld video { position: absolute; left: 16.538%; top: 17.771%; width: 68.107%; height: 53.808%; max-width: none; object-fit: fill; clip-path: polygon(.12% .15%, 98.8% 6.3%, 99.9% 90.15%, 1.25% 99.85%); opacity: 0; transition: opacity .4s; }
+.hn-trijntje__beeld video[data-loopt] { opacity: 1; }
+/* "interieurontwerper" moet ook op de smalste telefoon op één regel passen. */
+.hn .hn-trijntje .hn-kop { font-size: clamp(1.5rem, min(8.2vw, 2rem), 2rem); }
+.hn-trijntje :is(.hn-kop, figure) { position: relative; z-index: 1; }
+.hn-trijntje blockquote { max-width: 21em; font-size: clamp(1.3rem, 1.75vw, 1.75rem); font-weight: 600; line-height: 1.28; letter-spacing: -.035em; text-indent: -.42em; text-wrap: pretty; }
+.hn-trijntje figcaption { margin-top: 1rem; color: var(--wit-zacht); }
+.hn-trijntje figcaption strong { font-weight: 650; color: var(--wit); }
+.hn-trijntje figcaption a { text-decoration: underline; text-underline-offset: .25em; }
+@media (min-width: 1000px) { .hn .hn-trijntje .hn-kop { font-size: clamp(2rem, 3.1vw, 3.4rem); } }
+@media (min-width: 1000px), (min-width: 560px) and (max-height: 500px) {
+  .hn-trijntje { padding-block: 0; }
+  .hn-trijntje__raster { display: grid; grid-template-columns: 39fr 61fr; grid-template-rows: 1fr auto auto 1.15fr; }
+  .hn-trijntje .hn-kop { grid-area: 2 / 1; max-width: none; }
+  .hn-trijntje figure { grid-area: 3 / 1; margin-top: clamp(1.75rem, 3vw, 2.75rem); }
+  .hn-trijntje__beeld { grid-area: 1 / 2 / -1; justify-self: end; width: min(62vw, 78rem); margin: 0 calc(-1 * var(--hn-rand)) 0 0; }
+}
 
 /* Bewijs */
 .hn-bewijs__lint { right: 0; top: 0; height: 100%; width: auto; }
@@ -254,9 +263,6 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
 .hn-google .hn-review__sterren { width: 62px; height: 11.2px; background-size: 12.4px 11.2px; }
 .hn-google__basis { grid-column: 1 / -1; font-size: .9375rem; color: var(--wit-zacht); }
 .hn-review__sterren { display: block; width: 78px; height: 14px; transform: translateY(-.08em); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26.6 24'%3E%3Cpath fill='%23f5f6f6' d='M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z'/%3E%3C/svg%3E") 0 0 / 15.5px 14px repeat-x; }
-.hn-bewijs blockquote { max-width: 21em; margin-top: clamp(1.75rem, 3vw, 2.75rem); font-size: clamp(1.3rem, 1.75vw, 1.75rem); font-weight: 600; line-height: 1.28; letter-spacing: -.035em; text-indent: -.42em; text-wrap: pretty; }
-.hn-bewijs figcaption { margin-top: 1rem; color: var(--wit-zacht); }
-.hn-bewijs figcaption a { text-decoration: underline; text-underline-offset: .25em; }
 
 /* De muur: vaste hoogte, dus de pagina verspringt niet als de browser het aantal kolommen kiest. Boven en onder
    lopen kaarten én baan uit in de achtergrond van de pagina. Dat is een laag erover en geen masker op de kaarten:
@@ -385,7 +391,10 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
   .hn-eind { padding-bottom: 20rem; }
   .hn-heuvel + .hn-sectie { padding-top: 2rem; }
   .hn-fouten { padding-bottom: 1rem; }
-  .hn-bewijs { padding-block: 0; }
+  .hn-bewijs, .hn-trijntje { padding-block: 0; }
+  .hn .hn-trijntje .hn-kop { font-size: 1.6rem; }
+  .hn-trijntje blockquote { font-size: 1.1rem; }
+  .hn-trijntje figure { margin-top: 1rem; }
   .hn-keuze { display: grid; grid-template-columns: 1fr 17rem; gap: 0 2rem; align-items: center; }
   .hn-keuze__tekst { display: block; grid-area: 1 / 1; }
   .hn-keuze__vlak { grid-area: 1 / 2; margin: 0; align-self: start; }
@@ -430,8 +439,8 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
 @media (pointer: coarse) {
   .hn-voet footer :is(li, address, p) > a { position: relative; }
   .hn-voet footer :is(li, address, p) > a::after { content: ""; position: absolute; inset: -.5rem -.6rem; }
-  .hn-bewijs figcaption a { position: relative; }
-  .hn-bewijs figcaption a::after { content: ""; position: absolute; inset: -.6rem -.4rem; }
+  .hn-trijntje figcaption a { position: relative; }
+  .hn-trijntje figcaption a::after { content: ""; position: absolute; inset: -.6rem -.4rem; }
 }
 /* De rijen met plaatsen en branches staan te dicht op elkaar voor een vinger. */
 @media (max-width: 767px) { .hn-voet footer ul.flex-wrap { row-gap: .9rem; } }

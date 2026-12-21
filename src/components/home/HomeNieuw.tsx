@@ -10,7 +10,7 @@ import Heuvel from "@/components/home/Heuvel";
 import Lint from "@/components/home/Lint";
 import Pijl from "@/components/home/Pijl";
 import Reviews from "@/components/home/Reviews";
-import Stappen from "@/components/home/Stappen";
+import Trijntje from "@/components/home/Trijntje";
 import "@/components/home/home.css";
 
 import duo720 from "@/assets/home/duo-720.webp";
@@ -168,12 +168,7 @@ const HomeNieuw = () => {
       <Fouten />
 
       <div ref={midden}>
-        <section className="hn-sectie hn-hoe">
-          <div className="container">
-            <h2 className="hn-kop">Binnen {LEVERTIJD.standaard} ben je live.</h2>
-            <Stappen />
-          </div>
-        </section>
+        <Trijntje />
 
         <section className="hn-sectie hn-bewijs">
           <Lint

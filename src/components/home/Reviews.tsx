@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState, type PointerEvent } from "react";
-import { Link } from "@/lib/router-compat";
 import { ONDERNEMERS_GEHOLPEN, REVIEWS } from "@/config/business";
 import { googleReviews, type GoogleReview } from "@/data/googleReviews";
 
@@ -12,7 +11,7 @@ import { googleReviews, type GoogleReview } from "@/data/googleReviews";
  * staan de kolommen stil en staat elke review er één keer.
  */
 
-/** Trijntje staat niet in de muur: haar citaat staat links al uitgelicht. */
+/** Trijntje staat niet in de muur: haar citaat staat in de sectie hierboven (Trijntje.tsx). */
 const MUUR = [
   "Ebru Yoldas", "Deniz Cem Toptaş", "Dennis van Heuven van Staerelingen", "Danique Kwakman", "Nancy van Ham",
   "Jan Groen", "Huub Rood", "Thijs Peerdeman", "Jesse Huisman", "Maarten Gesink", "Niels van Esveld",
@@ -100,12 +99,6 @@ const Reviews = () => {
         <h2 className="hn-cijfer">
           <span>{ONDERNEMERS_GEHOLPEN}</span> ondernemers geholpen.
         </h2>
-        <figure>
-          <blockquote>“Professioneel, stijlvol met mijn eigen handschrift. En dat is precies wat ik voor ogen had.”</blockquote>
-          <figcaption>
-            Trijntje Laan, <Link to="/portfolio/interieur-studio-laan">Interieurstudio Laan</Link>
-          </figcaption>
-        </figure>
         <div className="hn-acties">
           <a href={REVIEWS.profielUrl} target="_blank" rel="noopener noreferrer" className="hn-cta">
             <span>Bekijk op Google</span>
