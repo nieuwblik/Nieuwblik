@@ -321,30 +321,24 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
 @media (hover: hover) { .hn-vragen summary:hover { color: hsl(160 84% 20%); } }
 .hn-vragen details p { max-width: 60ch; padding-bottom: 1.4rem; font-size: 1.0625rem; }
 
-/* Wil je ook samenwerken? (Samenwerken.tsx): de laatste slide van de Instagram-post. Het woordmerk loopt over de volle breedte,
-   Job staat ervoor en loopt onderaan uit, de vraag ligt over die uitloop heen. Het lichte vlak is dat van de hero. */
-/* --w is de breedte van het woordmerk; de foto en de overlap rekenen daarmee, zodat de compositie op elk scherm klopt. */
-.hn-samen { --w: min(100vw - 2 * var(--hn-rand), 38rem); padding-block: clamp(3.5rem, 6vw, 4.5rem); background: radial-gradient(42% 46% at 50% 34%, rgb(255 255 255 / .075), transparent); }
-.hn-samen__beeld { width: var(--w); max-width: 100%; margin-inline: auto; }
-.hn-samen__beeld svg { display: block; width: 100%; height: auto; }
-.hn-samen__beeld img { position: relative; left: 1%; display: block; width: 62%; height: auto; margin: calc(-.11 * var(--w)) auto 0; }
-.hn-samen__vraag { position: relative; width: var(--w); max-width: 100%; margin: calc(-.24 * var(--w)) auto 0; }
+/* Wil je ook samenwerken? (Samenwerken.tsx), naar de laatste slide van de Instagram-post: Job in het midden en onderaan,
+   aan weerszijden de vraag en de knoppen. Job loopt onderaan uit, de vraag ligt over die uitloop heen. Het lichte vlak is
+   dat van de hero. */
+.hn-samen { padding-block: clamp(3rem, 5vw, 4.5rem); background: radial-gradient(28% 42% at 50% 42%, rgb(255 255 255 / .075), transparent); }
+.hn-samen__beeld img { position: relative; left: 1.5%; display: block; width: min(56vw, 18rem); height: auto; margin-inline: auto; }
+.hn-samen__vraag { position: relative; margin-top: max(-28vw, -7rem); }
 /* Het vlak met "samenwerken?" is 7,36 em breed: op een telefoon vult het precies de kolom. */
-.hn .hn-samen h2 { width: fit-content; font-size: min(var(--w) / 7.4, 4.5rem); font-weight: 800 !important; line-height: 1; letter-spacing: -.065em; color: var(--wit); }
+.hn .hn-samen h2 { width: fit-content; font-size: min((100vw - 2 * var(--hn-rand)) / 7.4, 3.75rem); font-weight: 800 !important; line-height: 1; letter-spacing: -.065em; color: var(--wit); }
 .hn-samen__klein { display: block; margin: 0 0 .28em .06em; font-size: .4em; font-weight: 500; font-style: italic; letter-spacing: -.035em; text-transform: lowercase; }
 .hn-samen__blok { display: block; overflow: hidden; overflow: clip; }
 .hn-samen__blok > span { display: block; padding: .246em .13em .021em .1em; line-height: .74; color: var(--antraciet); background: linear-gradient(180deg, #f5f6f6, #b9bfc2); }
-.hn-samen .hn-lead { margin-top: 1.5rem; text-wrap: balance; }
-@media (min-width: 640px) {
-  .hn-samen__beeld img { width: 42%; margin-top: calc(-.165 * var(--w)); }
-  .hn-samen__vraag { margin-top: calc(-.15 * var(--w)); }
-}
+.hn-samen .hn-lead { margin-top: 1.25rem; text-wrap: balance; }
 @media (min-width: 1180px) {
-  /* Ook begrensd op de hoogte, zodat alles met de knoppen erbij in één scherm past. De vraag en de knoppen staan op de lijnen
-     van de kolom, het woordmerk met Job ertussenin. */
-  .hn-samen { --w: min(100vw - 2 * var(--hn-rand), 52rem, 80svh); padding-block: clamp(3.5rem, 4.5vw, 5rem); }
-  .hn-samen__vraag { width: 100%; display: flex; justify-content: space-between; align-items: flex-end; gap: 3rem; margin-top: calc(-.15 * var(--w)); }
-  .hn .hn-samen h2 { font-size: clamp(3.25rem, 3.9vw, 5rem); }
+  .hn-samen .container { position: relative; }
+  .hn-samen__beeld img { width: 22rem; }
+  /* De vraag en de knoppen liggen onderaan over de uitloop van de foto, op de lijnen van de kolom. */
+  .hn-samen__vraag { position: absolute; right: var(--hn-rand); bottom: 0; left: var(--hn-rand); display: flex; justify-content: space-between; align-items: flex-end; gap: 3rem; margin: 0; }
+  .hn .hn-samen h2 { font-size: clamp(3rem, 3.5vw, 4.5rem); }
   .hn-samen .hn-lead { max-width: 24rem; margin-top: 0; }
   .hn-samen .hn-acties { flex-wrap: nowrap; margin-top: 1.5rem; }
 }
