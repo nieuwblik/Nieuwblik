@@ -46,7 +46,7 @@ const punten = HOEKEN.map(([x, y]) => `${x - X},${y - Y}`).join(" ");
 const scherm = await sharp(eerste).resize(B, H, { fit: "fill" }).ensureAlpha().composite([{ input: veel(B, H, `<polygon points="${punten}" fill="#fff"/>`), blend: "dest-in" }]).png().toBuffer();
 const foto = await sharp(STUDIO).composite([{ input: scherm, left: X, top: Y }]).png().toBuffer();
 const verloop = (id, x2, y2, stops) => `<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}">${stops.map(([o, a]) => `<stop offset="${o}" stop-color="#fff" stop-opacity="${a}"/>`).join("")}</linearGradient>`;
-const { width: b, height: h } = KADER, vlak = (id) => veel(b, h, `<defs>${id === "x" ? verloop("x", 1, 0, [[0, 0], [0.05, 0.1], [0.1, 0.45], [0.15, 1], [1, 1]]) : verloop("y", 0, 1, [[0, 0], [0.09, 0.4], [0.17, 1], [0.78, 1], [0.9, 0.4], [1, 0]])}</defs><rect width="${b}" height="${h}" fill="url(#${id})"/>`);
+const { width: b, height: h } = KADER, vlak = (id) => veel(b, h, `<defs>${id === "x" ? verloop("x", 1, 0, [[0, 0], [0.05, 0.1], [0.1, 0.45], [0.15, 1], [0.87, 1], [0.92, 0.45], [0.96, 0.12], [1, 0]]) : verloop("y", 0, 1, [[0, 0], [0.09, 0.4], [0.17, 1], [0.78, 1], [0.9, 0.4], [1, 0]])}</defs><rect width="${b}" height="${h}" fill="url(#${id})"/>`);
 const af = await sharp(await sharp(foto).extract(KADER).ensureAlpha().png().toBuffer()).composite([{ input: vlak("x"), blend: "dest-in" }, { input: vlak("y"), blend: "dest-in" }]).png().toBuffer();
 for (const w of [800, 1400, 2200]) await sharp(af).resize(w).webp({ quality: 80, alphaQuality: 85 }).toFile(uit(`trijntje-${w}.webp`));
 rmSync(tijdelijk, { recursive: true, force: true });

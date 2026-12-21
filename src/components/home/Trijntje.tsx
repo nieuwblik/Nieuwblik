@@ -8,7 +8,7 @@ import film1240 from "@/assets/home/trijntje-1240.mp4";
 
 /**
  * Slide 4 van de gepinde Instagram-post als sectie: de website van Trijntje Laan op een monitor, met haar citaat.
- * Op een breed scherm staat de tekst links van de monitor, op een telefoon staat alles onder elkaar zoals op de slide.
+ * Op een breed scherm staat de monitor links en de tekst rechts, op een telefoon staat alles onder elkaar zoals op de slide.
  *
  * Het beeld en de film komen uit scripts/home/trijntje.mjs. Het eerste beeld van de film zit al in de foto, dus het
  * scherm is nooit leeg. De film laadt pas vlak voordat hij in beeld komt, speelt alleen in beeld, en blijft bij
@@ -24,26 +24,16 @@ const Trijntje = () => {
     if (!el || zuinig || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     // React zet het attribuut muted niet in de HTML; zonder weigert Safari om vanzelf te spelen.
     el.muted = true;
-    const stop = new AbortController();
-    let adres = "";
     let zichtbaar = false;
     const speel = () => {
-      if (adres && zichtbaar) void el.play().catch(() => {});
+      if (el.src && zichtbaar) void el.play().catch(() => {});
     };
     const bijna = new IntersectionObserver(
       ([e]) => {
         if (!e?.isIntersecting) return;
         bijna.disconnect();
-        // In één keer ophalen. Safari op de iPhone vraagt een video in stukjes op en speelt hem niet als de server dat niet
-        // kan (die van de preview kan het niet); vanuit het geheugen werkt het altijd.
-        fetch(window.matchMedia("(min-width: 1000px)").matches ? film1240 : film760, { signal: stop.signal })
-          .then((r) => (r.ok ? r.blob() : Promise.reject(new Error(String(r.status)))))
-          .then((stuk) => {
-            adres = URL.createObjectURL(new Blob([stuk], { type: "video/mp4" }));
-            el.src = adres;
-            speel();
-          })
-          .catch(() => {}); // Lukt het niet, dan blijft de foto staan.
+        el.src = window.matchMedia("(min-width: 1000px)").matches ? film1240 : film760;
+        speel();
       },
       { rootMargin: "60% 0px" },
     );
@@ -58,10 +48,8 @@ const Trijntje = () => {
     bijna.observe(el);
     inBeeld.observe(el);
     return () => {
-      stop.abort();
       bijna.disconnect();
       inBeeld.disconnect();
-      if (adres) URL.revokeObjectURL(adres);
     };
   }, []);
 

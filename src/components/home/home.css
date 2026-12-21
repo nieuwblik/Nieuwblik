@@ -243,10 +243,12 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
 @media (min-width: 1000px) { .hn .hn-trijntje .hn-kop { font-size: clamp(2rem, 3.1vw, 3.4rem); } }
 @media (min-width: 1000px), (min-width: 560px) and (max-height: 500px) {
   .hn-trijntje { padding-block: 0; }
-  .hn-trijntje__raster { display: grid; grid-template-columns: 39fr 61fr; grid-template-rows: 1fr auto auto 1.15fr; }
-  .hn-trijntje .hn-kop { grid-area: 2 / 1; max-width: none; }
-  .hn-trijntje figure { grid-area: 3 / 1; margin-top: clamp(1.75rem, 3vw, 2.75rem); }
-  .hn-trijntje__beeld { grid-area: 1 / 2 / -1; justify-self: end; width: min(62vw, 78rem); margin: 0 calc(-1 * var(--hn-rand)) 0 0; }
+  /* --b is de breedte van de foto. De monitor zelf loopt van 13,8% tot 86,2% daarvan: hij begint op de lijn van de kolom en
+     de tekst begint er vlak naast. */
+  .hn-trijntje__raster { --b: min(62vw, 78rem); display: grid; grid-template-columns: calc(.724 * var(--b)) minmax(0, 1fr); grid-template-rows: 1fr auto auto 1.15fr; column-gap: clamp(2rem, 5vw, 6.5rem); }
+  .hn-trijntje .hn-kop { grid-area: 2 / 2; max-width: 13em; }
+  .hn-trijntje figure { grid-area: 3 / 2; margin-top: clamp(1.75rem, 3vw, 2.75rem); }
+  .hn-trijntje__beeld { grid-area: 1 / 1 / -1; width: var(--b); margin: 0 0 0 calc(-.138 * var(--b)); }
 }
 
 /* Bewijs */

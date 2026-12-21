@@ -28,6 +28,24 @@ const metKoppen = (antwoord, extra = {}) => {
   return uit;
 };
 
+/**
+ * Safari op de iPhone vraagt een video in stukken op en speelt hem niet als de server altijd het hele bestand stuurt. De
+ * echte site kan dat; de opslag achter deze Worker niet, dus knippen we hier zelf.
+ */
+const inDelen = async (request, bestand) => {
+  const vraag = /^bytes=(\d*)-(\d*)$/.exec(request.headers.get("Range") ?? "");
+  const kop = new Headers(bestand.headers);
+  kop.set("Accept-Ranges", "bytes");
+  if (!vraag || (!vraag[1] && !vraag[2])) return new Response(bestand.body, { headers: kop });
+  const alles = await bestand.arrayBuffer(), lang = alles.byteLength;
+  const van = vraag[1] ? Number(vraag[1]) : Math.max(0, lang - Number(vraag[2]));
+  const tot = vraag[1] && vraag[2] ? Math.min(Number(vraag[2]), lang - 1) : lang - 1;
+  if (van > tot) return new Response(null, { status: 416, headers: { "Content-Range": `bytes */${lang}` } });
+  kop.set("Content-Range", `bytes ${van}-${tot}/${lang}`);
+  kop.set("Content-Length", String(tot - van + 1));
+  return new Response(alles.slice(van, tot + 1), { status: 206, headers: kop });
+};
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -41,6 +59,7 @@ export default {
       return metKoppen(url.pathname === "/404" ? new Response(html.body, { status: 404, headers: html.headers }) : html, { "Content-Security-Policy": CSP, "Cache-Control": "no-cache" });
     }
     const bestand = await env.ASSETS.fetch(request);
+    if (bestand.ok && url.pathname.endsWith(".mp4")) return metKoppen(await inDelen(request, bestand), { "Cache-Control": "public, max-age=31536000, immutable" });
     if (bestand.status !== 404) {
       return metKoppen(bestand, url.pathname.startsWith("/assets/") ? { "Cache-Control": "public, max-age=31536000, immutable" } : {});
     }
