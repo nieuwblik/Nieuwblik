@@ -10,6 +10,7 @@ import Heuvel from "@/components/home/Heuvel";
 import Lint from "@/components/home/Lint";
 import Pijl from "@/components/home/Pijl";
 import Reviews from "@/components/home/Reviews";
+import Stappen from "@/components/home/Stappen";
 import "@/components/home/home.css";
 
 import duo720 from "@/assets/home/duo-720.webp";
@@ -52,14 +53,6 @@ const CASES = [
   { naam: "Taxi Drechterland", wat: "Taxi & Personenvervoer", jaar: "2026", beeld: taxi, set: taxiSet, slug: "taxi-drechterland", toestel: "monitor" },
   { naam: "Danique Kwakman", wat: "Orthomoleculaire Therapie", jaar: "2023", beeld: danique, set: daniqueSet, slug: "danique-kwakman", toestel: "telefoon" },
   { naam: "Kyodai Originals", wat: "Japanse Kunst & Antiek", jaar: "2023", beeld: kyodai, set: kyodaiSet, slug: "kyodai-originals", toestel: "monitor" },
-];
-
-// Zelfde stappen en woorden als in de gepinde Instagram-post.
-const STAPPEN = [
-  { kop: "Eerst een kop koffie", tekst: "Jij vertelt over je zaak, wij luisteren." },
-  { kop: "Dan zie je het voor je", tekst: "Wij laten het ontwerp zien, jij zegt wat je vindt." },
-  { kop: "Wij gaan bouwen", tekst: "Ook je teksten en Google. Jij werkt gewoon door." },
-  { kop: "En hij staat", tekst: "Eindelijk een site die je wél doorstuurt." },
 ];
 
 const PRIJSREGELS = [
@@ -178,24 +171,7 @@ const HomeNieuw = () => {
         <section className="hn-sectie hn-hoe">
           <div className="container">
             <h2 className="hn-kop">Binnen {LEVERTIJD.standaard} ben je live.</h2>
-          </div>
-          <div className="hn-weg">
-            <Lint
-              className="hn-weg__lint"
-              vlak={[1440, 620]}
-              breed={112}
-              d="M-280 250C-238 263 -115 305 -30 330C55 355 158 400 230 400C302 400 345 353 400 330C455 307 506 262 560 262C614 262 670 307 725 330C780 353 835 400 890 400C945 400 1000 353 1055 330C1110 307 1163 269 1220 262C1278 255 1320 304 1400 290C1480 276 1650 198 1700 180"
-              vlekken={[[-30, 330, 260], [480, 295, 230], [890, 400, 240], [1220, 262, 330, true]]}
-              haltes={[[230, 400], [560, 262], [890, 400], [1220, 262]]}
-            />
-            <ol>
-              {STAPPEN.map((s) => (
-                <li key={s.kop}>
-                  <h3>{s.kop}</h3>
-                  <p>{s.tekst}</p>
-                </li>
-              ))}
-            </ol>
+            <Stappen />
           </div>
         </section>
 

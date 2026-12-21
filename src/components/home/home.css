@@ -225,18 +225,20 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
 }
 @media (prefers-reduced-motion: reduce) { .hn-fouten :is(button, .hn-pijl, .hn-licht-vlak, .hn-licht-vlak > div, .hn-antwoord, .hn-helpen span, .hn-keuze__foto) { transition: none !important; } }
 
-/* Hoe het gaat: de vier stappen liggen langs de groene lijn */
-.hn-hoe { padding-bottom: 0; }
-.hn-weg { position: relative; aspect-ratio: 1440 / 640; width: 100%; margin-top: -1rem; }
-.hn-weg__lint { left: 0; top: 0; width: 100%; height: auto; }
-.hn-weg li { position: absolute; width: 21%; }
-/* de eerste en laatste stap blijven binnen de marges, maar wel bij hun halte op de lijn */
-.hn-weg li:nth-child(1) { left: min(var(--hn-rand), 9.5%); top: 75%; }
-.hn-weg li:nth-child(2) { left: 31%; bottom: 72%; }
-.hn-weg li:nth-child(3) { left: 53.5%; top: 75%; }
-.hn-weg li:nth-child(4) { left: 76.5%; bottom: 72%; width: max(17.5%, 13rem); }
-.hn-weg h3 { font: inherit; font-size: clamp(1.35rem, 2vw, 1.9rem); font-weight: 700; line-height: 1.1; letter-spacing: -.04em; color: inherit; margin-bottom: .4rem; }
-.hn-weg p { color: var(--wit-zacht); font-weight: 500; text-wrap: pretty; }
+/* Hoe het gaat (Stappen.tsx): vier even grote schermen naast elkaar, van lijntekening tot live, met de tekst recht eronder.
+   Op een telefoon twee aan twee. Alleen het laatste scherm heeft de schuine hoek: daar is hij af. */
+.hn-hoe { padding-bottom: clamp(3rem, 5vw, 5.5rem); }
+.hn-stappen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.25rem 1rem; margin-top: clamp(2rem, 3.2vw, 3rem); }
+.hn-stap__scherm { position: relative; overflow: hidden; aspect-ratio: 480 / 676; border-radius: 6px; background: #2a2d2e; }
+.hn-stap__scherm img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hn-stappen li:last-child .hn-stap__scherm { --snee: clamp(.75rem, 1.45vw, 1.75rem); clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--snee)), calc(100% - var(--snee)) 100%, 0 100%); }
+.hn .hn-stappen h3 { margin-top: 1.1rem; font-size: clamp(1.125rem, 1.6vw, 1.75rem); line-height: 1.1; letter-spacing: -.035em; color: inherit; text-wrap: balance; }
+.hn-stappen p { margin-top: .45rem; font-size: clamp(1rem, 1.1vw, 1.2rem); font-weight: 500; line-height: 1.4; color: var(--wit-zacht); text-wrap: balance; }
+@media (min-width: 640px) { .hn-stappen { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(1rem, 1.5vw, 2.5rem); } }
+/* Elke volgende fase veegt van boven naar beneden over de vorige heen. */
+.hn-stappen:not([data-stand="klaar"]) img + img { clip-path: inset(0 0 100% 0); }
+.hn-stappen[data-stand="bouwt"] img + img { animation: hn-bouw .75s cubic-bezier(.65, 0, .35, 1) forwards; }
+@keyframes hn-bouw { to { clip-path: inset(0); } }
 
 /* Bewijs */
 .hn-bewijs__lint { right: 0; top: 0; height: 100%; width: auto; }
@@ -334,16 +336,6 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
 @media (min-width: 640px) { .hn-cases { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 1000px) { .hn-cases { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 1024px) { .hn-licht__raster, .hn-eind__inhoud { grid-template-columns: 1.05fr 1fr; gap: 6rem; } }
-
-@media (max-width: 1023px) {
-  /* De lijn wordt een smalle weg links, de stappen staan ernaast. */
-  .hn-hoe { padding-bottom: 2rem; }
-  .hn-weg { aspect-ratio: auto; min-height: 0; margin-top: 2.5rem; padding: 0 1.25rem; }
-  .hn-weg__lint { display: none; }
-  .hn-weg ol { position: relative; display: grid; gap: 2.5rem; padding: 1.5rem 0 1.5rem 4.25rem; }
-  .hn-weg ol::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2.5rem; border-radius: 99px; background: url("../../assets/home/korrel-zacht.png") 0 0 / 160px, radial-gradient(9rem 9rem at 50% 100%, hsl(158 62% 44%), transparent 90%), radial-gradient(7rem 7rem at 30% 30%, hsl(160 84% 29%), transparent 90%), hsl(160 84% 16%); }
-  .hn-weg li { position: static !important; width: auto; }
-}
 
 @media (max-width: 1099px) {
   .hn { font-size: 1.0625rem; }
