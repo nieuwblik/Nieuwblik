@@ -185,7 +185,7 @@ const HomeNieuw = () => {
 
       <section ref={licht} className="hn-sectie hn-licht" data-wacht={wacht ? "" : undefined}>
         <div className="container hn-licht__raster">
-          <div>
+          <div className="hn-licht__prijsblok">
             <h2 className="hn-kop">Dit is wat het kost.</h2>
             <ul className="hn-prijzen">
               {PRIJSREGELS.map((p) => (
