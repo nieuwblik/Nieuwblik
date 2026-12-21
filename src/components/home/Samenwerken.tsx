@@ -52,7 +52,7 @@ const Samenwerken = () => {
             </defs>
             <path fill="url(#hn-woordmerk)" d={WOORDMERK} />
           </svg>
-          <img src={job550} srcSet={`${job550} 550w, ${job1100} 1100w`} sizes="(min-width: 640px) min(42vw, 48rem), 58vw" width={1100} height={1334} alt="Job van Nieuwblik, met zijn armen over elkaar en een glimlach" loading="lazy" decoding="async" />
+          <img src={job550} srcSet={`${job550} 550w, ${job1100} 1100w`} sizes="(min-width: 640px) min(42vw, 33rem), 58vw" width={1100} height={1334} alt="Job van Nieuwblik, met zijn armen over elkaar en een glimlach" loading="lazy" decoding="async" />
         </div>
         <div className="hn-samen__vraag">
           <h2>
