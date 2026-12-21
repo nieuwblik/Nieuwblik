@@ -1,8 +1,7 @@
-import { ArrowRight, Plus } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Link } from "@/lib/router-compat";
 import { useDarkNavSection } from "@/components/TabNav";
 import { LEVERTIJD, PRIJZEN, euroTeken } from "@/config/business";
-import { ALGEMENE_FAQ } from "@/data/algemeneFaq";
 import Fouten from "@/components/home/Fouten";
 import Golf from "@/components/home/Golf";
 import Heuvel from "@/components/home/Heuvel";
@@ -10,6 +9,8 @@ import Lint from "@/components/home/Lint";
 import Pijl from "@/components/home/Pijl";
 import Reviews from "@/components/home/Reviews";
 import Samenwerken from "@/components/home/Samenwerken";
+import Vragen from "@/components/home/Vragen";
+import { useBinnenkomst } from "@/components/home/useBinnenkomst";
 import Trijntje from "@/components/home/Trijntje";
 import "@/components/home/home.css";
 
@@ -64,6 +65,7 @@ const PRIJSREGELS = [
 const HomeNieuw = () => {
   const boven = useDarkNavSection<HTMLDivElement>();
   const midden = useDarkNavSection<HTMLDivElement>();
+  const [licht, wacht] = useBinnenkomst<HTMLElement>();
 
   return (
     <main className="hn">
@@ -181,7 +183,7 @@ const HomeNieuw = () => {
         </section>
       </div>
 
-      <section className="hn-sectie hn-licht">
+      <section ref={licht} className="hn-sectie hn-licht" data-wacht={wacht ? "" : undefined}>
         <div className="container hn-licht__raster">
           <div>
             <h2 className="hn-kop">Dit is wat het kost.</h2>
@@ -201,16 +203,7 @@ const HomeNieuw = () => {
           </div>
           <div>
             <h2 className="hn-kop">Nog een vraag?</h2>
-            <div className="hn-vragen">
-              {ALGEMENE_FAQ.map((f) => (
-                <details key={f.question} name="hn-vraag">
-                  <summary>
-                    {f.question} <Plus aria-hidden="true" />
-                  </summary>
-                  <p>{f.answer}</p>
-                </details>
-              ))}
-            </div>
+            <Vragen />
           </div>
         </div>
       </section>
