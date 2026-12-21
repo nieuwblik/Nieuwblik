@@ -61,7 +61,7 @@ const Trijntje = () => {
           <img
             src={foto1400}
             srcSet={`${foto800} 800w, ${foto1400} 1400w, ${foto2200} 2200w`}
-            sizes="(min-width: 1000px) min(62vw, 78rem), 128vw"
+            sizes="(min-width: 1000px) min(62vw, 88rem), 128vw"
             width={3634}
             height={3230}
             alt="De website van Interieurstudio Laan op een monitor in een donkere studio, met de kop 'Creëer jouw droom interieur'"
