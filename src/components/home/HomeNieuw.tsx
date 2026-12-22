@@ -201,10 +201,7 @@ const HomeNieuw = () => {
               <span>Bekijk alle pakketten</span>
             </Link>
           </div>
-          <div>
-            <h2 className="hn-kop">Nog een vraag?</h2>
-            <Vragen />
-          </div>
+          <Vragen />
         </div>
       </section>
 

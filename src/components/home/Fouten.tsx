@@ -1,6 +1,7 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useDarkNavSection } from "@/components/TabNav";
 import Pijl from "@/components/home/Pijl";
+import { useGlijvlak } from "@/components/home/useGlijvlak";
 import { FOUTEN_KORT } from "@/data/fouten";
 import justin600 from "@/assets/home/justin-helpt-600.webp";
 import justin1000 from "@/assets/home/justin-helpt-1000.webp";
@@ -19,14 +20,12 @@ import justin1400 from "@/assets/home/justin-helpt-1400.webp";
 /** Na een eigen keuze blijft die zo lang staan voordat de lijst weer zelf verder gaat. */
 const RUST_NA_KEUZE = 10000;
 
-const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
-
 const Fouten = () => {
   const [actief, setActief] = useState(0);
   const [inBeeld, setInBeeld] = useState(false);
   const sectie = useDarkNavSection<HTMLElement>();
   const foto = useRef<HTMLImageElement>(null);
-  const licht = useRef<HTMLDivElement>(null);
+  const licht = useGlijvlak("li", actief);
   const [lijstInBeeld, setLijstInBeeld] = useState(false);
   const [muisErop, setMuisErop] = useState(false);
   const [rustTot, setRustTot] = useState(0);
@@ -58,23 +57,6 @@ const Fouten = () => {
       kijker.disconnect();
     };
   }, []);
-
-  // Het lichte vlak is één laag die naar de gekozen rij glijdt. De donkere tekst erin schuift precies even
-  // ver de andere kant op en blijft dus stilstaan. Alleen transforms, zodat de browser onderweg niets hoeft te tekenen.
-  useIsoLayoutEffect(() => {
-    const el = licht.current;
-    const lijst = el?.closest(".hn-lijst");
-    if (!el || !lijst) return;
-    const leg = () => {
-      const rij = lijst.querySelectorAll("li")[actief]!.getBoundingClientRect();
-      el.style.setProperty("--y", `${rij.top - lijst.getBoundingClientRect().top}px`);
-      el.style.setProperty("--h", `${rij.height}px`);
-    };
-    leg();
-    const kijker = new ResizeObserver(leg);
-    kijker.observe(lijst);
-    return () => kijker.disconnect();
-  }, [actief]);
 
   // De foto wordt al uitgepakt voordat hij in beeld komt; anders hapert juist het moment waarop hij verschijnt.
   useEffect(() => {
