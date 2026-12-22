@@ -1,18 +1,17 @@
 import { useRef, useState, type KeyboardEvent } from "react";
-import Lint from "@/components/home/Lint";
 import Pijl from "@/components/home/Pijl";
 import { useGlijvlak } from "@/components/home/useGlijvlak";
 import { ALGEMENE_FAQ } from "@/data/algemeneFaq";
 
 /**
  * Nog een vraag? Dezelfde opzet als Fouten.tsx, maar dan donker op licht: een lijst waar een vlak naar de gekozen vraag
- * glijdt, en één vast vak met het antwoord. Breed scherm: het vak rechts, even hoog als kop en lijst samen, met de groene
- * baan onderin. Smal scherm: het vak tussen de kop en de lijst.
+ * glijdt, en één vast vak met het antwoord. Breed scherm: het vak rechts naast de lijst. Smal scherm: het
+ * vak tussen de kop en de lijst.
  *
  * Alle antwoorden liggen op elkaar in het vak, zodat het altijd zo hoog is als het langste. Een andere vraag kiezen
  * verandert dus nooit de hoogte van de sectie. Alle antwoorden staan altijd in de pagina (SEO).
  *
- * Bediening als tabbladen: aanwijzen met de muis, tikken, of met de pijltjestoetsen door de lijst.
+ * Bediening als tabbladen: klikken, tikken, of met de pijltjestoetsen door de lijst. Aanwijzen kiest hier bewust niets.
  */
 const Vragen = () => {
   const [actief, setActief] = useState(0);
@@ -53,7 +52,6 @@ const Vragen = () => {
             </div>
           ))}
         </div>
-        <Lint className="hn-vragen__lint" vlak={[600, 160]} breed={44} d="M-40 172C110 184 230 98 360 92S540 74 660 12" vlekken={[[90, 160, 120], [370, 92, 130, true], [590, 48, 90]]} />
       </div>
       <div className="hn-lijst hn-vragen__lijst">
         <div ref={vlak} className="hn-licht-vlak hn-licht-vlak--donker" aria-hidden="true">
@@ -79,10 +77,6 @@ const Vragen = () => {
               tabIndex={i === actief ? 0 : -1}
               onClick={() => kies(i)}
               onKeyDown={(e) => toets(e, i)}
-              onPointerMove={(e) => {
-                // Alleen als de muis echt beweegt: bij scrollen schuift de lijst eronderdoor en telt het niet.
-                if (e.pointerType === "mouse" && (e.movementX || e.movementY) && i !== actief) setActief(i);
-              }}
             >
               <span>{f.question}</span>
               <Pijl />
