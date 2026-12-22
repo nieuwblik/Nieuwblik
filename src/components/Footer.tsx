@@ -4,7 +4,6 @@ import Reveal from "@/components/Reveal";
 import { AnimatedButton } from "@/components/ui/animated-button";
 import { useDarkNavSection } from "@/components/TabNav";
 import { useReducedMotion } from "@/lib/reduced-motion";
-import NMerk from "@/components/home/NMerk";
 import logo from "@/assets/logo.webp";
 import studio960 from "@/assets/footer/footer-studio-960.webp";
 import studio1600 from "@/assets/footer/footer-studio-1600.webp";
@@ -21,7 +20,7 @@ import { LEVERTIJD, PRIJZEN, REVIEWS, euroTeken } from "@/config/business";
  *    linkkolommen en onderaan de juridische regel.
  * Op de homepage staat de foto-CTA uit (cta={false}): daar sluit de
  * sectie met Job de pagina al af. Boven de footer staat daar het logo in het
- * groot (home/VoetNieuw.tsx), dus hier alleen de N met de naam.
+ * groot (home/VoetNieuw.tsx), dus hier niet nog een keer.
  */
 
 const GROEN = "hsl(160 84% 12%)";
@@ -225,12 +224,12 @@ const Footer = ({ cta = true }: { cta?: boolean }) => {
       <div className="container mx-auto px-6 md:px-12">
         <div className="voet-raster grid grid-cols-2 gap-x-6 gap-y-12 py-16 md:py-20 lg:grid-cols-12 lg:gap-6">
           <div className="col-span-2 lg:col-span-4">
-            <Link
-              to="/"
-              aria-label="Nieuwblik, naar de homepage"
-              className="inline-block"
-            >
-              {cta ? (
+            {cta && (
+              <Link
+                to="/"
+                aria-label="Nieuwblik, naar de homepage"
+                className="mb-6 inline-block"
+              >
                 <img
                   src={logo}
                   alt="Nieuwblik"
@@ -239,14 +238,9 @@ const Footer = ({ cta = true }: { cta?: boolean }) => {
                   loading="lazy"
                   className="h-auto w-44 brightness-0 invert"
                 />
-              ) : (
-                <span className="voet-naam">
-                  <NMerk />
-                  {companyInfo.name}
-                </span>
-              )}
-            </Link>
-            <p className="mt-6 max-w-sm text-[0.9375rem] leading-relaxed text-white/65">
+              </Link>
+            )}
+            <p className="max-w-sm text-[0.9375rem] leading-relaxed text-white/65">
               Webdesign bureau dat strategie en design combineert tot meetbaar
               resultaat. Geen templates, elk project op maat gebouwd.
             </p>

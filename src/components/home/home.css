@@ -401,13 +401,13 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
 .hn-voet > footer { background: none !important; }
 /* Onderin een zachte gloed van twee groene vlekken met de korrel van de golf erover; bovenin blijft het antraciet. */
 .hn-voet__gloed { position: absolute; z-index: -1; inset: 0; pointer-events: none; background: url("../../assets/home/korrel-fijn.png") 0 0 / 200px, radial-gradient(48% 58% at 20% 108%, hsl(160 84% 19% / .72), transparent), radial-gradient(44% 66% at 80% 112%, hsl(158 62% 34% / .5), transparent), linear-gradient(180deg, transparent 30%, hsl(160 8% 16%)); }
-/* Het grote logo lost op naar de lijn eronder; de letters schuiven bij binnenkomst binnen dit vlak omhoog. */
-.hn-voet__merk { overflow: hidden; padding: clamp(3rem, 6.5vw, 7.5rem) 3.4% 0; border-bottom: 1px solid rgb(255 255 255 / .12); color: #5b5f60; }
-.hn-voet__merk svg { display: block; width: 100%; height: auto; -webkit-mask-image: linear-gradient(#000 42%, transparent 97%); mask-image: linear-gradient(#000 42%, transparent 97%); }
+/* Het grote logo vangt het licht van de golf erboven: het helderst waar die uit de footer komt, naar de zijkanten en onderkant
+   vloeiend weg. De vele stappen voorkomen een zichtbare knik in het verloop. De letters schuiven bij binnenkomst binnen dit
+   vlak omhoog en vallen onderaan net achter de lijn. */
+.hn-voet__merk { overflow: hidden; padding-top: clamp(3rem, 6.5vw, 7.5rem); border-bottom: 1px solid rgb(255 255 255 / .12); color: hsl(158 40% 62%); }
+.hn-voet__merk svg { display: block; width: 100%; height: auto; margin-bottom: -7%; -webkit-mask-image: linear-gradient(180deg, rgb(0 0 0 / 0.3) 0%, rgb(0 0 0 / 0.292) 9.6%, rgb(0 0 0 / 0.269) 19.2%, rgb(0 0 0 / 0.235) 28.8%, rgb(0 0 0 / 0.194) 38.4%, rgb(0 0 0 / 0.15) 48%, rgb(0 0 0 / 0.106) 57.6%, rgb(0 0 0 / 0.065) 67.2%, rgb(0 0 0 / 0.031) 76.8%, rgb(0 0 0 / 0.008) 86.4%, rgb(0 0 0 / 0) 96%), radial-gradient(70% 150% at 38% 0%, #000, rgb(0 0 0 / .3)); mask-image: linear-gradient(180deg, rgb(0 0 0 / 0.3) 0%, rgb(0 0 0 / 0.292) 9.6%, rgb(0 0 0 / 0.269) 19.2%, rgb(0 0 0 / 0.235) 28.8%, rgb(0 0 0 / 0.194) 38.4%, rgb(0 0 0 / 0.15) 48%, rgb(0 0 0 / 0.106) 57.6%, rgb(0 0 0 / 0.065) 67.2%, rgb(0 0 0 / 0.031) 76.8%, rgb(0 0 0 / 0.008) 86.4%, rgb(0 0 0 / 0) 96%), radial-gradient(70% 150% at 38% 0%, #000, rgb(0 0 0 / .3)); -webkit-mask-composite: source-in; mask-composite: intersect; }
 .hn-voet .voet-raster { padding-block: clamp(2.5rem, 3.6vw, 4rem) clamp(3rem, 5vw, 5.5rem); }
 .hn-voet .voet-raster h2 { color: var(--wit) !important; font-weight: 600 !important; }
-.hn-voet .voet-naam { display: flex; align-items: center; gap: .7rem; color: var(--wit); font-family: "Epilogue Merk", "Epilogue Fallback", "Segoe UI", sans-serif; font-size: 1.75rem; font-weight: 600; line-height: 1; letter-spacing: -.03em; }
-.hn-voet .voet-naam svg { width: 1.35rem; height: auto; }
 @media (min-width: 1024px) { .hn-voet .voet-raster li { white-space: nowrap; } }
 @media (prefers-reduced-motion: no-preference) {
   .hn-voet__merk path { transition: transform 1.1s cubic-bezier(.22, 1, .36, 1), opacity .7s; }
