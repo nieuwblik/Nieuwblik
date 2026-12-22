@@ -275,11 +275,17 @@ export const seoNoordHolland: SeoStadData = {
     { q: "Hoe begin ik?", a: "Met een gesprek over waar je klanten zitten en welke diensten het meeste opleveren. Daarna maken we een plan per stad, met een vaste prijs vooraf." },
   ],
   stadspagina: { label: "website laten maken in Noord-Holland", to: "/regio/noord-holland" },
+  // Alle SEO-pagina's: de footer linkt alleen naar deze pagina, dus van hieruit moeten ze allemaal te bereiken zijn.
   buren: [
     { label: "SEO West-Friesland", to: "/seo-west-friesland" },
-    { label: "SEO Haarlem", to: "/seo-haarlem" },
+    { label: "SEO Enkhuizen", to: "/seo-enkhuizen" },
+    { label: "SEO Hoorn", to: "/seo-hoorn" },
     { label: "SEO Alkmaar", to: "/seo-alkmaar" },
+    { label: "SEO Heerhugowaard", to: "/seo-heerhugowaard" },
+    { label: "SEO Schagen", to: "/seo-schagen" },
+    { label: "SEO Purmerend", to: "/seo-purmerend" },
     { label: "SEO Zaandam", to: "/seo-zaandam" },
+    { label: "SEO Haarlem", to: "/seo-haarlem" },
   ],
 };
 

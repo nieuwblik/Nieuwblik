@@ -16,9 +16,8 @@ import { LEVERTIJD, PRIJZEN, REVIEWS, euroTeken } from "@/config/business";
  *  - bovenaan een afsluitende call-to-action op een schermbrede sfeerfoto
  *    (avondstudio aan de haven, Higgsfield) die via een verloop overloopt in
  *    het groen van de footer;
- *  - daaronder het logo met omschrijving en rustige linkkolommen, de
- *    werkgebied- en branchelinks (voor de interne links naar de
- *    landingspagina's) en de juridische regel.
+ *  - daaronder het logo met omschrijving, vier korte linkkolommen en de
+ *    juridische regel.
  * Op de homepage staat de foto-CTA uit (cta={false}): daar sluit de
  * WhatsApp-sectie de pagina al af.
  */
@@ -26,73 +25,40 @@ import { LEVERTIJD, PRIJZEN, REVIEWS, euroTeken } from "@/config/business";
 const GROEN = "hsl(160 84% 12%)";
 const TELEFOON = `tel:${companyInfo.phone.replace(/\s/g, "")}`;
 
+// Bewust kort: hier staat wat bezoekers onderaan zoeken. De overige landingspagina's hangen aan een overzicht:
+// alle SEO-plaatsen aan /seo-noord-holland, alle plaatsen aan /werkgebied en de regiopagina's, alle branches aan
+// /website-laten-maken#branches en de rest aan /diensten. Haal je daar een link weg, controleer dan of de pagina nog
+// ergens anders gelinkt is.
 const NAVIGATIE = [
-  { label: "Diensten", to: "/diensten" },
-  { label: "Prijzen", to: "/prijzen" },
   { label: "Portfolio", to: "/portfolio" },
+  { label: "Prijzen", to: "/prijzen" },
   { label: "Over ons", to: "/over-ons" },
   { label: "Reviews", to: "/reviews" },
   { label: "Blog", to: "/blog" },
   { label: "Contact", to: "/contact" },
-  { label: "Gratis website-analyse", to: "/gratis-website-analyse" },
 ];
 
 const DIENSTEN = [
+  { label: "Alle diensten", to: "/diensten" },
   { label: "Website laten maken", to: "/website-laten-maken" },
-  { label: "Wat kost een website", to: "/wat-kost-een-website" },
-  { label: "Projectbriefing maken", to: "/projectbriefing" },
   { label: "Website op maat", to: "/diensten/website-op-maat" },
-  { label: "Webdesign bureau", to: "/webdesign-bureau" },
   { label: "Webshops", to: "/diensten/webshops" },
-  { label: "E-commerce", to: "/diensten/e-commerce" },
-  { label: "Shopify of maatwerk", to: "/shopify-webshop-laten-maken" },
-  { label: "Overstappen van WordPress", to: "/overstappen-van-wordpress" },
-  { label: "Website laten maken Enkhuizen", to: "/website-laten-maken-enkhuizen" },
+  { label: "SEO", to: "/seo-noord-holland" },
+  { label: "Wat kost een website", to: "/wat-kost-een-website" },
+  { label: "Gratis website-analyse", to: "/gratis-website-analyse" },
 ];
 
-// SEO is een eigen dienst naast websitebouw: eigen kolom, zodat de stadspagina's
-// niet tussen de dienstenlinks verdwijnen en de korte kolommen contact en volg
-// visueel in balans blijven.
-const SEO = [
-  { label: "SEO West-Friesland", to: "/seo-west-friesland" },
-  { label: "SEO Noord-Holland", to: "/seo-noord-holland" },
-  { label: "SEO Enkhuizen", to: "/seo-enkhuizen" },
-  { label: "SEO Hoorn", to: "/seo-hoorn" },
-  { label: "SEO Alkmaar", to: "/seo-alkmaar" },
-  { label: "SEO Purmerend", to: "/seo-purmerend" },
-  { label: "SEO Heerhugowaard", to: "/seo-heerhugowaard" },
-  { label: "SEO Schagen", to: "/seo-schagen" },
-  { label: "SEO Zaandam", to: "/seo-zaandam" },
-  { label: "SEO Haarlem", to: "/seo-haarlem" },
+const WERKGEBIED = [
+  { label: "Enkhuizen", to: "/website-laten-maken-enkhuizen" },
+  { label: "West-Friesland", to: "/werkgebied/west-friesland" },
+  { label: "Noord-Holland", to: "/regio/noord-holland" },
+  { label: "Alle plaatsen", to: "/werkgebied" },
+  { label: "Alle branches", to: "/website-laten-maken#branches" },
 ];
 
 const VOLG = [
   { label: "WhatsApp", href: companyInfo.whatsapp },
   { label: "Google-reviews", href: REVIEWS.profielUrl },
-];
-
-// Werkgebied en branches compact: de regiopagina's linken samen naar alle
-// stadspagina's, /website-laten-maken#branches naar alle branchepagina's.
-// Zo blijft elke landingspagina via een passende overzichtspagina vindbaar,
-// zonder een blok van zestig links onder elke pagina.
-const REGIO = [
-  { label: "Noord-Holland", to: "/regio/noord-holland" },
-  { label: "Randstad", to: "/regio/randstad" },
-  { label: "Oost-Nederland", to: "/regio/oost-nederland" },
-  { label: "Zuid-Nederland", to: "/regio/zuid-nederland" },
-  { label: "Noord-Nederland", to: "/regio/noord-nederland" },
-  { label: "Alle plaatsen →", to: "/werkgebied" },
-];
-
-const BRANCHES = [
-  { label: "Kapper", to: "/website-laten-maken-kapper" },
-  { label: "Restaurant", to: "/website-laten-maken-restaurant" },
-  { label: "Bouwbedrijf", to: "/website-laten-maken-bouwbedrijf" },
-  { label: "Fysiotherapeut", to: "/website-laten-maken-fysiotherapeut" },
-  { label: "Installateur", to: "/website-laten-maken-installateur" },
-  { label: "Hovenier", to: "/website-laten-maken-tuinman" },
-  { label: "Advocaat", to: "/website-laten-maken-advocaat" },
-  { label: "Alle branches →", to: "/website-laten-maken#branches" },
 ];
 
 const JURIDISCH = [
@@ -116,20 +82,6 @@ function Kolom({
     <div className={className}>
       <h2 className="mb-5 text-sm font-normal text-white/60">{titel}</h2>
       <ul className="space-y-3 text-[0.9375rem] text-white/85">{children}</ul>
-    </div>
-  );
-}
-
-/** Linkrij voor de werkgebied- en branchepagina's: klein en rustig. */
-function LinkRij({ titel, children }: { titel: string; children: ReactNode }) {
-  return (
-    <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:gap-6">
-      <h2 className="shrink-0 text-sm font-normal text-white/60 sm:w-28">
-        {titel}
-      </h2>
-      <ul className="flex flex-wrap gap-x-5 gap-y-1.5 text-[0.8125rem] text-white/55">
-        {children}
-      </ul>
     </div>
   );
 }
@@ -260,7 +212,7 @@ const Footer = ({ cta = true }: { cta?: boolean }) => {
 
       <div className="container mx-auto px-6 md:px-12">
         <div
-          className={`grid grid-cols-2 gap-x-6 gap-y-12 py-16 md:py-20 lg:grid-cols-13 lg:gap-6 ${cta ? "" : "border-t border-white/10"}`}
+          className={`grid grid-cols-2 gap-x-6 gap-y-12 py-16 md:py-20 lg:grid-cols-12 lg:gap-6 ${cta ? "" : "border-t border-white/10"}`}
         >
           <div className="col-span-2 lg:col-span-3">
             <Link
@@ -293,7 +245,7 @@ const Footer = ({ cta = true }: { cta?: boolean }) => {
                 </li>
               ))}
             </Kolom>
-            <Kolom titel="Diensten" className="lg:col-span-2">
+            <Kolom titel="Diensten" className="lg:col-span-3">
               {DIENSTEN.map((l) => (
                 <li key={l.to}>
                   <Link to={l.to} className={LINK}>
@@ -302,8 +254,8 @@ const Footer = ({ cta = true }: { cta?: boolean }) => {
                 </li>
               ))}
             </Kolom>
-            <Kolom titel="SEO" className="lg:col-span-2">
-              {SEO.map((l) => (
+            <Kolom titel="Werkgebied" className="lg:col-span-2">
+              {WERKGEBIED.map((l) => (
                 <li key={l.to}>
                   <Link to={l.to} className={LINK}>
                     {l.label}
@@ -339,9 +291,6 @@ const Footer = ({ cta = true }: { cta?: boolean }) => {
                 {address.postalCode} {address.city}
               </a>
             </li>
-          </Kolom>
-
-          <Kolom titel="Volg" className="lg:col-span-2">
             {VOLG.map((s) => (
               <li key={s.label}>
                 <a
@@ -356,28 +305,6 @@ const Footer = ({ cta = true }: { cta?: boolean }) => {
               </li>
             ))}
           </Kolom>
-        </div>
-
-        {/* Werkgebied en branches: twee korte regels. */}
-        <div className="space-y-4 border-t border-white/10 py-8">
-          <LinkRij titel="Werkgebied">
-            {REGIO.map((r) => (
-              <li key={r.to}>
-                <Link to={r.to} className={LINK}>
-                  {r.label}
-                </Link>
-              </li>
-            ))}
-          </LinkRij>
-          <LinkRij titel="Branches">
-            {BRANCHES.map((b) => (
-              <li key={b.to}>
-                <Link to={b.to} className={LINK}>
-                  {b.label}
-                </Link>
-              </li>
-            ))}
-          </LinkRij>
         </div>
 
         <div className="flex flex-col gap-2 border-t border-white/10 py-5 text-sm text-white/60 md:flex-row md:items-center md:justify-between">

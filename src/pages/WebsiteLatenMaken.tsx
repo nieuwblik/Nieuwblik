@@ -162,7 +162,7 @@ const WebsiteLatenMaken = () => {
           <div className="container mx-auto px-4 sm:px-6">
             <SectieKop titel="Voor welke ondernemers werken wij" />
             <Linkjes
-              items={[...industryLinks, { name: "Taxi", slug: "taxi" }].map((b) => ({
+              items={[...industryLinks, { name: "Installateur", slug: "installateur" }, { name: "Taxi", slug: "taxi" }].map((b) => ({
                 label: b.name,
                 to: b.slug === "taxi" ? "/taxi-website-laten-maken" : `/website-laten-maken-${b.slug}`,
               }))}

@@ -5,6 +5,7 @@ import Breadcrumb from "@/components/Breadcrumb";
 import SEOHead from "@/components/SEOHead";
 import Reveal from "@/components/Reveal";
 import { AnimatedButton } from "@/components/ui/animated-button";
+import { Linkjes, Sectie, SectieKop } from "@/components/dienst/DienstBlokken";
 import { Globe, Palette, ShoppingBag, Pen, Check } from "lucide-react";
 
 /*
@@ -244,6 +245,21 @@ const Services = () => {
           </div>
         </div>
       </section>
+
+      {/* De pagina's die niet in de footer staan: van hieruit zijn ze te bereiken. */}
+      <Sectie>
+        <SectieKop titel="Zoek je iets specifieks?" />
+        <Linkjes
+          items={[
+            { label: "SEO in Noord-Holland", to: "/seo-noord-holland" },
+            { label: "Shopify of maatwerk", to: "/shopify-webshop-laten-maken" },
+            { label: "WooCommerce webshop", to: "/woocommerce-webshop-laten-maken" },
+            { label: "Overstappen van WordPress", to: "/overstappen-van-wordpress" },
+            { label: "Webdesign bureau", to: "/webdesign-bureau" },
+            { label: "Projectbriefing maken", to: "/projectbriefing" },
+          ]}
+        />
+      </Sectie>
 
       <Footer />
     </div>
