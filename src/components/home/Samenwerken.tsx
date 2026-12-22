@@ -1,6 +1,6 @@
 import { useDarkNavSection } from "@/components/TabNav";
 import { companyInfo } from "@/config/company";
-import Golf, { maak } from "@/components/home/Golf";
+import Golf, { boog } from "@/components/home/Golf";
 import { useBinnenkomst } from "@/components/home/useBinnenkomst";
 import job550 from "@/assets/home/job-samen-550.webp";
 import job1100 from "@/assets/home/job-samen-1100.webp";
@@ -15,23 +15,11 @@ import job1100 from "@/assets/home/job-samen-1100.webp";
  * De server levert de eindstand; zonder JavaScript of met minder beweging blijft die staan.
  */
 /** De golf komt links van Job uit de footer omhoog, gaat achter hem langs en loopt boven de knoppen naar rechts uit. */
-const GOLF_BREED = maak(
-  [[520, 560], [566, 478], [650, 422], [805, 376], [970, 300], [1153, 208], [1427, 128], [1690, 88], [1900, 72]],
-  [[690, 570], [745, 500], [860, 448], [1006, 380], [1125, 318], [1249, 262], [1440, 218], [1690, 190], [1900, 180]],
-  { vlak: [1812, 500], vlekken: [[640, 470, 200], [890, 380, 230, true], [1250, 220, 240], [1640, 135, 270, true]] },
-);
+const GOLF_BREED = boog([1812, 500], [[575, 600], [790, 400], [1130, 140], [1900, 118]], [92, 112], [[0.14, 210, true], [0.45, 270], [0.66, 270], [0.8, 270], [0.95, 300, true]]);
 /** Smalle laptop: de knoppen staan dicht naast Job, dus hier klimt de golf steiler, achter zijn rug. */
-const GOLF_MIDDEN = maak(
-  [[440, 560], [482, 474], [560, 410], [660, 356], [775, 246], [890, 142], [1080, 84], [1290, 56], [1520, 42]],
-  [[600, 570], [650, 495], [715, 420], [775, 325], [835, 232], [940, 188], [1100, 162], [1300, 148], [1520, 140]],
-  { vlak: [1440, 490], vlekken: [[540, 450, 170], [700, 350, 180, true], [950, 160, 200], [1290, 100, 230, true]] },
-);
+const GOLF_MIDDEN = boog([1440, 490], [[440, 600], [600, 370], [735, 48], [1520, 70]], [76, 96], [[0.14, 180, true], [0.45, 220], [0.66, 230], [0.8, 230], [0.95, 260, true]]);
 /** Smal: Job vult bijna de hele breedte; de golf is links onder en rechts boven zijn schouder te zien. */
-const GOLF_SMAL = maak(
-  [[-34, 385], [-8, 318], [60, 262], [170, 196], [285, 108], [430, 36]],
-  [[50, 395], [80, 340], [150, 296], [240, 222], [325, 158], [430, 112]],
-  { vlak: [390, 340], vlekken: [[20, 310, 90, true], [190, 230, 100], [350, 100, 100, true]] },
-);
+const GOLF_SMAL = boog([390, 340], [[-30, 370], [110, 270], [230, 130], [430, 70]], [74, 82], [[0.12, 100, true], [0.5, 120], [0.92, 110, true]]);
 
 const Samenwerken = () => {
   const sectie = useDarkNavSection<HTMLElement>();

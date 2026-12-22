@@ -37,10 +37,28 @@ export interface Vorm {
   boven: Punt[];
   onder: Punt[];
   /** Lichte vlekken: x, y, straal en of hij helder is. */
-  vlekken: [number, number, number, boolean?][];
+  vlekken: [number, number, number, (boolean | undefined)?][];
 }
 
-export const maak = (boven: Punt[], onder: Punt[], v: Omit<Vorm, "boven" | "onder">) => ({ ...v, boven: bemonster(boven), onder: bemonster(onder) });
+const maak = (boven: Punt[], onder: Punt[], v: Omit<Vorm, "boven" | "onder">) => ({ ...v, boven: bemonster(boven), onder: bemonster(onder) });
+
+/**
+ * Een golf als één strakke boog: een hartlijn van begin naar eind (met twee stuurpunten) en een breedte die gelijkmatig
+ * van de eerste naar de tweede waarde loopt. De lichte vlekken liggen op de hartlijn: plek (0 tot 1), straal en of hij helder is.
+ */
+export const boog = (vlak: Punt, [a, b, c, d]: [Punt, Punt, Punt, Punt], [van, tot]: Punt, vlekken: [number, number, boolean?][]): Vorm => {
+  const punt = (t: number, k: 0 | 1) => (1 - t) ** 3 * a[k] + 3 * (1 - t) ** 2 * t * b[k] + 3 * (1 - t) * t * t * c[k] + t ** 3 * d[k];
+  const richting = (t: number, k: 0 | 1) => (1 - t) ** 2 * (b[k] - a[k]) + 2 * (1 - t) * t * (c[k] - b[k]) + t * t * (d[k] - c[k]);
+  const rand = (kant: 1 | -1): Punt[] =>
+    Array.from({ length: STAPPEN + 1 }, (_, n) => {
+      const t = n / STAPPEN;
+      const dx = richting(t, 0);
+      const dy = richting(t, 1);
+      const half = (kant * (van + (tot - van) * t)) / 2 / Math.hypot(dx, dy);
+      return [punt(t, 0) + dy * half, punt(t, 1) - dx * half];
+    });
+  return { vlak, boven: rand(1), onder: rand(-1), vlekken: vlekken.map(([t, straal, helder]) => [Math.round(punt(t, 0)), Math.round(punt(t, 1)), straal, helder]) };
+};
 
 const BREED = maak(
   [[-80, 950], [280, 928], [660, 846], [1010, 668], [1350, 385], [1680, 208], [2080, 156]],
