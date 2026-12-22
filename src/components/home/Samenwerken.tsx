@@ -29,11 +29,11 @@ const Samenwerken = () => {
 
   return (
     <section ref={sectie} className="hn-sectie hn-samen">
-      <Golf vorm={GOLF_BREED} wacht={wachtJob} na={0.65} className="hn-samen__golf hn-samen__golf--breed" />
-      <Golf vorm={GOLF_MIDDEN} wacht={wachtJob} na={0.65} className="hn-samen__golf hn-samen__golf--midden" />
+      <Golf vorm={GOLF_BREED} wacht={wachtJob} na={0.3} className="hn-samen__golf hn-samen__golf--breed" />
+      <Golf vorm={GOLF_MIDDEN} wacht={wachtJob} na={0.3} className="hn-samen__golf hn-samen__golf--midden" />
       <div className="container">
         <div ref={beeld} className="hn-samen__beeld" data-wacht={wachtJob ? "" : undefined}>
-          <Golf vorm={GOLF_SMAL} wacht={wachtJob} na={0.65} className="hn-samen__golf hn-samen__golf--smal" />
+          <Golf vorm={GOLF_SMAL} wacht={wachtJob} na={0.3} className="hn-samen__golf hn-samen__golf--smal" />
           <img src={job550} srcSet={`${job550} 550w, ${job1100} 1100w`} sizes="(min-width: 1180px) 22rem, (min-width: 440px) 20rem, 72vw" width={1100} height={1330} alt="Job van Nieuwblik, met zijn armen over elkaar en een glimlach" loading="lazy" decoding="async" />
         </div>
         <div className="hn-samen__vraag">
