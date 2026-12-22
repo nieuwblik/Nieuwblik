@@ -110,10 +110,8 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
 .hn-route .hn-pijl { width: clamp(1.1rem, 1.5vw, 1.4rem); height: auto; margin-top: -.15rem; color: var(--mint); transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
 .hn-route__vraag { font-size: clamp(1.35rem, 2.1vw, 1.95rem); font-weight: 550; line-height: 1.15; letter-spacing: -.03em; transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
 .hn-route__antwoord { color: var(--wit-zacht); }
-/* :active voor de vinger, :hover alleen met een muis: op een iPhone blijft hover na het tikken staan. */
-.hn-route:active .hn-pijl { transform: translate(.25rem, .25rem); }
-.hn-route:active .hn-route__vraag { transform: translateX(.4rem); }
-@media (hover: hover) {
+/* Alleen met een muis. Met een vinger verschuift er niets: dat zag je ook als je alleen langs de lijst scrolde. */
+@media (hover: hover) and (pointer: fine) {
   .hn-route:hover .hn-pijl { transform: translate(.25rem, .25rem); }
   .hn-route:hover .hn-route__vraag { transform: translateX(.4rem); }
 }
@@ -435,9 +433,17 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
   .hn-duo__waas { display: block; position: absolute; inset: 36% -70% -1px; background: linear-gradient(transparent, rgb(29 31 32 / .5) 20%, rgb(29 31 32 / .94) 39%, rgb(29 31 32 / .99) 50% 88%, transparent); -webkit-mask-image: none; mask-image: none; }
   /* De waas laat de foto uitlopen. De foto zelf wordt pas doorzichtig waar de waas al dicht is, anders schijnt de golf door de shirts. */
   .hn-duo__foto { -webkit-mask-image: linear-gradient(#000 76%, transparent 92%); mask-image: linear-gradient(#000 76%, transparent 92%); }
-  .hn-route { grid-template-columns: auto 1fr; }
-  .hn-route__antwoord { grid-area: 2 / 2; }
+  .hn-route { grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.05fr); padding-block: 1.4rem 1.3rem; }
   .hn-bewijs__lint { right: -12%; top: auto; bottom: 0; height: 38rem; }
+}
+
+/* Telefoon: vraag en antwoord onder elkaar, recht onder de kop, met de pijl rechts zoals in de andere lijsten. */
+@media (max-width: 759px) {
+  .hn-routes { gap: 1.6rem; }
+  .hn-route { grid-template-columns: minmax(0, 1fr) auto; gap: .2rem .5rem; padding-block: 1.1rem 1.05rem; }
+  .hn-route .hn-pijl { grid-area: 1 / 2 / 3; margin-top: 0; }
+  .hn-route__vraag { font-size: clamp(1.2rem, 5.6vw, 1.35rem); }
+  .hn-route__antwoord { font-size: clamp(.9375rem, 4.2vw, 1rem); line-height: 1.4; text-wrap: balance; }
 }
 
 /* Telefoon: de twee knoppen van de hero naast elkaar, samen precies zo breed als de tekst. De letter schaalt mee met het scherm. */
