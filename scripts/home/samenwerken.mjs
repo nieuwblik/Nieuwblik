@@ -20,8 +20,7 @@ const ZWAAR = [1097, 640];
 const krap = SCHEDEL.map(([x, y]) => { const dx = x - ZWAAR[0], dy = y - ZWAAR[1], l = Math.hypot(dx, dy); const in_ = Math.min(1.6, Math.max(0, (TOT - y) / 20)); return [x - (dx / l) * in_, y - (dy / l) * in_]; });
 const masker = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${B}" height="${H}"><defs><filter id="z" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation=".9"/></filter></defs><path d="${vloeiend(krap)}V${TOT + 6}H${krap[0][0]}Z" fill="#fff" filter="url(#z)"/><rect x="900" y="${TOT}" width="410" height="110" fill="#fff"/><rect y="750" width="${B}" height="${H - 750}" fill="#fff"/></svg>`);
 const vrij = await sharp(BRON).ensureAlpha().composite([{ input: masker, blend: "dest-in" }]).png().toBuffer();
-const VAK = { left: 540, top: 486, width: 1100, height: 1334 };
-// Onderaan loopt hij uit, zoals op de slide.
-const fade = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${VAK.width}" height="${VAK.height}"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset=".56" stop-color="#fff"/><stop offset=".7" stop-color="#fff" stop-opacity=".72"/><stop offset=".88" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#g)"/></svg>`);
-const af = await sharp(await sharp(vrij).extract(VAK).png().toBuffer()).composite([{ input: fade, blend: "dest-in" }]).png().toBuffer();
+// Tot net boven de onderrand van de foto: daar staat hij op de bovenkant van de footer.
+const VAK = { left: 540, top: 486, width: 1100, height: 1330 };
+const af = await sharp(vrij).extract(VAK).png().toBuffer();
 for (const w of [550, 1100]) await sharp(af).resize(w).webp({ quality: 86, alphaQuality: 92 }).toFile(fileURLToPath(new URL(`../../src/assets/home/job-samen-${w}.webp`, import.meta.url)));

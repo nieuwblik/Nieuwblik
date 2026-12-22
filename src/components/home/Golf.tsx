@@ -32,7 +32,7 @@ const bemonster = (p: Punt[]): Punt[] =>
     return [as(0), as(1)];
   });
 
-interface Vorm {
+export interface Vorm {
   vlak: Punt;
   boven: Punt[];
   onder: Punt[];
@@ -40,7 +40,7 @@ interface Vorm {
   vlekken: [number, number, number, boolean?][];
 }
 
-const maak = (boven: Punt[], onder: Punt[], v: Omit<Vorm, "boven" | "onder">) => ({ ...v, boven: bemonster(boven), onder: bemonster(onder) });
+export const maak = (boven: Punt[], onder: Punt[], v: Omit<Vorm, "boven" | "onder">) => ({ ...v, boven: bemonster(boven), onder: bemonster(onder) });
 
 const BREED = maak(
   [[-80, 950], [280, 928], [660, 846], [1010, 668], [1350, 385], [1680, 208], [2080, 156]],
@@ -70,13 +70,55 @@ const omtrek = (v: Vorm, voortgang: number) => {
   return `M${heen.join("L")}L${terug.reverse().join("L")}Z`;
 };
 
-const Golf = ({ smal = false, className }: { smal?: boolean; className: string }) => {
-  const v = smal ? SMAL : BREED;
+interface GolfProps {
+  smal?: boolean;
+  /** Een eigen vorm, voor een golf buiten de hero. */
+  vorm?: Vorm;
+  /** Buiten de hero: zolang dit waar is, is de golf weg; wordt het onwaar, dan tekent hij zich na `na` seconden. */
+  wacht?: boolean;
+  na?: number;
+  className: string;
+}
+
+const Golf = ({ smal = false, vorm, wacht, na = 0, className }: GolfProps) => {
+  const v = vorm ?? (smal ? SMAL : BREED);
   const id = useId().replace(/[^a-zA-Z0-9]/g, "");
   const svg = useRef<SVGSVGElement>(null);
   const pad = useRef<SVGPathElement>(null);
 
+  const klaar = useRef(false);
   useEffect(() => {
+    const lijn = pad.current;
+    if (!lijn || wacht === undefined) return;
+    if (wacht) {
+      // Alvast halen, zodat de golf straks meteen kan beginnen.
+      void import("gsap").catch(() => {});
+      klaar.current = true;
+      lijn.setAttribute("d", omtrek(v, 0));
+      return;
+    }
+    if (!klaar.current) return;
+    klaar.current = false;
+    let weg = false;
+    let stop = () => {};
+    import("gsap").then(
+      ({ default: gsap }) => {
+        if (weg) return;
+        const stand = { p: 0 };
+        const loop = gsap.to(stand, { p: 1, duration: 1.5, delay: na, ease: "power2.inOut", onUpdate: () => lijn.setAttribute("d", omtrek(v, stand.p)) });
+        stop = () => loop.kill();
+      },
+      () => lijn.setAttribute("d", omtrek(v, 1)),
+    );
+    return () => {
+      weg = true;
+      stop();
+      lijn.setAttribute("d", omtrek(v, 1));
+    };
+  }, [v, wacht, na]);
+
+  useEffect(() => {
+    if (wacht !== undefined) return;
     const el = svg.current;
     const lijn = pad.current;
     // De variant voor de andere schermbreedte staat op display: none en hoeft niets te doen.
@@ -104,7 +146,7 @@ const Golf = ({ smal = false, className }: { smal?: boolean; className: string }
       weg = true;
       opruimen();
     };
-  }, [v]);
+  }, [v, wacht]);
 
   const [b, h] = v.vlak;
   const doek = { x: -b * 0.6, y: 0, width: b * 2.2, height: h * 1.2 };
