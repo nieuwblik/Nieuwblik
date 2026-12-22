@@ -16,8 +16,8 @@ import { LEVERTIJD, PRIJZEN, REVIEWS, euroTeken } from "@/config/business";
  *  - bovenaan een afsluitende call-to-action op een schermbrede sfeerfoto
  *    (avondstudio aan de haven, Higgsfield) die via een verloop overloopt in
  *    het groen van de footer;
- *  - daaronder het logo met omschrijving, vier korte linkkolommen en de
- *    juridische regel.
+ *  - daaronder links het logo met de contactgegevens, rechts vier korte
+ *    linkkolommen en onderaan een regel met WhatsApp en de reviews.
  * Op de homepage staat de foto-CTA uit (cta={false}): daar sluit de
  * WhatsApp-sectie de pagina al af.
  */
@@ -211,10 +211,8 @@ const Footer = ({ cta = true }: { cta?: boolean }) => {
       {cta && <FooterCta />}
 
       <div className="container mx-auto px-6 md:px-12">
-        <div
-          className={`grid grid-cols-2 gap-x-6 gap-y-12 py-16 md:py-20 lg:grid-cols-12 lg:gap-6 ${cta ? "" : "border-t border-white/10"}`}
-        >
-          <div className="col-span-2 lg:col-span-3">
+        <div className="voet-raster grid grid-cols-2 gap-x-6 gap-y-12 py-16 md:py-20 lg:grid-cols-12 lg:gap-6">
+          <div className="col-span-2 lg:col-span-4">
             <Link
               to="/"
               aria-label="Nieuwblik, naar de homepage"
@@ -229,10 +227,28 @@ const Footer = ({ cta = true }: { cta?: boolean }) => {
                 className="h-auto w-44 brightness-0 invert"
               />
             </Link>
-            <p className="mt-7 max-w-sm text-[0.9375rem] leading-relaxed text-white/65">
-              Webdesign bureau dat strategie en design combineert tot meetbaar
-              resultaat. Geen templates, elk project op maat gebouwd.
-            </p>
+            <ul className="mt-7 space-y-3 text-[0.9375rem] text-white/85">
+              <li>
+                <a
+                  href={address.googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`${LINK} leading-relaxed`}
+                >
+                  {address.street}, {address.postalCode} {address.city}
+                </a>
+              </li>
+              <li>
+                <a href={TELEFOON} className={LINK}>
+                  {companyInfo.phone}
+                </a>
+              </li>
+              <li>
+                <a href={`mailto:${companyInfo.email}`} className={LINK}>
+                  {companyInfo.email}
+                </a>
+              </li>
+            </ul>
           </div>
 
           <nav aria-label="Footer" className="contents">
@@ -245,7 +261,7 @@ const Footer = ({ cta = true }: { cta?: boolean }) => {
                 </li>
               ))}
             </Kolom>
-            <Kolom titel="Diensten" className="lg:col-span-3">
+            <Kolom titel="Diensten" className="lg:col-span-2">
               {DIENSTEN.map((l) => (
                 <li key={l.to}>
                   <Link to={l.to} className={LINK}>
@@ -263,48 +279,16 @@ const Footer = ({ cta = true }: { cta?: boolean }) => {
                 </li>
               ))}
             </Kolom>
+            <Kolom titel="Voorwaarden" className="lg:col-span-2">
+              {JURIDISCH.map((l) => (
+                <li key={l.to}>
+                  <Link to={l.to} className={LINK}>
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </Kolom>
           </nav>
-
-          <Kolom titel="Contact" className="lg:col-span-2">
-            <li>
-              <a href={TELEFOON} className={LINK}>
-                {companyInfo.phone}
-              </a>
-            </li>
-            <li>
-              <a
-                href={`mailto:${companyInfo.email}`}
-                className={`${LINK} [overflow-wrap:anywhere]`}
-              >
-                {companyInfo.email}
-              </a>
-            </li>
-            <li>
-              <a
-                href={address.googleMapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`${LINK} leading-relaxed`}
-              >
-                {address.street}
-                <br />
-                {address.postalCode} {address.city}
-              </a>
-            </li>
-            {VOLG.map((s) => (
-              <li key={s.label}>
-                <a
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${s.label} (opent in nieuw venster)`}
-                  className={LINK}
-                >
-                  {s.label}
-                </a>
-              </li>
-            ))}
-          </Kolom>
         </div>
 
         <div className="flex flex-col gap-2 border-t border-white/10 py-5 text-sm text-white/60 md:flex-row md:items-center md:justify-between">
@@ -312,14 +296,17 @@ const Footer = ({ cta = true }: { cta?: boolean }) => {
             © {jaar} {companyInfo.name} · KvK {companyInfo.kvk}
           </p>
           <ul className="flex flex-wrap items-center gap-x-6">
-            {JURIDISCH.map((l) => (
-              <li key={l.to}>
-                <Link
-                  to={l.to}
+            {VOLG.map((s) => (
+              <li key={s.label}>
+                <a
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${s.label} (opent in nieuw venster)`}
                   className={`${LINK} inline-flex min-h-11 items-center`}
                 >
-                  {l.label}
-                </Link>
+                  {s.label}
+                </a>
               </li>
             ))}
           </ul>

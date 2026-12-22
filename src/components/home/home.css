@@ -399,13 +399,23 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
 /* Footer op de homepage in antraciet */
 .hn-voet { position: relative; isolation: isolate; overflow: hidden; background: var(--antraciet-diep); }
 .hn-voet > footer { background: none !important; }
-/* Leisteen achter de footer. 'screen' maakt het zwart van de foto gelijk aan het antraciet, zodat er geen rand
-   te zien is; hij is gedempt omdat rechtsonder, waar de foto licht is, kleine links staan. */
-.hn-voet__foto { position: absolute; z-index: -1; right: 0; bottom: 0; width: 100%; max-width: none; height: 100%; object-fit: cover; object-position: 100% 100%; mix-blend-mode: screen; opacity: .36; pointer-events: none; -webkit-mask-image: linear-gradient(transparent, #000 60%); mask-image: linear-gradient(transparent, #000 60%); }
-/* De kleine regels onderaan staan op het lichtste deel van de foto: daar helderder dan in de gewone footer. */
+/* Staande banen op de lijnen van de kolom, elk met een eigen hoogte van het licht (VoetNieuw.tsx). De zachte schaduw aan de
+   rechterkant van elke baan maakt er een plooi van; de korrel is die van de golf. */
+.hn-voet__banen { position: absolute; z-index: -1; inset: 0 var(--hn-rand); display: grid; grid-template-columns: repeat(12, 1fr); pointer-events: none; }
+.hn-voet__banen i { position: relative; overflow: hidden; background: linear-gradient(90deg, rgb(255 255 255 / .028), rgb(255 255 255 / .004)); }
+.hn-voet__banen i::before { --m: linear-gradient(180deg, transparent calc(var(--y) - 66%), rgb(0 0 0 / .35) calc(var(--y) - 42%), #000 calc(var(--y) - 14%), #000 calc(var(--y) + 14%), rgb(0 0 0 / .35) calc(var(--y) + 42%), transparent calc(var(--y) + 66%)); content: ""; position: absolute; inset: 0; opacity: var(--sterk); background: url("../../assets/home/korrel.png") 0 0 / 170px, linear-gradient(90deg, transparent 30%, rgb(12 14 15 / .34)), linear-gradient(180deg, hsl(160 84% 15%) calc(var(--y) - 40%), hsl(160 84% 25%) calc(var(--y) - 16%), hsl(158 62% 38%) var(--y), hsl(160 84% 25%) calc(var(--y) + 16%), hsl(160 84% 15%) calc(var(--y) + 40%)); -webkit-mask-image: var(--m); mask-image: var(--m); }
+.hn-voet .voet-raster { padding-block: clamp(5rem, 11vw, 11rem) clamp(3.5rem, 6vw, 6rem); }
+.hn-voet .voet-raster h2 { display: flex; align-items: center; gap: .6rem; color: var(--wit) !important; font-weight: 600 !important; }
+/* Het blokje heeft de schuine hoek van de knoppen. */
+.hn-voet .voet-raster h2::before { content: ""; width: .6rem; height: .6rem; border-radius: 1px; background: hsl(158 62% 42%); clip-path: polygon(0 0, 100% 0, 100% 60%, 60% 100%, 0 100%); }
+@media (min-width: 1024px) { .hn-voet .voet-raster li { white-space: nowrap; } }
+@media (max-width: 1023px) { .hn-voet__banen { grid-template-columns: repeat(6, 1fr); opacity: .7; } .hn-voet__banen i:nth-child(odd) { display: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .hn-voet__banen i::before { transition: opacity .9s calc(var(--i) * 45ms), translate 1.1s calc(var(--i) * 45ms) cubic-bezier(.22, 1, .36, 1); }
+  .hn-voet__banen[data-wacht] i::before { opacity: 0; translate: 0 18%; }
+}
+/* De onderste regel is helderder dan in de gewone footer. */
 .hn-voet > footer > .container > :not(:first-child) :is(ul, p, h2) { color: rgb(255 255 255 / .86); }
-@media (min-width: 1800px) { .hn-voet__foto { opacity: .28; } }
-@media (max-width: 1023px) { .hn-voet__foto { width: 240%; height: auto; right: -50%; } }
 
 @media (min-width: 640px) { .hn-cases { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 1000px) { .hn-cases { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

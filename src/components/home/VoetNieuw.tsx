@@ -1,15 +1,27 @@
+import type { CSSProperties } from "react";
 import Footer from "@/components/Footer";
+import { useBinnenkomst } from "@/components/home/useBinnenkomst";
 import "@/components/home/home.css";
-import voet960 from "@/assets/home/voet-960.webp";
-import voet1600 from "@/assets/home/voet-1600.webp";
-import voet2560 from "@/assets/home/voet-2560.webp";
 
-/** De footer van de rebrand: de gewone footer op antraciet met de leisteenfoto erachter. */
-const VoetNieuw = () => (
-  <div className="hn-voet">
-    <img className="hn-voet__foto" src={voet1600} srcSet={`${voet960} 960w, ${voet1600} 1600w, ${voet2560} 2560w`} sizes="(max-width: 1023px) 240vw, 100vw" width={2560} height={1433} alt="" loading="lazy" decoding="async" />
-    <Footer cta={false} />
-  </div>
-);
+/** Per baan de hoogte van het licht (in procenten van de footer) en hoe sterk het is: samen één schuine gloed, het felst waar geen tekst staat. */
+const BANEN = [[108, 0.35], [94, 0.6], [72, 0.9], [42, 1], [8, 0.95], [-2, 0.5], [-2, 0.3], [4, 0.22], [10, 0.16], [16, 0.1], [22, 0.06], [28, 0.04]] as const;
+
+/**
+ * De footer van de rebrand: staande banen met een schuine groene gloed op antraciet. Het licht staat bovenaan op de plek
+ * waar de golf van "Wil je ook samenwerken?" de footer uit komt. Bij binnenkomst gaan de banen van links naar rechts aan.
+ */
+const VoetNieuw = () => {
+  const [banen, wacht] = useBinnenkomst<HTMLDivElement>("0px 0px -12% 0px");
+  return (
+    <div className="hn-voet">
+      <div ref={banen} className="hn-voet__banen" data-wacht={wacht ? "" : undefined} aria-hidden="true">
+        {BANEN.map(([y, sterk], i) => (
+          <i key={i} style={{ "--y": `${y}%`, "--sterk": sterk, "--i": i } as CSSProperties} />
+        ))}
+      </div>
+      <Footer cta={false} />
+    </div>
+  );
+};
 
 export default VoetNieuw;
