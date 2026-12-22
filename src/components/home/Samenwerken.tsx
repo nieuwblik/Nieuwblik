@@ -14,17 +14,23 @@ import job1100 from "@/assets/home/job-samen-1100.webp";
  * Bij binnenkomst schuift eerst Job omhoog; daarna trekt de groene golf uit de hero achter hem langs van links naar rechts.
  * De server levert de eindstand; zonder JavaScript of met minder beweging blijft die staan.
  */
-/** Breed: in de ruimte boven de vraag en de knoppen, omlaag naar Job en achter zijn schouder vandaan omhoog. */
+/** De golf komt links van Job uit de footer omhoog, gaat achter hem langs en loopt boven de knoppen naar rechts uit. */
 const GOLF_BREED = maak(
-  [[-60, 142], [260, 172], [620, 206], [906, 196], [1150, 122], [1480, 54], [1880, 22]],
-  [[-60, 168], [260, 212], [620, 266], [906, 278], [1150, 220], [1480, 162], [1880, 142]],
-  { vlak: [1812, 500], vlekken: [[120, 170, 260], [620, 236, 230, true], [1240, 150, 260], [1640, 90, 260, true]] },
+  [[520, 560], [566, 478], [650, 422], [805, 376], [970, 300], [1153, 208], [1427, 128], [1690, 88], [1900, 72]],
+  [[690, 570], [745, 500], [860, 448], [1006, 380], [1125, 318], [1249, 262], [1440, 218], [1690, 190], [1900, 180]],
+  { vlak: [1812, 500], vlekken: [[640, 470, 200], [890, 380, 230, true], [1250, 220, 240], [1640, 135, 270, true]] },
 );
-/** Smal: Job vult bijna de hele breedte; de golf komt links en rechts van hem tevoorschijn. */
+/** Smalle laptop: de knoppen staan dicht naast Job, dus hier klimt de golf steiler, achter zijn rug. */
+const GOLF_MIDDEN = maak(
+  [[440, 560], [482, 474], [560, 410], [660, 356], [775, 246], [890, 142], [1080, 84], [1290, 56], [1520, 42]],
+  [[600, 570], [650, 495], [715, 420], [775, 325], [835, 232], [940, 188], [1100, 162], [1300, 148], [1520, 140]],
+  { vlak: [1440, 490], vlekken: [[540, 450, 170], [700, 350, 180, true], [950, 160, 200], [1290, 100, 230, true]] },
+);
+/** Smal: Job vult bijna de hele breedte; de golf is links onder en rechts boven zijn schouder te zien. */
 const GOLF_SMAL = maak(
-  [[-30, 170], [70, 176], [195, 150], [300, 96], [420, 44]],
-  [[-30, 198], [70, 216], [195, 206], [300, 162], [420, 118]],
-  { vlak: [390, 340], vlekken: [[30, 190, 90], [195, 170, 100], [350, 100, 100, true]] },
+  [[-34, 385], [-8, 318], [60, 262], [170, 196], [285, 108], [430, 36]],
+  [[50, 395], [80, 340], [150, 296], [240, 222], [325, 158], [430, 112]],
+  { vlak: [390, 340], vlekken: [[20, 310, 90, true], [190, 230, 100], [350, 100, 100, true]] },
 );
 
 const Samenwerken = () => {
@@ -36,6 +42,7 @@ const Samenwerken = () => {
   return (
     <section ref={sectie} className="hn-sectie hn-samen">
       <Golf vorm={GOLF_BREED} wacht={wachtJob} na={0.65} className="hn-samen__golf hn-samen__golf--breed" />
+      <Golf vorm={GOLF_MIDDEN} wacht={wachtJob} na={0.65} className="hn-samen__golf hn-samen__golf--midden" />
       <div className="container">
         <div ref={beeld} className="hn-samen__beeld" data-wacht={wachtJob ? "" : undefined}>
           <Golf vorm={GOLF_SMAL} wacht={wachtJob} na={0.65} className="hn-samen__golf hn-samen__golf--smal" />

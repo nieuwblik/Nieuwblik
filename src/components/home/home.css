@@ -364,7 +364,7 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
 .hn-samen__beeld { --job: min(72vw, 20rem); position: relative; order: 1; margin-top: 2rem; }
 .hn-samen__beeld img { position: relative; left: 1.5%; display: block; width: var(--job); height: auto; margin-inline: auto; }
 .hn-samen__golf { position: absolute; z-index: -1; pointer-events: none; }
-.hn-samen__golf--breed { display: none; }
+.hn-samen__golf--breed, .hn-samen__golf--midden { display: none; }
 .hn-samen__golf--smal { bottom: 0; left: 50%; width: 100vw; height: 100%; transform: translateX(-50%); }
 .hn-samen__vraag { position: relative; }
 /* Het vlak met "samenwerken?" is 7,36 em breed: op een telefoon vult het precies de kolom. */
@@ -377,15 +377,16 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
   .hn-samen .container { position: relative; display: block; }
   .hn-samen__beeld { --job: clamp(17.5rem, 24vw, 22rem); margin-top: 0; }
   .hn-samen__golf--smal { display: none; }
-  .hn-samen__golf--breed { display: block; inset: 0; width: 100%; height: 100%; }
+  .hn-samen__golf--midden { display: block; inset: 0; width: 100%; height: 100%; }
   /* De vraag en de knoppen staan onderaan, op de lijnen van de kolom. */
   .hn-samen__vraag { position: absolute; right: var(--hn-rand); bottom: var(--rand); left: var(--hn-rand); display: flex; justify-content: space-between; align-items: flex-end; gap: 3rem; margin: 0; }
   .hn .hn-samen h2 { font-size: clamp(3rem, 3.5vw, 4.5rem); }
   .hn-samen .hn-lead { max-width: 24rem; margin-top: 0; }
   .hn-samen .hn-acties { flex-wrap: nowrap; margin-top: 1.5rem; }
 }
+@media (min-width: 1500px) { .hn-samen__golf--midden { display: none; } .hn-samen__golf--breed { display: block; inset: 0; width: 100%; height: 100%; } }
 /* Smalle laptop: Job iets kleiner en midden tussen de vraag en de knoppen, zodat er geen tekst over hem heen loopt. */
-@media (min-width: 1180px) and (max-width: 1319px) { .hn-samen__beeld { --job: 16.5rem; } .hn-samen__beeld img { left: -2.7%; } }
+@media (min-width: 1180px) and (max-width: 1399px) { .hn-samen__beeld { --job: 16.5rem; } .hn-samen__beeld img { left: -2.7%; } }
 @media (prefers-reduced-motion: no-preference) {
   .hn-samen__beeld img { transition: opacity .5s, translate .9s cubic-bezier(.22, 1, .36, 1); }
   .hn-samen__blok, .hn-samen__blok > span { transition: transform .7s .15s cubic-bezier(.16, 1, .3, 1); }
