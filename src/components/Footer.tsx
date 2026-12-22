@@ -4,6 +4,7 @@ import Reveal from "@/components/Reveal";
 import { AnimatedButton } from "@/components/ui/animated-button";
 import { useDarkNavSection } from "@/components/TabNav";
 import { useReducedMotion } from "@/lib/reduced-motion";
+import NMerk from "@/components/home/NMerk";
 import logo from "@/assets/logo.webp";
 import studio960 from "@/assets/footer/footer-studio-960.webp";
 import studio1600 from "@/assets/footer/footer-studio-1600.webp";
@@ -16,10 +17,11 @@ import { LEVERTIJD, PRIJZEN, REVIEWS, euroTeken } from "@/config/business";
  *  - bovenaan een afsluitende call-to-action op een schermbrede sfeerfoto
  *    (avondstudio aan de haven, Higgsfield) die via een verloop overloopt in
  *    het groen van de footer;
- *  - daaronder links het logo met de contactgegevens, rechts vier korte
- *    linkkolommen en onderaan een regel met WhatsApp en de reviews.
+ *  - daaronder links het logo met omschrijving, rechts vier korte
+ *    linkkolommen en onderaan de juridische regel.
  * Op de homepage staat de foto-CTA uit (cta={false}): daar sluit de
- * WhatsApp-sectie de pagina al af.
+ * sectie met Job de pagina al af. Boven de footer staat daar het logo in het
+ * groot (home/VoetNieuw.tsx), dus hier alleen de N met de naam.
  */
 
 const GROEN = "hsl(160 84% 12%)";
@@ -57,8 +59,18 @@ const WERKGEBIED = [
 ];
 
 const VOLG = [
-  { label: "WhatsApp", href: companyInfo.whatsapp },
-  { label: "Google-reviews", href: REVIEWS.profielUrl },
+  {
+    label: "WhatsApp",
+    href: companyInfo.whatsapp,
+    vlak: "0 0 24 24",
+    pad: "M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z",
+  },
+  {
+    label: "Google-reviews",
+    href: REVIEWS.profielUrl,
+    vlak: "0 0 24 24",
+    pad: "M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z",
+  },
 ];
 
 const JURIDISCH = [
@@ -218,37 +230,26 @@ const Footer = ({ cta = true }: { cta?: boolean }) => {
               aria-label="Nieuwblik, naar de homepage"
               className="inline-block"
             >
-              <img
-                src={logo}
-                alt="Nieuwblik"
-                width={400}
-                height={113}
-                loading="lazy"
-                className="h-auto w-44 brightness-0 invert"
-              />
+              {cta ? (
+                <img
+                  src={logo}
+                  alt="Nieuwblik"
+                  width={400}
+                  height={113}
+                  loading="lazy"
+                  className="h-auto w-44 brightness-0 invert"
+                />
+              ) : (
+                <span className="voet-naam">
+                  <NMerk />
+                  {companyInfo.name}
+                </span>
+              )}
             </Link>
-            <ul className="mt-7 space-y-3 text-[0.9375rem] text-white/85">
-              <li>
-                <a
-                  href={address.googleMapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`${LINK} leading-relaxed`}
-                >
-                  {address.street}, {address.postalCode} {address.city}
-                </a>
-              </li>
-              <li>
-                <a href={TELEFOON} className={LINK}>
-                  {companyInfo.phone}
-                </a>
-              </li>
-              <li>
-                <a href={`mailto:${companyInfo.email}`} className={LINK}>
-                  {companyInfo.email}
-                </a>
-              </li>
-            </ul>
+            <p className="mt-6 max-w-sm text-[0.9375rem] leading-relaxed text-white/65">
+              Webdesign bureau dat strategie en design combineert tot meetbaar
+              resultaat. Geen templates, elk project op maat gebouwd.
+            </p>
           </div>
 
           <nav aria-label="Footer" className="contents">
@@ -279,34 +280,73 @@ const Footer = ({ cta = true }: { cta?: boolean }) => {
                 </li>
               ))}
             </Kolom>
-            <Kolom titel="Voorwaarden" className="lg:col-span-2">
-              {JURIDISCH.map((l) => (
-                <li key={l.to}>
-                  <Link to={l.to} className={LINK}>
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
-            </Kolom>
           </nav>
+
+          <Kolom titel="Contact" className="lg:col-span-2">
+            <li>
+              <a href={TELEFOON} className={LINK}>
+                {companyInfo.phone}
+              </a>
+            </li>
+            <li>
+              <a href={`mailto:${companyInfo.email}`} className={LINK}>
+                {companyInfo.email}
+              </a>
+            </li>
+            <li>
+              <a
+                href={address.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${LINK} inline-block leading-relaxed`}
+              >
+                {address.street}
+                <br />
+                {address.postalCode} {address.city}
+              </a>
+            </li>
+            <li className="flex gap-3 pt-2">
+              {VOLG.map((v) => (
+                <a
+                  key={v.label}
+                  href={v.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${v.label} (opent in nieuw venster)`}
+                  className="grid h-11 w-11 place-items-center rounded-[4px] bg-white/10 text-white transition-colors duration-200 hover:bg-white hover:text-[#1d1f20]"
+                  style={{
+                    clipPath:
+                      "polygon(0 0, 100% 0, 100% calc(100% - 11px), calc(100% - 11px) 100%, 0 100%)",
+                  }}
+                >
+                  <svg
+                    viewBox={v.vlak}
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                    className="h-[1.15rem] w-[1.15rem]"
+                  >
+                    <path d={v.pad} />
+                  </svg>
+                </a>
+              ))}
+            </li>
+          </Kolom>
         </div>
 
-        <div className="flex flex-col gap-2 border-t border-white/10 py-5 text-sm text-white/60 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-2 border-t border-white/10 py-5 text-sm text-white/60 md:flex-row md:items-center md:justify-between md:pr-28">
           <p>
             © {jaar} {companyInfo.name} · KvK {companyInfo.kvk}
           </p>
           <ul className="flex flex-wrap items-center gap-x-6">
-            {VOLG.map((s) => (
-              <li key={s.label}>
-                <a
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${s.label} (opent in nieuw venster)`}
+            {JURIDISCH.map((l) => (
+              <li key={l.to}>
+                <Link
+                  to={l.to}
                   className={`${LINK} inline-flex min-h-11 items-center`}
                 >
-                  {s.label}
-                </a>
+                  {l.label}
+                </Link>
               </li>
             ))}
           </ul>

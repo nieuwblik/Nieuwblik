@@ -3,6 +3,7 @@ import type gsapType from "gsap";
 import { ChevronDown } from "lucide-react";
 import { Link } from "@/lib/router-compat";
 import Pijl from "@/components/home/Pijl";
+import NMerk from "@/components/home/NMerk";
 import "@/components/home/menu.css";
 
 import rodee from "@/assets/menu/rodee.webp";
@@ -95,12 +96,6 @@ const GROEPEN: Groep[] = [
 type Gsap = typeof gsapType;
 const paneelId = (titel: string) => `mn-${titel.toLowerCase().replace(" ", "-")}`;
 const minderBeweging = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-const Logo = () => (
-  <svg viewBox="0 0 392 436.8" fill="currentColor" aria-hidden="true" focusable="false">
-    <path d="M0 0L133.3 0L258.7 222.9L258.7 0L392 0L392 436.8L358.7 423.2L325.4 412.1L292 403.6L258.7 397.6L133.3 174.7L133.3 397.6L100 403.6L66.6 412.1L33.3 423.2L0 436.8Z" />
-  </svg>
-);
 
 /** De beweging. Alles op transform en opacity, behalve de breedte van de kleine pil. */
 const ZACHT = "power3.out";
@@ -332,7 +327,7 @@ const MenuNieuw = ({ kopRef, donker }: { kopRef: RefObject<HTMLElement | null>; 
         }}
       >
         <Link to="/" className="mn-logo" aria-label="Nieuwblik, naar de homepage" onClick={() => setMobiel(false)}>
-          <Logo />
+          <NMerk />
         </Link>
         <nav ref={navRef} className="mn-nav" aria-label="Hoofdnavigatie">
           <span ref={pilRef} className="mn-pil" aria-hidden="true" />
