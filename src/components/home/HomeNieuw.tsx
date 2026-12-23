@@ -9,6 +9,7 @@ import Lint from "@/components/home/Lint";
 import Pijl from "@/components/home/Pijl";
 import Reviews from "@/components/home/Reviews";
 import Samenwerken from "@/components/home/Samenwerken";
+import Vindbaar from "@/components/home/Vindbaar";
 import Vragen from "@/components/home/Vragen";
 import { useBinnenkomst } from "@/components/home/useBinnenkomst";
 import Trijntje from "@/components/home/Trijntje";
@@ -117,9 +118,15 @@ const HomeNieuw = () => {
 
         <section className="hn-sectie hn-vraag" aria-labelledby="hn-routes">
           <div className="container hn-routes">
-            <h2 className="hn-kop" id="hn-routes">
-              Waar kunnen we je mee helpen?
-            </h2>
+            <div className="hn-routes__kop">
+              <h2 className="hn-kop" id="hn-routes">
+                Waar kunnen we je mee helpen?
+              </h2>
+              <p>
+                Nieuwblik ontwerpt en bouwt websites en webshops vanuit Enkhuizen, voor ondernemers door heel Nederland. Lees meer over een{" "}
+                <Link to="/website-laten-maken-enkhuizen">website laten maken in Enkhuizen</Link>.
+              </p>
+            </div>
             <ul>
               {ROUTES.map((r) => (
                 <li key={r.naar}>
@@ -165,6 +172,8 @@ const HomeNieuw = () => {
           </ul>
         </div>
       </section>
+
+      <Vindbaar />
 
       <Fouten />
 

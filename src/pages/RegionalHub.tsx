@@ -12,7 +12,8 @@ import { AnimatedButton } from "@/components/ui/animated-button";
 import { companyInfo } from "@/config/company";
 import LandingHero from "@/components/LandingHero";
 import { TekstBlok } from "@/components/dienst/BeeldBlok";
-import { Sectie, SectieKop } from "@/components/dienst/DienstBlokken";
+import { Linkjes, Sectie, SectieKop } from "@/components/dienst/DienstBlokken";
+import { REGIOS } from "@/data/regioLinks";
 import NotFound from "./NotFound";
 
 // Deze drie eerst, aangevuld tot zes met de nieuwste cases.
@@ -295,6 +296,16 @@ const RegionalHub = () => {
             <AnimatedButton to="/over-ons">Meer over ons</AnimatedButton>
           </div>
         </TekstBlok>
+
+        <Sectie>
+          <SectieKop titel="Ook actief in de rest van Nederland" />
+          <Linkjes
+            items={[
+              ...REGIOS.filter((r) => r.slug !== hub.slug).map((r) => ({ label: r.naam, to: `/regio/${r.slug}` })),
+              { label: "Webdesign bureau in Nederland", to: "/webdesign-bureau" },
+            ]}
+          />
+        </Sectie>
 
       </main>
       <Footer />

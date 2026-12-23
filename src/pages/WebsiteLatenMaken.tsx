@@ -179,6 +179,7 @@ const WebsiteLatenMaken = () => {
               { label: "Oost-Nederland", to: "/regio/oost-nederland" },
               { label: "Zuid-Nederland", to: "/regio/zuid-nederland" },
               { label: "Noord-Nederland", to: "/regio/noord-nederland" },
+              { label: "Webdesign bureau in Nederland", to: "/webdesign-bureau" },
             ]}
           />
           <p className="mt-10 max-w-3xl text-lg font-light leading-relaxed" style={{ color: INKT_65 }}>

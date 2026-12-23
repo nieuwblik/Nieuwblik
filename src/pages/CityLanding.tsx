@@ -20,6 +20,7 @@ import GoogleReviewMuur from "@/components/GoogleReviewMuur";
 import { AnimatedButton } from "@/components/ui/animated-button";
 import { getCityBySlug } from "@/data/cities";
 import { getCityExtra } from "@/data/cityExtras";
+import { regioVanPlaats } from "@/data/regioLinks";
 import { companyInfo } from "@/config/company";
 
 // Zes cases, nieuwste eerst, in het raster van de portfoliopagina.
@@ -47,6 +48,7 @@ const CityLanding = ({ slug }: { slug: string }) => {
   const nearbyCities = (extra?.nearby ?? [])
     .map((s) => getCityBySlug(s))
     .filter((c): c is NonNullable<typeof c> => Boolean(c));
+  const regio = regioVanPlaats(city.slug);
   const webPageJsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -154,7 +156,7 @@ const CityLanding = ({ slug }: { slug: string }) => {
           </p>
           </>)}
 
-          {nearbyCities.length > 0 && (
+          {(nearbyCities.length > 0 || regio) && (
             <div className="mt-8 pt-8 border-t border-border">
               <p className="text-sm text-muted-foreground mb-3">Ook actief in de buurt:</p>
               <div className="flex flex-wrap gap-3">
@@ -167,6 +169,11 @@ const CityLanding = ({ slug }: { slug: string }) => {
                     Website laten maken {c.name}
                   </Link>
                 ))}
+                {regio && (
+                  <Link to={`/regio/${regio.slug}`} className="text-sm text-accent hover:underline font-semibold">
+                    Website laten maken {regio.naam}
+                  </Link>
+                )}
               </div>
             </div>
           )}
