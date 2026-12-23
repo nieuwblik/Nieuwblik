@@ -1,23 +1,13 @@
 import { PRIJZEN, LEVERTIJD, euroTeken } from "@/config/business";
 import { faqPage } from "@/lib/structured-data";
 import { SITE_URL } from "@/config/site";
-import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
-import Reveal from "@/components/Reveal";
-import CaseGrid from "@/components/CaseGrid";
 import { kiesCases } from "@/lib/cases";
-import { AnimatedButton } from "@/components/ui/animated-button";
-import { ShoppingCart, CreditCard, BarChart3 } from "lucide-react";
-import FAQSection from "@/components/FAQSection";
-import {
-  DienstHero,
-  GroenPaneel,
-  Inbegrepen,
-  Quote,
-  Sectie,
-  SectieKop,
-  Stappen,
-} from "@/components/dienst/DienstBlokken";
+import Samenwerken from "@/components/home/Samenwerken";
+import { VierCases, VragenMetIntro, Werkwijze } from "@/components/nieuw/DienstDelen";
+import PaginaNieuw from "@/components/nieuw/PaginaNieuw";
+import { LichteSectie, SectieKop } from "@/components/nieuw/Sectie";
+import { DienstHero, GroenPaneel, Inbegrepen, Quote } from "@/components/dienst/DienstBlokken";
 import { BeeldSectie, BlokLijst, BlokTekst } from "@/components/dienst/BeeldBlok";
 
 // De webshopcases uit het portfolio, met het caseraster van de homepage.
@@ -26,19 +16,16 @@ const cases = kiesCases(["kyodai-originals", "bushido-shop", "een-bundel-geluk",
 const Webshops = () => {
   const usps = [
   {
-    icon: ShoppingCart,
     title: "Gebruiksvriendelijk",
     subtitle: "Makkelijk bestellen",
     description: "Intuïtieve checkout flow die bezoekers moeiteloos door het aankoopproces leidt met minimale klikken."
   },
   {
-    icon: CreditCard,
     title: "Veilige betalingen",
     subtitle: "iDEAL, Klarna & meer",
     description: "Alle populaire betaalmethoden geïntegreerd met bankniveau beveiliging voor zorgeloos winkelen."
   },
   {
-    icon: BarChart3,
     title: "Groei & inzichten",
     subtitle: "Data-gedreven verkoop",
     description: "Realtime dashboards tonen conversies, bestsellers en klantgedrag voor slimme beslissingen."
@@ -124,7 +111,7 @@ const Webshops = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <PaginaNieuw>
       <SEOHead
         title="Webshop Laten Maken Enkhuizen | E-commerce West-Friesland"
         description={`Webshop laten maken in Enkhuizen? Professionele webshops met iDEAL, Klarna en voorraadbeheer. Webshop bureau West-Friesland. Vanaf ${euroTeken(PRIJZEN.webshopVanaf)}.`}
@@ -136,8 +123,6 @@ const Webshops = () => {
         { name: "Diensten", url: `${SITE_URL}/diensten` },
         { name: "Webshops", url: `${SITE_URL}/diensten/webshops` }]
         } />
-      
-
 
       <DienstHero
         kruimels={[
@@ -160,12 +145,9 @@ const Webshops = () => {
         <BlokLijst items={usps.map((u) => ({ h3: u.title, sub: u.subtitle, text: u.description }))} />
       </BeeldSectie>
 
-      <Sectie>
-        <SectieKop titel="Zo bouwen wij jouw webshop" intro="Van idee tot verkopende webshop in vier stappen" />
-        <Stappen items={steps} />
-      </Sectie>
+      <Werkwijze titel="Zo bouwen wij jouw webshop" intro="Van idee tot verkopende webshop in vier stappen" stappen={steps} />
 
-      <Sectie>
+      <LichteSectie>
         <SectieKop titel="Wat zit er in jouw webshop?" intro="Complete webshop oplossing zonder verborgen kosten" />
         <Inbegrepen
           standaardTitel="Standaard inbegrepen"
@@ -173,7 +155,7 @@ const Webshops = () => {
           extraTitel="Optionele uitbreidingen"
           extra={optionalModules}
         />
-      </Sectie>
+      </LichteSectie>
 
       <GroenPaneel
         titel="Klaar om online te verkopen?"
@@ -181,38 +163,19 @@ const Webshops = () => {
         knop={{ label: "Vraag een offerte aan", to: "/contact" }}
       />
 
-      <Sectie>
-        <SectieKop titel="Recente webshop projecten" intro="Bekijk enkele van onze succesvolle e-commerce projecten" />
-        <Reveal afstand={24}>
-          <CaseGrid projects={cases} />
-        </Reveal>
-        <div className="mt-16 md:mt-20">
-          <AnimatedButton to="/portfolio">
-            Bekijk alle projecten
-          </AnimatedButton>
-        </div>
-      </Sectie>
+      <VierCases titel="Recente webshop projecten" intro="Bekijk enkele van onze succesvolle e-commerce projecten" cases={cases} />
 
-      <FAQSection
-        kop="Veelgestelde vragen"
-        intro="Alles wat je wilt weten over onze webshops"
-        vragen={faqs}
-        actie={
-          <AnimatedButton to="/gratis-website-analyse">
-            Gratis website-analyse
-          </AnimatedButton>
-        }
-      />
+      <VragenMetIntro intro="Alles wat je wilt weten over onze webshops" vragen={faqs} />
 
-      <Sectie>
+      <LichteSectie>
         <Quote
           tekst="Onze webshop draait nu volledig automatisch. Orders komen binnen, betalingen worden verwerkt en klanten krijgen automatisch hun verzendinfo. Echt ontzorgd!"
           naam="Tevreden webshop klant"
         />
-      </Sectie>
+      </LichteSectie>
 
-      <Footer />
-    </div>
+      <Samenwerken />
+    </PaginaNieuw>
   );
 };
 

@@ -2,9 +2,12 @@ import { kiesCases } from "@/lib/cases";
 import BenefitList from "@/components/BenefitList";
 import { PRIJZEN, LEVERTIJD } from "@/config/business";
 import { SITE_URL } from "@/config/site";
-import { useParams, Link } from "@/lib/router-compat";
-import { ArrowRight } from "lucide-react";
-import Footer from "@/components/Footer";
+import { useParams } from "@/lib/router-compat";
+import Samenwerken from "@/components/home/Samenwerken";
+import MeerLinks from "@/components/nieuw/MeerLinks";
+import PaginaNieuw from "@/components/nieuw/PaginaNieuw";
+import Plaatsen from "@/components/nieuw/Plaatsen";
+import { LichteSectie, SectieKop } from "@/components/nieuw/Sectie";
 import SEOHead from "@/components/SEOHead";
 import LandingFaq from "@/components/LandingFaq";
 import CaseGrid from "@/components/CaseGrid";
@@ -12,7 +15,6 @@ import { AnimatedButton } from "@/components/ui/animated-button";
 import { companyInfo } from "@/config/company";
 import LandingHero from "@/components/LandingHero";
 import { TekstBlok } from "@/components/dienst/BeeldBlok";
-import { Linkjes, Sectie, SectieKop } from "@/components/dienst/DienstBlokken";
 import { REGIOS } from "@/data/regioLinks";
 import NotFound from "./NotFound";
 
@@ -220,7 +222,7 @@ const RegionalHub = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <PaginaNieuw className="hr-pagina">
       <SEOHead
         title={hub.title}
         description={hub.description}
@@ -232,84 +234,54 @@ const RegionalHub = () => {
           { name: hub.name, url },
         ]}
       />
-      <main>
-        <LandingHero
-          h1={hub.h1}
-          subtitle={hub.intro}
-          knoppen={
-            <AnimatedButton to="/contact">
-              Vraag een offerte aan
-            </AnimatedButton>
-          }
+
+      <LandingHero h1={hub.h1} subtitle={hub.intro} knoppen={<AnimatedButton to="/contact">Vraag een offerte aan</AnimatedButton>} />
+
+      <BenefitList
+        h2={`Waarom ondernemers in ${hub.name} voor Nieuwblik kiezen`}
+        items={hub.strengths.map((s) => ({ h3: s.title, text: s.text }))}
+      />
+
+      <LichteSectie>
+        <SectieKop titel={`Vind jouw lokale websitepartner in ${hub.name}`} />
+        <Plaatsen items={hub.cities.map((c) => ({ naam: c.name, noot: c.note, to: `/website-laten-maken-${c.slug}` }))} />
+      </LichteSectie>
+
+      <LichteSectie>
+        <SectieKop
+          titel="Websites die bezoekers omzetten in klanten"
+          intro="Een greep uit websites die we recent opleverden. Van webshop tot leadgeneratie, elke case gebouwd voor snelheid, conversie en lokale vindbaarheid."
+          actie={<AnimatedButton to="/portfolio">Bekijk het volledige portfolio</AnimatedButton>}
         />
+        <CaseGrid projects={HUB_CASES[hub.slug] ? kiesCases(HUB_CASES[hub.slug]) : hubCases} />
+      </LichteSectie>
 
-        <BenefitList
-          h2={`Waarom ondernemers in ${hub.name} voor Nieuwblik kiezen`}
-          items={hub.strengths.map((s) => ({ h3: s.title, text: s.text }))}
+      <LandingFaq h2={`Veelgestelde vragen over website laten maken in ${hub.name}`} items={hub.faq} />
+
+      <TekstBlok kop="Justin & Job achter Nieuwblik">
+        <p>
+          Wij zijn Justin en Job, twee gedreven ontwerpers en developers uit Enkhuizen. Geen groot bureau met accountmanagers en tussenlagen, maar een klein team met korte lijnen. Je spreekt altijd degene die ook daadwerkelijk aan jouw website bouwt.
+        </p>
+        <p>
+          Ook voor ondernemers in {hub.name} werken we persoonlijk. We plannen graag een videocall om jouw plan door te nemen; spreek je elkaar liever in het echt, dan komen we in overleg bij je langs. Je spreekt altijd één van ons, en binnen 24 uur heb je een duidelijk voorstel.
+        </p>
+        <div className="hr-knop">
+          <AnimatedButton to="/over-ons">Meer over ons</AnimatedButton>
+        </div>
+      </TekstBlok>
+
+      <LichteSectie>
+        <SectieKop titel="Ook actief in de rest van Nederland" />
+        <MeerLinks
+          items={[
+            ...REGIOS.filter((r) => r.slug !== hub.slug).map((r) => ({ label: r.naam, to: `/regio/${r.slug}` })),
+            { label: "Webdesign bureau in Nederland", to: "/webdesign-bureau" },
+          ]}
         />
+      </LichteSectie>
 
-        <Sectie>
-          <SectieKop titel={`Vind jouw lokale websitepartner in ${hub.name}`} />
-          <div className="grid grid-cols-1 gap-x-10 sm:grid-cols-2 md:grid-cols-3">
-            {hub.cities.map((c) => (
-              <Link
-                key={c.slug}
-                to={`/website-laten-maken-${c.slug}`}
-                className="group block border-t border-border py-5"
-              >
-                <span className="flex items-center justify-between gap-3">
-                  <span className="text-lg font-semibold text-foreground transition-colors group-hover:text-accent">{c.name}</span>
-                  <ArrowRight className="h-4 w-4 transition-[translate,color] duration-300 group-hover:translate-x-0.5 text-[hsl(var(--sw-ink))] group-hover:text-[hsl(var(--sw-green))]" />
-                </span>
-                <span className="mt-1 block text-sm text-muted-foreground">{c.note}</span>
-              </Link>
-            ))}
-          </div>
-        </Sectie>
-
-        <section className="bg-background py-16 md:py-24">
-          <div className="container mx-auto px-4 sm:px-6">
-            <div className="mb-12 max-w-4xl md:mb-16">
-              <h2 className="sectie-kop">Websites die bezoekers omzetten in klanten</h2>
-              <p className="mt-6 max-w-2xl text-lg font-light leading-relaxed text-muted-foreground">Een greep uit websites die we recent opleverden. Van webshop tot leadgeneratie, elke case gebouwd voor snelheid, conversie en lokale vindbaarheid.</p>
-            </div>
-            <CaseGrid projects={HUB_CASES[hub.slug] ? kiesCases(HUB_CASES[hub.slug]) : hubCases} />
-            <div className="mt-12">
-              <AnimatedButton to="/portfolio" variant="outline">
-                Bekijk het volledige portfolio
-              </AnimatedButton>
-            </div>
-          </div>
-        </section>
-
-        <LandingFaq h2={`Veelgestelde vragen over website laten maken in ${hub.name}`} items={hub.faq} />
-
-        {/* De teamfoto staat al in de hero; hier alleen het verhaal. */}
-        <TekstBlok kop="Justin & Job achter Nieuwblik">
-          <p>
-            Wij zijn Justin en Job, twee gedreven ontwerpers en developers uit Enkhuizen. Geen groot bureau met accountmanagers en tussenlagen, maar een klein team met korte lijnen. Je spreekt altijd degene die ook daadwerkelijk aan jouw website bouwt.
-          </p>
-          <p>
-            Ook voor ondernemers in {hub.name} werken we persoonlijk. We plannen graag een videocall om jouw plan door te nemen; spreek je elkaar liever in het echt, dan komen we in overleg bij je langs. Je spreekt altijd één van ons, en binnen 24 uur heb je een duidelijk voorstel.
-          </p>
-          <div className="pt-3">
-            <AnimatedButton to="/over-ons">Meer over ons</AnimatedButton>
-          </div>
-        </TekstBlok>
-
-        <Sectie>
-          <SectieKop titel="Ook actief in de rest van Nederland" />
-          <Linkjes
-            items={[
-              ...REGIOS.filter((r) => r.slug !== hub.slug).map((r) => ({ label: r.naam, to: `/regio/${r.slug}` })),
-              { label: "Webdesign bureau in Nederland", to: "/webdesign-bureau" },
-            ]}
-          />
-        </Sectie>
-
-      </main>
-      <Footer />
-    </div>
+      <Samenwerken />
+    </PaginaNieuw>
   );
 };
 

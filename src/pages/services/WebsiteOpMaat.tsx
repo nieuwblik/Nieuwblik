@@ -1,23 +1,13 @@
 import { PRIJZEN, LEVERTIJD, euroTeken } from "@/config/business";
 import { SITE_URL } from "@/config/site";
-import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
-import CaseGrid from "@/components/CaseGrid";
 import { kiesCases } from "@/lib/cases";
-import Reveal from "@/components/Reveal";
-import { AnimatedButton } from "@/components/ui/animated-button";
-import { Palette, Zap, Bot } from "lucide-react";
-import {
-  DienstHero,
-  GroenPaneel,
-  INKT_65,
-  Inbegrepen,
-  Quote,
-  RAND,
-  Sectie,
-  SectieKop,
-  Stappen,
-} from "@/components/dienst/DienstBlokken";
+import Samenwerken from "@/components/home/Samenwerken";
+import { VierCases, Werkwijze } from "@/components/nieuw/DienstDelen";
+import PaginaNieuw from "@/components/nieuw/PaginaNieuw";
+import { LichteSectie, SectieKop } from "@/components/nieuw/Sectie";
+import { DienstHero, GroenPaneel, Inbegrepen, Quote } from "@/components/dienst/DienstBlokken";
+import { BeeldSectie, BlokLijst, BlokTekst } from "@/components/dienst/BeeldBlok";
 
 // Zelfde cases als voorheen, nu met het caseraster van de homepage.
 const cases = kiesCases(["puur-in-harmonie", "interieur-studio-laan", "danique-kwakman", "erica-van-dijk"], 4);
@@ -29,21 +19,17 @@ import geminiLogo from "@/assets/tools/gemini-logo.webp";
 import wordpressLogo from "@/assets/tools/wordpress.svg";
 import elementorLogo from "@/assets/tools/elementor.svg";
 import woocommerceLogo from "@/assets/tools/woocommerce.svg";
-import { BeeldSectie, BlokLijst, BlokTekst } from "@/components/dienst/BeeldBlok";
 
 const WebsiteOpMaat = () => {
   const usps = [{
-    icon: Palette,
     title: "Design excellence",
     subtitle: "Luxe en branding",
     description: "Elk ontwerp begint in Figma waar we jouw unieke merkidentiteit tot leven brengen met oog voor detail en luxe uitstraling."
   }, {
-    icon: Zap,
     title: "Technische fundering",
     subtitle: "Snelheid en schone code",
     description: "Gebouwd met Lovable en moderne technologie voor bliksemsnelle laadtijden en perfecte Google scores."
   }, {
-    icon: Bot,
     title: "AI & automatisering",
     subtitle: "Efficiëntie en funneling",
     description: "Slimme integraties zorgen voor optimale vindbaarheid en automatische leadgeneratie."
@@ -94,7 +80,7 @@ const WebsiteOpMaat = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <PaginaNieuw>
       <SEOHead
         title="Website op maat laten maken | Snel en vindbaar - Nieuwblik"
         description={`Een website op maat, ontworpen en gebouwd door Justin en Job. Snel, vindbaar in Google en binnen ${LEVERTIJD.standaard} live. Vanaf ${euroTeken(PRIJZEN.starter)}.`}
@@ -106,8 +92,6 @@ const WebsiteOpMaat = () => {
         { name: "Diensten", url: `${SITE_URL}/diensten` },
         { name: "Website op maat", url: `${SITE_URL}/diensten/website-op-maat` }]
         } />
-      
-
 
       <DienstHero
         kruimels={[
@@ -130,12 +114,9 @@ const WebsiteOpMaat = () => {
         <BlokLijst items={usps.map((u) => ({ h3: u.title, sub: u.subtitle, text: u.description }))} />
       </BeeldSectie>
 
-      <Sectie>
-        <SectieKop titel="Het website project stappenplan" intro="Transparant en efficiënt: zo bouwen wij jouw website" />
-        <Stappen items={steps} />
-      </Sectie>
+      <Werkwijze titel="Het website project stappenplan" intro="Transparant en efficiënt: zo bouwen wij jouw website" stappen={steps} />
 
-      <Sectie>
+      <LichteSectie>
         <SectieKop titel="Wat is inbegrepen?" intro="Heldere scope en verwachtingen voor jouw project" />
         <Inbegrepen
           standaardTitel="Inbegrepen standaard"
@@ -143,7 +124,7 @@ const WebsiteOpMaat = () => {
           extraTitel="Optionele modules"
           extra={optionalModules}
         />
-      </Sectie>
+      </LichteSectie>
 
       <GroenPaneel
         titel="Elk project is uniek"
@@ -151,55 +132,39 @@ const WebsiteOpMaat = () => {
         knop={{ label: "Ontvang een offerte", to: "/contact" }}
       />
 
-      <Sectie>
-        <SectieKop titel="Recente website projecten" intro="Bekijk enkele van onze meest recente succesvolle website projecten" />
-        <Reveal afstand={24}>
-          <CaseGrid projects={cases} />
-        </Reveal>
-        <div className="mt-16 md:mt-20">
-          <AnimatedButton to="/portfolio">
-            Bekijk alle projecten
-          </AnimatedButton>
-        </div>
-      </Sectie>
+      <VierCases titel="Recente website projecten" intro="Bekijk enkele van onze meest recente succesvolle website projecten" cases={cases} />
 
-      <Sectie>
+      <LichteSectie>
         <Quote
           tekst="Nieuwblik heeft onze website binnen een week live gezet. De snelheid en professionaliteit zijn ongekend. We krijgen nu dagelijks nieuwe aanvragen via de site!"
           naam="Niels van Esveld, Esveld Installatie"
         />
-      </Sectie>
+      </LichteSectie>
 
-      <Sectie>
-        <SectieKop titel="Gebouwd met de beste tools" intro="We gebruiken moderne technologie voor maximale snelheid en vindbaarheid" />
-        <div className="grid grid-cols-3 gap-4 sm:grid-cols-4 lg:grid-cols-7">
-          {tools.map((tool, index) => {
-            const tegel = (
-              <>
-                <span className="flex h-20 w-full items-center justify-center rounded-2xl border bg-white p-4 transition-colors group-hover:border-[hsl(var(--sw-green)/0.4)]" style={{ borderColor: RAND }}>
-                  <img src={tool.logo} alt={tool.name} className="h-10 w-10 object-contain" loading="lazy" width="40" height="40" />
-                </span>
-                <span className="mt-3 block text-sm font-medium sw-ink">{tool.name}</span>
-              </>
-            );
-            return (
-              <Reveal key={tool.name} afstand={16} delay={index * 0.04} className="group text-center">
-                {tegel}
-              </Reveal>
-            );
-          })}
+      <LichteSectie>
+        <div className="hl-duo">
+          <div>
+            <SectieKop titel="Gebouwd met de beste tools" intro="We gebruiken moderne technologie voor maximale snelheid en vindbaarheid" />
+            <div className="hl-tekst hl-onder">
+              <p className="hp-zacht">
+                <strong>Ook mogelijk:</strong> Websites bouwen met WordPress en Elementor Pro, of complete webshops met WordPress, Elementor
+                Pro en WooCommerce. Wij kiezen de beste oplossing voor jouw specifieke situatie.
+              </p>
+            </div>
+          </div>
+          <ul className="dv-tools">
+            {tools.map((tool) => (
+              <li key={tool.name}>
+                <img src={tool.logo} alt={tool.name} loading="lazy" decoding="async" width="40" height="40" />
+                <span>{tool.name}</span>
+              </li>
+            ))}
+          </ul>
         </div>
-        <Reveal afstand={16}>
-          <p className="mt-12 max-w-3xl rounded-2xl border px-6 py-5 text-[0.9375rem] leading-relaxed" style={{ borderColor: RAND, color: INKT_65, background: "hsl(var(--sw-paper))" }}>
-            <span className="font-semibold sw-ink">Ook mogelijk:</span> Websites bouwen met WordPress en Elementor Pro,
-            of complete webshops met WordPress, Elementor Pro en WooCommerce.
-            Wij kiezen de beste oplossing voor jouw specifieke situatie.
-          </p>
-        </Reveal>
-      </Sectie>
+      </LichteSectie>
 
-      <Footer />
-    </div>
+      <Samenwerken />
+    </PaginaNieuw>
   );
 };
 

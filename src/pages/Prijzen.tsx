@@ -1,18 +1,15 @@
 import { SITE_URL } from "@/config/site";
 import { LEVERTIJD, PRIJZEN, euroTeken } from "@/config/business";
-import Footer from "@/components/Footer";
+import Samenwerken from "@/components/home/Samenwerken";
+import PaginaNieuw from "@/components/nieuw/PaginaNieuw";
 import SEOHead from "@/components/SEOHead";
 import PricingPackages from "@/components/PricingPackages";
 import { DienstHero } from "@/components/dienst/DienstBlokken";
 import { PRIJZEN_OMSCHRIJVING, PRIJZEN_TITEL } from "@/data/prijzenMeta";
 
-
-/**
- * Prijzenpagina: de pakketten die eerst op de homepage stonden, met een eigen
- * kop in de stijl van de dienstpagina's.
- */
+/** Prijzenpagina: kort en overzichtelijk, zodat de pakketten meteen onder de kop staan. */
 const Prijzen = () => (
-  <div className="min-h-screen bg-background">
+  <PaginaNieuw>
     <SEOHead
       title={PRIJZEN_TITEL}
       description={PRIJZEN_OMSCHRIJVING}
@@ -36,13 +33,11 @@ const Prijzen = () => (
       knop={{ label: "Vraag een offerte aan", to: "/contact" }}
     />
 
+    {/* De verwijzing naar de gids over wat een website kost staat onder de pakketten. */}
     <PricingPackages />
 
-    {/* /prijzen is de pakketpagina; de verwijzing naar de gids over wat een
-        website kost staat onder de pakketten (PricingPackages). */}
-
-    <Footer />
-  </div>
+    <Samenwerken />
+  </PaginaNieuw>
 );
 
 export default Prijzen;

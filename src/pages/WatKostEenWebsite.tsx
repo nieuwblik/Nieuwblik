@@ -1,12 +1,11 @@
 import { PRIJZEN, PAKKETTEN, LEVERTIJD, REVIEWS, euroTeken, HOSTING_PER_MAAND, euroMetCenten, HOSTING_ZIN } from "@/config/business";
 import { SITE_URL } from "@/config/site";
-import { Calculator, Shield, Clock } from "lucide-react";
-import Footer from "@/components/Footer";
+import Samenwerken from "@/components/home/Samenwerken";
+import PaginaNieuw from "@/components/nieuw/PaginaNieuw";
 import SEOHead from "@/components/SEOHead";
 import KostenCalculator from "@/components/KostenCalculator";
 import {
   DienstHero,
-  INKT_65,
   Pakketten,
   Pijlers,
   Sectie,
@@ -15,9 +14,11 @@ import {
 } from "@/components/dienst/DienstBlokken";
 import { companyInfo } from "@/config/company";
 import FAQSection from "@/components/FAQSection";
+import { DonkereSectie } from "@/components/nieuw/Sectie";
 import { Strook } from "@/components/dienst/Strook";
 import { AnimatedButton } from "@/components/ui/animated-button";
 import { BeeldSectie, BlokTekst } from "@/components/dienst/BeeldBlok";
+import "@/components/nieuw/prijzen.css";
 
 const url = `${SITE_URL}/wat-kost-een-website`;
 
@@ -33,9 +34,9 @@ const faqItems = [
 ];
 
 const prijsFactoren = [
-  { icon: Calculator, title: "Omvang van de site", text: "Een one-pager is andere rekenkunde dan een site met 30 pagina's of een webshop met honderden producten. Meer pagina's betekent meer design, tekst en techniek." },
-  { icon: Clock, title: "Content en fotografie", text: "Heb je al teksten en foto's? Dan scheelt dat. Moeten wij ze schrijven en verzinnen, dan zit dat verwerkt in de prijs. Wij leveren bij elk project teksten op die passen bij jouw doelgroep." },
-  { icon: Shield, title: "Techniek en integraties", text: "Een koppeling met een kassysteem, een klantportaal of meertaligheid brengt de prijs omhoog. Wij geven in de offerte precies aan wat elke uitbreiding kost." },
+  { title: "Omvang van de site", text: "Een one-pager is andere rekenkunde dan een site met 30 pagina's of een webshop met honderden producten. Meer pagina's betekent meer design, tekst en techniek." },
+  { title: "Content en fotografie", text: "Heb je al teksten en foto's? Dan scheelt dat. Moeten wij ze schrijven en verzinnen, dan zit dat verwerkt in de prijs. Wij leveren bij elk project teksten op die passen bij jouw doelgroep." },
+  { title: "Techniek en integraties", text: "Een koppeling met een kassysteem, een klantportaal of meertaligheid brengt de prijs omhoog. Wij geven in de offerte precies aan wat elke uitbreiding kost." },
 ];
 
 const verborgenKosten = [
@@ -79,7 +80,7 @@ const jsonLd = {
 
 const WatKostEenWebsite = () => {
   return (
-    <div className="min-h-screen bg-background">
+    <PaginaNieuw>
       <SEOHead
         title={`Wat kost een website laten maken in 2026? Vanaf ${euroTeken(PRIJZEN.starter)}`}
         description={`Wat kost een website in 2026? Complete kostengids met vaste prijzen vanaf ${euroTeken(PRIJZEN.starter)}, uitleg over verborgen kosten en het verschil met een uurtarief.`}
@@ -93,39 +94,39 @@ const WatKostEenWebsite = () => {
         ]}
       />
 
-      <main>
-        <DienstHero
-          kruimels={[{ label: "Wat kost een website", path: "/wat-kost-een-website" }]}
-          titel="Wat kost een website laten maken"
-          accent="in 2026?"
-          intro={
-            <>
-              Het eerlijke antwoord: tussen de {euroTeken(PRIJZEN.starter)} en {euroTeken(PRIJZEN.professional)} voor de meeste MKB-bedrijven. In deze gids laten we precies zien wat je krijgt voor dat geld en welke kosten je moet verwachten.
-            </>
-          }
-          knop={{ label: "Vraag een prijs op maat", to: "/contact" }}
-          tweedeKnop={{ label: "Bekijk alle pakketten", to: "/prijzen" }}
+      <DienstHero
+        kruimels={[{ label: "Wat kost een website", path: "/wat-kost-een-website" }]}
+        titel="Wat kost een website laten maken"
+        accent="in 2026?"
+        intro={
+          <>
+            Het eerlijke antwoord: tussen de {euroTeken(PRIJZEN.starter)} en {euroTeken(PRIJZEN.professional)} voor de meeste MKB-bedrijven. In deze gids laten we precies zien wat je krijgt voor dat geld en welke kosten je moet verwachten.
+          </>
+        }
+        knop={{ label: "Vraag een prijs op maat", to: "/contact" }}
+        tweedeKnop={{ label: "Bekijk alle pakketten", to: "/prijzen" }}
+      />
+
+      <BeeldSectie keuze="taxi-drechterland" kop="Het korte antwoord">
+        <BlokTekst>
+          <p>
+            Een website laten maken kost bij een betrouwbaar Nederlands bureau in 2026 gemiddeld tussen de {euroTeken(PRIJZEN.starter)} en {euroTeken(PRIJZEN.professional)}. Onder de {euroTeken(500)} kom je alleen terecht bij bouwpakketten waar je zelf alles moet doen, of bij partijen die een template in tien minuten neerzetten en daarna verdwijnen.
+          </p>
+          <p>
+            Boven de {euroTeken(5000)} betaal je meestal voor bureaus met grote kantoren, accountmanagers en overleglagen tussen jou en de maker. Soms terecht bij complexe trajecten, maar voor de meeste ondernemers is het gewoon geld dat niet in de site zit.
+          </p>
+          <p>
+            Onze aanpak zit daar tussenin: vaste prijzen, geen tussenpersonen, en je spreekt rechtstreeks met degene die bouwt.
+          </p>
+        </BlokTekst>
+      </BeeldSectie>
+
+      <Sectie>
+        <SectieKop
+          titel="Onze vaste prijzen in 2026"
+          intro="Geen uurtarieven, geen verrassingen. Je krijgt een vaste prijs en een afgesproken opleverdatum."
         />
-
-        <BeeldSectie keuze="taxi-drechterland" kop="Het korte antwoord">
-          <BlokTekst>
-            <p>
-              Een website laten maken kost bij een betrouwbaar Nederlands bureau in 2026 gemiddeld tussen de {euroTeken(PRIJZEN.starter)} en {euroTeken(PRIJZEN.professional)}. Onder de {euroTeken(500)} kom je alleen terecht bij bouwpakketten waar je zelf alles moet doen, of bij partijen die een template in tien minuten neerzetten en daarna verdwijnen.
-            </p>
-            <p>
-              Boven de {euroTeken(5000)} betaal je meestal voor bureaus met grote kantoren, accountmanagers en overleglagen tussen jou en de maker. Soms terecht bij complexe trajecten, maar voor de meeste ondernemers is het gewoon geld dat niet in de site zit.
-            </p>
-            <p>
-              Onze aanpak zit daar tussenin: vaste prijzen, geen tussenpersonen, en je spreekt rechtstreeks met degene die bouwt.
-            </p>
-          </BlokTekst>
-        </BeeldSectie>
-
-        <Sectie>
-          <SectieKop
-            titel="Onze vaste prijzen in 2026"
-            intro="Geen uurtarieven, geen verrassingen. Je krijgt een vaste prijs en een afgesproken opleverdatum."
-          />
+        <div className="pr-pakketten">
           <Pakketten
             items={[
               { naam: PAKKETTEN.starter.naam, prijs: euroTeken(PAKKETTEN.starter.prijs), omschrijving: "One-pager of kleine site tot 5 pagina's. Ideaal voor ZZP-ers en starters die gevonden willen worden.", levertijd: LEVERTIJD.starter },
@@ -133,77 +134,86 @@ const WatKostEenWebsite = () => {
               { naam: PAKKETTEN.opMaat.naam, prijs: `vanaf ${euroTeken(PRIJZEN.webshopVanaf)}`, omschrijving: "Uitgebreide site of webshop met integraties, meerdere talen of een klantportaal.", levertijd: LEVERTIJD.complex },
             ]}
           />
-        </Sectie>
+        </div>
+      </Sectie>
 
-        <Sectie>
-          <SectieKop
-            titel="Bereken je prijsindicatie in 30 seconden"
-            intro="Kies wat je nodig hebt en zie direct een indicatie. Stuur hem door via WhatsApp of mail en je krijgt binnen 24 uur een vaste prijs."
-          />
-          <KostenCalculator />
-        </Sectie>
+      <Sectie>
+        <SectieKop
+          titel="Bereken je prijsindicatie in 30 seconden"
+          intro="Kies wat je nodig hebt en zie direct een indicatie. Stuur hem door via WhatsApp of mail en je krijgt binnen 24 uur een vaste prijs."
+        />
+        <KostenCalculator />
+      </Sectie>
 
-        <Sectie>
-          <SectieKop
-            titel="Wat bepaalt de prijs van een website?"
-            intro="Drie factoren wegen het zwaarst mee bij de prijsvorming."
-          />
-          <Pijlers items={prijsFactoren.map((f) => ({ icon: f.icon, title: f.title, description: f.text }))} />
-        </Sectie>
+      <DonkereSectie>
+        <SectieKop
+          titel="Wat bepaalt de prijs van een website?"
+          intro="Drie factoren wegen het zwaarst mee bij de prijsvorming."
+        />
+        <Pijlers items={prijsFactoren.map((f) => ({ title: f.title, description: f.text }))} />
+      </DonkereSectie>
 
-        <BeeldSectie keuze="vv-madjoe" links={false} kop="Vaste prijs of uurtarief: wat is slimmer?">
-          <BlokTekst>
-            <p>
-              Veel bureaus rekenen een uurtarief van 75 tot 150 euro en sturen daarna een offerte "indicatief". In de praktijk betekent dat: een bodemprijs bij de start en een rekening die meegroeit met elke e-mail die je verstuurt. Het gemiddelde MKB-project loopt op die manier vaak een paar honderd euro over de oorspronkelijke schatting heen.
-            </p>
-            <p>
-              Met een vaste prijs leggen wij het risico in eigen hand. Als een project meer tijd kost dan we dachten, is dat ons probleem, niet dat van jou. Jij betaalt wat we zijn overeengekomen, ongeacht hoe lang wij erover doen.
-            </p>
-            <p>
-              Het nadeel van een vaste prijs is dat je precies moet weten wat je wilt. Daarom nemen we bij elk project een uitgebreide kennismaking, zodat er geen discussie kan ontstaan over wat er wel en niet in zit.
-            </p>
-          </BlokTekst>
-        </BeeldSectie>
+      <BeeldSectie keuze="vv-madjoe" links={false} kop="Vaste prijs of uurtarief: wat is slimmer?">
+        <BlokTekst>
+          <p>
+            Veel bureaus rekenen een uurtarief van 75 tot 150 euro en sturen daarna een offerte "indicatief". In de praktijk betekent dat: een bodemprijs bij de start en een rekening die meegroeit met elke e-mail die je verstuurt. Het gemiddelde MKB-project loopt op die manier vaak een paar honderd euro over de oorspronkelijke schatting heen.
+          </p>
+          <p>
+            Met een vaste prijs leggen wij het risico in eigen hand. Als een project meer tijd kost dan we dachten, is dat ons probleem, niet dat van jou. Jij betaalt wat we zijn overeengekomen, ongeacht hoe lang wij erover doen.
+          </p>
+          <p>
+            Het nadeel van een vaste prijs is dat je precies moet weten wat je wilt. Daarom nemen we bij elk project een uitgebreide kennismaking, zodat er geen discussie kan ontstaan over wat er wel en niet in zit.
+          </p>
+        </BlokTekst>
+      </BeeldSectie>
 
-        <Sectie>
-          <SectieKop
-            titel="Kosten waar je op moet letten"
-            intro="Los van de bouwkosten zijn er een paar vaste uitgaven die bij elk bureau spelen. Wij zetten ze gewoon op tafel."
-          />
-          <Strook items={verborgenKosten.map((k) => ({ titel: k.kosten, sub: k.prijs, tekst: k.toelichting }))} />
-        </Sectie>
+      <Sectie>
+        <SectieKop
+          titel="Kosten waar je op moet letten"
+          intro="Los van de bouwkosten zijn er een paar vaste uitgaven die bij elk bureau spelen. Wij zetten ze gewoon op tafel."
+        />
+        <Strook items={verborgenKosten.map((k) => ({ titel: k.kosten, sub: k.prijs, tekst: k.toelichting }))} />
+      </Sectie>
 
-        <Sectie>
-          <SectieKop titel="Wat zit er in elke prijs" />
-          <Vinkjes
-            items={[
-              "Uniek design op maat, geen template of bouwpakket",
-              "Alle teksten geschreven voor jouw doelgroep",
-              "Technische SEO-basis: sitemap, robots, structured data, meta-tags",
-              "Ons streven is een PageSpeed-score van 90 of hoger op mobiel.",
-              "Basisonderhoud inbegrepen bij de hosting. Op aanvraag een eenvoudig CMS om zelf aan te passen.",
-              "Google Analytics en Search Console koppeling",
-            ]}
-          />
-          <p className="mt-10 max-w-3xl text-lg font-light leading-relaxed" style={{ color: INKT_65 }}>
+      <Sectie>
+        <SectieKop titel="Wat zit er in elke prijs" />
+        <Vinkjes
+          items={[
+            "Uniek design op maat, geen template of bouwpakket",
+            "Alle teksten geschreven voor jouw doelgroep",
+            "Technische SEO-basis: sitemap, robots, structured data, meta-tags",
+            "Ons streven is een PageSpeed-score van 90 of hoger op mobiel.",
+            "Basisonderhoud inbegrepen bij de hosting. Op aanvraag een eenvoudig CMS om zelf aan te passen.",
+            "Google Analytics en Search Console koppeling",
+          ]}
+        />
+        <div className="hl-tekst hp-zacht hl-onder">
+          <p>
             Terugverdienen doet zo'n website doorgaans in de aanvragen die je anders had gemist. Met {REVIEWS.aantalLabel} vijfsternreviews van ondernemers vóór jou weten we dat de investering zich vooral laat voelen in een vollere agenda, niet in je portemonnee.
           </p>
-        </Sectie>
+        </div>
+      </Sectie>
 
-        <FAQSection
-          kop="Veelgestelde vragen over de kosten van een website"
-          vragen={faqItems.map((f) => ({ question: f.q, answer: f.a }))}
-          actie={
-            <AnimatedButton to="/gratis-website-analyse">
-              Gratis website-analyse
-            </AnimatedButton>
-          }
-        />
+      <FAQSection
+        kop="Veelgestelde vragen over de kosten van een website"
+        vragen={faqItems.map((f) => ({ question: f.q, answer: f.a }))}
+        actie={
+          <AnimatedButton to="/gratis-website-analyse">
+            Gratis website-analyse
+          </AnimatedButton>
+        }
+      />
 
-        <section className="py-10"><div className="container mx-auto px-6 max-w-3xl text-center"><p className="text-lg text-muted-foreground">Weet je nog niet precies wat je nodig hebt? <a href="/projectbriefing" className="text-accent underline underline-offset-2">Maak gratis je projectbriefing</a> en zie direct welke diensten en prijzen bij jou passen.</p></div></section>
-      </main>
-      <Footer />
-    </div>
+      <Sectie>
+        <div className="hl-tekst hp-zacht">
+          <p>
+            Weet je nog niet precies wat je nodig hebt? <a href="/projectbriefing">Maak gratis je projectbriefing</a> en zie direct welke diensten en prijzen bij jou passen.
+          </p>
+        </div>
+      </Sectie>
+
+      <Samenwerken />
+    </PaginaNieuw>
   );
 };
 

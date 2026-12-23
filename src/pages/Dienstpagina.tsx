@@ -1,17 +1,17 @@
-import { lazy, Suspense } from "react";
 import { SITE_URL } from "@/config/site";
-import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
 import CaseGrid from "@/components/CaseGrid";
 import GoogleReviewMuur from "@/components/GoogleReviewMuur";
-
-import { AnimatedButton } from "@/components/ui/animated-button";
-import { DienstHero, Linkjes, Pakketten, Sectie, SectieKop, type Pakket } from "@/components/dienst/DienstBlokken";
+import Samenwerken from "@/components/home/Samenwerken";
+import { VragenMetIntro } from "@/components/nieuw/DienstDelen";
+import MeerLinks from "@/components/nieuw/MeerLinks";
+import PaginaNieuw from "@/components/nieuw/PaginaNieuw";
+import { LichteSectie, SectieKop } from "@/components/nieuw/Sectie";
+import { DienstHero, Pakketten, type Pakket } from "@/components/dienst/DienstBlokken";
 import { BeeldBlok, BlokKop, BlokTekst, BlokVinkjes, kiesFoto } from "@/components/dienst/BeeldBlok";
 import { companyInfo } from "@/config/company";
 import { projects } from "@/data/projects";
-
-const FAQSection = lazy(() => import("@/components/FAQSection"));
+import "@/components/nieuw/diensten.css";
 
 /** Cases onder "Recent werk" als een pagina zelf geen keuze maakt. */
 const STANDAARD_CASES = ["feigro-dakwerken", "taxi-drechterland"];
@@ -71,82 +71,66 @@ const Dienstpagina = ({ data }: { data: DienstpaginaData }) => {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <PaginaNieuw>
       <SEOHead title={data.title} description={data.description} keywords={data.keywords} canonicalUrl={url} structuredData={jsonLd} includeLocalBusinessSchema={true} />
-      <main>
-        <DienstHero
-          kruimels={[{ label: data.dienst, path: `/${data.slug}` }]}
-          titel={data.accent ? `${data.titel} ${data.accent}` : data.titel}
-          intro={data.intro}
-          knop={{ label: "Gratis website-analyse", to: "/gratis-website-analyse" }}
-          tweedeKnop={{ label: "Bereken je prijs", to: "/wat-kost-een-website" }}
-        />
 
-        {data.secties.map((s, i) => {
-          const gekozen = (data.beelden ?? []).map((b) => b.replace(/^laptop:/, ""));
-          const keuzes = [...(data.beelden ?? []), ...STANDAARD_BEELDEN.filter((b) => !gekozen.includes(b))];
-          const beeld = kiesFoto(keuzes[i % keuzes.length]!);
-          if (!beeld) return null;
-          return (
-            <BeeldBlok key={s.titel} foto={beeld.foto} alt={beeld.alt} slug={beeld.slug} naam={beeld.naam} links={i % 2 === 0}>
-              <BlokKop>{s.titel}</BlokKop>
-              {s.intro && (
-                <BlokTekst>
-                  <p className="md:text-xl">{s.intro}</p>
-                </BlokTekst>
-              )}
-              {s.alineas && (
-                <BlokTekst>
-                  {s.alineas.map((a) => (
-                    <p key={a}>{a}</p>
-                  ))}
-                </BlokTekst>
-              )}
-              {s.vinkjes && <BlokVinkjes items={s.vinkjes} />}
-            </BeeldBlok>
-          );
-        })}
+      <DienstHero
+        kruimels={[{ label: data.dienst, path: `/${data.slug}` }]}
+        titel={data.accent ? `${data.titel} ${data.accent}` : data.titel}
+        intro={data.intro}
+        knop={{ label: "Gratis website-analyse", to: "/gratis-website-analyse" }}
+        tweedeKnop={{ label: "Bereken je prijs", to: "/wat-kost-een-website" }}
+      />
 
-        {data.pakketten && (
-          <Sectie>
-            <SectieKop titel={data.pakketten.titel} {...(data.pakketten.intro ? { intro: data.pakketten.intro } : {})} />
-            <Pakketten items={data.pakketten.items} />
-          </Sectie>
-        )}
+      {data.secties.map((s, i) => {
+        const gekozen = (data.beelden ?? []).map((b) => b.replace(/^laptop:/, ""));
+        const keuzes = [...(data.beelden ?? []), ...STANDAARD_BEELDEN.filter((b) => !gekozen.includes(b))];
+        const beeld = kiesFoto(keuzes[i % keuzes.length]!);
+        if (!beeld) return null;
+        return (
+          <BeeldBlok key={s.titel} foto={beeld.foto} alt={beeld.alt} slug={beeld.slug} naam={beeld.naam} links={i % 2 === 0}>
+            <BlokKop>{s.titel}</BlokKop>
+            {(s.intro || s.alineas) && (
+              <BlokTekst>
+                {s.intro && <p>{s.intro}</p>}
+                {s.alineas?.map((a) => <p key={a}>{a}</p>)}
+              </BlokTekst>
+            )}
+            {s.vinkjes && <BlokVinkjes items={s.vinkjes} />}
+          </BeeldBlok>
+        );
+      })}
 
-        {/* Recent werk, de reviewmuur en de FAQ zoals op de rest van de site */}
-        <Sectie>
-          <div className="mb-12 md:mb-16">
-            <h2 className="pf-inleiding">
-              Recent werk voor ondernemers in heel Nederland. Van dakdekker tot taxibedrijf: elke site op maat ontworpen,
-              snel en goed vindbaar.
-            </h2>
-          </div>
-          <CaseGrid
-            projects={(data.cases ?? STANDAARD_CASES).flatMap((slug) => projects.filter((p) => p.slug === slug))}
-          />
-        </Sectie>
+      {data.pakketten && (
+        <LichteSectie>
+          <SectieKop titel={data.pakketten.titel} intro={data.pakketten.intro} />
+          <Pakketten items={data.pakketten.items} />
+        </LichteSectie>
+      )}
 
-        <GoogleReviewMuur />
+      <LichteSectie>
+        <div className="dv-recent">
+          <h2>
+            Recent werk voor ondernemers in heel Nederland. Van dakdekker tot taxibedrijf: elke site op maat ontworpen,
+            snel en goed vindbaar.
+          </h2>
+          <CaseGrid projects={(data.cases ?? STANDAARD_CASES).flatMap((slug) => projects.filter((p) => p.slug === slug))} />
+        </div>
+      </LichteSectie>
 
-        <Suspense fallback={<div className="min-h-[420px]" />}>
-          <FAQSection
-            vragen={data.faq.map((f) => ({ question: f.q, answer: f.a }))}
-            actie={
-              <AnimatedButton to="/gratis-website-analyse">
-                Gratis website-analyse
-              </AnimatedButton>
-            }
-          />
-        </Suspense>
+      <GoogleReviewMuur />
 
-        <Sectie>
-          <SectieKop titel="Ook interessant" />
-          <Linkjes items={data.links} />
-        </Sectie>
-      </main>
-      <Footer />
-    </div>
+      <VragenMetIntro vragen={data.faq.map((f) => ({ question: f.q, answer: f.a }))} />
+
+      <LichteSectie>
+        <div className="hl-verder">
+          <h2>Ook interessant</h2>
+          <MeerLinks items={data.links} />
+        </div>
+      </LichteSectie>
+
+      <Samenwerken />
+    </PaginaNieuw>
   );
 };
 

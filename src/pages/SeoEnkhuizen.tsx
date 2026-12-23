@@ -1,15 +1,16 @@
 import SeoPortfolio from "@/components/SeoPortfolio";
 import { SITE_URL } from "@/config/site";
 import { Link } from "@/lib/router-compat";
-import Footer from "@/components/Footer";
+import Samenwerken from "@/components/home/Samenwerken";
+import PaginaNieuw from "@/components/nieuw/PaginaNieuw";
+import { LichteSectie } from "@/components/nieuw/Sectie";
+import "@/components/nieuw/regio.css";
 import SEOHead from "@/components/SEOHead";
 import LandingFaq from "@/components/LandingFaq";
 import { AnimatedButton } from "@/components/ui/animated-button";
 import { companyInfo } from "@/config/company";
 import LandingHero from "@/components/LandingHero";
-import { BeeldBlok, BlokKop, BlokLijst, BlokTekst, TekstBlok, kiesFoto } from "@/components/dienst/BeeldBlok";
-
-const waaromFoto = kiesFoto("vv-madjoe");
+import { BeeldSectie, BlokLijst, BlokTekst, TekstBlok } from "@/components/dienst/BeeldBlok";
 
 const url = `${SITE_URL}/seo-enkhuizen`;
 
@@ -83,7 +84,7 @@ const graphJsonLd = {
 
 const SeoEnkhuizen = () => {
   return (
-    <div className="min-h-screen bg-background">
+    <PaginaNieuw>
       <SEOHead
         title="SEO bureau Enkhuizen | Lokale SEO specialist - Nieuwblik"
         description="SEO Enkhuizen door lokale specialist. Meer klanten uit Enkhuizen en West-Friesland via Google. Lokale aanpak vanaf 750 euro, opzegbaar per maand."
@@ -93,97 +94,92 @@ const SeoEnkhuizen = () => {
         includeLocalBusinessSchema={true}
       />
 
-      <main>
-        <LandingHero
-          h1="SEO bureau Enkhuizen, lokaal en persoonlijk"
-          subtitle="Nieuwblik is jouw lokale SEO partner in Enkhuizen. Wij zorgen dat klanten uit Enkhuizen, Bovenkarspel en de rest van West-Friesland jouw bedrijf vinden via Google, in plaats van de concurrent een straat verderop."
-          knoppen={
-            <>
-              <AnimatedButton to="/contact">
-                Gratis SEO scan aanvragen
-              </AnimatedButton>
-              <AnimatedButton to="/werkgebied/west-friesland" variant="outline">
-                Werkgebied West-Friesland
-              </AnimatedButton>
-            </>
-          }
-        />
-
-        {/* Probleem / oplossing */}
-        {waaromFoto && (
-          <BeeldBlok foto={waaromFoto.foto} alt={waaromFoto.alt} slug={waaromFoto.slug} naam={waaromFoto.naam} links>
-            <BlokKop>Waarom lokale SEO in Enkhuizen het verschil maakt</BlokKop>
-            <BlokTekst>
-              <p>
-                Zoekt iemand in Enkhuizen naar "kapper", "restaurant" of "loodgieter", dan toont Google een lokale kaart met drie bedrijven. Sta jij daar niet bij, dan ben je bijna onzichtbaar. Met onze lokale SEO aanpak zorgen we dat jouw bedrijf bovenaan staat voor de zoektermen die jouw klanten echt gebruiken.
-              </p>
-            </BlokTekst>
-            <BlokLijst
-              items={[
-                {
-                  h3: "Lokaal zoekwoordenonderzoek",
-                  text: "We zoeken precies uit waar jouw doelgroep in Enkhuizen op Google. Geen aannames, alleen data.",
-                },
-                {
-                  h3: "Google Business optimalisatie",
-                  text: "Compleet profiel, juiste categorieën, foto's en wekelijkse posts zodat je opvalt in de lokale kaart.",
-                },
-                {
-                  h3: "Recensie strategie",
-                  text: "Een plan om structureel meer 5 sterren reviews te krijgen van klanten uit Enkhuizen en omgeving.",
-                },
-                {
-                  h3: "Sterke lokale content",
-                  text: "Pagina's per dienst en per kern in West-Friesland die echt iets vertellen, voor Google én voor je klant.",
-                },
-                {
-                  h3: "Technische SEO",
-                  text: "Snelheid, mobiel, structured data en schone code. De basis waarop alle andere SEO inspanningen rusten.",
-                },
-              ]}
-            />
-          </BeeldBlok>
-        )}
-
-        {/* Prijzen */}
-        <TekstBlok kop="SEO Enkhuizen prijzen">
-          <p>
-            Onze lokale SEO aanpak begint bij <strong className="font-semibold text-foreground">750 euro</strong> voor een eenmalige optimalisatie van je site en Google Business profiel. Voor doorlopende groei werken we met maandpakketten vanaf <strong className="font-semibold text-foreground">350 euro per maand</strong>. Altijd transparant, geen verborgen kosten en opzegbaar per maand.
-          </p>
-          <div className="pt-3">
+      <LandingHero
+        h1="SEO bureau Enkhuizen, lokaal en persoonlijk"
+        subtitle="Nieuwblik is jouw lokale SEO partner in Enkhuizen. Wij zorgen dat klanten uit Enkhuizen, Bovenkarspel en de rest van West-Friesland jouw bedrijf vinden via Google, in plaats van de concurrent een straat verderop."
+        knoppen={
+          <>
             <AnimatedButton to="/contact">
-              Vraag een offerte op maat
+              Gratis SEO scan aanvragen
             </AnimatedButton>
-          </div>
-        </TekstBlok>
+            <AnimatedButton to="/werkgebied/west-friesland" variant="outline">
+              Werkgebied West-Friesland
+            </AnimatedButton>
+          </>
+        }
+      />
 
-        {/* FAQ */}
-        <LandingFaq h2="Veelgestelde vragen over SEO in Enkhuizen" items={faqItems} />
+      {/* Probleem / oplossing */}
+      <BeeldSectie keuze="vv-madjoe" kop="Waarom lokale SEO in Enkhuizen het verschil maakt">
+        <BlokTekst>
+          <p>
+            Zoekt iemand in Enkhuizen naar "kapper", "restaurant" of "loodgieter", dan toont Google een lokale kaart met drie bedrijven. Sta jij daar niet bij, dan ben je bijna onzichtbaar. Met onze lokale SEO aanpak zorgen we dat jouw bedrijf bovenaan staat voor de zoektermen die jouw klanten echt gebruiken.
+          </p>
+        </BlokTekst>
+        <BlokLijst
+          items={[
+            {
+              h3: "Lokaal zoekwoordenonderzoek",
+              text: "We zoeken precies uit waar jouw doelgroep in Enkhuizen op Google. Geen aannames, alleen data.",
+            },
+            {
+              h3: "Google Business optimalisatie",
+              text: "Compleet profiel, juiste categorieën, foto's en wekelijkse posts zodat je opvalt in de lokale kaart.",
+            },
+            {
+              h3: "Recensie strategie",
+              text: "Een plan om structureel meer 5 sterren reviews te krijgen van klanten uit Enkhuizen en omgeving.",
+            },
+            {
+              h3: "Sterke lokale content",
+              text: "Pagina's per dienst en per kern in West-Friesland die echt iets vertellen, voor Google én voor je klant.",
+            },
+            {
+              h3: "Technische SEO",
+              text: "Snelheid, mobiel, structured data en schone code. De basis waarop alle andere SEO inspanningen rusten.",
+            },
+          ]}
+        />
+      </BeeldSectie>
 
-        <SeoPortfolio stad="Enkhuizen" />
+      {/* Prijzen */}
+      <TekstBlok kop="SEO Enkhuizen prijzen">
+        <p>
+          Onze lokale SEO aanpak begint bij <strong>750 euro</strong> voor een eenmalige optimalisatie van je site en Google Business profiel. Voor doorlopende groei werken we met maandpakketten vanaf <strong>350 euro per maand</strong>. Altijd transparant, geen verborgen kosten en opzegbaar per maand.
+        </p>
+        <div className="hr-knop">
+          <AnimatedButton to="/contact">
+            Vraag een offerte op maat
+          </AnimatedButton>
+        </div>
+      </TekstBlok>
 
-        {/* Interne links */}
-        <section className="bg-background py-16 md:py-20">
-          <div className="container mx-auto max-w-3xl px-4 sm:px-6">
-            <p className="text-muted-foreground leading-relaxed">
-              Lees meer over ons{" "}
-              <Link to="/website-laten-maken-enkhuizen" className="text-accent hover:underline font-semibold">website laten maken in Enkhuizen</Link>
-              , ontdek onze regio hub voor{" "}
-              <Link to="/werkgebied/west-friesland" className="text-accent hover:underline font-semibold">West-Friesland</Link>
-              , bekijk de{" "}
-              <Link to="/diensten" className="text-accent hover:underline font-semibold">diensten</Link>
-              {" "}of vraag direct een{" "}
-              <Link to="/website-laten-maken-kapper" className="text-accent hover:underline font-semibold">kapperswebsite</Link>
-              {" "}of{" "}
-              <Link to="/website-laten-maken-restaurant" className="text-accent hover:underline font-semibold">restaurantwebsite</Link>
-              {" "}aan.
-            </p>
-          </div>
-        </section>
-      </main>
+      {/* FAQ */}
+      <LandingFaq h2="Veelgestelde vragen over SEO in Enkhuizen" items={faqItems} />
 
-      <Footer />
-    </div>
+      <SeoPortfolio stad="Enkhuizen" />
+
+      {/* Interne links */}
+      <LichteSectie>
+        <div className="hl-tekst hp-zacht">
+          <p>
+            Lees meer over ons{" "}
+            <Link to="/website-laten-maken-enkhuizen">website laten maken in Enkhuizen</Link>
+            , ontdek onze regio hub voor{" "}
+            <Link to="/werkgebied/west-friesland">West-Friesland</Link>
+            , bekijk de{" "}
+            <Link to="/diensten">diensten</Link>
+            {" "}of vraag direct een{" "}
+            <Link to="/website-laten-maken-kapper">kapperswebsite</Link>
+            {" "}of{" "}
+            <Link to="/website-laten-maken-restaurant">restaurantwebsite</Link>
+            {" "}aan.
+          </p>
+        </div>
+      </LichteSectie>
+
+      <Samenwerken />
+    </PaginaNieuw>
   );
 };
 

@@ -1,0 +1,68 @@
+/* De dienstenpagina's: Services.tsx, Dienstpagina.tsx, services/*.tsx en TaxiWebsite.tsx. De bouwstenen zelf staan in landing.css. */
+
+/* Overzicht: elke dienst een rij met een haarlijn; de naam, de uitleg met de knop, en wat je krijgt. */
+.dv-diensten { border-bottom: 1px solid var(--lijn); }
+.dv-diensten > li { display: grid; gap: 1.1rem clamp(2rem, 4vw, 5rem); padding-block: clamp(1.75rem, 3vw, 2.75rem); border-top: 1px solid var(--lijn); }
+.hn .dv-diensten h2 { max-width: 12em; font-size: clamp(1.6rem, 2.3vw, 2.6rem); font-weight: 650 !important; line-height: 1.08; letter-spacing: -.042em; color: inherit; text-wrap: balance; }
+.dv-diensten p { max-width: 40rem; text-wrap: pretty; }
+.dv-diensten .hn-cta { margin-top: 1.5rem; }
+.hn .dv-diensten h3 { margin-bottom: .9rem; font-size: 1.125rem; letter-spacing: -.02em; color: inherit; }
+.dv-diensten .hl-vink { gap: .5rem; }
+@media (max-width: 759px) { .dv-diensten h3 { margin-top: .75rem; } }
+@media (min-width: 760px) {
+  .dv-diensten > li { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+  .dv-diensten h2 { grid-column: 1 / -1; }
+}
+@media (min-width: 1100px) {
+  .dv-diensten > li { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, .85fr); }
+  .dv-diensten h2 { grid-column: auto; }
+}
+
+/* Vier cases naast elkaar, zodat er geen losse onderaan staat. */
+@media (min-width: 1000px) { .dv-vier .hn-cases { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* Twee cases met de kop ernaast, op de lijnen van het caseraster. */
+.hn .dv-recent h2 { max-width: 24em; font-size: clamp(1.45rem, 2vw, 2.2rem); font-weight: 650 !important; line-height: 1.16; letter-spacing: -.038em; color: inherit; text-wrap: pretty; }
+@media (min-width: 1000px) {
+  .dv-recent { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(2rem, 4vw, 5rem); align-items: start; }
+  .dv-recent .hp-werk { padding: 0; }
+  .dv-recent .hn-cases { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; }
+}
+
+/* De zin onder de kop van de vragen. In de HTML staat hij in het actievak van Vragen.tsx, hier komt hij onder de kop. */
+.dv-vragen .hn-vragen__actie { display: contents; }
+.dv-vragen .hn-kop { order: -2; }
+.dv-vragen__intro { order: -1; max-width: 40rem; text-wrap: pretty; margin-top: 1rem; }
+.dv-vragen .hn-cta { order: 3; justify-self: start; margin-top: 1.75rem; }
+@media (min-width: 1100px) {
+  .dv-vragen__intro { grid-area: 2 / 1; }
+  .dv-vragen .hn-vragen__lijst { grid-area: 3 / 1; }
+  .dv-vragen .hn-vragen__vak { grid-area: 3 / 2; }
+  .dv-vragen .hn-cta { grid-area: 4 / 1; }
+}
+
+/* De extra alinea in de kop blijft net als de intro links van de golf. */
+.hl-tekst .dv-focus { max-width: 33rem; }
+
+/* De gebruikte programma's: logo en naam in twee of drie kolommen. */
+.dv-tools { display: grid; align-self: start; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(1.25rem, 2.5vw, 2.75rem); border-bottom: 1px solid var(--lijn); }
+.dv-tools li { display: flex; align-items: center; gap: .85rem; padding-block: 1.1rem; border-top: 1px solid var(--lijn); font-weight: 600; line-height: 1.2; letter-spacing: -.02em; }
+.dv-tools img { flex: none; width: 2rem; height: 2rem; object-fit: contain; }
+@media (min-width: 560px) { .dv-tools { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Smalle telefoon: WooCommerce past niet in een halve kolom. */
+@media (max-width: 379px) { .dv-tools { grid-template-columns: minmax(0, 1fr); } .dv-tools li { padding-block: .8rem; } }
+
+/* Marktplaatslistings: de strook van het portfolio, met de uitleg eronder. */
+.dv-listings.hp-listings { margin-top: 0; padding-top: 0; border-top: 0; }
+.dv-listings.hp-listings ul { margin-top: 0; }
+.dv-listings li p { margin-top: .3rem; font-size: 1rem; line-height: 1.4; text-wrap: pretty; }
+
+/* Taxi: het beeld van de site met de inleiding ernaast. */
+.dv-opening { display: grid; gap: 1.75rem; }
+.dv-opening img { width: 100%; height: auto; border-radius: 3px; }
+.dv-opening .hl-tekst p:first-child { font-size: clamp(1.2rem, 1.45vw, 1.5rem); font-weight: 500; line-height: 1.4; letter-spacing: -.025em; color: var(--antraciet); }
+@media (min-width: 900px) { .dv-opening { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(2.5rem, 5vw, 6rem); align-items: center; } }
+
+/* Taxi: de dorpen, als rustige lijst in kolommen. */
+.dv-kernen { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr)); gap: 0 clamp(1.25rem, 2.5vw, 2.75rem); margin-top: clamp(1.75rem, 3vw, 2.75rem); }
+.dv-kernen li { padding-block: .8rem .7rem; border-bottom: 1px solid var(--lijn); font-size: 1.0625rem; font-weight: 600; line-height: 1.3; letter-spacing: -.02em; }
+.dv-vervolg { margin-top: 1rem; }

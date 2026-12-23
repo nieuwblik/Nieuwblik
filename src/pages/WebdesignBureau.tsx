@@ -1,13 +1,14 @@
 import { PRIJZEN, LEVERTIJD } from "@/config/business";
 import { SITE_URL } from "@/config/site";
-import { Award, Users, Zap } from "lucide-react";
-import Footer from "@/components/Footer";
+import Samenwerken from "@/components/home/Samenwerken";
+import PaginaNieuw from "@/components/nieuw/PaginaNieuw";
 import SEOHead from "@/components/SEOHead";
 import LandingFaq from "@/components/LandingFaq";
 import { AnimatedButton } from "@/components/ui/animated-button";
 import { companyInfo } from "@/config/company";
 import LandingHero from "@/components/LandingHero";
 import { BeeldSectie, BlokTekst } from "@/components/dienst/BeeldBlok";
+import { DonkereSectie } from "@/components/nieuw/Sectie";
 import { Linkjes, Pijlers, Sectie, SectieKop } from "@/components/dienst/DienstBlokken";
 
 const url = `${SITE_URL}/webdesign-bureau`;
@@ -54,7 +55,7 @@ const jsonLd = {
 
 const WebdesignBureau = () => {
   return (
-    <div className="min-h-screen bg-background">
+    <PaginaNieuw>
       <SEOHead
         title="Webdesign bureau in Nederland | Nieuwblik"
         description={`Webdesign bureau uit Enkhuizen. Snel, persoonlijk en sterk in SEO. Wij bouwen websites voor MKB in heel Nederland. Vanaf ${PRIJZEN.starter} euro.`}
@@ -68,60 +69,59 @@ const WebdesignBureau = () => {
         ]}
       />
 
-      <main>
-        <LandingHero
-          h1="Het webdesign bureau dat werk maakt van jouw groei"
-          subtitle="Wij zijn Nieuwblik. Een klein, snel webdesign bureau uit Enkhuizen dat conversiegerichte websites bouwt voor MKB in heel Nederland. Geen dikke laag management, geen vage uurtarieven. Wel korte lijnen en tastbare resultaten."
-          knoppen={
-            <AnimatedButton to="/contact">
-              Plan een kennismaking
-            </AnimatedButton>
-          }
+      <LandingHero
+        h1="Het webdesign bureau dat werk maakt van jouw groei"
+        subtitle="Wij zijn Nieuwblik. Een klein, snel webdesign bureau uit Enkhuizen dat conversiegerichte websites bouwt voor MKB in heel Nederland. Geen dikke laag management, geen vage uurtarieven. Wel korte lijnen en tastbare resultaten."
+        knoppen={
+          <AnimatedButton to="/contact">
+            Plan een kennismaking
+          </AnimatedButton>
+        }
+      />
+
+      <BeeldSectie keuze="laptop:esveld-installatie" kop="Waarom Nederlandse ondernemers voor ons kiezen">
+        <BlokTekst>
+          <p>
+            De keuze voor een webdesign bureau is een keuze voor een langere samenwerking. Een site is niet klaar bij livegang, hij groeit mee met jouw bedrijf. Daarom werken wij vanaf de eerste minuut aan een basis die vier of vijf jaar mee kan.
+          </p>
+          <p>
+            We investeren in de dingen die echt tellen: een schone codebase, sterke SEO-fundamenten en een design dat past bij jouw merk. We schrijven de teksten zelf, samen met jou, in de tone-of-voice die klopt bij jouw doelgroep. Geen algemene stockzinnen, geen gekopieerde blokken uit een template.
+          </p>
+          <p>
+            Onze klanten zijn kappers, restaurants, taxibedrijven, advocaten, bouwbedrijven en creatieve merken. Wat ze delen is de wens om online zichtbaar te zijn zonder een half jaar aan een traject vast te zitten.
+          </p>
+        </BlokTekst>
+      </BeeldSectie>
+
+      <DonkereSectie>
+        <SectieKop titel="Wat je van ons mag verwachten" />
+        <Pijlers
+          items={[
+            { title: "Snel", description: `${LEVERTIJD.standaard} van briefing naar livegang. Geen eindeloze feedbackrondes, wel duidelijke deadlines.` },
+            { title: "Persoonlijk", description: "Je hebt direct contact met de mensen die aan jouw project werken. Geen account manager tussen jou en het werk." },
+            { title: "Vakwerk", description: "Elke site is uniek gebouwd in React. Geen templates, geen page builders, wel schone code die snel laadt." },
+          ]}
         />
+      </DonkereSectie>
 
-        <BeeldSectie keuze="laptop:esveld-installatie" kop="Waarom Nederlandse ondernemers voor ons kiezen">
-          <BlokTekst>
-            <p>
-              De keuze voor een webdesign bureau is een keuze voor een langere samenwerking. Een site is niet klaar bij livegang, hij groeit mee met jouw bedrijf. Daarom werken wij vanaf de eerste minuut aan een basis die vier of vijf jaar mee kan.
-            </p>
-            <p>
-              We investeren in de dingen die echt tellen: een schone codebase, sterke SEO-fundamenten en een design dat past bij jouw merk. We schrijven de teksten zelf, samen met jou, in de tone-of-voice die klopt bij jouw doelgroep. Geen algemene stockzinnen, geen gekopieerde blokken uit een template.
-            </p>
-            <p>
-              Onze klanten zijn kappers, restaurants, taxibedrijven, advocaten, bouwbedrijven en creatieve merken. Wat ze delen is de wens om online zichtbaar te zijn zonder een half jaar aan een traject vast te zitten.
-            </p>
-          </BlokTekst>
-        </BeeldSectie>
+      <Sectie>
+        <SectieKop titel="Onze diensten in het kort" />
+        <Linkjes
+          items={[
+            { label: "Website op maat", to: "/diensten/website-op-maat" },
+            { label: "Webshops", to: "/diensten/webshops" },
+            { label: "E-commerce", to: "/diensten/e-commerce" },
+            { label: "SEO Enkhuizen", to: "/seo-enkhuizen" },
+            { label: "Website laten maken", to: "/website-laten-maken" },
+            { label: "Taxi website", to: "/taxi-website-laten-maken" },
+          ]}
+        />
+      </Sectie>
 
-        <Sectie>
-          <SectieKop titel="Wat je van ons mag verwachten" />
-          <Pijlers
-            items={[
-              { icon: Zap, title: "Snel", description: `${LEVERTIJD.standaard} van briefing naar livegang. Geen eindeloze feedbackrondes, wel duidelijke deadlines.` },
-              { icon: Users, title: "Persoonlijk", description: "Je hebt direct contact met de mensen die aan jouw project werken. Geen account manager tussen jou en het werk." },
-              { icon: Award, title: "Vakwerk", description: "Elke site is uniek gebouwd in React. Geen templates, geen page builders, wel schone code die snel laadt." },
-            ]}
-          />
-        </Sectie>
+      <LandingFaq h2="Veelgestelde vragen over ons webdesign bureau" items={faqItems} />
 
-        <Sectie>
-          <SectieKop titel="Onze diensten in het kort" />
-          <Linkjes
-            items={[
-              { label: "Website op maat", to: "/diensten/website-op-maat" },
-              { label: "Webshops", to: "/diensten/webshops" },
-              { label: "E-commerce", to: "/diensten/e-commerce" },
-              { label: "SEO Enkhuizen", to: "/seo-enkhuizen" },
-              { label: "Website laten maken", to: "/website-laten-maken" },
-              { label: "Taxi website", to: "/taxi-website-laten-maken" },
-            ]}
-          />
-        </Sectie>
-
-        <LandingFaq h2="Veelgestelde vragen over ons webdesign bureau" items={faqItems} />
-      </main>
-      <Footer />
-    </div>
+      <Samenwerken />
+    </PaginaNieuw>
   );
 };
 

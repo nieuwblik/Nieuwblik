@@ -1,0 +1,18 @@
+/* Regio-, werkgebied- en SEO-pagina's. De basis staat in landing.css. */
+
+/* Plaatsen: naam met een kleine regel eronder */
+.hr-plaatsen a { padding-block: 1.05rem .95rem; }
+.hr-plaatsen__naam { display: block; font-size: clamp(1.2rem, 1.5vw, 1.5rem); font-weight: 650; line-height: 1.2; letter-spacing: -.035em; }
+.hr-plaatsen__noot { display: block; margin-top: .2rem; font-size: 1rem; font-weight: 500; letter-spacing: -.01em; }
+
+/* Telefoon en mail: het kopje links, de link rechts */
+.hr-contact { border-bottom: 1px solid var(--lijn); }
+.hr-contact > div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .1rem 1.5rem; padding-block: .75rem .65rem; border-top: 1px solid var(--lijn); }
+.hr-contact a { display: block; padding-block: .3rem; font-size: clamp(1.1rem, 1.4vw, 1.35rem); font-weight: 650; letter-spacing: -.03em; overflow-wrap: anywhere; }
+@media (hover: hover) { .hr-contact a:hover { color: var(--groen-tekst); } }
+
+/* Knop onder lopende tekst */
+.hl-tekst > .hr-knop { margin-top: 1.75rem; }
+
+/* Naast een foto staan de plaatsen onder elkaar, over de volle breedte */
+.hl-beeld .hr-plaatsen { grid-template-columns: minmax(0, 1fr); border-top: 1px solid var(--lijn); }

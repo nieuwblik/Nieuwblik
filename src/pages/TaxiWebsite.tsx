@@ -1,16 +1,19 @@
 import { PRIJZEN } from "@/config/business";
 import { SITE_URL } from "@/config/site";
 import { Link } from "@/lib/router-compat";
-import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
-import LandingFaq from "@/components/LandingFaq";
-import { AnimatedButton } from "@/components/ui/animated-button";
-import { OptimizedImage } from "@/components/OptimizedImage";
-import { companyInfo } from "@/config/company";
 import LandingHero from "@/components/LandingHero";
-import { BeeldSectie, BlokLijst, BlokTekst, BlokVinkjes, TekstBlok } from "@/components/dienst/BeeldBlok";
-import { Sectie, SectieKop } from "@/components/dienst/DienstBlokken";
+import Samenwerken from "@/components/home/Samenwerken";
+import { VragenMetIntro } from "@/components/nieuw/DienstDelen";
+import PaginaNieuw from "@/components/nieuw/PaginaNieuw";
+import { DonkereSectie, LichteSectie, Rijen, SectieKop } from "@/components/nieuw/Sectie";
+import Vinkjes from "@/components/nieuw/Vinkjes";
+import { AnimatedButton } from "@/components/ui/animated-button";
+import { companyInfo } from "@/config/company";
+import { BeeldSectie, BlokLijst, BlokTekst } from "@/components/dienst/BeeldBlok";
+import "@/components/nieuw/diensten.css";
 import taxiImg from "@/assets/taxidrechterland.webp";
+import taxiSet from "@/assets/taxidrechterland.webp?w=600;1000;1600&format=webp&as=srcset";
 import { laatstGewijzigd } from "@/lib/lastmod";
 
 const url = `${SITE_URL}/taxi-website-laten-maken`;
@@ -118,146 +121,143 @@ const localCores = [
   "Enkhuizen", "Bovenkarspel", "Grootebroek", "Andijk", "Wervershoof", "Medemblik",
 ];
 
-const TaxiWebsite = () => {
-  return (
-    <div className="min-h-screen bg-background">
-      <SEOHead
-        title="Taxi website laten maken | Case Drechterland - Nieuwblik"
-        description="Taxi website laten maken die ritten oplevert. Bekijk de case van Taxi Drechterland: razendsnel, WhatsApp-boekingen, luchthaven-SEO en lokaal sterk."
-        canonicalUrl={url}
-        ogType="article"
-        articlePublishedTime="2026-07-15T00:00:00+02:00"
-        articleModifiedTime="2026-07-15T00:00:00+02:00"
-        articleAuthor={companyInfo.name}
-        structuredData={graphJsonLd}
-        breadcrumbs={[
-          { name: "Home", url: companyInfo.url },
-          { name: "Portfolio", url: `${companyInfo.url}/portfolio` },
-          { name: "Taxi website laten maken", url },
-        ]}
-      />
+const TaxiWebsite = () => (
+  <PaginaNieuw>
+    <SEOHead
+      title="Taxi website laten maken | Case Drechterland - Nieuwblik"
+      description="Taxi website laten maken die ritten oplevert. Bekijk de case van Taxi Drechterland: razendsnel, WhatsApp-boekingen, luchthaven-SEO en lokaal sterk."
+      canonicalUrl={url}
+      ogType="article"
+      articlePublishedTime="2026-07-15T00:00:00+02:00"
+      articleModifiedTime="2026-07-15T00:00:00+02:00"
+      articleAuthor={companyInfo.name}
+      structuredData={graphJsonLd}
+      breadcrumbs={[
+        { name: "Home", url: companyInfo.url },
+        { name: "Portfolio", url: `${companyInfo.url}/portfolio` },
+        { name: "Taxi website laten maken", url },
+      ]}
+    />
 
-      <main>
-        <LandingHero
-          h1="Taxi website laten maken die ritten oplevert"
-          subtitle="Van boekingsformulier tot luchthaven-SEO. Zo bouwde Nieuwblik voor Taxi Drechterland een razendsnelle website die klanten uit West-Friesland en heel Noord-Holland naar de juiste chauffeur brengt."
-          knoppen={
-            <>
-              <AnimatedButton to="/contact">
-                Vraag een voorstel aan
-              </AnimatedButton>
-              <AnimatedButton href="https://taxidrechterland.nl" variant="outline">
-                Bekijk de live site
-              </AnimatedButton>
-            </>
-          }
+    <LandingHero
+      h1="Taxi website laten maken die ritten oplevert"
+      subtitle="Van boekingsformulier tot luchthaven-SEO. Zo bouwde Nieuwblik voor Taxi Drechterland een razendsnelle website die klanten uit West-Friesland en heel Noord-Holland naar de juiste chauffeur brengt."
+      knoppen={
+        <>
+          <AnimatedButton to="/contact">Vraag een voorstel aan</AnimatedButton>
+          <AnimatedButton href="https://taxidrechterland.nl" variant="outline">
+            Bekijk de live site
+          </AnimatedButton>
+        </>
+      }
+    />
+
+    <LichteSectie>
+      <div className="dv-opening">
+        <img
+          src={taxiImg}
+          srcSet={taxiSet}
+          sizes="(min-width: 900px) 48vw, 92vw"
+          width={1600}
+          height={1000}
+          alt="Taxi Drechterland website case door Nieuwblik"
+          loading="lazy"
+          decoding="async"
         />
-
-        {/* Featured image + intro */}
-        <section className="bg-background pb-16 pt-8 md:pb-24 md:pt-12">
-          <div className="container mx-auto px-4 sm:px-6">
-            <div className="mb-12 overflow-hidden rounded-3xl border border-border md:mb-16">
-              <OptimizedImage
-                src={taxiImg}
-                alt="Taxi Drechterland website case door Nieuwblik"
-                type="hero"
-                className="h-auto w-full"
-              />
-            </div>
-            <div className="max-w-3xl space-y-6 text-xl font-light leading-relaxed md:text-2xl" style={{ color: "hsl(var(--sw-ink) / 0.75)" }}>
-              <p>
-                Taxi Drechterland uit Hoogkarspel is geen centrale met een callcenter, maar één vaste chauffeur die zijn eigen ritten rijdt. Precies dat is de kracht van het bedrijf, en precies dat maakte een klassiek boekingssysteem ongeschikt. De opdracht was om de aanvraag zo kort mogelijk te maken zonder de chauffeur zijn regie af te nemen.
-              </p>
-              <p>
-                Het resultaat is een website die de kortste route neemt tussen een bezoeker met een vraag en een chauffeur met een antwoord. Geen systeem dat onderhouden moet worden, geen techniek die belooft wat één chauffeur niet kan waarmaken, maar een snelle en heldere site die elke aanvraag als een compleet bericht op de telefoon van de chauffeur legt.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* Hoe is de site gebouwd */}
-        <BeeldSectie keuze="taxi-drechterland" kop="Zo is de site gebouwd">
-          <BlokTekst>
-            <p>
-              Vier bouwstenen die samen bepalen waarom deze taxi website werkt in de praktijk, in plaats van alleen op papier goed lijkt.
-            </p>
-          </BlokTekst>
-          <BlokLijst items={buildBlocks.map((b) => ({ h3: b.title, text: b.text }))} />
-        </BeeldSectie>
-
-        {/* Waarom hij snel is */}
-        <TekstBlok kop="Waarom deze taxi website zo snel is">
+        <div className="hl-tekst hp-zacht">
           <p>
-            Voor een taxi is snelheid geen luxe. Klanten boeken op hun telefoon, vaak met haast, soms met slecht bereik. Een halve seconde vertraging kost letterlijk ritten. Daarom is elke laag van de site gebouwd rond performance.
+            Taxi Drechterland uit Hoogkarspel is geen centrale met een callcenter, maar één vaste chauffeur die zijn eigen ritten rijdt.
+            Precies dat is de kracht van het bedrijf, en precies dat maakte een klassiek boekingssysteem ongeschikt. De opdracht was om de
+            aanvraag zo kort mogelijk te maken zonder de chauffeur zijn regie af te nemen.
           </p>
-          <BlokVinkjes items={speedPoints} />
-        </TekstBlok>
+          <p>
+            Het resultaat is een website die de kortste route neemt tussen een bezoeker met een vraag en een chauffeur met een antwoord.
+            Geen systeem dat onderhouden moet worden, geen techniek die belooft wat één chauffeur niet kan waarmaken, maar een snelle en
+            heldere site die elke aanvraag als een compleet bericht op de telefoon van de chauffeur legt.
+          </p>
+        </div>
+      </div>
+    </LichteSectie>
 
-        {/* Airport SEO */}
-        <Sectie>
+    <BeeldSectie keuze="taxi-drechterland" links={false} kop="Zo is de site gebouwd">
+      <BlokTekst>
+        <p>Vier bouwstenen die samen bepalen waarom deze taxi website werkt in de praktijk, in plaats van alleen op papier goed lijkt.</p>
+      </BlokTekst>
+      <BlokLijst items={buildBlocks.map((b) => ({ h3: b.title, text: b.text }))} />
+    </BeeldSectie>
+
+    <DonkereSectie>
+      <div className="hl-duo">
+        <SectieKop titel="Waarom deze taxi website zo snel is" />
+        <div className="hl-tekst hp-zacht">
+          <p>
+            Voor een taxi is snelheid geen luxe. Klanten boeken op hun telefoon, vaak met haast, soms met slecht bereik. Een halve seconde
+            vertraging kost letterlijk ritten. Daarom is elke laag van de site gebouwd rond performance.
+          </p>
+          <Vinkjes items={speedPoints} />
+        </div>
+      </div>
+    </DonkereSectie>
+
+    <LichteSectie>
+      <div className="hl-duo">
+        <div>
           <SectieKop
             titel="Gevonden worden op elke luchthavenrit"
             intro="Iemand die een taxi naar Schiphol zoekt, typt bijna nooit alleen 'taxi' in Google. Hij typt 'taxi naar Schiphol vanuit West-Friesland', of 'taxi Hoogkarspel Eindhoven Airport'. Daarom kreeg elke luchthaven een eigen landingspagina met eigen copy, structured data en interne linkstructuur."
           />
-          <div className="mb-10 grid grid-cols-1 gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
-            {airports.map((a) => (
-              <div key={a.slug} className="border-t border-border py-5">
-                <h3 className="text-lg font-semibold text-foreground">Taxi naar {a.name}</h3>
-                <p className="mt-1 text-sm text-muted-foreground">Eigen landingspagina met route en tarief</p>
-              </div>
-            ))}
+          <div className="hl-tekst hp-zacht">
+            <p className="dv-vervolg">
+              Elke pagina is geschreven op de zoekintentie van de klant, met een duidelijke prijsindicatie, reistijd en een directe
+              boekingsknop. Google ziet dat de site echt over die specifieke rit gaat, en beloont dat met betere posities in de
+              zoekresultaten.
+            </p>
           </div>
-          <p className="max-w-3xl text-lg font-light leading-relaxed text-muted-foreground">
-            Elke pagina is geschreven op de zoekintentie van de klant, met een duidelijke prijsindicatie, reistijd en een directe boekingsknop. Google ziet dat de site echt over die specifieke rit gaat, en beloont dat met betere posities in de zoekresultaten.
+        </div>
+        <Rijen items={airports.map((a) => ({ titel: `Taxi naar ${a.name}`, tekst: "Eigen landingspagina met route en tarief" }))} />
+      </div>
+    </LichteSectie>
+
+    <LichteSectie>
+      <div className="hl-duo">
+        <SectieKop
+          titel="Sterk in elke kern van West-Friesland"
+          intro="In West-Friesland zoekt bijna niemand op alleen 'taxi'. Mensen zoeken op hun eigen dorp: taxi Hoogkarspel, taxi Enkhuizen, taxi Bovenkarspel. Voor elke kern in het werkgebied is de site afgestemd op precies die lokale zoektermen."
+        />
+        <div className="hl-tekst hp-zacht">
+          <p>
+            De site is gekoppeld aan een geoptimaliseerd Google Business profiel met de juiste categorieën, foto's en openingstijden.
+            Klantrecensies uit de regio versterken de positie in de lokale kaart, en per kern zijn de pagina's opgebouwd rond concrete
+            vragen: van 'taxi naar het station Hoorn' tot 'taxi naar het ziekenhuis in Enkhuizen'.
           </p>
-        </Sectie>
+          <p>
+            Zo wordt Taxi Drechterland gevonden op precies de zoekopdrachten waar de klant op dat moment mee bezig is. Geen algemene
+            concurrentie met de grote centrales, maar sterke posities op de zoektermen die tot een echte rit leiden.
+          </p>
+        </div>
+      </div>
+      <ul className="dv-kernen">
+        {localCores.map((c) => (
+          <li key={c}>Taxi {c}</li>
+        ))}
+      </ul>
+    </LichteSectie>
 
-        {/* Lokale keywords West-Friesland */}
-        <Sectie>
-          <SectieKop
-            titel="Sterk in elke kern van West-Friesland"
-            intro="In West-Friesland zoekt bijna niemand op alleen 'taxi'. Mensen zoeken op hun eigen dorp: taxi Hoogkarspel, taxi Enkhuizen, taxi Bovenkarspel. Voor elke kern in het werkgebied is de site afgestemd op precies die lokale zoektermen."
-          />
-          <div className="mb-10 flex max-w-4xl flex-wrap gap-2.5">
-            {localCores.map((c) => (
-              <span key={c} className="rounded-md border border-border px-4 py-2.5 text-sm font-medium text-foreground">
-                Taxi {c}
-              </span>
-            ))}
-          </div>
-          <div className="max-w-3xl space-y-4 text-lg font-light leading-relaxed text-muted-foreground">
-            <p>
-              De site is gekoppeld aan een geoptimaliseerd Google Business profiel met de juiste categorieën, foto's en openingstijden. Klantrecensies uit de regio versterken de positie in de lokale kaart, en per kern zijn de pagina's opgebouwd rond concrete vragen: van 'taxi naar het station Hoorn' tot 'taxi naar het ziekenhuis in Enkhuizen'.
-            </p>
-            <p>
-              Zo wordt Taxi Drechterland gevonden op precies de zoekopdrachten waar de klant op dat moment mee bezig is. Geen algemene concurrentie met de grote centrales, maar sterke posities op de zoektermen die tot een echte rit leiden.
-            </p>
-          </div>
-        </Sectie>
+    <VragenMetIntro kop="Veelgestelde vragen over een taxi website" vragen={faqItems.map((f) => ({ question: f.q, answer: f.a }))} />
 
-        {/* FAQ */}
-        <LandingFaq h2="Veelgestelde vragen over een taxi website" items={faqItems} />
+    <LichteSectie>
+      <div className="hl-tekst hp-zacht">
+        <p>
+          Bekijk ook de <Link to="/portfolio/taxi-drechterland">volledige case van Taxi Drechterland</Link>, onze{" "}
+          <Link to="/diensten/website-op-maat">website op maat</Link> dienst, of ontdek het{" "}
+          <Link to="/werkgebied/west-friesland">werkgebied West-Friesland</Link> en de{" "}
+          <Link to="/seo-enkhuizen">lokale SEO aanpak in Enkhuizen</Link>.
+        </p>
+      </div>
+    </LichteSectie>
 
-        {/* Interne links */}
-        <section className="bg-background py-16 md:py-20">
-          <div className="container mx-auto max-w-3xl px-4 sm:px-6">
-            <p className="text-muted-foreground leading-relaxed">
-              Bekijk ook de{" "}
-              <Link to="/portfolio/taxi-drechterland" className="text-accent hover:underline font-semibold">volledige case van Taxi Drechterland</Link>
-              , onze{" "}
-              <Link to="/diensten/website-op-maat" className="text-accent hover:underline font-semibold">website op maat</Link>
-              {" "}dienst, of ontdek het{" "}
-              <Link to="/werkgebied/west-friesland" className="text-accent hover:underline font-semibold">werkgebied West-Friesland</Link>
-              {" "}en de{" "}
-              <Link to="/seo-enkhuizen" className="text-accent hover:underline font-semibold">lokale SEO aanpak in Enkhuizen</Link>.
-            </p>
-          </div>
-        </section>
-      </main>
-
-      <Footer />
-    </div>
-  );
-};
+    <Samenwerken />
+  </PaginaNieuw>
+);
 
 export default TaxiWebsite;
