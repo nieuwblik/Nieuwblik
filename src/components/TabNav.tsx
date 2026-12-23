@@ -1,3 +1,4 @@
+import { isNieuwePagina } from "@/config/rebrand";
 import {
   createContext,
   useCallback,
@@ -284,9 +285,9 @@ function Duim({
 
 export default function TabNav({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
-  // De homepage en de 404 hebben al de stijl van de rebrand; de andere pagina's volgen later.
+  // Welke pagina's al de stijl van de rebrand hebben, staat in config/rebrand.ts; de 404 heeft hem ook.
   const nietGevonden = useRouterState({ select: (s) => s.matches.some((m) => m.status === "notFound") });
-  const nieuw = pathname === "/" || nietGevonden;
+  const nieuw = isNieuwePagina(pathname) || nietGevonden;
 
   const kopRef = useRef<HTMLElement>(null);
   const tabsRef = useRef<HTMLElement>(null);

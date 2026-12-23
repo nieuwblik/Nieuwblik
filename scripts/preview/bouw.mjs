@@ -1,12 +1,19 @@
 /**
- * Bouwt de homepage van deze branch als losse preview in .preview/.
- * Gebruik: node scripts/preview/bouw.mjs
+ * Bouwt de pagina's in de nieuwe stijl (src/config/rebrand.ts) als losse preview in .preview/.
+ * Gebruik: node scripts/preview/bouw.mjs, daarna node scripts/preview/zet-online.mjs
  *
- * De server draait maar even, om de homepage als HTML op te halen. Beheer, portaal,
+ * De server draait maar even, om elke pagina als HTML op te halen. Beheer, portaal,
  * mailbeelden, sitemap en service worker gaan niet mee.
  */
 import { execSync, spawn } from "node:child_process";
-import { cpSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { dirname } from "node:path";
+import { register } from "node:module";
+
+register("tsx/esm", { parentURL: import.meta.url, data: {} });
+const { isNieuwePagina } = await import("../../src/config/rebrand.ts");
+// Alle adressen uit de sitemap die al in de nieuwe stijl staan.
+const PADEN = [...readFileSync("public/sitemap.xml", "utf8").matchAll(/<loc>https?:\/\/[^/<]+([^<]*)<\/loc>/g)].map((m) => m[1] || "/").filter(isNieuwePagina);
 
 const POORT = "4311";
 const env = { ...process.env, VITE_PREVIEW: "1", NITRO_PRESET: "node-server" };
@@ -28,12 +35,20 @@ try {
     html = await fetch(`http://localhost:${POORT}/`).then((r) => (r.ok ? r.text() : undefined)).catch(() => undefined);
   }
   if (!html) throw new Error("De server gaf geen homepage");
-  for (const [goed, melding] of [
+  const keur = (html, pad) => { for (const [goed, melding] of [
     [html.includes('content="noindex, nofollow"') && !/content="index, follow/.test(html), "noindex ontbreekt"],
     [!html.includes("googletagmanager.com/gtag"), "Google-meting staat nog aan"],
     [!html.includes('rel="canonical"'), "canonical staat er nog in"],
-  ]) if (!goed) throw new Error(melding);
-  writeFileSync(".preview/index.html", html);
+  ]) if (!goed) throw new Error(`${pad}: ${melding}`); };
+  for (const pad of PADEN) {
+    const antwoord = await fetch(`http://localhost:${POORT}${pad}`);
+    if (!antwoord.ok) throw new Error(`${pad}: status ${antwoord.status}`);
+    html = await antwoord.text();
+    keur(html, pad);
+    const bestand = `.preview${pad === "/" ? "/index" : pad}.html`;
+    mkdirSync(dirname(bestand), { recursive: true });
+    writeFileSync(bestand, html);
+  }
   const weg = await fetch(`http://localhost:${POORT}/404`);
   const wegHtml = await weg.text();
   if (weg.status !== 404 || !wegHtml.includes("noindex")) throw new Error("De 404-pagina klopt niet");
@@ -54,4 +69,4 @@ try {
 } finally {
   server.kill();
 }
-console.log("Klaar: .preview/ (" + Math.round(readFileSync(".preview/index.html").length / 1024) + " kB HTML)");
+console.log(`Klaar: .preview/, ${PADEN.length} pagina's`);

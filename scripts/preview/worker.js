@@ -1,11 +1,10 @@
 /**
- * Worker voor preview.nieuwblik.com: serveert de homepage en de 404 (/404) uit de rebrand-branch.
- * Alleen de homepage en onbekende adressen komen hier; bestaande bestanden levert Cloudflare
+ * Worker voor preview.nieuwblik.com: serveert de pagina's in de nieuwe stijl en de 404 (/404) uit de rebrand-branch.
+ * Alleen pagina's en onbekende adressen komen hier; bestaande bestanden levert Cloudflare
  * rechtstreeks, met noindex uit _headers (zie bouw.mjs). Het CSP laat niets naar buiten: geen
  * Google, geen Supabase, dus een test kan nooit als echte aanvraag of bezoek meetellen.
  */
 const ECHT = "https://nieuwblik.com";
-const PAGINAS = { "/": "/index.html", "/404": "/404.html" };
 const CSP = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline'",
@@ -53,18 +52,19 @@ export default {
     // Crawlen mag: alleen dan ziet Google de noindex.
     if (url.pathname === "/robots.txt") return metKoppen(new Response("User-agent: *\nAllow: /\n", { headers: { "Content-Type": "text/plain; charset=utf-8" } }));
 
-    const pagina = PAGINAS[url.pathname];
-    if (pagina) {
-      const html = await env.ASSETS.fetch(new Request(new URL(pagina, url), request));
+    // Een adres zonder extensie is een pagina; bouw.mjs zet elke omgebouwde pagina klaar als <adres>.html.
+    const isPagina = !/\.[a-z0-9]+$/i.test(url.pathname) && !url.pathname.startsWith("/api/");
+    const html = isPagina && (await env.ASSETS.fetch(new Request(new URL(url.pathname === "/" ? "/index.html" : `${url.pathname.replace(/\/+$/, "")}.html`, url), request)));
+    if (html && html.status !== 404) {
       return metKoppen(url.pathname === "/404" ? new Response(html.body, { status: 404, headers: html.headers }) : html, { "Content-Security-Policy": CSP, "Cache-Control": "no-cache" });
     }
+    if (isPagina) return metKoppen(new Response(null, { status: 302, headers: { Location: ECHT + url.pathname + url.search } }));
     const bestand = await env.ASSETS.fetch(request);
     if (bestand.ok && url.pathname.endsWith(".mp4")) return metKoppen(await inDelen(request, bestand), { "Cache-Control": "public, max-age=31536000, immutable" });
     if (bestand.status !== 404) {
       return metKoppen(bestand, url.pathname.startsWith("/assets/") ? { "Cache-Control": "public, max-age=31536000, immutable" } : {});
     }
-    // Een pagina die hier (nog) niet staat: naar de echte site. Ontbrekende bestanden blijven 404.
-    if (/\.[a-z0-9]+$/i.test(url.pathname) || url.pathname.startsWith("/api/")) return metKoppen(bestand, { "Cache-Control": "no-store" });
-    return metKoppen(new Response(null, { status: 302, headers: { Location: ECHT + url.pathname + url.search } }));
+    // Een pagina die hier (nog) niet staat gaat hierboven naar de echte site. Ontbrekende bestanden blijven 404.
+    return metKoppen(bestand, { "Cache-Control": "no-store" });
   },
 };

@@ -1,5 +1,6 @@
 import { LEVERTIJD } from "@/config/business";
-import { PREVIEW, PREVIEW_PAGINAS } from "@/config/preview";
+import { PREVIEW } from "@/config/preview";
+import { isNieuwePagina } from "@/config/rebrand";
 import { SITE_URL } from "@/config/site";
 import type { QueryClient } from "@tanstack/react-query";
 import { QueryClientProvider } from "@tanstack/react-query";
@@ -227,7 +228,7 @@ function RootComponent() {
       const link = e.target instanceof Element ? e.target.closest("a") : null;
       if (!link?.href) return;
       const url = new URL(link.href);
-      if (url.origin !== location.origin || PREVIEW_PAGINAS.includes(url.pathname)) return;
+      if (url.origin !== location.origin || url.pathname === "/404" || isNieuwePagina(url.pathname)) return;
       e.preventDefault();
       e.stopPropagation();
       window.open(SITE_URL + url.pathname + url.search + url.hash, e.ctrlKey || e.metaKey || link.target === "_blank" ? "_blank" : "_self");

@@ -1,6 +1,6 @@
 {
   // preview.nieuwblik.com. Bouwen en publiceren: node scripts/preview/bouw.mjs, daarna
-  // npx wrangler deploy -c scripts/preview/wrangler.jsonc
+  // node scripts/preview/zet-online.mjs
   "name": "nieuwblik-preview",
   "main": "worker.js",
   "compatibility_date": "2026-12-01",

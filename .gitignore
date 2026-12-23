@@ -36,3 +36,4 @@ scripts/mockups/basis/hero-scherm-*.png
 
 # Losse homepage voor preview.nieuwblik.com (scripts/preview/bouw.mjs)
 .preview/
+.preview-*/

@@ -3,6 +3,7 @@ import { ArrowUp, FileText, Gauge, Palette, Plus, Search, Smartphone } from "luc
 import { useRouterState } from "@tanstack/react-router";
 import { useLocation } from "@/lib/router-compat";
 import { companyInfo } from "@/config/company";
+import { isNieuwePagina } from "@/config/rebrand";
 import { AnimatedButton } from "@/components/ui/animated-button";
 
 const GROEN = "hsl(var(--sw-green))";
@@ -84,8 +85,8 @@ const ZwevendeKnoppen = () => {
   const [bovenaan, setBovenaan] = useState(true);
   const [open, setOpen] = useState(false);
 
-  // Op de homepage staat de analyse al bij de vier routes; daar geen tweede aanbod eroverheen.
-  const metAnalyse = pathname !== "/" && !nietGevonden && !HIDDEN_ON.some((pad) => pathname.startsWith(pad));
+  // In de nieuwe stijl staat er geen tweede aanbod over de pagina heen; elke pagina eindigt daar met contact.
+  const metAnalyse = !isNieuwePagina(pathname) && !nietGevonden && !HIDDEN_ON.some((pad) => pathname.startsWith(pad));
 
   useEffect(() => {
     const opScroll = () => setBovenaan(window.scrollY < 300);
