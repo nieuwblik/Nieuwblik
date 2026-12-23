@@ -2,9 +2,6 @@ import { ArrowRight } from "lucide-react";
 import type { Project } from "@/data/projects";
 import { Link } from "@/lib/router-compat";
 
-/** Eén regel over de case: de branche en het jaar. */
-export const caseRegel = (p: Project) => [p.kernfeiten?.branche.label ?? p.category, p.detail?.year].filter(Boolean).join(" · ");
-
 /** Een case als beeld met naam, branche en jaar; de stijl is die van het werk op de homepage (.hn-case in home.css). */
 const CaseKaart = ({ project, voorrang, sizes }: { project: Project; voorrang?: boolean; sizes: string }) => (
   <Link to={`/portfolio/${project.slug}`} className="hn-case hp-case-kaart">
@@ -24,7 +21,15 @@ const CaseKaart = ({ project, voorrang, sizes }: { project: Project; voorrang?: 
       </span>
     </span>
     <h2>{project.title}</h2>
-    <span className="hn-case__wat">{caseRegel(project)}</span>
+    <span className="hn-case__wat">
+      {project.kernfeiten?.branche.label ?? project.category}
+      {project.detail?.year && (
+        <>
+          <span className="hp-case-kaart__punt"> · </span>
+          <span className="hp-case-kaart__jaar">{project.detail.year}</span>
+        </>
+      )}
+    </span>
   </Link>
 );
 

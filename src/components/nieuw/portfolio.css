@@ -2,7 +2,10 @@
    de projectbeelden. */
 .hp-case-kaart .hn-case__beeld { aspect-ratio: 1.6; }
 .hp-case-kaart img { object-position: 50% 0; }
-.hn .hp-case-kaart h2 { margin-top: 1rem; font-size: 1.3rem; line-height: 1.2; letter-spacing: -.03em; }
+.hn .hp-case-kaart h2 { margin-top: 1rem; font-size: 1.3rem; line-height: 1.2; letter-spacing: -.03em; text-wrap: balance; }
+.hp-case-kaart .hn-case__wat { text-wrap: balance; }
+/* Op een smalle laptop zou de kop op één regel tot in de golf lopen. */
+@media (min-width: 900px) and (max-width: 1099px) { .hn:has(.hp-werk) .hp-kop h1 { max-width: 15em; } }
 .hp-werk { padding-top: clamp(1rem, 2vw, 2rem); }
 .hp-werk .hn-cases { margin-top: 1.75rem; gap: clamp(2rem, 3vw, 3.25rem) clamp(1rem, 1.5vw, 2.5rem); }
 /* Op telefoon twee naast elkaar: anders is de lijst van 24 cases eindeloos. */
@@ -30,15 +33,25 @@
 .hp-listings li { flex: 0 0 min(60vw, 17rem); scroll-snap-align: start; }
 .hp-listings button { display: block; width: 100%; text-align: left; cursor: zoom-in; }
 .hp-listings img { width: 100%; height: auto; border-radius: 3px; }
-.hp-listings span { display: block; margin-top: .7rem; font-size: 1rem; font-weight: 600; letter-spacing: -.02em; }
+.hp-listings span { display: block; margin-top: .7rem; font-size: 1rem; font-weight: 600; letter-spacing: -.02em; text-wrap: balance; }
 @media (hover: hover) { .hp-listings button:hover span { color: hsl(160 84% 24%); } }
 @media (min-width: 900px) { .hp-listings ul { margin-inline: 0; padding-inline: 0; overflow: visible; } .hp-listings li { flex: 1 1 0; min-width: 0; } }
 
 .hp-venster { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 1.25rem; background: rgb(23 25 26 / .96); cursor: zoom-out; }
 .hp-venster[open] { display: grid; place-content: center; justify-items: center; gap: 1.25rem; }
 .hp-venster img { width: auto; height: auto; max-width: 100%; max-height: calc(100dvh - 7.5rem); border-radius: 3px; }
+/* Telefoon op zijn kant: de knop naast de afbeelding, zodat die de hele hoogte krijgt. */
+@media (max-height: 500px) {
+  .hp-venster { padding: .75rem; }
+  .hp-venster[open] { grid-template-columns: auto auto; align-items: center; gap: .75rem; }
+  .hp-venster img { max-width: calc(100vw - 9.5rem); max-height: calc(100dvh - 1.5rem); }
+  .hp-venster .hn-cta { padding-inline: 1.1rem; }
+}
 @media (prefers-reduced-motion: no-preference) {
   .hp-werk .hn-cases { animation: hn-op .5s cubic-bezier(.22, 1, .36, 1); }
   .hp-venster[open] { animation: hp-venster-in .25s; }
   @keyframes hp-venster-in { from { opacity: 0; } }
 }
+
+/* Op telefoon zijn de kaarten smal: het jaar op een eigen regel, anders staat het soms wel en soms niet achter de branche. */
+@media (max-width: 639px) { .hp-werk .hp-case-kaart__punt { display: none; } .hp-werk .hp-case-kaart__jaar { display: block; } }
