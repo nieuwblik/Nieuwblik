@@ -478,6 +478,8 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
 @media (max-width: 559px) {
   /* De foto heeft boven de hoofden veel lege ruimte; iets hoger, dan staan de knoppen meteen in beeld. */
   .hn-duo { margin-top: -3rem; }
+}
+@media (max-width: 559px), (max-width: 1099px) and (max-height: 500px) {
   /* Het zwevende knopje zou bovenaan over de rechterknop liggen. Het komt na wat scrollen, samen met de pijl. */
   body:has(.hn) .zwevend-rechts { transition: opacity .35s, transform .5s cubic-bezier(.22, 1, .36, 1), visibility 0s; }
   body:has(:is(.hn-hero, .hp-kop)) .zwevend-rechts[data-bovenaan] { opacity: 0; transform: translateY(1rem); visibility: hidden; transition: opacity .2s, transform .2s, visibility 0s .2s; }
