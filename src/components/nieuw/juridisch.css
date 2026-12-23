@@ -1,0 +1,27 @@
+/* Privacy, cookies en algemene voorwaarden (JuridischePagina.tsx): rustig leesbaar, met de inhoudsopgave ernaast op desktop. */
+.hp-kop--juridisch { padding-bottom: clamp(2rem, 3.5vw, 3.5rem); }
+.hn .hp-kop--juridisch h1 { font-size: clamp(1.85rem, 3.6vw, 4rem); }
+.hp-juridisch { padding-block: clamp(2.5rem, 5vw, 5rem); font-size: 1.0625rem; line-height: 1.6; letter-spacing: -.01em; }
+/* Op telefoon en tablet zou de inhoudsopgave alleen maar vóór de tekst staan. */
+@media (max-width: 1099px) { .hp-juridisch nav { display: none; } }
+.hp-juridisch nav ol { border-bottom: 1px solid var(--lijn); }
+.hp-juridisch nav a { display: block; padding-block: .7rem .55rem; border-top: 1px solid var(--lijn); font-weight: 550; line-height: 1.35; }
+.hp-juridisch nav a:focus-visible, .hp-juridisch section a:focus-visible { outline-color: hsl(160 84% 24%); }
+@media (hover: hover) { .hp-juridisch nav a:hover { color: hsl(160 84% 24%); } }
+.hp-juridisch .container > div { display: grid; gap: clamp(2rem, 3vw, 3rem); max-width: 46rem; }
+.hp-juridisch section { scroll-margin-top: calc(var(--header-height) + 2rem); }
+.hn .hp-juridisch h2 { margin-bottom: .8rem; font-size: clamp(1.35rem, 1.7vw, 1.75rem); line-height: 1.2; letter-spacing: -.035em; }
+.hn .hp-juridisch h3 { margin: 1.5rem 0 .4rem; font-size: 1.1875rem; line-height: 1.3; letter-spacing: -.025em; }
+.hp-juridisch section :is(p, ul) { text-wrap: pretty; overflow-wrap: break-word; }
+.hp-juridisch section :is(p, ul) + :is(p, ul) { margin-top: 1rem; }
+.hp-juridisch section ul { padding-left: 1.25rem; list-style: disc; }
+.hp-juridisch section li { padding-left: .25rem; }
+.hp-juridisch section li + li { margin-top: .4rem; }
+.hp-juridisch section li::marker { color: hsl(160 84% 24%); }
+.hp-juridisch section a { font-weight: 550; text-decoration: underline; text-decoration-color: hsl(160 84% 30%); text-decoration-thickness: 2px; text-underline-offset: .22em; }
+@media (hover: hover) { .hp-juridisch section a:hover { color: hsl(160 84% 24%); } }
+.hp-juridisch .hn-cta { margin-block: 1.25rem 1.5rem; }
+@media (min-width: 1100px) {
+  .hp-juridisch .container { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 46rem); gap: clamp(4rem, 9vw, 11rem); align-items: start; }
+  .hp-juridisch nav { position: sticky; top: calc(var(--header-height) + 2rem); font-size: 1rem; }
+}

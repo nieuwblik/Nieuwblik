@@ -1,36 +1,53 @@
-import { Star } from "lucide-react";
+import { useState } from "react";
 import { SITE_URL } from "@/config/site";
 import { REVIEWS } from "@/config/business";
-import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
-import Breadcrumb from "@/components/Breadcrumb";
-import Reveal from "@/components/Reveal";
-import { AnimatedButton } from "@/components/ui/animated-button";
-import { GROEN, GroenPaneel, INKT_65, RAND, Sectie } from "@/components/dienst/DienstBlokken";
-import { googleReviews } from "@/data/googleReviews";
+import Heuvel from "@/components/home/Heuvel";
+import Samenwerken from "@/components/home/Samenwerken";
+import PaginaKop from "@/components/nieuw/PaginaKop";
+import PaginaNieuw from "@/components/nieuw/PaginaNieuw";
+import { googleReviews, type GoogleReview } from "@/data/googleReviews";
+import "@/components/nieuw/reviews.css";
 
-const LADEN = "animate-in fade-in slide-in-from-bottom-4 duration-700 fill-mode-backwards motion-reduce:animate-none";
+/** Vanaf deze lengte klapt een review in; het begin eindigt bij voorkeur op een hele zin. */
+const LANG = 270;
+const knip = (tekst: string): [string, string] => {
+  if (tekst.length <= LANG) return [tekst, ""];
+  const zin = Math.max(...[". ", "! ", "? "].map((t) => tekst.lastIndexOf(t, 220)));
+  const plek = zin > 110 ? zin + 1 : tekst.lastIndexOf(" ", 220);
+  return [tekst.slice(0, plek), tekst.slice(plek)];
+};
 
-const Sterren = ({ aantal, grootte = "h-4 w-4" }: { aantal: number; grootte?: string }) => (
-  <div className="flex gap-0.5" aria-label={`${aantal} van 5 sterren`} role="img">
-    {Array.from({ length: 5 }, (_, i) => (
-      <Star
-        key={i}
-        className={grootte}
-        style={i < aantal ? { color: GROEN, fill: GROEN } : { color: RAND }}
-        aria-hidden="true"
-      />
-    ))}
-  </div>
-);
+/** De letterlijke review. De hele tekst staat altijd in de HTML; het tweede deel is alleen verborgen tot je hem openklapt. */
+const Review = ({ review }: { review: GoogleReview }) => {
+  const [open, setOpen] = useState(false);
+  const [begin, rest] = knip(review.tekst);
+  return (
+    <li className="hp-review">
+      <blockquote>
+        <p>
+          {begin}
+          {rest && <span hidden={!open}>{rest}</span>}
+        </p>
+      </blockquote>
+      <div>
+        <strong>{review.naam}</strong>
+        {rest && (
+          <button type="button" aria-expanded={open} aria-label={`${open ? "Lees minder" : "Lees verder"}: review van ${review.naam}`} onClick={() => setOpen((o) => !o)}>
+            {open ? "Lees minder" : "Lees verder"}
+          </button>
+        )}
+      </div>
+    </li>
+  );
+};
 
-/**
- * Reviews: de Google-reviews uit src/data/googleReviews.ts, letterlijk en
- * server-side in de HTML. Een review plaatsen gaat via Google zelf, niet meer
- * via een eigen formulier.
- */
+// Twee vaste kolommen, om en om gevuld: openklappen schuift alleen de eigen kolom op.
+const KOLOMMEN = [0, 1].map((k) => googleReviews.filter((_, i) => i % 2 === k));
+
+/** Reviews: de Google-reviews uit src/data/googleReviews.ts, letterlijk en server-side in de HTML. Een review plaatsen gaat via Google zelf. */
 const Reviews = () => (
-  <div className="min-h-screen bg-background">
+  <PaginaNieuw>
     <SEOHead
       title="Reviews | Klantervaringen Webdesign Bureau - Nieuwblik Enkhuizen"
       description="Lees ervaringen van onze klanten over websites en webshops. Webdesign bureau Enkhuizen met tevreden klanten in heel West-Friesland. Bekijk onze reviews."
@@ -42,68 +59,52 @@ const Reviews = () => (
       ]}
     />
 
-    <main>
-      <section className="pt-32 pb-16 md:pb-20">
-        <div className="container mx-auto px-4 sm:px-6">
-          <Breadcrumb items={[{ label: "Reviews", path: "/reviews" }]} />
-          <div className={`mt-10 md:mt-14 ${LADEN}`}>
-            <h1
-              className="max-w-5xl text-4xl font-bold tracking-tight sw-ink md:text-6xl lg:text-7xl"
-              style={{ lineHeight: 1.02 }}
-            >
-              Wat onze klanten zeggen
-            </h1>
-          </div>
-          <div className={`${LADEN} delay-100`}>
-            <p className="mt-6 max-w-2xl text-lg font-light leading-relaxed md:text-xl" style={{ color: INKT_65 }}>
-              Ontdek de ervaringen van bedrijven die hun online succes hebben gerealiseerd met Nieuwblik.
-            </p>
-          </div>
-          <div className={`mt-10 flex flex-col gap-6 sm:flex-row sm:items-center ${LADEN} delay-200`}>
-            <div className="flex items-center gap-4">
-              <span className="text-5xl font-bold tracking-tight sw-ink">{REVIEWS.scoreLabel}</span>
-              <div>
-                <Sterren aantal={REVIEWS.score} grootte="h-5 w-5" />
-                <p className="mt-1 text-sm" style={{ color: INKT_65 }}>
-                  op Google, op basis van {REVIEWS.aantalLabel} reviews
-                </p>
-              </div>
-            </div>
-            <div className="sm:ml-6">
-              <AnimatedButton href={REVIEWS.profielUrl} variant="outline">
-                Bekijk alle Google reviews
-              </AnimatedButton>
-            </div>
-          </div>
+    <PaginaKop
+      titel="Wat onze klanten"
+      woord="zeggen."
+      intro="Ontdek de ervaringen van bedrijven die hun online succes hebben gerealiseerd met Nieuwblik."
+    >
+      <div className="hn-acties">
+        <a href={REVIEWS.profielUrl} target="_blank" rel="noopener noreferrer" className="hn-cta">
+          <span>Bekijk alle Google reviews</span>
+        </a>
+        <div className="hn-google">
+          <span className="review-g" aria-hidden="true" />
+          <p>
+            <strong>{REVIEWS.scoreLabel} op Google</strong>
+            <span className="hn-review__sterren" aria-hidden="true" />
+            <span className="hn-google__basis">op basis van {REVIEWS.aantalLabel}reviews</span>
+          </p>
         </div>
-      </section>
+      </div>
+    </PaginaKop>
 
-      <Sectie papier>
-        <div className="columns-1 gap-5 md:columns-2 lg:columns-3">
-          {googleReviews.map((r, i) => (
-            <Reveal key={r.naam} afstand={20} delay={(i % 3) * 0.06} className="mb-5 break-inside-avoid">
-              <figure className="rounded-2xl border bg-white p-6 md:p-7" style={{ borderColor: RAND }}>
-                <Sterren aantal={r.sterren} />
-                <blockquote className="mt-4 text-[0.9375rem] font-light leading-relaxed" style={{ color: INKT_65 }}>
-                  "{r.tekst}"
-                </blockquote>
-                <figcaption className="mt-5 text-sm font-semibold sw-ink">{r.naam}</figcaption>
-              </figure>
-            </Reveal>
+    <Heuvel />
+    <section className="hn-sectie hp-licht">
+      <div className="container">
+        <div className="hp-reviews">
+          {KOLOMMEN.map((reviews, k) => (
+            <ul key={k}>
+              {reviews.map((r) => (
+                <Review key={r.naam} review={r} />
+              ))}
+            </ul>
           ))}
         </div>
-      </Sectie>
+        <div className="hp-deel">
+          <div>
+            <h2 className="hn-kop">Deel jouw ervaring.</h2>
+            <p className="hp-zacht">Heb je met ons samengewerkt? We horen graag over je ervaring!</p>
+          </div>
+          <a href={REVIEWS.schrijfUrl} target="_blank" rel="noopener noreferrer" className="hn-cta">
+            <span>Schrijf een review op Google</span>
+          </a>
+        </div>
+      </div>
+    </section>
 
-      <GroenPaneel
-        titel="Deel jouw ervaring"
-        tekst="Heb je met ons samengewerkt? We horen graag over je ervaring!"
-        knop={{ label: "Schrijf een review op Google", href: REVIEWS.schrijfUrl }}
-      />
-      <div className="pb-16 md:pb-24" />
-    </main>
-
-    <Footer />
-  </div>
+    <Samenwerken />
+  </PaginaNieuw>
 );
 
 export default Reviews;

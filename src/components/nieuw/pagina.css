@@ -2,14 +2,22 @@
    knoppen, secties, lijsten) komt uit home.css. Wat bij één pagina hoort, staat in het css-bestand van die pagina. */
 
 /* De kop: de hero van de homepage, maar compact. */
-.hp-kop { position: relative; isolation: isolate; overflow: clip; padding-block: calc(var(--header-height) + clamp(2.5rem, 5vw, 5rem)) clamp(2.5rem, 5vw, 5rem); background: radial-gradient(60% 90% at 78% 35%, rgb(255 255 255 / .06), transparent 70%); }
-.hp-kop__golf { z-index: -1; inset: auto 0 0 auto; width: 62%; height: 100%; }
+.hp-kop { position: relative; isolation: isolate; padding-block: calc(var(--header-height) + clamp(2.5rem, 5vw, 5rem)) clamp(2.5rem, 5vw, 5rem); background: radial-gradient(60% 90% at 78% 35%, rgb(255 255 255 / .06), transparent 70%); }
+/* Loopt door tot onder de heuvel (24svh hoog), die er dus voor langs komt. */
+.hp-kop__golf { z-index: -1; inset: auto 0 -24svh; }
+.hp-kop__golf--breed { height: calc(100% + 24svh); }
+.hp-kop__golf--smal { height: calc(24svh + 4rem); }
+@media (min-width: 900px) { .hp-kop__golf--smal { display: none; } }
+@media (max-width: 899px) { .hp-kop__golf--breed { display: none; } }
 .hp-kop__tekst { max-width: 58rem; }
 .hn .hp-kop h1 { margin: 0; font-size: clamp(2.35rem, 4.7vw, 5.25rem); font-weight: 800 !important; line-height: 1.02; letter-spacing: -.055em; color: var(--wit); text-wrap: balance; }
 /* Zelfde vlak als "Enkhuizen." op de homepage. Het blijft altijd op één regel. Chrome en Safari leggen de basislijn van een
    inline-block met overflow: clip anders; met hidden is dat in allebei de onderkant, en die ligt .235em onder de tekst. */
 .hp-kop__blok { display: inline-block; overflow: hidden; margin-top: .1em; vertical-align: -.235em; white-space: nowrap; }
 .hp-kop__blok > span { display: inline-block; padding: .278em .145em .042em .125em; line-height: .74; color: var(--antraciet); background: linear-gradient(180deg, #f5f6f6, #c1c7ca); }
+/* Een woord met een staart (g, j, p) krijgt onderaan ruimte, anders valt die weg. */
+.hn .hp-kop__blok--staart { vertical-align: -.375em; }
+.hp-kop__blok--staart > span { padding-block: .25em .182em; }
 .hp a.hp-link, .hp-kop .hn-lead a { text-decoration: underline; text-decoration-color: var(--mint); text-decoration-thickness: 2px; text-underline-offset: .22em; }
 @media (hover: hover) { .hp-kop .hn-lead a:hover { color: var(--mint); } }
 

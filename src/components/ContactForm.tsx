@@ -1,15 +1,8 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useNavigate } from "@/lib/router-compat";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import { Checkbox } from "@/components/ui/checkbox";
 import { toast } from "sonner";
 import { meetAanvraag } from "@/lib/consent";
-import { ArrowRight, ArrowLeft, Globe, ShoppingCart, RefreshCw, HelpCircle, Check } from "lucide-react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { easings, staggerContainer, staggerItem } from "@/lib/motion";
+import "@/components/nieuw/contact.css";
 
 type ProjectType = "website" | "webshop" | "refresh" | "anders";
 type BudgetRange = "990-2000" | "2000-4000" | "meer-dan-4000";
@@ -27,10 +20,10 @@ interface FormData {
 }
 
 const projectOptions = [
-  { value: "website" as ProjectType, label: "Website", icon: Globe },
-  { value: "webshop" as ProjectType, label: "Webshop", icon: ShoppingCart },
-  { value: "refresh" as ProjectType, label: "Bestaande website opfrissen", icon: RefreshCw },
-  { value: "anders" as ProjectType, label: "Anders", icon: HelpCircle },
+  { value: "website" as ProjectType, label: "Website" },
+  { value: "webshop" as ProjectType, label: "Webshop" },
+  { value: "refresh" as ProjectType, label: "Bestaande website opfrissen" },
+  { value: "anders" as ProjectType, label: "Anders" },
 ];
 
 const extraServiceOptions = [
@@ -45,12 +38,31 @@ const budgetOptions = [
   { value: "meer-dan-4000" as BudgetRange, label: "Meer dan €4.000" },
 ];
 
+const VELDEN = [
+  { id: "fullName", label: "Volledige naam *", type: "text", verplicht: true, voorbeeld: "Jan de Vries", vul: "name" },
+  { id: "companyName", label: "Bedrijfsnaam", type: "text", verplicht: false, voorbeeld: "Uw bedrijf (optioneel)", vul: "organization" },
+  { id: "email", label: "E-mailadres *", type: "email", verplicht: true, voorbeeld: "jan@voorbeeld.nl", vul: "email" },
+  { id: "phone", label: "Telefoonnummer *", type: "tel", verplicht: true, voorbeeld: "+31 6 12345678", vul: "tel" },
+] as const;
+
+/**
+ * Het projectformulier in twee stappen: eerst de wensen, dan de gegevens. De keuzes zijn gewone keuzerondjes en vinkjes in
+ * de vorm van een vlak, dus ze werken met toetsenbord en schermlezer.
+ */
 const ContactForm = () => {
   const [step, setStep] = useState(1);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const navigate = useNavigate();
-  const shouldReduceMotion = useReducedMotion();
-  
+  // Bij het wisselen van stap gaat de focus naar de bovenkant van het formulier; niet bij het laden.
+  const boven = useRef<HTMLParagraphElement>(null);
+  const gewisseld = useRef(false);
+  useEffect(() => {
+    if (!gewisseld.current) return;
+    boven.current?.focus({ preventScroll: true });
+    const top = boven.current?.getBoundingClientRect().top ?? 0;
+    if (top < 90) boven.current?.scrollIntoView({ block: "start" });
+  }, [step]);
+
   const [formData, setFormData] = useState<FormData>({
     projectType: null,
     description: "",
@@ -89,6 +101,7 @@ const ContactForm = () => {
 
   const handleNextStep = () => {
     if (canProceedToStep2) {
+      gewisseld.current = true;
       setStep(2);
     }
   };
@@ -160,371 +173,115 @@ ${formData.notes ? `Aanvullende opmerkingen: ${formData.notes}` : ""}
     }
   };
 
-  const slideVariants = {
-    enter: (direction: number) => ({
-      x: direction > 0 ? 50 : -50,
-      opacity: 0,
-    }),
-    center: {
-      x: 0,
-      opacity: 1,
-      transition: {
-        duration: shouldReduceMotion ? 0.15 : 0.4,
-        ease: easings.easeOutExpo,
-      },
-    },
-    exit: (direction: number) => ({
-      x: direction < 0 ? 50 : -50,
-      opacity: 0,
-      transition: {
-        duration: shouldReduceMotion ? 0.1 : 0.25,
-        ease: easings.easeInOutQuart,
-      },
-    }),
-  };
+  const gekozenType = projectOptions.find((p) => p.value === formData.projectType)?.label;
+  const gekozenBudget = budgetOptions.find((b) => b.value === formData.budget)?.label;
+  const extra = formData.extraServices.length;
 
   return (
-    <div className="max-w-2xl mx-auto">
-      {/* Progress indicator */}
-      <motion.div 
-        className="flex items-center justify-center mb-8"
-        initial={{ opacity: 0, y: -10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4, ease: easings.easeOutExpo }}
-      >
-        <div className="flex items-center gap-3">
-          <motion.div 
-            className={`flex items-center justify-center w-10 h-10 rounded-full font-semibold transition-colors ${
-              step >= 1 ? "bg-accent text-accent-foreground" : "bg-muted text-muted-foreground"
-            }`}
-            animate={step > 1 ? { scale: [1, 1.1, 1] } : {}}
-            transition={{ duration: 0.3 }}
-          >
-            {step > 1 ? (
-              <motion.div
-                initial={{ scale: 0, rotate: -90 }}
-                animate={{ scale: 1, rotate: 0 }}
-                transition={{ duration: 0.3, ease: easings.softBounce }}
-              >
-                <Check className="w-5 h-5" />
-              </motion.div>
-            ) : "1"}
-          </motion.div>
-          <span className={`text-sm font-medium ${step >= 1 ? "text-foreground" : "text-muted-foreground"}`}>
-            Wensen
-          </span>
-          <div className="w-12 h-0.5 bg-muted mx-2 overflow-hidden">
-            <motion.div 
-              className="h-full bg-accent"
-              initial={{ width: 0 }}
-              animate={{ width: step >= 2 ? "100%" : "0%" }}
-              transition={{ duration: 0.4, ease: easings.easeOutExpo }}
+    <div className="hp-form">
+      <p ref={boven} tabIndex={-1} className="hp-form__stap">
+        Stap {step} van 2: <strong>{step === 1 ? "Wensen" : "Gegevens"}</strong>
+      </p>
+      <div className="hp-form__balk" aria-hidden="true">
+        <span style={{ transform: `scaleX(${step / 2})` }} />
+      </div>
+
+      {step === 1 ? (
+        <div key="1" className="hp-form__deel">
+          <fieldset>
+            <legend>Wat zoek je? *</legend>
+            <div className="hp-form__keuzes hp-form__keuzes--2">
+              {projectOptions.map((o) => (
+                <label key={o.value}>
+                  <input type="radio" name="projectType" value={o.value} checked={formData.projectType === o.value} onChange={() => handleProjectTypeSelect(o.value)} />
+                  <span>{o.label}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <div>
+            <label htmlFor="description">Korte beschrijving</label>
+            <input
+              id="description"
+              name="description"
+              type="text"
+              value={formData.description}
+              onChange={handleInputChange}
+              maxLength={200}
+              aria-describedby="description-hulp"
+              placeholder="Bijv. Een moderne website die vertrouwen uitstraalt"
             />
+            <p id="description-hulp" className="hp-form__hulp">
+              Vertel ons in 1 zin wat je belangrijk vindt
+            </p>
           </div>
-          <motion.div 
-            className={`flex items-center justify-center w-10 h-10 rounded-full font-semibold transition-colors ${
-              step >= 2 ? "bg-accent text-accent-foreground" : "bg-muted text-muted-foreground"
-            }`}
-            animate={step === 2 ? { scale: [1, 1.05, 1] } : {}}
-            transition={{ duration: 0.3 }}
-          >
-            2
-          </motion.div>
-          <span className={`text-sm font-medium ${step >= 2 ? "text-foreground" : "text-muted-foreground"}`}>
-            Gegevens
-          </span>
+
+          <fieldset>
+            <legend>Extra diensten</legend>
+            <div className="hp-form__keuzes">
+              {extraServiceOptions.map((s) => (
+                <label key={s.value}>
+                  <input type="checkbox" checked={formData.extraServices.includes(s.value)} onChange={() => handleExtraServiceToggle(s.value)} />
+                  <span>{s.label}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Wat is je budget? *</legend>
+            <div className="hp-form__keuzes hp-form__keuzes--3">
+              {budgetOptions.map((b) => (
+                <label key={b.value}>
+                  <input type="radio" name="budget" value={b.value} checked={formData.budget === b.value} onChange={() => handleBudgetSelect(b.value)} />
+                  <span>{b.label}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <button type="button" className="hn-cta" onClick={handleNextStep} disabled={!canProceedToStep2}>
+            <span>Volgende stap</span>
+          </button>
         </div>
-      </motion.div>
-
-      <AnimatePresence mode="wait" custom={step}>
-        {step === 1 && (
-          <motion.div
-            key="step1"
-            custom={1}
-            variants={slideVariants}
-            initial="enter"
-            animate="center"
-            exit="exit"
-            className="space-y-8"
-          >
-            {/* Project Type */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1, duration: 0.4, ease: easings.easeOutExpo }}
-            >
-              <Label className="text-lg font-semibold mb-4 block">Wat zoek je? *</Label>
-              <div className="grid grid-cols-2 gap-3">
-                {projectOptions.map((option, index) => {
-                  const Icon = option.icon;
-                  const isSelected = formData.projectType === option.value;
-                  return (
-                    <motion.button
-                      key={option.value}
-                      type="button"
-                      onClick={() => handleProjectTypeSelect(option.value)}
-                      className="p-4 rounded-xl border transition-colors text-left flex items-center gap-3 hover:border-[hsla(160,84%,16%,0.4)]"
-                      style={
-                        isSelected
-                          ? { borderColor: "hsl(160, 84%, 16%)", background: "hsla(160, 84%, 16%, 0.06)" }
-                          : { borderColor: "hsla(160, 12%, 8%, 0.14)" }
-                      }
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.15 + index * 0.05, duration: 0.3, ease: easings.easeOutExpo }}
-                      whileHover={shouldReduceMotion ? {} : { scale: 1.02, y: -2 }}
-                      whileTap={shouldReduceMotion ? {} : { scale: 0.98 }}
-                    >
-                      <Icon className={`w-5 h-5 ${isSelected ? "text-accent" : "text-muted-foreground"}`} />
-                      <span className={`font-medium ${isSelected ? "text-accent" : "text-foreground"}`}>
-                        {option.label}
-                      </span>
-                    </motion.button>
-                  );
-                })}
-              </div>
-            </motion.div>
-
-            {/* Short Description */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2, duration: 0.4, ease: easings.easeOutExpo }}
-            >
-              <Label htmlFor="description" className="text-lg font-semibold mb-2 block">
-                Korte beschrijving
-              </Label>
-              <p className="text-sm text-muted-foreground mb-3">
-                Vertel ons in 1 zin wat je belangrijk vindt
-              </p>
-              <Input
-                id="description"
-                name="description"
-                value={formData.description}
-                onChange={handleInputChange}
-                maxLength={200}
-                placeholder="Bijv. Een moderne website die vertrouwen uitstraalt"
-                className="bg-background"
-              />
-            </motion.div>
-
-            {/* Extra Services */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.25, duration: 0.4, ease: easings.easeOutExpo }}
-            >
-              <Label className="text-lg font-semibold mb-4 block">Extra diensten</Label>
-              <div className="space-y-3">
-                {extraServiceOptions.map((service, index) => {
-                  const isChecked = formData.extraServices.includes(service.value);
-                  return (
-                    <motion.label
-                      key={service.value}
-                      className="flex items-center gap-3 p-4 rounded-xl border cursor-pointer transition-colors hover:border-[hsla(160,84%,16%,0.4)]"
-                      style={
-                        isChecked
-                          ? { borderColor: "hsl(160, 84%, 16%)", background: "hsla(160, 84%, 16%, 0.06)" }
-                          : { borderColor: "hsla(160, 12%, 8%, 0.14)" }
-                      }
-                      initial={{ opacity: 0, x: -10 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.3 + index * 0.05, duration: 0.3, ease: easings.easeOutExpo }}
-                      whileHover={shouldReduceMotion ? {} : { x: 4 }}
-                    >
-                      <Checkbox
-                        checked={isChecked}
-                        onCheckedChange={() => handleExtraServiceToggle(service.value)}
-                        className="data-[state=checked]:bg-accent data-[state=checked]:border-accent"
-                      />
-                      <span className={`font-medium ${isChecked ? "text-accent" : "text-foreground"}`}>
-                        {service.label}
-                      </span>
-                    </motion.label>
-                  );
-                })}
-              </div>
-            </motion.div>
-
-            {/* Budget */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.35, duration: 0.4, ease: easings.easeOutExpo }}
-            >
-              <Label className="text-lg font-semibold mb-4 block">Wat is je budget? *</Label>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                {budgetOptions.map((option, index) => {
-                  const isSelected = formData.budget === option.value;
-                  return (
-                    <motion.button
-                      key={option.value}
-                      type="button"
-                      onClick={() => handleBudgetSelect(option.value)}
-                      className="p-4 rounded-xl border transition-colors text-center hover:border-[hsla(160,84%,16%,0.4)]"
-                      style={
-                        isSelected
-                          ? { borderColor: "hsl(160, 84%, 16%)", background: "hsla(160, 84%, 16%, 0.06)" }
-                          : { borderColor: "hsla(160, 12%, 8%, 0.14)" }
-                      }
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.4 + index * 0.05, duration: 0.3, ease: easings.easeOutExpo }}
-                      whileHover={shouldReduceMotion ? {} : { scale: 1.02, y: -2 }}
-                      whileTap={shouldReduceMotion ? {} : { scale: 0.98 }}
-                    >
-                      <span className={`font-semibold ${isSelected ? "text-accent" : "text-foreground"}`}>
-                        {option.label}
-                      </span>
-                    </motion.button>
-                  );
-                })}
-              </div>
-            </motion.div>
-
-            {/* Next Button */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.45, duration: 0.4, ease: easings.easeOutExpo }}
-            >
-              <motion.div
-                whileHover={shouldReduceMotion || !canProceedToStep2 ? {} : { scale: 1.02 }}
-                whileTap={shouldReduceMotion || !canProceedToStep2 ? {} : { scale: 0.98 }}
-              >
-                <Button
-                  type="button"
-                  onClick={handleNextStep}
-                  disabled={!canProceedToStep2}
-                  className="w-full bg-accent text-accent-foreground hover:bg-accent/90"
-                >
-                  Volgende stap
-                  <ArrowRight className="ml-2 w-4 h-4" />
-                </Button>
-              </motion.div>
-            </motion.div>
-          </motion.div>
-        )}
-
-        {step === 2 && (
-          <motion.form
-            key="step2"
-            custom={2}
-            variants={slideVariants}
-            initial="enter"
-            animate="center"
-            exit="exit"
-            onSubmit={handleSubmit}
-            className="space-y-6"
-          >
-            {/* Summary of Step 1 */}
-            <motion.div
-              className="p-4 rounded-xl border mb-6"
-              style={{ background: "hsl(150, 14%, 97.5%)", borderColor: "hsla(160, 12%, 8%, 0.1)" }}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1, duration: 0.3, ease: easings.easeOutExpo }}
-            >
-              <p className="text-sm text-muted-foreground mb-1">Je selectie:</p>
-              <p className="font-medium">
-                {projectOptions.find(p => p.value === formData.projectType)?.label} • {budgetOptions.find(b => b.value === formData.budget)?.label}
-                {formData.extraServices.length > 0 && (
-                  <span className="text-muted-foreground">
-                    {" "}+ {formData.extraServices.length} extra {formData.extraServices.length === 1 ? "dienst" : "diensten"}
-                  </span>
-                )}
-              </p>
-            </motion.div>
-
-            {[
-              { id: "fullName", label: "Volledige naam *", type: "text", required: true, placeholder: "Jan de Vries" },
-              { id: "companyName", label: "Bedrijfsnaam", type: "text", required: false, placeholder: "Uw bedrijf (optioneel)" },
-              { id: "email", label: "E-mailadres *", type: "email", required: true, placeholder: "jan@voorbeeld.nl" },
-              { id: "phone", label: "Telefoonnummer *", type: "tel", required: true, placeholder: "+31 6 12345678" },
-            ].map((field, index) => (
-              <motion.div
-                key={field.id}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.15 + index * 0.05, duration: 0.3, ease: easings.easeOutExpo }}
-              >
-                <Label htmlFor={field.id}>{field.label}</Label>
-                <Input
-                  id={field.id}
-                  name={field.id}
-                  type={field.type}
-                  required={field.required}
-                  value={(formData as unknown as Record<string, string>)[field.id]}
+      ) : (
+        <form key="2" className="hp-form__deel" onSubmit={handleSubmit}>
+          <p className="hp-form__keuze">
+            Je selectie: {gekozenType}, {gekozenBudget}
+            {extra > 0 && ` + ${extra} extra ${extra === 1 ? "dienst" : "diensten"}`}
+          </p>
+          <div className="hp-form__velden">
+            {VELDEN.map((v) => (
+              <div key={v.id}>
+                <label htmlFor={v.id}>{v.label}</label>
+                <input
+                  id={v.id}
+                  name={v.id}
+                  type={v.type}
+                  required={v.verplicht}
+                  autoComplete={v.vul}
+                  value={formData[v.id]}
                   onChange={handleInputChange}
-                  className="mt-2"
-                  placeholder={field.placeholder}
+                  placeholder={v.voorbeeld}
                 />
-              </motion.div>
+              </div>
             ))}
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.35, duration: 0.3, ease: easings.easeOutExpo }}
-            >
-              <Label htmlFor="notes">Aanvullende opmerkingen</Label>
-              <Textarea
-                id="notes"
-                name="notes"
-                maxLength={1000}
-                value={formData.notes}
-                onChange={handleInputChange}
-                className="mt-2"
-                placeholder="Vertel ons meer over je project... (optioneel)"
-                rows={4}
-              />
-            </motion.div>
-
-            <motion.div 
-              className="flex gap-3"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4, duration: 0.3, ease: easings.easeOutExpo }}
-            >
-              <motion.div
-                className="flex-1"
-                whileHover={shouldReduceMotion ? {} : { scale: 1.02 }}
-                whileTap={shouldReduceMotion ? {} : { scale: 0.98 }}
-              >
-                <Button
-                  type="button"
-                  variant="outline"
-                  onClick={handlePrevStep}
-                  className="w-full"
-                >
-                  <ArrowLeft className="mr-2 w-4 h-4" />
-                  Terug
-                </Button>
-              </motion.div>
-              <motion.div
-                className="flex-1"
-                whileHover={shouldReduceMotion || isSubmitting ? {} : { scale: 1.02 }}
-                whileTap={shouldReduceMotion || isSubmitting ? {} : { scale: 0.98 }}
-              >
-                <Button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="w-full bg-accent text-accent-foreground hover:bg-accent/90"
-                >
-                  {isSubmitting ? (
-                    <motion.span
-                      animate={{ opacity: [1, 0.5, 1] }}
-                      transition={{ duration: 1, repeat: Infinity }}
-                    >
-                      Verzenden...
-                    </motion.span>
-                  ) : "Verstuur aanvraag"}
-                </Button>
-              </motion.div>
-            </motion.div>
-          </motion.form>
-        )}
-      </AnimatePresence>
+          </div>
+          <div>
+            <label htmlFor="notes">Aanvullende opmerkingen</label>
+            <textarea id="notes" name="notes" maxLength={1000} rows={3} value={formData.notes} onChange={handleInputChange} placeholder="Vertel ons meer over je project... (optioneel)" />
+          </div>
+          <div className="hp-form__knoppen">
+            <button type="submit" className="hn-cta" disabled={isSubmitting}>
+              <span>{isSubmitting ? "Verzenden..." : "Verstuur aanvraag"}</span>
+            </button>
+            <button type="button" className="hp-form__terug" onClick={handlePrevStep}>
+              Terug
+            </button>
+          </div>
+        </form>
+      )}
     </div>
   );
 };

@@ -1703,35 +1703,6 @@ html.tn-vast { overflow: hidden; }
   }
 }
 
-/* Cookiemelding (CookieConsent): komt van onderen binnen en schuift weer weg. */
-.cookie-balk {
-  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), translate 0.5s cubic-bezier(0.16, 1, 0.3, 1), scale 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-  @starting-style {
-    opacity: 0;
-    translate: 0 100px;
-    scale: 0.95;
-  }
-}
-.cookie-balk[data-weg] {
-  opacity: 0;
-  translate: 0 50px;
-  scale: 0.98;
-  transition-duration: 0.3s;
-  transition-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .cookie-icoon { animation: cookie-wiebel 0.5s ease-in-out 0.5s; }
-}
-@keyframes cookie-wiebel {
-  0%, 100% { rotate: 0deg; }
-  25%, 75% { rotate: -10deg; }
-  50% { rotate: 10deg; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .cookie-balk, .cookie-balk[data-weg] { translate: none; scale: none; transition-duration: 0.2s; }
-  .cookie-balk { @starting-style { translate: none; scale: none; } }
-}
-
 /* Lopende reviewkolommen (GoogleReviewMuur). De lijst staat er twee keer in, dus
    een verschuiving van de halve hoogte sluit naadloos. De kaarten lossen over een
    flinke hoogte op in de achtergrond, zodat er geen harde band ontstaat. */

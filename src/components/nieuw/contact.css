@@ -1,0 +1,62 @@
+/* Contact (Contact.tsx) en het formulier (ContactForm.tsx): de vraag en het directe contact links, het formulier rechts, in één scherm. */
+/* Bellen, appen en het formulier staan hier al; de zwevende knop zou over de velden liggen. */
+body:has(.hp-kop--contact) .zwevend-rechts { display: none; }
+.hp-kop--contact { padding-bottom: clamp(2rem, 3.5vw, 3.5rem); }
+.hp-kop--contact > .container { display: grid; gap: 2.5rem; }
+.hp-direct { margin-top: 2rem; padding-top: 1.75rem; border-top: 1px solid rgb(255 255 255 / .16); }
+.hn .hp-direct h2 { font-size: clamp(1.3rem, 1.8vw, 1.85rem); line-height: 1.15; letter-spacing: -.035em; }
+.hp-direct p { max-width: 30rem; margin-top: .6rem; color: var(--wit-zacht); }
+.hp-direct .hn-acties { margin-top: 1.4rem; }
+.hp-direct .hp-direct__tijd { margin-top: 1.1rem; font-size: 1rem; }
+
+/* Het formulier in het lichte vlak met de schuine hoek van de knoppen. */
+.hp-formvak { --snee: 1.6rem; padding: clamp(1.35rem, 2.4vw, 2.5rem); border-radius: 4px; color: var(--antraciet); background: linear-gradient(180deg, #f5f6f6, #dfe3e4); clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--snee)), calc(100% - var(--snee)) 100%, 0 100%); }
+.hp-form { --lijn: rgb(29 31 32 / .22); --groen-diep: hsl(160 84% 21%); font-size: 1.0625rem; }
+.hp-form__stap { outline: none; scroll-margin-top: 7rem; }
+.hp-form__balk { height: 3px; margin-top: .6rem; background: rgb(29 31 32 / .14); }
+.hp-form__balk span { display: block; height: 100%; background: var(--groen-diep); transform-origin: 0 50%; transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
+.hp-form__deel { display: grid; gap: 1.5rem; margin-top: 1.5rem; }
+.hp-form :is(legend, .hp-form__deel > div > label, .hp-form__velden label) { display: block; margin-bottom: .55rem; font-weight: 650; letter-spacing: -.02em; }
+.hp-form fieldset { min-width: 0; }
+.hp-form__keuzes { display: flex; flex-wrap: wrap; gap: .5rem; }
+.hp-form__keuzes--2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.hp-form__keuzes--3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.hp-form__keuzes label { position: relative; display: flex; cursor: pointer; }
+.hp-form__keuzes input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.hp-form__keuzes span { flex: 1; display: grid; align-items: center; min-height: 3rem; padding: .7rem .95rem .55rem; border: 1px solid var(--lijn); border-radius: 4px; font-weight: 550; line-height: 1.2; letter-spacing: -.015em; transition: color .2s, background-color .2s, border-color .2s; }
+.hp-form__keuzes input:checked + span { color: #fff; background: var(--groen-diep); border-color: var(--groen-diep); }
+.hp-form__keuzes input:focus-visible + span { outline: 2px solid var(--groen-diep); outline-offset: 3px; }
+@media (hover: hover) { .hp-form__keuzes input:not(:checked):hover + span { border-color: var(--groen-diep); } }
+.hp-form :is(input[type="text"], input[type="email"], input[type="tel"], textarea) { display: block; width: 100%; min-height: 3rem; padding: .75rem .95rem .6rem; border: 1px solid var(--lijn); border-radius: 4px; font: inherit; color: var(--antraciet); background: #fff; }
+.hp-form textarea { resize: vertical; }
+.hp-form ::placeholder { color: rgb(29 31 32 / .62); opacity: 1; }
+.hp-form :is(input[type="text"], input[type="email"], input[type="tel"], textarea):focus-visible { outline: 2px solid var(--groen-diep); outline-offset: 1px; border-color: transparent; }
+.hp-form__hulp { margin-top: .5rem; font-size: 1rem; color: rgb(29 31 32 / .78); }
+.hp-form .hn-cta { justify-self: start; }
+.hp-form .hn-cta:disabled { cursor: not-allowed; }
+.hp-form .hn-cta:disabled::before { background: rgb(29 31 32 / .55); }
+.hp-form button:focus-visible { outline: 2px solid var(--groen-diep); outline-offset: 4px; border-radius: 4px; }
+.hp-form__velden { display: grid; gap: 1.25rem .9rem; }
+.hp-form__knoppen { display: flex; align-items: center; gap: 1.5rem; }
+.hp-form__terug { min-height: 2.75rem; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .25em; cursor: pointer; }
+@media (hover: hover) { .hp-form__terug:hover { color: var(--groen-diep); } }
+@media (min-width: 560px) { .hp-form__velden { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Eronder: één review en de projectbriefing. */
+.hp-onder { padding-block: 0 clamp(3rem, 5vw, 5rem); }
+.hp-onder > .container { display: grid; gap: 2rem; }
+.hp-onder blockquote { max-width: 26em; font-size: clamp(1.3rem, 1.75vw, 1.75rem); font-weight: 600; line-height: 1.28; letter-spacing: -.035em; text-indent: -.42em; text-wrap: pretty; }
+.hp-onder figcaption { margin-top: .8rem; color: var(--wit-zacht); }
+.hp-onder .container > p { max-width: 32rem; color: var(--wit-zacht); text-wrap: pretty; }
+.hp-onder a { color: var(--wit); }
+@media (hover: hover) { .hp-onder a:hover { color: var(--mint); } }
+
+@media (min-width: 1100px) {
+  .hp-kop--contact > .container { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(3rem, 5vw, 6rem); align-items: center; }
+  .hp-onder > .container { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(3rem, 5vw, 6rem); align-items: end; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hp-formvak { animation: hn-op .6s var(--expo) .2s backwards; }
+  .hp-form__deel { animation: hn-op .45s cubic-bezier(.22, 1, .36, 1); }
+}
+@media (prefers-reduced-motion: reduce) { .hp-form__balk span { transition: none; } }

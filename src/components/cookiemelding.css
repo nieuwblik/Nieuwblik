@@ -1,0 +1,31 @@
+/* De cookiemelding (CookieConsent.tsx) in de merkstijl. Staat los van home.css, want hij verschijnt ook op pagina's die nog
+   niet zijn omgebouwd. Weigeren en Accepteren zijn even groot en even zichtbaar: dat is een eis, geen smaak. */
+.cookie-balk {
+  --snee: 20px;
+  --vorm: polygon(0 0, 100% 0, 100% calc(100% - var(--snee)), calc(100% - var(--snee)) 100%, 0 100%);
+  position: fixed; z-index: 70; isolation: isolate; bottom: max(1rem, env(safe-area-inset-bottom)); left: 1rem; right: 1rem; max-width: 29rem; padding: 1.35rem 1.35rem 1.5rem;
+  color: #f5f6f6; font-family: "Epilogue Merk", "Epilogue", "Segoe UI", sans-serif; font-size: 1rem; line-height: 1.45; letter-spacing: -.015em;
+  transition: opacity .45s cubic-bezier(.22, 1, .36, 1), translate .6s cubic-bezier(.22, 1, .36, 1);
+  @starting-style { opacity: 0; translate: 0 2rem; }
+}
+/* De rand is een iets groter vlak eronder, zodat hij ook langs de schuine hoek loopt. */
+.cookie-balk::before, .cookie-balk::after { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: 4px; clip-path: var(--vorm); }
+.cookie-balk::before { background: #55595b; }
+.cookie-balk::after { inset: 1px; background: #26292a; }
+.cookie-balk[data-weg] { opacity: 0; translate: 0 1.5rem; transition-duration: .3s; }
+.cookie-balk h3 { margin: 0; font-family: inherit !important; font-size: 1.3rem; font-weight: 700 !important; line-height: 1.2; letter-spacing: -.035em; color: inherit; }
+.cookie-balk p { margin-top: .5rem; color: rgb(245 246 246 / .86); text-wrap: pretty; }
+.cookie-balk a { color: #f5f6f6; text-decoration: underline; text-decoration-color: hsl(158 62% 46%); text-decoration-thickness: 2px; text-underline-offset: .22em; white-space: nowrap; }
+.cookie-balk > div { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-top: 1.1rem; }
+.cookie-balk button { --snee: 13px; min-height: 2.9rem; padding: .3rem .75rem 0; border-radius: 4px; font: inherit; font-weight: 650; cursor: pointer; clip-path: var(--vorm); color: #1d1f20; background: linear-gradient(180deg, #f5f6f6, #c1c7ca); transition: filter .2s; }
+.cookie-balk button { --vorm: polygon(0 0, 100% 0, 100% calc(100% - var(--snee)), calc(100% - var(--snee)) 100%, 0 100%); }
+.cookie-balk button:last-child { color: #fff; background: radial-gradient(90% 160% at 25% 0%, hsl(158 70% 33%), transparent 75%), hsl(160 84% 21%); }
+/* De uitsnede knipt een ring buiten de knop weg, dus die staat aan de binnenkant. */
+.cookie-balk button:focus-visible { outline: 2px solid currentColor; outline-offset: -5px; }
+.cookie-balk a:focus-visible { outline: 2px solid hsl(158 62% 46%); outline-offset: 4px; }
+@media (hover: hover) { .cookie-balk button:hover { filter: brightness(1.12); } .cookie-balk a:hover { color: hsl(158 62% 60%); } }
+@media (min-width: 700px) { .cookie-balk { bottom: 1.5rem; left: 1.5rem; right: auto; } }
+/* Op een smal scherm ligt de melding over de zwevende knop heen; die wacht dan even. */
+@media (max-width: 699px) { body:has(.cookie-balk:not([data-weg])) .zwevend-rechts { visibility: hidden; } }
+@media (max-width: 400px) { .cookie-balk { font-size: .9375rem; padding: 1.1rem 1.1rem 1.25rem; } }
+@media (prefers-reduced-motion: reduce) { .cookie-balk, .cookie-balk[data-weg] { translate: none; transition-duration: .2s; } }
