@@ -6,9 +6,13 @@
 /* De golf loopt onderaan de sectie uit. */
 .hp-kop__golf { z-index: -1; inset: auto 0 0; }
 .hp-kop__golf--breed { height: 100%; }
-.hp-kop__golf--smal { height: 9rem; }
+.hp-kop__golf--smal { height: 7rem; }
 @media (min-width: 900px) { .hp-kop__golf--smal { display: none; } }
-@media (max-width: 899px) { .hp-kop__golf--breed { display: none; } }
+@media (max-width: 899px) {
+  .hp-kop__golf--breed { display: none; }
+  /* Ruimte voor de golf, zodat hij onder de knoppen langs loopt en niet achter de tekst. */
+  .hp-kop:has(> .hp-kop__golf) { padding-bottom: 7rem; }
+}
 .hp-kop__tekst { max-width: 58rem; }
 .hn .hp-kop h1 { margin: 0; font-size: clamp(2.35rem, 4.7vw, 5.25rem); font-weight: 800 !important; line-height: 1.02; letter-spacing: -.055em; color: var(--wit); text-wrap: balance; }
 @media (max-width: 559px) { .hn .hp-kop h1 { font-size: min(9.6vw, 2.6rem); } }

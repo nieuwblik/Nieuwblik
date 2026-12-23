@@ -6,7 +6,7 @@
 .hp-case-kaart .hn-case__wat { text-wrap: balance; }
 /* Op een smalle laptop zou de kop op één regel tot in de golf lopen. */
 @media (min-width: 900px) and (max-width: 1099px) { .hn:has(.hp-werk) .hp-kop h1 { max-width: 15em; } }
-.hp-werk { padding-top: clamp(1rem, 2vw, 2rem); }
+.hp-werk { padding-top: clamp(1.75rem, 3.5vw, 3.5rem); }
 .hp-werk .hn-cases { margin-top: 1.75rem; gap: clamp(2rem, 3vw, 3.25rem) clamp(1rem, 1.5vw, 2.5rem); }
 /* Op telefoon twee naast elkaar: anders is de lijst van 24 cases eindeloos. */
 @media (max-width: 639px) {

@@ -21,6 +21,7 @@
   line-height: 1.45;
   letter-spacing: -.015em;
 }
+.hn-voet { font-family: "Epilogue Merk", "Epilogue Fallback", "Segoe UI", sans-serif; letter-spacing: -.015em; }
 .hn svg[class$="__lint"] { position: absolute; pointer-events: none; }
 /* Achter de pagina: antraciet in plaats van wit. Safari laat die kleur zien als je verder trekt dan het begin of eind, en
    naast de pagina als een iPhone op zijn kant ligt. */

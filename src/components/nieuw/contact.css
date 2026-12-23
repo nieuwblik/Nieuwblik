@@ -72,6 +72,7 @@ body:has(.hp-kop--contact) .zwevend-rechts { display: none; }
 @media (max-width: 379px) { .hp-form__keuzes span { padding-inline: .55rem; font-size: .9375rem; } .hp-form__knoppen { gap: 1rem; } .hn .hp-form__knoppen .hn-cta { padding-inline: 1.15rem; } }
 /* Tablet en telefoon op zijn kant: de kop links en het directe contact rechts, het formulier eronder. */
 @media (min-width: 660px) and (max-width: 1099px) {
+  .hp-kop.hp-kop--contact { padding-top: calc(var(--header-height) + 2.75rem); }
   .hp-kop--contact .hp-kop__tekst { display: grid; grid-template: auto 1fr / minmax(0, 1.1fr) minmax(0, 1fr); gap: 0 clamp(1.75rem, 5vw, 4rem); max-width: none; }
   .hp-direct { grid-area: 1 / 2 / 3; margin-top: 0; padding-top: 0; border-top: 0; }
   .hp-direct .hn-acties { flex-wrap: nowrap; gap: .6rem; }

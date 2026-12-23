@@ -26,7 +26,7 @@
 /* Kop links, tekst rechts */
 .hl-duo { display: grid; gap: 1.5rem; }
 @media (min-width: 900px) { .hl-duo { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(2.5rem, 5vw, 6rem); } }
-.hl-duo .hl-kop { margin: 0; }
+.hl-duo .hl-kop { align-self: start; margin: 0; }
 
 /* Foto naast tekst. De foto blijft staan terwijl een lange tekst ernaast voorbijkomt. */
 .hl-beeld { display: grid; gap: 2rem; align-items: start; }
@@ -134,7 +134,7 @@
 .hn-bewijs .hl-kop { margin: 0 0 .5rem; }
 
 /* De vragen in een eigen sectie: ruimte voor een knop onder de lijst. */
-.hn-vragen__actie { margin-top: 1.75rem; }
+.hn-vragen__actie { order: 9; margin-top: 1.75rem; }
 @media (min-width: 1100px) { .hn-vragen__actie { grid-area: 3 / 1; } }
 
 /* Openingsalinea onder de kop van de pagina */
@@ -147,3 +147,6 @@
 /* Verwijzingen onderaan */
 .hl-verder:not(:first-child) { margin-top: clamp(2rem, 3.5vw, 3.25rem); }
 .hn .hl-verder h2 { margin-bottom: .75rem; font-size: clamp(1.3rem, 1.6vw, 1.65rem); letter-spacing: -.035em; color: inherit; }
+/* De kaarten in een sectie: de ruimte erboven en eronder komt van de sectie zelf. */
+.hl-sectie .hp-werk { padding-block: 0; }
+.hl-kop + .hp-werk .hn-cases { margin-top: 0; }

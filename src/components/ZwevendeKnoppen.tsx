@@ -1,13 +1,8 @@
 import { useEffect, useState } from "react";
-import { ArrowUp, FileText, Gauge, Palette, Plus, Search, Smartphone } from "lucide-react";
-import { useRouterState } from "@tanstack/react-router";
-import { useLocation } from "@/lib/router-compat";
+import { ArrowUp } from "lucide-react";
 import { companyInfo } from "@/config/company";
-import { isNieuwePagina } from "@/config/rebrand";
-import { AnimatedButton } from "@/components/ui/animated-button";
 
 const GROEN = "hsl(var(--sw-green))";
-const INKT_65 = "hsl(var(--sw-ink) / 0.65)";
 const RAND = "hsl(var(--sw-rule) / 0.12)";
 // Hover en toetsenbordfocus, gelijk voor elk wit vak in de balk.
 const KNOP =
@@ -15,46 +10,6 @@ const KNOP =
 
 // Zachte curve voor het openklappen: snel op gang, lang uitlopend.
 const VLOEIEND = "cubic-bezier(0.22, 1, 0.36, 1)";
-
-/**
- * De inhoud van het uitklapdeel komt na elkaar binnen (opdoemen en een klein
- * stukje omhoog) terwijl het blok groeit. Dichtklappen gaat in één keer en
- * sneller, zodat het niet traag aanvoelt.
- */
-const verschijn = (open: boolean) =>
-  `transition-[opacity,transform] motion-reduce:transition-none ${open ? "opacity-100 translate-y-0 duration-500" : "opacity-0 translate-y-2 duration-150"}`;
-const vertraging = (open: boolean, i: number) => ({
-  transitionTimingFunction: VLOEIEND,
-  transitionDelay: open ? `${120 + i * 60}ms` : "0ms",
-});
-
-// Pagina's waar het analysedeel niets toevoegt: al aan het converteren, of de
-// pagina waar het zelf naartoe linkt. Daar blijven naar boven en WhatsApp over.
-const HIDDEN_ON = ["/gratis-website-analyse", "/bedankt-analyse", "/contact", "/bedankt", "/admin"];
-
-// Dezelfde vier onderdelen als op /gratis-website-analyse.
-const CHECKS = [
-  {
-    icon: Search,
-    title: "Vindbaarheid",
-    text: "Hoe goed je gevonden wordt in Google en AI-zoekmachines zoals ChatGPT.",
-  },
-  {
-    icon: Smartphone,
-    title: "Mobiele weergave",
-    text: "Of je site goed werkt op telefoon, tablet en computer.",
-  },
-  {
-    icon: Palette,
-    title: "Design",
-    text: "Of je site er verzorgd uitziet en vertrouwen geeft.",
-  },
-  {
-    icon: FileText,
-    title: "Teksten",
-    text: "Of bezoekers snel snappen wat je doet en wat ze moeten doen.",
-  },
-];
 
 const WhatsAppIcoon = () => (
   <svg
@@ -68,25 +23,9 @@ const WhatsAppIcoon = () => (
   </svg>
 );
 
-/**
- * Twee zwevende onderdelen. Linksonder een eigen kaart voor de gratis
- * website-analyse, los van de rest zodat hij opvalt; het plusje klapt de uitleg
- * omhoog open. Rechtsonder terug naar boven en WhatsApp naast elkaar.
- *
- * De analysekaart en terug naar boven komen pas samen in beeld na wat scrollen,
- * met dezelfde beweging; bovenaan staat het aanbod al in de pagina. Alles is fixed, dus
- * geen verschuiving van de pagina. Op smalle schermen houdt de dichte
- * analysekaart ruimte vrij voor de knoppen rechts; opengeklapt wordt hij zo
- * breed als het scherm en ligt hij over die knoppen heen.
- */
+/** Rechtsonder: terug naar boven (na wat scrollen) en WhatsApp naast elkaar. Alles is fixed, dus de pagina verschuift niet. */
 const ZwevendeKnoppen = () => {
-  const { pathname } = useLocation();
-  const nietGevonden = useRouterState({ select: (r) => r.matches.some((x) => x.status === "notFound") });
   const [bovenaan, setBovenaan] = useState(true);
-  const [open, setOpen] = useState(false);
-
-  // In de nieuwe stijl staat er geen tweede aanbod over de pagina heen; elke pagina eindigt daar met contact.
-  const metAnalyse = !isNieuwePagina(pathname) && !nietGevonden && !HIDDEN_ON.some((pad) => pathname.startsWith(pad));
 
   useEffect(() => {
     const opScroll = () => setBovenaan(window.scrollY < 300);
@@ -94,12 +33,6 @@ const ZwevendeKnoppen = () => {
     window.addEventListener("scroll", opScroll, { passive: true });
     return () => window.removeEventListener("scroll", opScroll);
   }, []);
-
-  // Op een nieuwe pagina dicht beginnen, en dicht als de kaart weer wegschuift.
-  useEffect(() => setOpen(false), [pathname]);
-  useEffect(() => {
-    if (bovenaan) setOpen(false);
-  }, [bovenaan]);
 
   const naarBoven = () => {
     const reduced = window.matchMedia(
@@ -110,108 +43,6 @@ const ZwevendeKnoppen = () => {
 
   return (
     <>
-      {metAnalyse && (
-        <div
-          className={`fixed bottom-4 left-4 max-w-[400px] overflow-hidden rounded-2xl border bg-white transition-[width,box-shadow,transform,opacity] duration-500 motion-reduce:transition-none md:bottom-6 md:left-6 md:w-[340px] ${bovenaan ? "pointer-events-none translate-y-4 opacity-0" : "translate-y-0 opacity-100"} ${open ? "z-[60] w-[calc(100vw-2rem)] shadow-[0_24px_60px_-18px_rgba(0,0,0,0.38)]" : "z-50 w-[calc(100vw-2rem-112px-0.5rem)] shadow-[0_12px_32px_-14px_rgba(0,0,0,0.3)]"}`}
-          style={{ borderColor: RAND, transitionTimingFunction: VLOEIEND }}
-          inert={bovenaan}
-        >
-          <div
-            id="analyse-meer"
-            className={`grid transition-[grid-template-rows] motion-reduce:transition-none ${open ? "grid-rows-[1fr] duration-500" : "grid-rows-[0fr] duration-300"}`}
-            style={{ transitionTimingFunction: VLOEIEND }}
-            inert={!open}
-          >
-            <div className="overflow-hidden">
-              <div
-                className="border-b px-4 pb-4 pt-4"
-                style={{ borderColor: RAND }}
-              >
-                <p
-                  className={`text-sm font-light leading-relaxed ${verschijn(open)}`}
-                  style={vertraging(open, 0)}
-                >
-                  Ontdek binnen 1 werkdag waar jouw website kansen laat liggen.
-                </p>
-                <ul className="mt-4 space-y-3">
-                  {CHECKS.map(({ icon: Icon, title, text }, i) => (
-                    <li
-                      key={title}
-                      className={`flex items-start gap-3 ${verschijn(open)}`}
-                      style={vertraging(open, i + 1)}
-                    >
-                      <Icon
-                        className="mt-0.5 h-4 w-4 shrink-0"
-                        style={{ color: GROEN }}
-                        aria-hidden="true"
-                      />
-                      <span>
-                        <span className="block text-sm font-semibold sw-ink">
-                          {title}
-                        </span>
-                        <span
-                          className="block text-xs leading-relaxed"
-                          style={{ color: INKT_65 }}
-                        >
-                          {text}
-                        </span>
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-                <div
-                  className={`mt-4 ${verschijn(open)}`}
-                  style={vertraging(open, CHECKS.length + 1)}
-                >
-                  <AnimatedButton
-                    to="/gratis-website-analyse"
-
-                    className="w-full"
-                  >
-                    Start analyse
-                  </AnimatedButton>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className="flex h-[52px] items-stretch">
-            <button
-              type="button"
-              onClick={() => setOpen((o) => !o)}
-              aria-expanded={open}
-              aria-controls="analyse-meer"
-              className={`group flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 pl-3.5 pr-3 text-left sm:gap-3 sm:pl-4 ${KNOP}`}
-            >
-              <Gauge
-                className="hidden h-[18px] w-[18px] shrink-0 min-[400px]:block"
-                style={{ color: GROEN }}
-                aria-hidden="true"
-              />
-              <span className="min-w-0 flex-1">
-                <span className="block truncate text-[0.875rem] font-semibold leading-tight sw-ink">
-                  Gratis website-analyse
-                </span>
-                <span
-                  className="block truncate text-[0.75rem] leading-snug"
-                  style={{ color: INKT_65 }}
-                >
-                  Binnen 1 werkdag, vrijblijvend
-                </span>
-              </span>
-              {/* Plus die bij openen een kruisje wordt: duidelijk iets anders dan de pijl naar boven. */}
-              <Plus
-                className={`h-[18px] w-[18px] shrink-0 transition-transform duration-500 motion-reduce:transition-none ${open ? "rotate-45" : ""}`}
-                style={{ color: GROEN, transitionTimingFunction: VLOEIEND }}
-                aria-hidden="true"
-              />
-              <span className="sr-only">
-                {open ? "Minder tonen" : "Meer over de gratis website-analyse"}
-              </span>
-            </button>
-          </div>
-        </div>
-      )}
-
       <div
         data-bovenaan={bovenaan ? "" : undefined}
         className="zwevend-rechts fixed bottom-4 right-4 z-50 flex h-[52px] items-stretch overflow-hidden rounded-2xl border bg-white shadow-[0_12px_32px_-14px_rgba(0,0,0,0.3)] md:bottom-6 md:right-6"

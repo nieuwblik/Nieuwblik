@@ -4,12 +4,9 @@ import Golf, { boog } from "@/components/home/Golf";
 import "@/components/home/home.css";
 import "@/components/nieuw/pagina.css";
 
-/**
- * De golf komt achter de lichte heuvel onder de kop vandaan (Heuvel.tsx) en loopt rechtsboven het scherm uit, zodat hij nergens recht
- * wordt afgesneden. Breed rechts naast de tekst, smal onder de knoppen langs.
- */
+/** De golf komt op de onderrand van de kop vandaan en loopt rechts het scherm uit. Breed rechts naast de tekst, smal onder de knoppen langs. */
 const GOLF_BREED = boog([1627, 800], [[640, 960], [960, 690], [1060, 210], [1760, 190]], [95, 190], [[0.2, 260, true], [0.5, 300], [0.72, 300, true], [0.95, 320]]);
-const GOLF_SMAL = boog([390, 260], [[40, 330], [170, 190], [230, 95], [450, 70]], [40, 72], [[0.2, 110, true], [0.55, 120], [0.92, 120, true]]);
+const GOLF_SMAL = boog([390, 112], [[60, 170], [170, 90], [250, 48], [440, 44]], [26, 46], [[0.2, 130, true], [0.5, 120], [0.9, 170, true]]);
 
 interface PaginaKopProps {
   /** Het eerste deel van de kop; het laatste woord (of de laatste twee) staat in het lichte vlak, zoals "Enkhuizen." op de homepage. */

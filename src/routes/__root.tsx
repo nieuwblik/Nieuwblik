@@ -28,7 +28,6 @@ const Sonner = lazy(() => import("@/components/ui/sonner").then((m) => ({ defaul
 // geladen, zodat ze er bij de eerste weergave al zijn. Zijn ze dat op een
 // trage verbinding toch niet, dan blijft de pagina bij de metriek-gelijke
 // fallback in plaats van halverwege van lettertype te wisselen.
-import cabinLatin from "../assets/fonts/cabin-latin.woff2?url";
 import epilogueLatin from "../assets/fonts/epilogue-latin.woff2?url";
 
 // Google Analytics, uitgesteld tot de browser niets te doen heeft.
@@ -133,7 +132,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1.0, minimum-scale=1.0" },
-      { name: "theme-color", content: "#0f4c3a" },
+      { name: "theme-color", content: "#1d1f20" },
       // Anders maakt Safari op de iPhone van het KvK-nummer een telefoonlink. Onze eigen nummers zijn gewone tel:-links.
       { name: "format-detection", content: "telephone=no" },
       { title: "Webdesign Bureau Enkhuizen | Websites & Webshops - Nieuwblik" },
@@ -160,7 +159,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: [
       { rel: "preload", href: epilogueLatin, as: "font", type: "font/woff2", crossOrigin: "anonymous" },
-      { rel: "preload", href: cabinLatin, as: "font", type: "font/woff2", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: appCss },
       // Favicon uit de merkset (wit op groen verloop). ?v=2 omdat afbeeldingen een
       // jaar gecachet worden: zonder nieuw adres blijven browsers het oude icoon tonen.
