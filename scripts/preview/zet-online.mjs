@@ -7,31 +7,32 @@
  * oude pagina's; pas als die overal staan volgen de nieuwe pagina's. De vorige bestanden blijven staan voor wie nog een oude pagina open heeft.
  */
 import { execSync } from "node:child_process";
-import { cpSync, existsSync, renameSync, rmSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, rmSync } from "node:fs";
 
 const NIEUW = ".preview", VORIG = ".preview-vorig", APART = ".preview-apart";
 const publiceer = () => execSync("npx -y wrangler deploy -c scripts/preview/wrangler.jsonc", { stdio: ["ignore", "ignore", "inherit"] });
+// Maakt `naar` gelijk aan `van`. De map zelf blijft staan: op Windows is hij niet te hernoemen zolang de ontwikkelserver meekijkt.
+const spiegel = (van, naar) => {
+  mkdirSync(naar, { recursive: true });
+  for (const naam of readdirSync(naar)) rmSync(`${naar}/${naam}`, { recursive: true, force: true, maxRetries: 5 });
+  cpSync(van, naar, { recursive: true });
+};
 
+spiegel(NIEUW, APART);
 if (existsSync(VORIG)) {
-  rmSync(APART, { recursive: true, force: true });
-  renameSync(NIEUW, APART);
   try {
-    cpSync(VORIG, NIEUW, { recursive: true });
+    spiegel(VORIG, NIEUW);
     cpSync(`${APART}/assets`, `${NIEUW}/assets`, { recursive: true });
     publiceer();
     console.log("Stap 1 klaar: nieuwe bestanden staan erbij. Even wachten tot ze overal staan.");
     await new Promise((klaar) => setTimeout(klaar, 90_000));
   } finally {
-    rmSync(NIEUW, { recursive: true, force: true });
-    renameSync(APART, NIEUW);
+    spiegel(APART, NIEUW);
   }
+  cpSync(`${VORIG}/assets`, `${NIEUW}/assets`, { recursive: true, force: false });
 }
-// Alleen de bestanden van deze bouw bewaren voor de volgende keer, anders groeit de map bij elke update.
-const kaal = `${APART}-kaal`;
-rmSync(kaal, { recursive: true, force: true });
-cpSync(NIEUW, kaal, { recursive: true });
-if (existsSync(VORIG)) cpSync(`${VORIG}/assets`, `${NIEUW}/assets`, { recursive: true, force: false });
 publiceer();
-rmSync(VORIG, { recursive: true, force: true });
-renameSync(kaal, VORIG);
+// Alleen de bestanden van deze bouw bewaren voor de volgende keer, anders groeit de map bij elke update.
+spiegel(APART, VORIG);
+rmSync(APART, { recursive: true, force: true });
 console.log("Klaar: preview.nieuwblik.com is bijgewerkt.");
