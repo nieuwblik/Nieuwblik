@@ -208,7 +208,7 @@ const Blog = () => {
               viewport={{ once: true, margin: "-100px" }}
               transition={{ delay: 0.2, duration: 0.5, ease: easings.easeOutExpo }}
             >
-              <AnimatedButton to="/contact" size="lg" variant="white">
+              <AnimatedButton to="/contact" variant="solid">
                 Start je project vandaag
               </AnimatedButton>
             </motion.div>

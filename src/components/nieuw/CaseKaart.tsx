@@ -3,7 +3,7 @@ import type { Project } from "@/data/projects";
 import { Link } from "@/lib/router-compat";
 
 /** Een case als beeld met naam, branche en jaar; de stijl is die van het werk op de homepage (.hn-case in home.css). */
-const CaseKaart = ({ project, voorrang, sizes }: { project: Project; voorrang?: boolean; sizes: string }) => (
+const CaseKaart = ({ project, voorrang, sizes, kop: Kop = "h2" }: { project: Project; voorrang?: boolean; sizes: string; kop?: "h2" | "h3" }) => (
   <Link to={`/portfolio/${project.slug}`} className="hn-case hp-case-kaart">
     <span className="hn-case__beeld">
       <img
@@ -20,7 +20,7 @@ const CaseKaart = ({ project, voorrang, sizes }: { project: Project; voorrang?: 
         <ArrowRight aria-hidden="true" />
       </span>
     </span>
-    <h2>{project.title}</h2>
+    <Kop>{project.title}</Kop>
     <span className="hn-case__wat">
       {project.kernfeiten?.branche.label ?? project.category}
       {project.detail?.year && (

@@ -1,7 +1,6 @@
 import { useRef, useState } from "react";
 import { SITE_URL } from "@/config/site";
 import SEOHead from "@/components/SEOHead";
-import Heuvel from "@/components/home/Heuvel";
 import Samenwerken from "@/components/home/Samenwerken";
 import CaseKaart from "@/components/nieuw/CaseKaart";
 import PaginaKop from "@/components/nieuw/PaginaKop";
@@ -77,7 +76,6 @@ const Portfolio = () => {
 
       <PaginaKop titel="Websites en webshops die wij" woord="maakten." intro="Ontdek hoe wij bedrijven helpen hun digitale doelen te bereiken." />
 
-      <Heuvel />
       <section className="hn-sectie hp-licht hp-werk">
         <div className="container">
           <div className="hp-filter" role="group" aria-label="Filter projecten">

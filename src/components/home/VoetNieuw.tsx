@@ -5,7 +5,7 @@ import "@/components/home/home.css";
 const VoetNieuw = () => (
   <div className="hn-voet">
     <div className="hn-voet__gloed" aria-hidden="true" />
-    <Footer cta={false} />
+    <Footer />
   </div>
 );
 

@@ -7,11 +7,7 @@ const Alinea = ({ tekst }: { tekst: string }) => (
       // De split levert om en om: tekst, linktekst, pad, tekst, ...
       if (i % 3 === 1) {
         return (
-          <Link
-            key={i}
-            to={delen[i + 1]!}
-            className="text-accent hover:underline font-semibold"
-          >
+          <Link key={i} to={delen[i + 1]!}>
             {deel}
           </Link>
         );

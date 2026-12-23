@@ -146,7 +146,7 @@ const Onderkant = memo(({ onKnop }: { onKnop: () => void }) => (
       </Sectie>
     </div>
 
-    <Sectie papier>
+    <Sectie>
       <Inleiding>
         Recent werk voor ondernemers in heel Nederland. Van dakdekker tot taxibedrijf: elke site op maat ontworpen, snel
         en goed vindbaar.
@@ -160,11 +160,10 @@ const Onderkant = memo(({ onKnop }: { onKnop: () => void }) => (
 
     <Suspense fallback={<div className="min-h-[420px]" />}>
       <FAQSection
-        zonderAnimatie
         vragen={vragen}
         intro="Alles wat je wilt weten voordat je de analyse aanvraagt."
         actie={
-          <AnimatedButton onClick={onKnop} size="lg">
+          <AnimatedButton onClick={onKnop}>
             Ontvang mijn gratis analyse
           </AnimatedButton>
         }

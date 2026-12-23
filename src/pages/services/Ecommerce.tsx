@@ -240,7 +240,6 @@ const Ecommerce = () => {
       />
 
       <FAQSection
-        zonderAnimatie
         kop="Veelgestelde vragen"
         intro="Antwoorden op de meest voorkomende e-commerce vragen"
         vragen={faqs}

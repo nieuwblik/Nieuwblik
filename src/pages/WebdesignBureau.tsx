@@ -73,7 +73,7 @@ const WebdesignBureau = () => {
           h1="Het webdesign bureau dat werk maakt van jouw groei"
           subtitle="Wij zijn Nieuwblik. Een klein, snel webdesign bureau uit Enkhuizen dat conversiegerichte websites bouwt voor MKB in heel Nederland. Geen dikke laag management, geen vage uurtarieven. Wel korte lijnen en tastbare resultaten."
           knoppen={
-            <AnimatedButton to="/contact" className="h-12 w-full sm:w-auto">
+            <AnimatedButton to="/contact">
               Plan een kennismaking
             </AnimatedButton>
           }

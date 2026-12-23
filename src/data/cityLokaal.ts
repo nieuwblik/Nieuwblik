@@ -23,7 +23,7 @@ const PROFESSIONAL = euroTeken(PRIJZEN.professional);
 const WEBSHOP = euroTeken(PRIJZEN.webshopVanaf);
 
 /** Reviewkop met het aantal en de score uit config/business.ts. */
-const REVIEWKOP = `${REVIEWS.aantalLabel} ondernemers beoordelen Nieuwblik met ${REVIEWS.scoreLabel} sterren`;
+const REVIEWKOP = `${REVIEWS.aantalLabel.trim()} ondernemers beoordelen Nieuwblik met ${REVIEWS.scoreLabel} sterren`;
 
 export interface CityLokaal extends LokaleUitbreiding {
   title: string;

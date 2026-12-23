@@ -1,0 +1,149 @@
+/* Bouwstenen voor alle pagina's behalve de homepage: stads-, branche-, dienst- en regiopagina's (Sectie.tsx, LandingHero.tsx,
+   dienst/BeeldBlok.tsx, dienst/DienstBlokken.tsx). Rustig gehouden: vlakke kleuren, haarlijnen en veel lucht. Geen verlopen
+   achter foto's en geen heuvel tussen de secties; die is alleen van de homepage. */
+
+.hl-sectie { --groen-tekst: hsl(160 84% 21%); position: relative; padding-block: clamp(3.25rem, 6vw, 6.5rem); }
+.hl-donker { --lijn: rgb(255 255 255 / .16); --groen-tekst: var(--mint); color: var(--wit); }
+.hl-donker .hp-zacht { color: var(--wit-zacht); }
+/* Twee dezelfde vlakken na elkaar horen bij elkaar: één keer ruimte ertussen in plaats van twee keer. De 1px overlap voorkomt
+   een haarlijn bij schermvergroting. */
+.hl-sectie.hp-licht + .hl-sectie.hp-licht { margin-top: -1px; padding-top: 1px; }
+.hl-donker + .hl-donker { padding-top: 0; }
+
+/* Kop van een sectie */
+.hl-kop { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1.5rem 3rem; margin-bottom: clamp(1.75rem, 3vw, 3rem); }
+.hl-kop > div { max-width: 46rem; }
+.hl-kop p { max-width: 40rem; margin-top: 1rem; text-wrap: pretty; }
+.hl-kop .hn-kop { max-width: 18em; }
+
+/* Lopende tekst met links erin */
+.hl-tekst > * + * { margin-top: 1rem; }
+.hl-tekst p { max-width: 44rem; text-wrap: pretty; }
+:is(.hl-tekst, .hl-rijen, .hl-kolommen, .hl-kop, .hl-vink) a:not(.hn-cta) { font-weight: 600; text-decoration: underline; text-decoration-color: var(--groen-tekst); text-decoration-thickness: 2px; text-underline-offset: .22em; }
+.hp-licht :is(.hl-tekst, .hl-rijen, .hl-kolommen, .hl-kop, .hl-vink) a:not(.hn-cta) { color: var(--antraciet); }
+@media (hover: hover) { :is(.hl-tekst, .hl-rijen, .hl-kolommen, .hl-kop, .hl-vink) a:not(.hn-cta):hover { color: var(--groen-tekst); } }
+
+/* Kop links, tekst rechts */
+.hl-duo { display: grid; gap: 1.5rem; }
+@media (min-width: 900px) { .hl-duo { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(2.5rem, 5vw, 6rem); } }
+.hl-duo .hl-kop { margin: 0; }
+
+/* Foto naast tekst. De foto blijft staan terwijl een lange tekst ernaast voorbijkomt. */
+.hl-beeld { display: grid; gap: 2rem; align-items: start; }
+.hl-beeld .hn-case__beeld { aspect-ratio: 1; }
+.hl-beeld__tekst > * + * { margin-top: 1.4rem; }
+@media (min-width: 900px) {
+  .hl-beeld { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(2.5rem, 5vw, 6rem); }
+  .hl-beeld[data-rechts] { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  .hl-beeld[data-rechts] > :first-child { order: 2; }
+  .hl-beeld > :first-child { position: sticky; top: calc(var(--header-height) + 1.5rem); }
+  .hl-beeld .hn-case__beeld { max-height: calc(100svh - var(--header-height) - 3rem); width: 100%; }
+}
+@media (max-width: 899px) { .hl-beeld > :first-child { max-width: 34rem; } .hl-beeld .hn-case__beeld { aspect-ratio: 1.2; } }
+
+/* Rijen met haarlijnen */
+.hl-rijen { border-bottom: 1px solid var(--lijn); }
+.hl-rijen > li { display: grid; gap: .45rem clamp(1.5rem, 3vw, 3rem); padding-block: 1.35rem 1.25rem; border-top: 1px solid var(--lijn); }
+.hn :is(.hl-rijen, .hl-kolommen) h3 { font-size: clamp(1.25rem, 1.6vw, 1.65rem); font-weight: 650 !important; line-height: 1.18; letter-spacing: -.035em; color: inherit; text-wrap: balance; }
+.hl-rijen p, .hl-kolommen p { max-width: 42rem; text-wrap: pretty; }
+.hl-sub { margin-top: .35rem; font-size: 1rem; font-weight: 600; color: var(--groen-tekst); }
+@media (min-width: 760px) { .hl-rijen > li { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: baseline; } }
+/* Naast een foto is er geen ruimte voor twee kolommen in een rij. */
+.hl-beeld .hl-rijen > li { grid-template-columns: minmax(0, 1fr); }
+
+/* Punten naast elkaar */
+.hl-kolommen { display: grid; gap: 0 clamp(1.5rem, 3vw, 3.5rem); }
+.hl-kolommen > li { padding-block: 1.35rem 1.75rem; border-top: 1px solid var(--lijn); }
+.hl-kolommen p { margin-top: .55rem; }
+@media (min-width: 640px) { .hl-kolommen { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) {
+  .hl-kolommen { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hl-kolommen[data-aantal="4"], .hl-kolommen[data-aantal="8"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .hl-kolommen[data-aantal="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Vinkjes */
+.hl-vink { display: grid; gap: .75rem clamp(1.5rem, 3vw, 3rem); }
+.hl-vink li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .75rem; align-items: start; text-wrap: pretty; }
+.hl-vink svg { width: 1.1rem; height: 1.1rem; margin-top: .22rem; color: var(--groen-tekst); }
+.hl-vink--breed { max-width: 72rem; }
+@media (min-width: 640px) { .hl-vink--breed { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Twee lijsten naast elkaar (inbegrepen en uitbreidingen) */
+.hl-twee { display: grid; gap: 2.5rem clamp(2rem, 4vw, 5rem); }
+.hl-twee > div { padding-top: 1.35rem; border-top: 1px solid var(--lijn); }
+.hn .hl-twee h3 { margin-bottom: 1.1rem; font-size: clamp(1.25rem, 1.6vw, 1.65rem); letter-spacing: -.035em; color: inherit; }
+@media (min-width: 900px) { .hl-twee { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Donker vlak in een lichte sectie, met de schuine hoek van de knoppen: hetzelfde vlak als het antwoord bij de vragen. */
+.hl-paneel { --snee: 1.1rem; --lijn: rgb(255 255 255 / .16); --groen-tekst: var(--mint); padding: clamp(1.6rem, 4vw, 3.5rem); border-radius: 4px; color: var(--wit); background: #1d1f20 url("../../assets/home/korrel-fijn.png") 0 0 / 200px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--snee)), calc(100% - var(--snee)) 100%, 0 100%); }
+.hl-paneel .hp-zacht { color: var(--wit-zacht); }
+.hl-paneel .hl-kop { align-items: center; margin: 0; }
+
+/* Prijzen naast elkaar */
+.hl-pakketten { display: grid; gap: 1rem; }
+.hl-pakket { display: flex; flex-direction: column; padding: clamp(1.4rem, 2.4vw, 2.25rem); border: 1px solid var(--lijn); border-radius: 4px; }
+.hl-pakket.hl-paneel { border: 0; }
+.hn .hl-pakket h3 { font-size: clamp(1.3rem, 1.6vw, 1.65rem); letter-spacing: -.035em; color: inherit; }
+.hl-pakket__prijs { display: flex; align-items: baseline; gap: .4rem; margin-top: .6rem; }
+.hl-pakket__prijs strong { font-size: clamp(2.2rem, 3vw, 3.1rem); font-weight: 750; line-height: 1.1; letter-spacing: -.05em; color: var(--groen-tekst); }
+.hl-pakket > .hp-zacht { margin-top: .8rem; text-wrap: pretty; }
+.hl-pakket .hl-vink { margin-top: 1.4rem; }
+.hl-pakket__onder { margin-top: auto; padding-top: 1.75rem; }
+.hl-pakket__onder p { margin-bottom: 1rem; font-size: 1rem; }
+.hl-pakket__onder .hn-cta { width: 100%; }
+@media (min-width: 1000px) { .hl-pakketten { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Citaat van een klant */
+.hl-citaat blockquote { max-width: 27em; font-size: clamp(1.45rem, 2.5vw, 2.5rem); font-weight: 600; line-height: 1.22; letter-spacing: -.04em; text-indent: -.42em; text-wrap: pretty; }
+.hl-citaat figcaption { margin-top: 1.25rem; }
+
+/* Verwijzingen naar andere pagina's: een rustige lijst in kolommen, met genoeg ruimte om te tikken. */
+.hl-links { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 0 clamp(1.25rem, 2.5vw, 2.75rem); }
+.hl-links a { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: .85rem .75rem; border-bottom: 1px solid var(--lijn); font-size: 1.0625rem; font-weight: 600; line-height: 1.3; letter-spacing: -.02em; color: inherit; }
+.hl-links .hn-pijl { flex: none; width: .95em; height: auto; color: var(--groen-tekst); transform: rotate(-45deg); transition: translate .35s cubic-bezier(.22, 1, .36, 1); }
+@media (hover: hover) { .hl-links a:hover .hn-pijl { translate: .25rem 0; } .hl-links a:hover { color: var(--groen-tekst); } }
+@media (max-width: 559px) { .hl-links { grid-template-columns: 1fr; } }
+.hl-onder { margin-top: clamp(1.75rem, 3vw, 2.75rem); }
+
+/* De lijnknop op een licht vlak: donkere rand, en bij hover vult hij donker. */
+.hp-licht :not(.hl-paneel) > .hn-cta--lijn, .hp-licht .hn-cta--lijn { color: var(--antraciet); }
+.hp-licht .hn-cta--lijn::before { background: rgb(29 31 32 / .55); }
+.hp-licht .hn-cta--lijn::after { background: var(--antraciet); }
+.hp-licht .hn-cta--lijn:is(:focus-visible, :active) { color: var(--wit); }
+@media (hover: hover) { .hp-licht .hn-cta--lijn:hover { color: var(--wit); } }
+.hp-licht .hl-paneel .hn-cta--lijn { color: #fff; }
+.hp-licht .hl-paneel .hn-cta--lijn::before { background: rgb(245 246 246 / .62); }
+
+/* Kop van een landingspagina: de knoppen, daaronder de score op Google. Lange koppen een maat kleiner. */
+.hl-hero .hn-google { width: fit-content; margin-top: 1.75rem; }
+.hl-hero__extra { margin-top: 1.25rem; }
+.hn .hp-kop.hl-hero--lang h1 { font-size: clamp(2.1rem, 4vw, 4.4rem); }
+@media (max-width: 559px) { .hn .hp-kop.hl-hero--lang h1 { font-size: min(8.8vw, 2.35rem); } }
+
+/* Kruimelpad: klein en onder de kop, zodat er niets boven de titel staat. */
+.hl-kruimels { margin-top: 1.75rem; font-size: 1rem; }
+.hl-kruimels ol { display: flex; flex-wrap: wrap; gap: .2rem .6rem; }
+.hl-kruimels li { display: flex; gap: .6rem; }
+.hl-kruimels li + li::before { content: "/"; }
+.hl-kruimels a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em; }
+@media (hover: hover) { .hl-kruimels a:hover { color: var(--mint); } }
+@media (pointer: coarse) { .hl-kruimels a { padding-block: .35rem; } }
+
+/* Reviews met een eigen kop */
+.hn-bewijs .hl-kop { margin: 0 0 .5rem; }
+
+/* De vragen in een eigen sectie: ruimte voor een knop onder de lijst. */
+.hn-vragen__actie { margin-top: 1.75rem; }
+@media (min-width: 1100px) { .hn-vragen__actie { grid-area: 3 / 1; } }
+
+/* Openingsalinea onder de kop van de pagina */
+.hl-intro { max-width: 36em; font-size: clamp(1.25rem, 1.75vw, 1.75rem); font-weight: 500; line-height: 1.38; letter-spacing: -.025em; text-wrap: pretty; }
+/* Losse punten met haarlijnen */
+.hl-punten { border-bottom: 1px solid var(--lijn); }
+.hl-punten li { padding-block: 1.1rem 1rem; border-top: 1px solid var(--lijn); text-wrap: pretty; }
+/* Tweede kop binnen een blok, een maat kleiner */
+.hn .hl-tweede { margin-top: 2.75rem; font-size: clamp(1.5rem, 2.1vw, 2.25rem); line-height: 1.12; letter-spacing: -.04em; color: inherit; text-wrap: balance; }
+/* Verwijzingen onderaan */
+.hl-verder:not(:first-child) { margin-top: clamp(2rem, 3.5vw, 3.25rem); }
+.hn .hl-verder h2 { margin-bottom: .75rem; font-size: clamp(1.3rem, 1.6vw, 1.65rem); letter-spacing: -.035em; color: inherit; }

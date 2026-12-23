@@ -70,10 +70,10 @@ const SeoStad = ({ data }: { data: SeoStadData }) => {
           subtitle={data.intro}
           knoppen={
             <>
-              <AnimatedButton to="/gratis-website-analyse" className="h-12 w-full sm:w-auto">
+              <AnimatedButton to="/gratis-website-analyse">
                 Gratis SEO-scan aanvragen
               </AnimatedButton>
-              <AnimatedButton to="/contact" variant="outline" className="h-12 w-full sm:w-auto">
+              <AnimatedButton to="/contact" variant="outline">
                 Direct contact
               </AnimatedButton>
             </>
@@ -108,7 +108,7 @@ const SeoStad = ({ data }: { data: SeoStadData }) => {
             Een eenmalige lokale SEO-aanpak voor je site en Google Bedrijfsprofiel start vanaf <strong className="font-semibold text-foreground">750 euro</strong>. Wil je blijven groeien, dan werken we met maandpakketten vanaf <strong className="font-semibold text-foreground">350 euro per maand</strong>. Vaste prijs vooraf, geen verborgen kosten en maandelijks opzegbaar.
           </p>
           <div className="pt-3">
-            <AnimatedButton to="/contact" size="lg">Vraag een offerte op maat</AnimatedButton>
+            <AnimatedButton to="/contact">Vraag een offerte op maat</AnimatedButton>
           </div>
         </TekstBlok>
 

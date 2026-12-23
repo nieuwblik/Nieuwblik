@@ -191,7 +191,6 @@ const WebsiteLatenMaken = () => {
         </Sectie>
 
         <FAQSection
-          zonderAnimatie
           kop="Veelgestelde vragen over een website laten maken"
           vragen={faqItems.map((f) => ({ question: f.q, answer: f.a }))}
           actie={

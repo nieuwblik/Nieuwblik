@@ -99,10 +99,10 @@ const SeoEnkhuizen = () => {
           subtitle="Nieuwblik is jouw lokale SEO partner in Enkhuizen. Wij zorgen dat klanten uit Enkhuizen, Bovenkarspel en de rest van West-Friesland jouw bedrijf vinden via Google, in plaats van de concurrent een straat verderop."
           knoppen={
             <>
-              <AnimatedButton to="/contact" className="h-12 w-full sm:w-auto">
+              <AnimatedButton to="/contact">
                 Gratis SEO scan aanvragen
               </AnimatedButton>
-              <AnimatedButton to="/werkgebied/west-friesland" variant="outline" className="h-12 w-full sm:w-auto">
+              <AnimatedButton to="/werkgebied/west-friesland" variant="outline">
                 Werkgebied West-Friesland
               </AnimatedButton>
             </>
@@ -151,7 +151,7 @@ const SeoEnkhuizen = () => {
             Onze lokale SEO aanpak begint bij <strong className="font-semibold text-foreground">750 euro</strong> voor een eenmalige optimalisatie van je site en Google Business profiel. Voor doorlopende groei werken we met maandpakketten vanaf <strong className="font-semibold text-foreground">350 euro per maand</strong>. Altijd transparant, geen verborgen kosten en opzegbaar per maand.
           </p>
           <div className="pt-3">
-            <AnimatedButton to="/contact" size="lg">
+            <AnimatedButton to="/contact">
               Vraag een offerte op maat
             </AnimatedButton>
           </div>

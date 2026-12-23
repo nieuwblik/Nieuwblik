@@ -4,9 +4,9 @@ import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
 import CaseGrid from "@/components/CaseGrid";
 import GoogleReviewMuur from "@/components/GoogleReviewMuur";
-import DienstGolfHero from "@/components/dienst/DienstGolfHero";
+
 import { AnimatedButton } from "@/components/ui/animated-button";
-import { Linkjes, Pakketten, Sectie, SectieKop, type Pakket } from "@/components/dienst/DienstBlokken";
+import { DienstHero, Linkjes, Pakketten, Sectie, SectieKop, type Pakket } from "@/components/dienst/DienstBlokken";
 import { BeeldBlok, BlokKop, BlokTekst, BlokVinkjes, kiesFoto } from "@/components/dienst/BeeldBlok";
 import { companyInfo } from "@/config/company";
 import { projects } from "@/data/projects";
@@ -74,7 +74,7 @@ const Dienstpagina = ({ data }: { data: DienstpaginaData }) => {
     <div className="min-h-screen bg-background">
       <SEOHead title={data.title} description={data.description} keywords={data.keywords} canonicalUrl={url} structuredData={jsonLd} includeLocalBusinessSchema={true} />
       <main>
-        <DienstGolfHero
+        <DienstHero
           kruimels={[{ label: data.dienst, path: `/${data.slug}` }]}
           titel={data.accent ? `${data.titel} ${data.accent}` : data.titel}
           intro={data.intro}
@@ -131,7 +131,6 @@ const Dienstpagina = ({ data }: { data: DienstpaginaData }) => {
 
         <Suspense fallback={<div className="min-h-[420px]" />}>
           <FAQSection
-            zonderAnimatie
             vragen={data.faq.map((f) => ({ question: f.q, answer: f.a }))}
             actie={
               <AnimatedButton to="/gratis-website-analyse">

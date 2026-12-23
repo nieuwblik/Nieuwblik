@@ -237,7 +237,7 @@ const RegionalHub = () => {
           h1={hub.h1}
           subtitle={hub.intro}
           knoppen={
-            <AnimatedButton to="/contact" className="h-12 w-full sm:w-auto">
+            <AnimatedButton to="/contact">
               Vraag een offerte aan
             </AnimatedButton>
           }
@@ -275,7 +275,7 @@ const RegionalHub = () => {
             </div>
             <CaseGrid projects={HUB_CASES[hub.slug] ? kiesCases(HUB_CASES[hub.slug]) : hubCases} />
             <div className="mt-12">
-              <AnimatedButton to="/portfolio" size="lg" variant="outline">
+              <AnimatedButton to="/portfolio" variant="outline">
                 Bekijk het volledige portfolio
               </AnimatedButton>
             </div>

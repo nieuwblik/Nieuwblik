@@ -143,10 +143,10 @@ const TaxiWebsite = () => {
           subtitle="Van boekingsformulier tot luchthaven-SEO. Zo bouwde Nieuwblik voor Taxi Drechterland een razendsnelle website die klanten uit West-Friesland en heel Noord-Holland naar de juiste chauffeur brengt."
           knoppen={
             <>
-              <AnimatedButton to="/contact" className="h-12 w-full sm:w-auto">
+              <AnimatedButton to="/contact">
                 Vraag een voorstel aan
               </AnimatedButton>
-              <AnimatedButton href="https://taxidrechterland.nl" variant="outline" className="h-12 w-full sm:w-auto">
+              <AnimatedButton href="https://taxidrechterland.nl" variant="outline">
                 Bekijk de live site
               </AnimatedButton>
             </>

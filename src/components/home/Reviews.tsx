@@ -65,7 +65,8 @@ const useGloed = () => {
   };
 };
 
-const Reviews = () => {
+/** `kop`: de stads-, branche- en dienstpagina's hebben hun eigen kop; de homepage toont het aantal ondernemers. */
+const Reviews = ({ kop }: { kop?: string }) => {
   const gloed = useGloed();
   // null: server en eerste weergave. Dan staan er drie kolommen stil; home.css zet ze op een smal scherm onder elkaar.
   const [aantal, setAantal] = useState<number | null>(null);
@@ -96,9 +97,13 @@ const Reviews = () => {
   return (
     <div className="container hn-bewijs__raster">
       <div className="hn-bewijs__kort">
-        <h2 className="hn-cijfer">
-          <span>{ONDERNEMERS_GEHOLPEN}</span> ondernemers geholpen.
-        </h2>
+        {kop ? (
+          <h2 className="hn-kop">{kop}</h2>
+        ) : (
+          <h2 className="hn-cijfer">
+            <span>{ONDERNEMERS_GEHOLPEN}</span> ondernemers geholpen.
+          </h2>
+        )}
         <div className="hn-acties">
           <a href={REVIEWS.profielUrl} target="_blank" rel="noopener noreferrer" className="hn-cta">
             <span>Bekijk op Google</span>

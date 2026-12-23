@@ -46,10 +46,10 @@ const BedanktAnalyse = () => {
               We hebben je aanvraag ontvangen. Binnen 1 werkdag krijg je je analyse per mail.
             </p>
             <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <AnimatedButton to="/portfolio" size="lg">
+              <AnimatedButton to="/portfolio">
                 Bekijk Portfolio
               </AnimatedButton>
-              <AnimatedButton to="/" size="lg" variant="outline">
+              <AnimatedButton to="/" variant="outline">
                 Terug naar Home
               </AnimatedButton>
             </div>

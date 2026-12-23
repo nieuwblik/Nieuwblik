@@ -100,7 +100,7 @@ const Werkgebied = () => {
         )}
 
         {/* De grote steden als lijst op papier, drie kolommen op desktop. */}
-        <Sectie papier>
+        <Sectie>
           <SectieKop
             titel="Ook actief in grote steden"
             intro="Landelijke service zonder landelijke prijzen. We werken met plezier voor bedrijven in heel Nederland."
@@ -143,7 +143,7 @@ const Werkgebied = () => {
               ))}
             </dl>
             <div className="mt-9">
-              <AnimatedButton to="/contact" className="h-12 w-full sm:w-auto">
+              <AnimatedButton to="/contact">
                 Neem contact op
               </AnimatedButton>
             </div>

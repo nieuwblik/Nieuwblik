@@ -173,14 +173,14 @@ const WerkgebiedDetail = () => {
           }
           knoppen={
             <>
-              <AnimatedButton to="/contact" className="h-12 w-full sm:w-auto">
+              <AnimatedButton to="/contact">
                 Gratis kennismaken
               </AnimatedButton>
               <AnimatedButton
                 href={`tel:${companyInfo.phone.replace(/\s/g, "")}`}
                 variant="outline"
-                showArrow={false}
-                className="h-12 w-full sm:w-auto"
+               
+               
               >
                 <Phone className="mr-2 inline h-4 w-4" />
                 {companyInfo.phone}
@@ -257,7 +257,7 @@ const WerkgebiedDetail = () => {
             </div>
             <CaseGrid projects={featuredProjects} />
             <div className="mt-12">
-              <AnimatedButton to="/portfolio" size="lg" variant="outline">
+              <AnimatedButton to="/portfolio" variant="outline">
                 Bekijk alle projecten
               </AnimatedButton>
             </div>

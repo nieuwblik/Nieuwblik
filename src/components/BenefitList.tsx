@@ -1,29 +1,22 @@
+import type { ReactNode } from "react";
 import { BeeldBlok, BlokKop, BlokLijst, BlokTekst, fotoVoor } from "@/components/dienst/BeeldBlok";
-
-interface BenefitItem {
-  h3: string;
-  text: string;
-}
+import { LichteSectie } from "@/components/nieuw/Sectie";
 
 interface BenefitListProps {
   h2: string;
   /** Optionele zin onder de kop. */
   intro?: string;
-  items: BenefitItem[];
-  /** Niet meer gebruikt: de secties zijn wit, zoals op de installateurspagina. */
-  className?: string;
+  items: { h3: string; text: string }[];
   /** Extra blok onder de lijst. */
-  children?: React.ReactNode;
+  children?: ReactNode;
   /** Welke casefoto (volgorde per pagina) en aan welke kant. */
   beeld?: number;
   links?: boolean;
 }
 
 /**
- * "Waarom Nieuwblik"-sectie van de stads-, branche- en regiopagina's, in de stijl van
- * de installateurspagina: een casefoto tot de rand van het scherm en ernaast de
- * statementkop met de punten als regels met haarlijnen ertussen. De foto verschilt per
- * pagina (gekozen op de kop), zodat niet elke pagina met dezelfde case begint.
+ * "Waarom Nieuwblik" op de stads-, branche- en regiopagina's: een casefoto met ernaast de kop en de punten. De foto verschilt
+ * per pagina (gekozen op de kop), zodat niet elke pagina met dezelfde case begint.
  */
 const BenefitList = ({ h2, intro, items, children, beeld = 0, links = true }: BenefitListProps) => {
   const foto = fotoVoor(beeld, h2);
@@ -39,13 +32,7 @@ const BenefitList = ({ h2, intro, items, children, beeld = 0, links = true }: Be
       {children}
     </>
   );
-  if (!foto) {
-    return (
-      <section className="bg-background py-20 md:py-28">
-        <div className="container mx-auto max-w-4xl px-4 sm:px-6">{inhoud}</div>
-      </section>
-    );
-  }
+  if (!foto) return <LichteSectie>{inhoud}</LichteSectie>;
   return (
     <BeeldBlok foto={foto.foto} alt={foto.alt} slug={foto.slug} naam={foto.naam} links={links}>
       {inhoud}

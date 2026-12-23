@@ -2,7 +2,6 @@ import { useState } from "react";
 import { SITE_URL } from "@/config/site";
 import { REVIEWS } from "@/config/business";
 import SEOHead from "@/components/SEOHead";
-import Heuvel from "@/components/home/Heuvel";
 import Samenwerken from "@/components/home/Samenwerken";
 import PaginaKop from "@/components/nieuw/PaginaKop";
 import PaginaNieuw from "@/components/nieuw/PaginaNieuw";
@@ -79,7 +78,6 @@ const Reviews = () => (
       </div>
     </PaginaKop>
 
-    <Heuvel />
     <section className="hn-sectie hp-licht">
       <div className="container">
         <div className="hp-reviews">

@@ -187,14 +187,13 @@ const Webshops = () => {
           <CaseGrid projects={cases} />
         </Reveal>
         <div className="mt-16 md:mt-20">
-          <AnimatedButton to="/portfolio" size="lg">
+          <AnimatedButton to="/portfolio">
             Bekijk alle projecten
           </AnimatedButton>
         </div>
       </Sectie>
 
       <FAQSection
-        zonderAnimatie
         kop="Veelgestelde vragen"
         intro="Alles wat je wilt weten over onze webshops"
         vragen={faqs}

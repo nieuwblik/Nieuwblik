@@ -111,7 +111,7 @@ const HoofdDienst = ({ dienst }: { dienst: Dienst }) => {
             </p>
             {dienst.link && (
               <div className="mt-8">
-                <AnimatedButton to={dienst.link} size="lg" variant="white">
+                <AnimatedButton to={dienst.link} variant="solid">
                   {dienst.linkText}
                 </AnimatedButton>
               </div>

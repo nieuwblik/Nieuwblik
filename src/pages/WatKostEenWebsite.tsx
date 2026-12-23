@@ -191,7 +191,6 @@ const WatKostEenWebsite = () => {
         </Sectie>
 
         <FAQSection
-          zonderAnimatie
           kop="Veelgestelde vragen over de kosten van een website"
           vragen={faqItems.map((f) => ({ question: f.q, answer: f.a }))}
           actie={

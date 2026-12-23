@@ -1,4 +1,4 @@
-import { useRef, useState, type KeyboardEvent } from "react";
+import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import Pijl from "@/components/home/Pijl";
 import { useGlijvlak } from "@/components/home/useGlijvlak";
 import { ALGEMENE_FAQ } from "@/data/algemeneFaq";
@@ -13,7 +13,17 @@ import { ALGEMENE_FAQ } from "@/data/algemeneFaq";
  *
  * Bediening als tabbladen: klikken, tikken, of met de pijltjestoetsen door de lijst. Aanwijzen kiest hier bewust niets.
  */
-const Vragen = () => {
+const Vragen = ({
+  vragen = ALGEMENE_FAQ,
+  kop = "Nog een vraag?",
+  actie,
+}: {
+  vragen?: { question: string; answer: string }[];
+  kop?: string;
+  /** Onder de lijst, bijvoorbeeld een knop. */
+  actie?: ReactNode;
+}) => {
+  const id = useId();
   const [actief, setActief] = useState(0);
   const knoppen = useRef<(HTMLButtonElement | null)[]>([]);
   const vak = useRef<HTMLDivElement>(null);
@@ -32,7 +42,7 @@ const Vragen = () => {
   };
 
   const toets = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
-    const n = ALGEMENE_FAQ.length;
+    const n = vragen.length;
     const naar = { ArrowDown: (i + 1) % n, ArrowRight: (i + 1) % n, ArrowUp: (i - 1 + n) % n, ArrowLeft: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
     if (naar === undefined) return;
     e.preventDefault();
@@ -42,11 +52,11 @@ const Vragen = () => {
 
   return (
     <div className="hn-vragen">
-      <h2 className="hn-kop">Nog een vraag?</h2>
+      <h2 className="hn-kop">{kop}</h2>
       <div ref={vak} className="hn-vragen__vak">
         <div className="hn-antwoorden">
-          {ALGEMENE_FAQ.map((f, i) => (
-            <div key={f.question} id={`vraag-${i}`} role="tabpanel" aria-labelledby={`vraag-knop-${i}`} className="hn-antwoord" data-actief={i === actief ? "" : undefined}>
+          {vragen.map((f, i) => (
+            <div key={f.question} id={`${id}vraag-${i}`} role="tabpanel" aria-labelledby={`${id}knop-${i}`} className="hn-antwoord" data-actief={i === actief ? "" : undefined}>
               <h3>{f.question}</h3>
               <p>{f.answer}</p>
             </div>
@@ -56,14 +66,14 @@ const Vragen = () => {
       <div className="hn-lijst hn-vragen__lijst">
         <div ref={vlak} className="hn-licht-vlak hn-licht-vlak--donker" aria-hidden="true">
           <div>
-            {ALGEMENE_FAQ.map((f) => (
+            {vragen.map((f) => (
               <p key={f.question} data-tekst={f.question} />
             ))}
           </div>
           <Pijl />
         </div>
         <div role="tablist" aria-orientation="vertical" aria-label="Veelgestelde vragen">
-          {ALGEMENE_FAQ.map((f, i) => (
+          {vragen.map((f, i) => (
             <button
               key={f.question}
               ref={(el) => {
@@ -71,9 +81,9 @@ const Vragen = () => {
               }}
               type="button"
               role="tab"
-              id={`vraag-knop-${i}`}
+              id={`${id}knop-${i}`}
               aria-selected={i === actief}
-              aria-controls={`vraag-${i}`}
+              aria-controls={`${id}vraag-${i}`}
               tabIndex={i === actief ? 0 : -1}
               onClick={() => kies(i)}
               onKeyDown={(e) => toets(e, i)}
@@ -84,6 +94,7 @@ const Vragen = () => {
           ))}
         </div>
       </div>
+      {actie && <div className="hn-vragen__actie">{actie}</div>}
     </div>
   );
 };

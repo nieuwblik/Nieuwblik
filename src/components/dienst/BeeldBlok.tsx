@@ -1,10 +1,10 @@
-import { useRef, type PointerEvent, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { Link } from "@/lib/router-compat";
-import { Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { LichteSectie, Rijen } from "@/components/nieuw/Sectie";
+import Vinkjes from "@/components/nieuw/Vinkjes";
 import { caseLaptops, caseTelefoons, type TelefoonFoto } from "@/data/caseMockups";
 import { projects } from "@/data/projects";
-
-const INKT_65 = "hsl(var(--sw-ink) / 0.65)";
 
 /** Volgorde van de casefoto's als een pagina zelf niets kiest. */
 const STANDAARD = ["laptop:esveld-installatie", "feigro-dakwerken", "taxi-drechterland", "vv-madjoe", "een-bundel-geluk", "esveld-installatie"];
@@ -33,11 +33,7 @@ export function fotoVoor(n: number, seed = "", eigenKeuze: string[] = []) {
   return kiesFoto(basis[(start + n) % basis.length]!);
 }
 
-/**
- * Tekstblok in de stijl van de homepage: een casefoto die tot de rand van het scherm
- * doorloopt (om en om links en rechts) met de tekst ernaast. Witte achtergrond, geen
- * overloop over de sectieranden.
- */
+/** Een casefoto naast de tekst, om en om links en rechts. De foto linkt naar de case. */
 export function BeeldBlok({
   foto,
   alt,
@@ -54,138 +50,64 @@ export function BeeldBlok({
   naam?: string | undefined;
   children: ReactNode;
 }) {
-  const plekRef = useRef<HTMLSpanElement>(null);
-  const bolRef = useRef<HTMLSpanElement>(null);
-
-  // De "Bekijk"-bol loopt met de muis mee. Alleen met een muis: op een touchscherm
-  // is de foto gewoon een link.
-  const beweeg = (e: PointerEvent<HTMLElement>) => {
-    if (e.pointerType !== "mouse" || !plekRef.current || !bolRef.current) return;
-    const r = e.currentTarget.getBoundingClientRect();
-    plekRef.current.style.transform = `translate3d(${e.clientX - r.left}px, ${e.clientY - r.top}px, 0)`;
-    bolRef.current.style.opacity = "1";
-    bolRef.current.style.transform = "translate(-50%, -50%) scale(1)";
-  };
-  const weg = () => {
-    if (!bolRef.current) return;
-    bolRef.current.style.opacity = "0";
-    bolRef.current.style.transform = "translate(-50%, -50%) scale(0.6)";
-  };
-
   const beeld = (
-    <img
-      src={foto.src}
-      srcSet={foto.srcSet}
-      sizes="(min-width: 1024px) 44vw, 100vw"
-      width={foto.breedte}
-      height={foto.hoogte}
-      alt={alt}
-      loading="lazy"
-      decoding="async"
-      className="absolute inset-0 h-full w-full object-cover"
-      style={{ objectPosition: `50% ${Math.round(foto.midden * 100)}%` }}
-    />
+    <span className="hn-case__beeld">
+      <img
+        src={foto.src}
+        srcSet={foto.srcSet}
+        sizes="(min-width: 900px) 42vw, 92vw"
+        width={foto.breedte}
+        height={foto.hoogte}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+        style={{ objectPosition: `50% ${Math.round(foto.midden * 100)}%` }}
+      />
+      {slug && (
+        <span className="hn-case__pijl">
+          <ArrowRight aria-hidden="true" />
+        </span>
+      )}
+    </span>
   );
-  const vlak = `relative block aspect-[4/5] overflow-hidden ${links ? "lg:rounded-r-3xl" : "lg:order-2 lg:rounded-l-3xl"}`;
-
   return (
-    <section className="relative bg-background">
-      <div
-        className={`grid grid-cols-1 lg:items-center ${links ? "lg:grid-cols-[minmax(0,44vw)_minmax(0,1fr)]" : "lg:grid-cols-[minmax(0,1fr)_minmax(0,44vw)]"}`}
-      >
+    <LichteSectie>
+      <div className="hl-beeld" data-rechts={links ? undefined : ""}>
         {slug ? (
-          <Link
-            to={`/portfolio/${slug}`}
-            aria-label={`${naam ?? "Case"}: bekijk de case`}
-            className={`${vlak} [@media(pointer:fine)]:cursor-none`}
-            onPointerMove={beweeg}
-            onPointerLeave={weg}
-          >
+          <Link to={`/portfolio/${slug}`} aria-label={`${naam ?? "Case"}: bekijk de case`} className="hn-case">
             {beeld}
-            <span ref={plekRef} aria-hidden="true" className="pointer-events-none absolute left-0 top-0 z-10 transition-transform duration-150 ease-out">
-              <span
-                ref={bolRef}
-                className="flex h-[112px] w-[112px] items-center justify-center rounded-full bg-white text-sm font-semibold uppercase tracking-[0.15em] text-black shadow-[0_10px_30px_-10px_rgba(0,0,0,0.35)] transition-[opacity,transform] duration-300 ease-out"
-                style={{ opacity: 0, transform: "translate(-50%, -50%) scale(0.6)" }}
-              >
-                Bekijk
-              </span>
-            </span>
           </Link>
         ) : (
-          <div className={vlak}>{beeld}</div>
+          <div>{beeld}</div>
         )}
-        <div className={`px-4 py-14 sm:px-6 lg:px-16 lg:py-28 xl:px-24 ${links ? "" : "lg:order-1"}`}>
-          <div className="max-w-[640px]">{children}</div>
-        </div>
+        <div className="hl-beeld__tekst">{children}</div>
       </div>
-    </section>
+    </LichteSectie>
   );
 }
 
-/**
- * Tekstblok zonder foto: de statementkop links en de tekst rechts ernaast, wit. Zo
- * wisselen de blokken met en zonder foto elkaar af en wordt een lange pagina geen
- * rij gelijke beelden.
- */
-export function TekstBlok({ kop, children }: { kop: ReactNode; children: ReactNode }) {
-  return (
-    <section className="bg-background py-20 md:py-28">
-      <div className="container mx-auto grid grid-cols-1 gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16">
-        <h2 className="sectie-kop lg:col-span-5">{kop}</h2>
-        <div className="lg:col-span-7 lg:pt-3">
-          <div className="max-w-[640px] space-y-5 text-lg font-light leading-relaxed" style={{ color: INKT_65 }}>
-            {children}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/** Statementkop zoals op de homepage ("Recent werk voor ondernemers…"). */
-export const BlokKop = ({ children }: { children: ReactNode }) => <h2 className="sectie-kop">{children}</h2>;
-
-export const BlokTekst = ({ children }: { children: ReactNode }) => (
-  <div className="mt-6 space-y-5 text-lg font-light leading-relaxed" style={{ color: INKT_65 }}>
-    {children}
-  </div>
+/** Tekst zonder foto: de kop links en de tekst rechts ernaast. */
+export const TekstBlok = ({ kop, children }: { kop: ReactNode; children: ReactNode }) => (
+  <LichteSectie>
+    <div className="hl-duo">
+      <h2 className="hn-kop">{kop}</h2>
+      <div className="hl-tekst hp-zacht">{children}</div>
+    </div>
+  </LichteSectie>
 );
+
+export const BlokKop = ({ children }: { children: ReactNode }) => <h2 className="hn-kop">{children}</h2>;
+
+export const BlokTekst = ({ children }: { children: ReactNode }) => <div className="hl-tekst hp-zacht">{children}</div>;
 
 /** Punten als regels met haarlijnen ertussen: een kopje en een zin. */
 export const BlokLijst = ({ items }: { items: { h3: string; sub?: string | undefined; text: ReactNode }[] }) => (
-  <ul className="mt-8 border-t border-border">
-    {items.map((item) => (
-      <li key={item.h3} className="border-b border-border py-6 md:py-7">
-        <h3 className="text-xl font-semibold leading-snug text-foreground md:text-2xl">{item.h3}</h3>
-        {item.sub && (
-          <p className="mt-1 text-sm font-semibold" style={{ color: "hsl(var(--sw-green))" }}>
-            {item.sub}
-          </p>
-        )}
-        <p className="mt-2 max-w-[62ch] text-base font-normal leading-relaxed text-muted-foreground">{item.text}</p>
-      </li>
-    ))}
-  </ul>
+  <Rijen items={items.map((i) => ({ titel: i.h3, sub: i.sub, tekst: i.text }))} />
 );
 
-export const BlokVinkjes = ({ items }: { items: ReactNode[] }) => (
-  <ul className="mt-8 space-y-3.5">
-    {items.map((item, i) => (
-      <li key={i} className="flex items-start gap-3">
-        <Check className="mt-1 h-4 w-4 shrink-0" style={{ color: "hsl(var(--sw-green))" }} strokeWidth={2.6} aria-hidden="true" />
-        <span className="text-[0.9375rem] leading-relaxed md:text-base" style={{ color: INKT_65 }}>
-          {item}
-        </span>
-      </li>
-    ))}
-  </ul>
-);
+export const BlokVinkjes = ({ items }: { items: ReactNode[] }) => <Vinkjes items={items} />;
 
-/**
- * Een sectie met kop en tekst naast een casefoto (BeeldBlok). Zonder foto valt hij
- * terug op een gewone witte sectie, zodat er nooit een leeg vlak staat.
- */
+/** Een kop met tekst naast een casefoto. Zonder foto blijft het een gewone sectie, zodat er nooit een leeg vlak staat. */
 export function BeeldSectie({
   keuze,
   links = true,
@@ -205,13 +127,7 @@ export function BeeldSectie({
       {children}
     </>
   );
-  if (!foto) {
-    return (
-      <section className="bg-background py-20 md:py-28">
-        <div className="container mx-auto max-w-4xl px-4 sm:px-6">{inhoud}</div>
-      </section>
-    );
-  }
+  if (!foto) return <LichteSectie>{inhoud}</LichteSectie>;
   return (
     <BeeldBlok foto={foto.foto} alt={foto.alt} slug={foto.slug} naam={foto.naam} links={links}>
       {inhoud}

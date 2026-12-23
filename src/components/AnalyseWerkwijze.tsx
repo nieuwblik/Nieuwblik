@@ -110,7 +110,7 @@ const AnalyseWerkwijze = ({ onKnop }: { onKnop: () => void }) => {
             wat je ermee doet.
           </h2>
           <div className="mt-8">
-            <AnimatedButton onClick={onKnop} size="lg">
+            <AnimatedButton onClick={onKnop}>
               Ontvang mijn gratis analyse
             </AnimatedButton>
           </div>

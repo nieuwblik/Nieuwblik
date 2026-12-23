@@ -61,10 +61,10 @@ const ThankYou = () => {
               className="flex flex-col sm:flex-row gap-4 justify-center items-center"
               variants={fadeUp}
             >
-              <AnimatedButton to="/portfolio" size="lg">
+              <AnimatedButton to="/portfolio">
                 Bekijk Portfolio
               </AnimatedButton>
-              <AnimatedButton to="/" size="lg" variant="outline">
+              <AnimatedButton to="/" variant="outline">
                 Terug naar Home
               </AnimatedButton>
             </motion.div>

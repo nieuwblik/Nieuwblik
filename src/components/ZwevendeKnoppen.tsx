@@ -165,7 +165,7 @@ const ZwevendeKnoppen = () => {
                 >
                   <AnimatedButton
                     to="/gratis-website-analyse"
-                    size="sm"
+
                     className="w-full"
                   >
                     Start analyse

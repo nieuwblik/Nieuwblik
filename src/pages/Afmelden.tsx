@@ -72,7 +72,7 @@ const Afmelden = () => {
           )}
         </div>
       </section>
-      <Footer cta={false} />
+      <Footer />
     </div>
   );
 };

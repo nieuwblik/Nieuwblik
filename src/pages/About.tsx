@@ -3,16 +3,15 @@ import { ONDERNEMERS_GEHOLPEN } from "@/config/business";
 import { companyInfo } from "@/config/company";
 import { Link } from "@/lib/router-compat";
 import SEOHead from "@/components/SEOHead";
-import Heuvel from "@/components/home/Heuvel";
 import Samenwerken from "@/components/home/Samenwerken";
 import PaginaKop from "@/components/nieuw/PaginaKop";
 import PaginaNieuw from "@/components/nieuw/PaginaNieuw";
 import { useDarkNavSection } from "@/components/TabNav";
 import "@/components/nieuw/over-ons.css";
 
-import duo700 from "@/assets/home/duo-studio-700.webp";
-import duo1100 from "@/assets/home/duo-studio-1100.webp";
-import duo1600 from "@/assets/home/duo-studio-1600.webp";
+import duo700 from "@/assets/home/duo-vrij-700.webp";
+import duo1100 from "@/assets/home/duo-vrij-1100.webp";
+import duo1648 from "@/assets/home/duo-vrij-1648.webp";
 
 const WAARDEN = [
   {
@@ -87,10 +86,10 @@ const About = () => {
           <figure className="hp-duo">
             <img
               src={duo1100}
-              srcSet={`${duo700} 700w, ${duo1100} 1100w, ${duo1600} 1600w`}
-              sizes="(max-width: 899px) 100vw, min(48vw, 57rem)"
-              width={1600}
-              height={1600}
+              srcSet={`${duo700} 700w, ${duo1100} 1100w, ${duo1648} 1648w`}
+              sizes="(max-width: 899px) min(92vw, 34rem), min(46vw, 54rem)"
+              width={1648}
+              height={1470}
               alt="Justin links en Job rechts, in zwarte shirts met het Nieuwblik-logo"
               fetchPriority="high"
             />
@@ -107,7 +106,6 @@ const About = () => {
         </div>
       </PaginaKop>
 
-      <Heuvel />
       <section className="hn-sectie hp-licht">
         <div className="container">
           <div className="hp-verhaal">

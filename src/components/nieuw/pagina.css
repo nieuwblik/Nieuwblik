@@ -2,11 +2,11 @@
    knoppen, secties, lijsten) komt uit home.css. Wat bij één pagina hoort, staat in het css-bestand van die pagina. */
 
 /* De kop: de hero van de homepage, maar compact. */
-.hp-kop { position: relative; isolation: isolate; padding-block: calc(var(--header-height) + clamp(2.5rem, 5vw, 5rem)) clamp(2.5rem, 5vw, 5rem); background: radial-gradient(60% 90% at 78% 35%, rgb(255 255 255 / .06), transparent 70%); }
-/* Loopt door tot onder de heuvel (24svh hoog), die er dus voor langs komt. */
-.hp-kop__golf { z-index: -1; inset: auto 0 -24svh; }
-.hp-kop__golf--breed { height: calc(100% + 24svh); }
-.hp-kop__golf--smal { height: calc(24svh + 4rem); }
+.hp-kop { position: relative; isolation: isolate; overflow: hidden; overflow: clip; padding-block: calc(var(--header-height) + clamp(2.5rem, 5vw, 5rem)) clamp(2.5rem, 5vw, 5rem); }
+/* De golf loopt onderaan de sectie uit. */
+.hp-kop__golf { z-index: -1; inset: auto 0 0; }
+.hp-kop__golf--breed { height: 100%; }
+.hp-kop__golf--smal { height: 9rem; }
 @media (min-width: 900px) { .hp-kop__golf--smal { display: none; } }
 @media (max-width: 899px) { .hp-kop__golf--breed { display: none; } }
 .hp-kop__tekst { max-width: 58rem; }
