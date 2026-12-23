@@ -262,18 +262,21 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
 }
 
 /* Bewijs */
-/* Vindbaarheid: hetzelfde lichte vlak als het werk erboven. De vakjes zijn vensters op één golf: de naden ertussen zijn randen in de achtergrondkleur (Vindbaar.tsx) */
-.hn-vindbaar { --naad: 3px; padding-top: 0; color: var(--antraciet); background: #e6e9e9; }
+/* Vindbaarheid: hetzelfde lichte vlak als het werk erboven. De vakjes zijn vensters op één golf: de naden ertussen zijn stroken in de achtergrondkleur die elkaar overlappen, zodat er bij inzoomen geen haarlijn doorheen schijnt (Vindbaar.tsx) */
+.hn-vindbaar { --naad: 6px; margin-top: -1px; padding-top: 1px; color: var(--antraciet); background: #e6e9e9; }
 .hn-vindbaar .hn-lead { color: rgb(29 31 32 / .84); }
 .hn-heel { white-space: nowrap; }
-.hn-vakjes { --hoek: calc(var(--naad) + clamp(10px, 1.2vw, 20px)); position: relative; overflow: hidden; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--hoek)), calc(100% - var(--hoek)) 100%, 0 100%); margin: 2.75rem calc(-1 * var(--naad)) 0; color: var(--wit); background: var(--antraciet); background-clip: content-box; }
-.hn-vakjes__golf { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .68; }
-.hn-vakjes ul { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.hn-vakjes li { display: grid; aspect-ratio: 1; place-items: center; border: var(--naad) solid #e6e9e9; }
+.hn-vakjes { --hoek: clamp(10px, 1.2vw, 20px); position: relative; clip-path: polygon(-1px -1px, calc(100% + 1px) -1px, calc(100% + 1px) calc(100% - var(--hoek)), calc(100% - var(--hoek)) calc(100% + 1px), -1px calc(100% + 1px)); margin-top: 2.75rem; color: var(--wit); background: var(--antraciet); }
+.hn-vakjes__golf { position: absolute; inset: 0; overflow: hidden; width: 100%; height: 100%; opacity: .68; }
+.hn-vakjes ul { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--naad); }
+.hn-vakjes li { position: relative; display: grid; aspect-ratio: 1; place-items: center; }
+.hn-vakjes li::before, .hn-vakjes li::after { position: absolute; background: #e6e9e9; }
+.hn-vakjes li:not(:nth-child(4n))::after { content: ""; inset: -1px calc(-1 * var(--naad)) -1px 100%; }
+.hn-vakjes li:nth-child(-n + 4)::before { content: ""; inset: 100% calc(-1 * var(--naad) - 1px) calc(-1 * var(--naad)) -1px; }
 .hn-vakjes li > span { display: grid; justify-items: center; gap: .6rem; font-size: clamp(.6875rem, 3.1vw, .875rem); font-weight: 600; line-height: 1.2; white-space: nowrap; }
 .hn-vakjes svg:not(.hn-vakjes__golf) { width: clamp(1.4rem, 7vw, 2rem); height: auto; aspect-ratio: 1; }
 @media (min-width: 640px) {
-  .hn-vindbaar { --naad: 5px; }
+  .hn-vindbaar { --naad: 10px; }
   .hn-vakjes li > span { display: flex; align-items: center; gap: .5em; font-size: clamp(.9rem, 1.3vw, 1.5rem); }
   .hn-vakjes svg:not(.hn-vakjes__golf) { width: 1.35em; }
 }
