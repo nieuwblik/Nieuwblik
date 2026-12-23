@@ -4,11 +4,6 @@
 @plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:is(.dark *));
-
-/*
- * Lettertype, zelf gehost: Epilogue, variabel, subsets latin en latin-ext (src/assets/fonts, SIL Open Font License 1.1).
- * De "Fallback" hieronder is Arial met de maten van Epilogue, zodat tekst nauwelijks verspringt als de letter binnenkomt.
- */
 /* Webfonts. font-display: optional + preload (zie routes/__root.tsx): het lettertype
    staat er vanaf de eerste weergave, of de pagina blijft bij de fallback hieronder.
    Nooit halverwege wisselen. Unicode-ranges zoals bij Google Fonts. */
@@ -290,116 +285,17 @@
 @layer utilities {
   /* Sub-page hero heading — 30% smaller than the base 5xl/7xl/8xl scale,
      kept as one shared class so every inner page's H1 scales down together. */
-  .text-display {
-    @apply font-extrabold tracking-tight;
-    font-size: 2.1rem;
-  }
-  @media (min-width: 768px) {
-    .text-display {
-      font-size: 3.15rem;
-    }
-  }
-  @media (min-width: 1024px) {
-    .text-display {
-      font-size: 4.2rem;
-    }
-  }
-
-  .text-accent-light {
-    @apply text-sm md:text-base font-light tracking-wide;
-  }
-
-  .pause-animation {
-    animation-play-state: paused;
-  }
-
-  .story-link * {
-    @apply relative inline-block after:content-[''] after:absolute after:w-full after:scale-x-0 after:h-0.5 after:bottom-0 after:left-0 after:bg-primary after:origin-bottom-right after:transition-transform after:duration-300 hover:after:scale-x-100 hover:after:origin-bottom-left;
-  }
-
-  .hover-scale {
-    @apply transition-transform duration-200 hover:scale-105;
-  }
 
   .pulse {
     animation: nb-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
   }
 
   /* Dynamic header-aware padding */
-  .pt-header {
-    padding-top: calc(var(--header-height) + 2rem);
-  }
-
-  @media (min-width: 640px) {
-    .pt-header {
-      padding-top: calc(var(--header-height) + 2.5rem);
-    }
-  }
-
-  @media (min-width: 768px) {
-    .pt-header {
-      padding-top: calc(var(--header-height) + 3rem);
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .pt-header {
-      padding-top: calc(var(--header-height) + 4rem);
-    }
-  }
-
-  @media (min-width: 1280px) {
-    .pt-header {
-      padding-top: calc(var(--header-height) + 6rem);
-    }
-  }
-
-  .animate-float {
-    animation: float 3s ease-in-out infinite;
-  }
-
-  .animate-scale-in {
-    animation: scale-in 0.3s ease-out;
-  }
 }
 
 @keyframes nb-pulse {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.5; }
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
-}
-
-@keyframes scale-in {
-  0% { transform: scale(0.9); opacity: 0; }
-  100% { transform: scale(1); opacity: 1; }
-}
-
-@layer components {
-  /* The site's main button (AnimatedButton, see ui/animated-button.tsx) —
-     the roll/arrow motion is GSAP-driven from the component; this just
-     covers what Tailwind's arbitrary values can't. */
-  .animated-btn {
-    cursor: pointer;
-    text-decoration: none;
-    outline: none;
-  }
-
-  .animated-btn:active {
-    transform: scale(0.97);
-  }
-
-  .animated-btn:focus-visible {
-    outline: 2px solid hsl(var(--ring));
-    outline-offset: 3px;
-  }
-
-  .mask-fade-x {
-    mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
-  }
 }
 
 /* ── Dutch Swiss Grid system — homepage visual language ──────────
@@ -567,234 +463,17 @@
   --grafiek-7: #9085e9;
   --grafiek-8: #e66767;
 }
-
-
-.sw-paper { background-color: hsl(var(--sw-paper)); }
 .sw-ink   { color: hsl(var(--sw-ink)); }
 
-/* Spec-sheet labels — brand sans, uppercase + tracking */
-.sw-mono {
-  font-family: inherit;
-  text-transform: uppercase;
-  letter-spacing: 0.13em;
-  font-size: 0.74rem;
-  font-weight: 600;
-  line-height: 1;
-}
-
-/* Hairline rules */
-.sw-rule-x { height: 1px; width: 100%; background: hsl(var(--sw-rule) / 0.14); transform-origin: left center; }
-.sw-vrule  { width: 1px;  background: hsl(var(--sw-rule) / 0.10); transform-origin: top center; }
-
 /* Display line mask — inner element slides up under overflow:hidden */
-.sw-mask { display: block; overflow: hidden; }
-/* Pulls consecutive masked lines back together — compensates for the extra
-   line-height added below so descenders aren't clipped. */
-.sw-mask:not(:last-child) { margin-bottom: -0.12em; }
-/* nowrap keeps each masked line on a single visual line. */
-.sw-mask > span { display: block; white-space: nowrap; will-change: transform; }
-
-/* Hero-entree op de homepage, vanaf de eerste paint. De server levert de
-   eindstaat; met reduced motion of zonder animaties staat alles direct goed.
-   Zachte expo-curve (cubic-bezier(0.16, 1, 0.3, 1)) en ruime duur. De kop schuift
-   alleen (transform) vanachter zijn masker omhoog, zodat hij als LCP meteen telt;
-   tekst, knoppen, balk, telefoon en cases vloeien ook in (opacity), anders staan
-   ze al in beeld en verspringen ze alleen. */
-@keyframes sw-line-in { from { transform: translateY(118%); } }
-@keyframes sw-rise { from { opacity: 0; transform: translateY(var(--sw-rise, 18px)); } }
-@media (prefers-reduced-motion: no-preference) {
-  .sw-hero-anim .sw-line-inner { animation: sw-line-in 1.25s cubic-bezier(0.16, 1, 0.3, 1) 0.1s backwards; }
-  .sw-hero-anim .sw-mask:nth-child(2) > .sw-line-inner { animation-delay: 0.22s; }
-  .sw-hero-anim .sw-lead { animation: sw-rise 1.2s cubic-bezier(0.16, 1, 0.3, 1) var(--sw-delay, 0s) backwards; }
-  .sw-hero-anim .sw-cta { --sw-rise: 14px; animation: sw-rise 1.2s cubic-bezier(0.16, 1, 0.3, 1) var(--sw-delay, 0s) backwards; }
-  /* De telefoon legt een langere weg af en krijgt daarom meer tijd. */
-  .sw-hero-anim .golf-hero__telefoon.sw-cta { animation-duration: 1.6s; }
-}
-
-/* Establishes a query container so .sw-display can size itself against the
-   ACTUAL width of the h1's own box, not the viewport. */
-.sw-hero-textcol { container-type: inline-size; }
-
-/* Oversized display type — cqw-based clamp keeps "Webdesign bureau" (longest
-   line) inside its box, proportionally, at any container size. line-height
-   1.3 gives the masked line box room so overflow:hidden never clips glyph
-   descenders. */
-.sw-display {
-  line-height: 1.3;
-  letter-spacing: -0.035em;
-  font-size: clamp(1.7rem, 9.2cqw, 5.4rem);
-  text-transform: none;
-}
-
-/* lg+: the text block un-caps to the full (much wider) container. */
-@media (min-width: 1024px) {
-  .sw-display {
-    font-size: clamp(1.7rem, 8cqw, 7.5rem);
-  }
-}
-
-/* Fallback for browsers without container query support (rare, pre-2023). */
-@supports not (container-type: inline-size) {
-  .sw-display { font-size: clamp(1.7rem, 6.5vw, 2.75rem); }
-  @media (min-width: 1024px) { .sw-display { font-size: 2.5rem; } }
-  @media (min-width: 1280px) { .sw-display { font-size: 3rem; } }
-}
-
-/* ── Homepage-hero met de zijden golf (src/components/GolfHero.tsx) ──────────
-   Lagen binnen de hero (isolation: isolate): kop onder de golf (1), golf (2),
-   echte kop met multiply en de rest van de tekst (3). */
-.golf-hero__vlak,
-.golf-hero__terugval { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
-/* Het verschijnen van de golf zit in de engine (instelling intro). Het terugvalbeeld
-   komt pas na 1,2 s in beeld, als WebGL dan nog niet tekent of ontbreekt; anders
-   zou het de verschijnanimatie voor zijn. */
-@keyframes golf-terugval-in { from { opacity: 0; } }
-.golf-hero__terugval img { display: block; width: 100%; height: 100%; object-fit: cover; animation: golf-terugval-in 0.8s ease 1.2s backwards; }
-.golf-hero__canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
-.golf-hero.golf-klaar .golf-hero__canvas { opacity: 1; }
-.golf-hero.golf-klaar .golf-hero__terugval img { animation: none; opacity: 0; transition: opacity 0.6s ease; }
 /* Het terugvalbeeld is al gespiegeld opgeslagen; alleen het canvas spiegelen. */
-.golf-hero--gespiegeld .golf-hero__canvas { transform: scaleX(-1); }
-
-.golf-hero__blok { width: fit-content; max-width: 100%; }
-@media (min-width: 768px) {
-  .golf-hero--gespiegeld .golf-hero__blok { margin-left: auto; }
-}
-/* Kop: Epilogue in de vaste kopdikte (zie de globale kopregel) met een
-   verticaal verloop: de bovenste regel in het merkgroen (--sw-green), de
-   onderste donkerder, met een zachte groene gloed rond de letters.
-   line-height 1.3 geeft de gemaskeerde regels ruimte voor de onderkant van de g.
-   Het verloop staat per regel op het element met de tekst (de regels bewegen
-   bij binnenkomst; een verloop op de h1 zelf valt dan weg) en loopt over de
-   twee regels door. Multiply: waar de golf achter de kop loopt, kleurt hij dieper. */
-.golf-hero__titel {
-  --golf-kop-1: hsl(160 80% 20%);
-  --golf-kop-2: hsl(160 84% 15%);
-  --golf-kop-3: hsl(160 86% 11%);
-  --golf-kop-4: hsl(162 90% 6%);
-  position: relative;
-  z-index: 3;
-  margin: 0;
-  font-family: 'Epilogue', 'Epilogue Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  line-height: 1.3;
-  letter-spacing: -0.035em;
-  /* Ook begrensd door de schermhoogte: op een breed maar laag scherm (laptop met
-     werkbalken) duwde de kop anders de inhoud tegen de navigatie aan. */
-  font-size: clamp(2.4rem, min(4.7vw, 9vh), 5.25rem);
-  color: hsl(var(--sw-green));
-  mix-blend-mode: multiply;
-}
-.golf-hero__titel .sw-line-inner {
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-  filter: drop-shadow(0 0 14px hsl(160 84% 24% / 0.2));
-}
-.golf-hero__titel .sw-mask:first-child > .sw-line-inner { background-image: linear-gradient(180deg, var(--golf-kop-1) 20%, var(--golf-kop-2) 90%); }
-.golf-hero__titel .sw-mask:last-child > .sw-line-inner { background-image: linear-gradient(180deg, var(--golf-kop-3) 15%, var(--golf-kop-4) 85%); filter: drop-shadow(0 0 14px hsl(160 84% 16% / 0.12)); }
-.golf-hero__rest { position: relative; z-index: 3; }
 /* Op de telefoon dekt de zwevende knop anders de privacylink onder het formulier af. */
 .zwevend-rechts { transition: opacity 0.3s ease; }
 @media (max-width: 1023px) {
   .form-in-beeld .zwevend-rechts { opacity: 0; pointer-events: none; }
 }
-/* Het masker om de regels knipt de gloed recht af. Op een klein scherm, waar de kop
-   op wit staat, zie je dan een lichte rechthoek rond de tekst. */
-@media (max-width: 1023px) {
-  .golf-hero__titel--strak .sw-line-inner,
-  .golf-hero__titel--strak .sw-mask:last-child > .sw-line-inner { filter: none; }
-}
-
-/* Hero zonder golf (LandingHero): geen gloed achter de kop, die gaf op wit een
-   lichte rechthoek rond de tekst. */
-.golf-hero__titel--plat .sw-line-inner,
-.golf-hero__titel--plat .sw-mask:last-child > .sw-line-inner { filter: none; }
-
-/* Hand met telefoon (src/components/golf/HeroTelefoon.tsx), alleen vanaf 1024px:
-   tussen golf en tekst, de arm loopt onder de balk door (die komt later in de DOM
-   en ligt er met zijn blur overheen). Achter het doorzichtige scherm van de foto
-   scrollen de sites voorbij. */
-.golf-hero__telefoon { display: none; }
-@media (min-width: 1024px) {
-  .golf-hero__telefoon {
-    display: block;
-    position: absolute;
-    z-index: 3;
-    bottom: 0;
-    right: 62%;
-    height: min(72%, 738px);
-    aspect-ratio: 1400 / 1972;
-    pointer-events: none;
-  }
-  /* Tot 1280px is het tekstblok relatief breder: de telefoon staat dan verder links. */
-  @media (min-width: 1280px) { .golf-hero__telefoon { right: 57%; } }
-  .golf-hero__telefoon-link { position: absolute; inset: 0; display: block; pointer-events: auto; }
-  .golf-hero__hand { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; }
-  /* Het scherm achter het gat in de foto: een strook met de drie sites die met een
-     duimveeg (snel op gang, lang uitlopend) een scherm verder schuift. */
-  .golf-hero__scherm { position: absolute; z-index: 1; overflow: hidden; background: #0b0b0c; }
-  .golf-hero__strook { position: absolute; inset: 0; transition: transform 1.1s cubic-bezier(0.55, 0, 0.1, 1); will-change: transform; }
-  .golf-hero__strook.springt { transition: none; }
-  .golf-hero__strook picture, .golf-hero__strook img { display: block; width: 100%; height: 100%; }
-  /* Onderkant van de screenshot: zo valt de eigen statusbalk erboven weg. */
-  .golf-hero__strook img { object-fit: cover; object-position: bottom; }
-  /* Vaste statusbalk: het bovenste stukje van de huidige site, wisselt halverwege de veeg. */
-  .golf-hero__statusbalk { position: absolute; inset: 0 0 auto; z-index: 1; }
-  .golf-hero__statusbalk picture { position: absolute; inset: 0; }
-  .golf-hero__statusbalk img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; transition: opacity 0.25s ease 0.45s; }
-  .golf-hero__statusbalk img.actief { opacity: 1; }
-  /* Glas: lichte vignettering naar de randen en een zachte glans linksboven. */
-  .golf-hero__scherm::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; box-shadow: inset 0 0 22px rgb(0 0 0 / 0.16); background: linear-gradient(125deg, rgb(255 255 255 / 0.07), transparent 40%); }
-  .golf-hero__telefoon-link:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 4px; border-radius: 12px; }
-}
-
-/* Inleiding boven de cases op de homepage (ScrollPortfolio): Epilogue zoals de kop
-   van de hero, in één kleur. */
-.pf-inleiding {
-  max-width: 34ch;
-  margin: 0;
-  font-family: 'Epilogue', 'Epilogue Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  /* Lange zin, geen kop: dunner dan de koppen (600), ook als het een h2 is.
-     !important wint van de globale kopregel. */
-  font-weight: 500 !important;
-  font-size: clamp(1.375rem, 2.3vw, 2.125rem);
-  line-height: 1.18;
-  letter-spacing: -0.03em;
-  color: hsl(var(--sw-ink));
-  text-wrap: pretty;
-}
-
-/* Sectiekop van de dienst-, stads- en SEO-pagina's: dezelfde Epilogue als de hero,
-   maar groter dan .pf-inleiding, zodat ook een korte kop ("Een blik op
-   ons werk") als kop leest en niet als losse zin. */
-.sectie-kop {
-  max-width: 22ch;
-  margin: 0;
-  font-family: 'Epilogue', 'Epilogue Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  font-size: clamp(1.75rem, 3.1vw, 2.875rem);
-  line-height: 1.07;
-  letter-spacing: -0.035em;
-  color: hsl(var(--sw-ink));
-  text-wrap: balance;
-}
-
-/* Vindbaarheid op de homepage (VindbaarSectie): een sticky kop met zwevende beelden
-   erachter, daarna één alinea. */
 /* Lang genoeg om de kop een tijd vast te houden terwijl de beelden voorbijkomen. */
 .vb { position: relative; height: 260vh; }
-.vb-buhne { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
-/* De kop rekent zijn lettergrootte uit de breedte van deze container (cqi). */
-.vb-podium { position: relative; z-index: 1; height: 100%; display: flex; align-items: center; container-type: inline-size; }
-
-/* Vier zwevende beelden buiten het raster, elk met een eigen snelheid (parallax). */
-.vb-fotos { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
-.vb-foto { position: absolute; left: var(--x); top: var(--y); width: var(--b); margin: 0; will-change: transform; }
-.vb-foto > img { display: block; width: 100%; height: auto; box-shadow: 0 30px 60px -30px hsl(160 30% 10% / .35); }
-/* Logotegels op de boog. Buitenlaag: plek en meeschuiven; binnenlaag: vorm, kleur en oppoppen. */
-.vb-tegel { position: absolute; left: var(--tx); top: var(--ty); width: var(--tb); aspect-ratio: 1; }
-.vb-vlak { width: 100%; height: 100%; display: grid; place-items: center; border-radius: 11%; background: var(--tk); box-shadow: inset 0 0 0 1px hsl(160 30% 10% / .1); }
-.vb-vlak svg { width: 54%; height: 54%; display: block; }
 
 /* Parallax via CSS-scrollanimaties: de browser verschuift de beelden zelf, gelijk
    met het scrollen (ook op telefoons, waar JavaScript een frame achterloopt).
@@ -805,144 +484,15 @@
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .vb { view-timeline-name: --vb; view-timeline-axis: block; }
-    .vb-foto {
-      animation-name: vb-zweef;
-      animation-duration: auto;
-      animation-timing-function: linear;
-      animation-fill-mode: both;
-      animation-timeline: --vb;
-      animation-range-start: cover 40vh;
-      animation-range-end: cover 100%;
-    }
     /* Zoeklicht en zonnestraal draaien en groeien mee (op de foto zelf, zodat het
        niet botst met het verschuiven van de figuur). */
-    .vb-foto[data-draai] > img {
-      animation-name: vb-draai;
-      animation-duration: auto;
-      animation-timing-function: linear;
-      animation-fill-mode: both;
-      animation-timeline: --vb;
-      animation-range-start: cover 40vh;
-      animation-range-end: cover 100%;
-    }
     /* Logotegels schuiven iets sneller of trager mee dan de boog. */
-    .vb-tegel {
-      animation-name: vb-diepte;
-      animation-duration: auto;
-      animation-timing-function: linear;
-      animation-fill-mode: both;
-      animation-timeline: --vb;
-      animation-range-start: cover 0%;
-      animation-range-end: cover 100%;
-    }
     /* Telefoons en tablets: alleen het zweven, de rest blijft stil. */
-    @media (pointer: coarse), (max-width: 760px) {
-      .vb-foto[data-draai] > img, .vb-tegel { animation-name: none; }
-    }
   }
 }
-@keyframes vb-zweef {
-  from { transform: translate3d(0, 105vh, 0); }
-  to { transform: translate3d(0, calc(-35vh - 60vh * var(--v, 1)), 0); }
-}
-@keyframes vb-draai {
-  from { transform: rotate(var(--r0, 0deg)) scale(var(--s0, 1)); }
-  to { transform: rotate(var(--r1, 0deg)) scale(var(--s1, 1)); }
-}
-@keyframes vb-diepte {
-  from { transform: translate3d(0, calc(6vh * var(--d, 1)), 0); }
-  to { transform: translate3d(0, calc(-6vh * var(--d, 1)), 0); }
-}
-
-/* Kop: bovenste regel in het midden, de tweede begint net links van het midden en
-   steekt rechts voorbij de bovenste uit. Past altijd: de tweede regel is 8em breed. */
-.vb-kop {
-  width: 100%;
-  margin: 0;
-  font-family: 'Epilogue', 'Epilogue Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  font-size: min(6.4rem, 7.1cqi);
-  line-height: 1.12;
-  letter-spacing: -0.04em;
-  color: hsl(var(--sw-ink));
-}
-.vb-regel { display: block; white-space: nowrap; }
-.vb-regel:first-child { width: fit-content; margin-inline: auto; }
-.vb-regel + .vb-regel { padding-left: calc(50% - 1.2em); }
 /* Foto tussen "Overal" en "vindbaar": begint zonder breedte en duwt de woorden uit
    elkaar. Geen spatie erna: de marge rechts is de spatie. */
-.vb-pil { position: relative; display: inline-block; width: 0; height: .8em; margin-right: 0; vertical-align: -0.07em; border-radius: 999px; overflow: hidden; }
-.vb-pil img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-
-/* Alinea na de kop: rechts in de container, Epilogue in één kleur. */
-.vb-tekst { display: flex; justify-content: flex-end; padding-top: 2rem; padding-bottom: 9rem; }
-.vb-tekst p { margin: 0; max-width: 34ch; font-family: 'Epilogue', 'Epilogue Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-weight: 500; font-size: clamp(1.4rem, 2.48vw, 2.32rem); line-height: 1.18; letter-spacing: -0.03em; color: hsl(var(--sw-ink)); text-wrap: pretty; }
-
-/* Mobiel: beelden kleiner en tegen of over de zijkanten, de kop groter zodat hij de
-   breedte vult (de tweede regel begint dan 3em voor het midden). */
-@media (max-width: 760px) {
-  .vb-foto { left: var(--mx); top: var(--my); width: var(--mb); }
-  /* Kleinere, lichtere schaduw: een grote vervaging op bewegende beelden is zwaar voor een telefoon. */
-  .vb-foto > img { box-shadow: 0 12px 24px -14px hsl(160 30% 10% / .3); }
-  .vb-kop { font-size: 9.8cqi; }
-  .vb-regel + .vb-regel { padding-left: calc(50% - 3em); }
-}
-
-/* Balk onderin de hero: haarlijnen boven en onder, licht doorschijnend zodat de
-   golf er zacht achter doorloopt en tekst op het donkere deel leesbaar blijft. */
-.golf-hero__balk {
-  position: relative;
-  z-index: 3;
-  border-top: 1px solid hsl(var(--sw-rule) / 0.1);
-  border-bottom: 1px solid hsl(var(--sw-rule) / 0.1);
-  background: hsl(var(--background) / 0.74);
-  -webkit-backdrop-filter: blur(16px) saturate(1.2);
-  backdrop-filter: blur(16px) saturate(1.2);
-}
-@media (min-width: 768px) {
-  .golf-hero__balk > .container { min-height: 76px; }
-}
-.golf-hero__diensten ul {
-  display: flex;
-  gap: 0.5rem 3.5rem;
-  /* Speling zodat de hover-groei niet wordt afgesneden (de rij kan scrollen). */
-  margin: -4px -0.5rem;
-  padding: 4px 0.5rem;
-  list-style: none;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-.golf-hero__diensten ul::-webkit-scrollbar { display: none; }
-.golf-hero__diensten li { flex: none; }
-.golf-hero__diensten a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-size: 0.95rem;
-  font-weight: 500;
-  white-space: nowrap;
-  color: hsl(var(--sw-ink) / 0.78);
-  text-decoration: none;
-}
-.golf-hero__icoon {
-  width: 18px;
-  height: 18px;
-  flex: none;
-  color: hsl(var(--sw-green));
-  transition: transform 0.35s ease-out;
-}
 /* Bij hover groeit alleen het icoon, subtiel; geen onderstreping. */
-.golf-hero__diensten a:hover .golf-hero__icoon { transform: scale(1.07); }
-@media (max-width: 767px) {
-  .golf-hero__diensten ul { gap: 1.75rem; }
-}
-
-/* Section index marker (huge faint number behind section headers) */
-.sw-index {
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  line-height: 0.8;
-  font-size: clamp(3.5rem, 9vw, 8rem);
-}
 
 /* Koppen: Epilogue in één dikte, 600, op de hele publieke site. !important wint
    van de font-bold / font-black / font-extrabold-klassen en inline stijlen in
@@ -1232,132 +782,10 @@ h1, h2, h3, h4, h5, h6 {
   background: transparent;
 }
 
-/* ── Appje-sectie (homepage) ─────────────────────────────────────────────
- * Scherm vullende sectie met een foto van iemand met een telefoon en een
- * WhatsApp-gesprek dat bij het scrollen opbouwt.
- *
- * Probleem: een foto van 100vw × 100vh wordt op elk scherm anders bijgesneden,
- * en de appjes moeten toch rondom de telefoon blijven. Oplossing: de foto en
- * de laag met appjes zitten samen in één "cover"-doos met exact de verhouding
- * van de foto (b/h 1,7684), die het podium altijd vult. Posities in procenten
- * van die doos vallen daardoor op elk scherm op hetzelfde punt van de foto.
- * De cq-eenheden verwijzen naar .appje-podium (container-type: size).
- */
-.appje-podium { container-type: size; }
-
-.appje-binnen {
-  --ratio: 1.7684;
-  --cover-b: max(100cqw, calc(100cqh * var(--ratio)));
-  --cover-h: max(100cqh, calc(100cqw / var(--ratio)));
-  position: absolute;
-  inset: 0;
-}
-/* Staand scherm: staande foto, dus de verhouding andersom. */
-@media (orientation: portrait) {
-  .appje-binnen {
-    --cover-b: max(100cqw, calc(100cqh / var(--ratio)));
-    --cover-h: max(100cqh, calc(100cqw * var(--ratio)));
-  }
-}
-
-.appje-cover {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: var(--cover-b);
-  height: var(--cover-h);
-  translate: -50% -50%;
-}
-
 /* Breed genoeg voor appjes links én rechts van de telefoon. De telefoon staat
    rechts in beeld (tot 76% van de foto) en de appjes rechts lopen tot 92,5%.
    Vanaf 3:2 is dat zichtbaar (tot 92,4%); smaller krijgt de lopende chat. */
 @custom-variant orbit (@media (min-width: 1024px) and (min-aspect-ratio: 3/2));
-
-/* Tekstkolom: in orbit-stand verticaal gecentreerd links, en nooit breder dan
-   tot vlak voor de appjes links van de telefoon (die beginnen op 45% van de foto;
-   de kolom houdt 2% plus 2,5rem afstand). */
-.appje-tekst {
-  /* Eigen container: de kop rekent zijn lettergrootte uit de breedte van deze
-     kolom (cqi), zodat hij op elk formaat op twee regels blijft. */
-  container-type: inline-size;
-  position: absolute;
-  inset: 5.5rem 6cqw 1.5rem 6cqw;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-/* Liggend maar te smal voor orbit (tablet, liggende telefoon): tekst links. De
-   orbit-regel hieronder overschrijft dit weer. */
-@media (orientation: landscape) {
-  .appje-tekst { right: auto; width: min(46cqw, 28rem); }
-}
-@media (min-width: 1024px) and (min-aspect-ratio: 3/2) {
-  .appje-tekst {
-    inset: auto;
-    left: 6cqw;
-    top: 50%;
-    translate: 0 -50%;
-    width: min(36rem, calc((100cqw - var(--cover-b)) / 2 + var(--cover-b) * 0.43 - 6cqw - 2.5rem));
-    display: block;
-  }
-}
-
-/* Lopende chat voor smalle schermen. Staand: tussen de kop en de telefoon, en
-   over de bovenkant van de telefoon heen (tot 66% van de foto), alsof de
-   appjes uit het scherm komen. Nooit hoger dan 18,5rem, anders raakt hij de
-   kop. Liggend: links van de telefoon, onder de tekst. */
-.appje-stapel {
-  position: absolute;
-  left: 6cqw;
-  right: 6cqw;
-  top: max(18.5rem, calc((100cqh - var(--cover-h)) / 2 + var(--cover-h) * 0.3));
-  bottom: calc(100cqh - ((100cqh - var(--cover-h)) / 2 + var(--cover-h) * 0.66));
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 30%);
-  mask-image: linear-gradient(to bottom, transparent 0, #000 30%);
-}
-@media (orientation: landscape) {
-  .appje-stapel { right: auto; width: min(46cqw, 24rem); top: 46cqh; bottom: 9rem; }
-}
-/* Heel laag scherm (telefoon liggend): geen ruimte voor een gesprek, alleen
-   kop en knoppen. */
-@media (orientation: landscape) and (max-height: 520px) {
-  .appje-stapel { display: none; }
-}
-
-/* Orbit-stand: het gesprek als kolom op de telefoon, in procenten van de foto
-   (x 49–82%, onderkant op 70%). De appjes schalen mee met de foto en staan op
-   een vaste afstand van elkaar. */
-.appje-orbit-gesprek {
-  position: absolute;
-  left: 49%;
-  right: 18%;
-  bottom: 30%;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75em;
-  font-size: clamp(13px, calc(var(--cover-b) * 0.0092), 17px);
-}
-/* Lage schermen: het gesprek iets lager en compacter, zodat het eerste appje
-   niet tegen het menu aan komt. */
-@media (max-height: 760px) {
-  .appje-orbit-gesprek { bottom: 27%; gap: 0.55em; }
-}
-.appje-orbit-bubbel {
-  max-width: calc(var(--cover-b) * 0.2);
-}
-
-@keyframes appje-typen {
-  0%, 60%, 100% { opacity: 0.35; transform: translateY(0); }
-  30% { opacity: 1; transform: translateY(-3px); }
-}
-.appje-stip { animation: appje-typen 1.2s ease-in-out infinite; }
-.appje-stip:nth-child(2) { animation-delay: 0.15s; }
-.appje-stip:nth-child(3) { animation-delay: 0.3s; }
-@media (prefers-reduced-motion: reduce) {
-  .appje-stip { animation: none; opacity: 0.7; }
-}
 
 /* ── Tabblad-navigatie (TabNav) ──────────────────────────────────────────
    Bovenaan doorzichtig met alleen een haarlijn (de golf loopt eronder door); na
@@ -1367,201 +795,11 @@ h1, h2, h3, h4, h5, h6 {
   :root { --header-height: 60px; }
 }
 html.tn-vast { overflow: hidden; }
-
-.tn-kop {
-  --tn-inkt: hsl(var(--sw-ink));
-  --tn-zacht: hsl(160 8% 38%);
-  --tn-groen: hsl(var(--sw-green));
-  --tn-groen-licht: hsl(160 40% 92%);
-  --tn-lijn: hsl(160 10% 86%);
-  position: fixed; inset: 0 0 auto; z-index: 100; height: var(--header-height);
-  color: hsl(160 14% 12%);
-  background: hsl(0 0% 100% / 0);
-  border-bottom: 1px solid hsl(160 10% 25% / .08);
-  transition: background-color .3s ease, border-color .3s ease, color .25s ease, -webkit-backdrop-filter .3s ease, backdrop-filter .3s ease;
-}
-/* De inhoud zit in .tn-binnen met dezelfde container-classes als de secties; achtergrond
-   en haarlijn van .tn-kop lopen over de volle breedte. */
-.tn-binnen { height: 100%; display: flex; align-items: center; gap: 4px; }
-.tn-kop.gescrold {
-  background: hsl(0 0% 100% / .72);
-  -webkit-backdrop-filter: blur(22px) saturate(1.6); backdrop-filter: blur(22px) saturate(1.6);
-  border-bottom-color: hsl(160 10% 25% / .1);
-}
-.tn-kop svg, .tn-alles svg, .tn-overzicht svg { overflow: visible; }
-.tn-ic { width: 17px; height: 17px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
-
-.tn-logo { display: flex; align-self: center; margin-right: 48px; flex: none; }
-.tn-logo img { height: 24px; width: auto; filter: brightness(0); transition: filter .25s ease; }
-
-.tn-tabs { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
-/* Tabbladen als afgeronde vlakjes. Het actieve tabblad is een wit glazen vlakje met
-   een haarfijn randje aan de binnenkant: op de golf licht het wit op, op een witte
-   pagina tekent het randje het vlakje. */
-.tn-tab {
-  position: relative; display: flex; align-items: center; height: 38px; border-radius: 10px;
-  font-size: 15px; font-weight: 500; white-space: nowrap; user-select: none; flex: none;
-  transition: background .15s;
-}
-.tn-tab:hover { background: hsl(0 0% 100% / .45); }
-.tn-tab.actief {
-  background: hsl(0 0% 100% / .62);
-  -webkit-backdrop-filter: blur(12px) saturate(1.4); backdrop-filter: blur(12px) saturate(1.4);
-  box-shadow: inset 0 0 0 1px hsl(160 12% 18% / .12);
-  color: var(--tn-inkt); font-weight: 600;
-}
-.tn-tab.actief:hover { background: hsl(0 0% 100% / .75); }
-.tn-link { display: flex; align-items: center; gap: 8px; height: 100%; padding: 0 14px; border-radius: inherit; min-width: 0; color: inherit; }
-.tn-link:focus-visible, .tn-tab button:focus-visible, .tn-meer:focus-visible, .tn-mob-menu:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; }
-.tn-label { overflow: hidden; text-overflow: ellipsis; }
-.tn-duim { width: 18px; height: 18px; border-radius: 5px; object-fit: cover; flex: none; box-shadow: 0 0 0 1px rgb(0 0 0 / .08); }
-
-.tn-met-menu .tn-link { padding-right: 4px; }
-.tn-chevron { display: grid; place-items: center; width: 22px; height: 22px; margin-right: 8px; border-radius: 6px; color: inherit; transition: transform .2s, background .15s; }
-.tn-chevron svg { width: 14px; height: 14px; }
-.tn-chevron:hover { background: hsl(160 12% 12% / .08); }
-.tn-met-menu.dd-open .tn-chevron { transform: rotate(180deg); }
-
-/* Uitklapmenu Diensten. De bovenrand (padding) overbrugt het gat met het tabblad,
-   zodat het menu open blijft als de muis erheen beweegt. */
-.tn-dropdown { position: absolute; left: 0; top: 100%; z-index: 101; padding-top: 8px; opacity: 0; transform: translateY(-4px); pointer-events: none; transition: opacity .16s, transform .16s; }
-.tn-dropdown.open { opacity: 1; transform: none; pointer-events: auto; }
-.tn-dropdown-paneel { width: 270px; padding: 8px; border-radius: 14px; background: #fff; color: var(--tn-inkt); font-weight: 500; box-shadow: 0 1px 2px rgb(0 0 0 / .05), 0 18px 40px -14px rgb(0 0 0 / .22); }
-.tn-dropdown a { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 9px; font-size: 15px; font-weight: 500; }
-.tn-dropdown a:hover, .tn-dropdown a:focus-visible { background: var(--tn-groen-licht); outline: none; }
-.tn-dropdown a svg { color: var(--tn-groen); transition: transform .3s ease-out; }
-.tn-dropdown a:hover svg { transform: scale(1.07); }
-.tn-dropdown .tn-alle { margin-top: 4px; padding-top: 12px; border-top: 1px solid var(--tn-lijn); border-radius: 0 0 9px 9px; font-size: 14px; color: var(--tn-zacht); }
-
-/* "Meer" na de tabbladen: opent het overzicht van alle pagina's. Zelfde vorm als een
-   tabblad; open krijgt hij het witte vlakje van het actieve tabblad en draait het pijltje. */
-.tn-meer { display: flex; align-items: center; gap: 4px; height: 38px; padding: 0 10px 0 14px; margin-left: 4px; border-radius: 10px; font-size: 15px; font-weight: 500; color: inherit; flex: none; transition: background .2s; }
-.tn-meer:hover { background: hsl(0 0% 100% / .45); }
-.tn-meer svg { width: 14px; height: 14px; transition: transform .2s; }
-.tn-meer[aria-expanded="true"] { background: hsl(0 0% 100% / .62); box-shadow: inset 0 0 0 1px hsl(160 12% 18% / .12); }
-.tn-meer[aria-expanded="true"] svg { transform: rotate(180deg); }
-
-/* Contact rechtsboven: gewone tekstlink, geen knop. */
-.tn-contact { display: flex; align-items: center; gap: 9.6px; flex: none; margin-left: 16px; padding: 8px 4px; font-size: 15px; font-weight: 500; color: inherit; opacity: .85; transition: opacity .15s; }
-.tn-contact:hover, .tn-contact[aria-current="page"] { opacity: 1; }
 /* Hover: de klep klapt aan de bovenrand omhoog tot een dak, de bovenrand verdwijnt
    en de binnenvouw zakt iets, zodat je één open envelop ziet. De envelop groeit een
    tikje; bij weggaan valt de klep weer dicht. */
-/* Icoon en tussenruimte 20% groter dan bij de tabbladen (17px en 8px). */
-.tn-kop .tn-contact svg { width: 20.4px; height: 20.4px; transition: transform .45s cubic-bezier(.34, 1.56, .64, 1); }
-.tn-kop .tn-contact .tn-klep { transform-box: view-box; transform-origin: 12px 6.2px; transition: transform .4s cubic-bezier(.34, 1.4, .64, 1); }
-.tn-kop .tn-contact:is(:hover, :focus-visible) svg { transform: scale(1.1); }
-.tn-kop .tn-contact .tn-vouw { transform-box: view-box; transition: transform .4s cubic-bezier(.34, 1.4, .64, 1); }
-.tn-kop .tn-contact .tn-rand { transition: opacity .15s; }
-.tn-kop .tn-contact:is(:hover, :focus-visible) .tn-vouw { transform: translateY(3px); }
-.tn-kop .tn-contact:is(:hover, :focus-visible) .tn-rand { opacity: 0; }
-.tn-kop .tn-contact:is(:hover, :focus-visible) .tn-klep { transform: scaleY(-1); transition-delay: .05s; }
-.tn-contact:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; border-radius: 6px; }
 
 /* Boven een donkere sectie: lichte tekst, wit logo, donker glas. */
-.tn-kop[data-donker] { color: #fff; border-bottom-color: hsl(0 0% 100% / .08); }
-.tn-kop[data-donker].gescrold { background: hsl(160 60% 4% / .55); border-bottom-color: hsl(0 0% 100% / .08); }
-.tn-kop[data-donker] .tn-logo img { filter: brightness(0) invert(1); }
-.tn-kop[data-donker] .tn-tab:hover, .tn-kop[data-donker] .tn-meer:hover { background: hsl(0 0% 100% / .1); }
-.tn-kop[data-donker] .tn-tab.actief { background: hsl(0 0% 100% / .14); box-shadow: inset 0 0 0 1px hsl(0 0% 100% / .2); color: #fff; }
-.tn-kop[data-donker] .tn-chevron:hover { background: hsl(0 0% 100% / .14); color: #fff; }
-
-/* Overzicht van alle pagina's (desktop). */
-.tn-alles {
-  position: fixed; z-index: 101; left: 0; right: 0; top: calc(var(--header-height) + 10px); width: min(920px, calc(100vw - 48px)); margin: 0 auto;
-  padding: 28px 32px 22px; border-radius: 18px; color: hsl(var(--sw-ink));
-  background: hsl(0 0% 100% / .9); -webkit-backdrop-filter: blur(22px) saturate(1.4); backdrop-filter: blur(22px) saturate(1.4);
-  box-shadow: 0 1px 2px rgb(0 0 0 / .05), 0 28px 60px -24px rgb(0 0 0 / .3);
-  opacity: 0; transform: translateY(-8px) scale(.985); transform-origin: top center; pointer-events: none;
-  transition: opacity .2s ease, transform .35s cubic-bezier(.22, 1, .36, 1);
-}
-.tn-alles.open { opacity: 1; transform: none; pointer-events: auto; }
-.tn-alles-raster { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 32px; }
-.tn-cat-kop { margin: 0 0 10px; font-size: 13px; font-weight: 600; line-height: 1.4; color: hsl(160 8% 38%); }
-.tn-categorie a {
-  display: flex; align-items: center; gap: 10px; padding: 7px 10px; margin: 0 -10px; border-radius: 9px; font-size: 16px; font-weight: 500;
-  opacity: 0; transform: translateY(6px);
-  transition: background .15s, color .15s, opacity .3s ease, transform .4s cubic-bezier(.22, 1, .36, 1);
-  transition-delay: 0s, 0s, calc(var(--i) * 25ms), calc(var(--i) * 25ms);
-}
-.tn-alles.open .tn-categorie a { opacity: 1; transform: none; }
-.tn-categorie a:hover, .tn-categorie a:focus-visible { background: hsl(160 40% 92%); color: hsl(var(--sw-green)); outline: none; }
-.tn-categorie a[aria-current="page"] { color: hsl(var(--sw-green)); }
-.tn-categorie a svg { color: hsl(var(--sw-green)); }
-.tn-duim-groot { width: 22px; height: 22px; border-radius: 6px; object-fit: cover; flex: none; box-shadow: 0 0 0 1px rgb(0 0 0 / .08); }
-.tn-klein { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 24px; padding-top: 16px; border-top: 1px solid hsl(160 10% 86%); font-size: 14px; color: hsl(160 8% 38%); }
-.tn-klein a { transition: color .15s; }
-.tn-klein a:hover, .tn-klein a:focus-visible { color: hsl(var(--sw-green)); }
-
-/* Voorbeeldkaartje bij hover over een tabblad. */
-.tn-voorbeeld { position: fixed; z-index: 101; width: 240px; padding: 8px; border-radius: 12px; background: #fff; color: hsl(var(--sw-ink)); box-shadow: 0 1px 2px rgb(0 0 0 / .05), 0 18px 40px -14px rgb(0 0 0 / .25); opacity: 0; transform: translateY(-4px); pointer-events: none; transition: opacity .16s, transform .16s; }
-.tn-voorbeeld.open { opacity: 1; transform: none; }
-.tn-voorbeeld .tn-beeld { height: 132px; border-radius: 8px; background: hsl(160 40% 92%) center / cover no-repeat; }
-.tn-voorbeeld b { display: block; margin: 8px 4px 0; font-size: 14px; font-weight: 600; }
-.tn-voorbeeld span { display: block; margin: 2px 4px; font-size: 12px; color: hsl(160 8% 38%); }
-
-.tn-mob-menu, .tn-overzicht { display: none; }
-
-/* Icoonanimatie bij het openen van een tabblad: per icoon een eigen kleine beweging. */
-.tn-kop .tn-ic * { transform-box: fill-box; transform-origin: center; }
-.tn-tab .speel[data-ic="home"] { animation: tn-huis .6s cubic-bezier(.34, 1.56, .64, 1); }
-.tn-tab .speel[data-ic="portfolio"] rect { animation: tn-blok .5s cubic-bezier(.34, 1.56, .64, 1) backwards; }
-.tn-tab .speel[data-ic="portfolio"] rect:nth-child(2) { animation-delay: .06s; }
-.tn-tab .speel[data-ic="portfolio"] rect:nth-child(3) { animation-delay: .12s; }
-.tn-tab .speel[data-ic="portfolio"] rect:nth-child(4) { animation-delay: .18s; }
-.tn-tab .speel[data-ic="diensten"] path:first-child { animation: tn-laag-op .6s cubic-bezier(.34, 1.56, .64, 1); }
-.tn-tab .speel[data-ic="diensten"] path:last-child { animation: tn-laag-neer .6s cubic-bezier(.34, 1.56, .64, 1); }
-.tn-tab .speel[data-ic="prijzen"] { transform-origin: 31% 31%; animation: tn-zwaai .7s ease-out; }
-.tn-tab .speel:not([data-ic]) { animation: tn-pop .45s cubic-bezier(.34, 1.56, .64, 1); }
-@keyframes tn-huis { 35% { transform: translateY(-3px) scale(1.08); } 70% { transform: translateY(0) scale(.96); } }
-@keyframes tn-blok { from { transform: scale(.3); opacity: .2; } }
-@keyframes tn-laag-op { 40% { transform: translateY(-3px); } }
-@keyframes tn-laag-neer { 40% { transform: translateY(2.5px); } }
-@keyframes tn-zwaai { 25% { transform: rotate(-18deg); } 55% { transform: rotate(12deg); } 80% { transform: rotate(-5deg); } }
-@keyframes tn-pop { 45% { transform: scale(1.18); } }
-
-/* Smallere desktop: wat minder ruimte tussen logo en tabbladen. */
-@media (max-width: 1100px) {
-  .tn-logo { margin-right: 28px; }
-  .tn-tabs { gap: 6px; }
-}
-
-@media (max-width: 767px) {
-  .tn-tabs, .tn-contact, .tn-alles, .tn-voorbeeld { display: none; }
-  .tn-logo { margin-right: auto; }
-  /* Menuknop rechtsboven: de vier vakjes. Bij openen wordt elk vakje een smal balkje
-     dat schuin draait; twee balkjes samen vormen een arm van het kruisje. Bij sluiten
-     loopt dat in omgekeerde volgorde terug. */
-  .tn-mob-menu { display: grid; place-items: center; width: 42px; height: 42px; margin-right: -6px; border-radius: 11px; color: inherit; transition: background .2s; }
-  .tn-mob-menu svg { width: 22px; height: 22px; }
-  .tn-mob-menu[aria-expanded="true"] { background: hsl(160 12% 12% / .07); }
-  .tn-mob-menu svg rect { --v: 0; transform-box: fill-box; transform-origin: center; transition: translate .42s cubic-bezier(.34, 1.4, .64, 1), rotate .42s cubic-bezier(.34, 1.4, .64, 1), scale .42s cubic-bezier(.34, 1.4, .64, 1), fill .2s; transition-delay: calc(var(--v) * 45ms); }
-  .tn-mob-menu svg rect:nth-child(2) { --v: 1; }
-  .tn-mob-menu svg rect:nth-child(3) { --v: 2; }
-  .tn-mob-menu svg rect:nth-child(4) { --v: 3; }
-  .tn-mob-menu[aria-expanded="false"] svg rect { transition-delay: calc((3 - var(--v)) * 45ms); }
-  .tn-mob-menu[aria-expanded="true"] svg rect { fill: currentColor; scale: .2 1.45; }
-  .tn-mob-menu[aria-expanded="true"] svg rect:nth-child(1) { translate: 2px 2px; rotate: -45deg; }
-  .tn-mob-menu[aria-expanded="true"] svg rect:nth-child(2) { translate: -2px 2px; rotate: 45deg; }
-  .tn-mob-menu[aria-expanded="true"] svg rect:nth-child(3) { translate: 2px -2px; rotate: 45deg; }
-  .tn-mob-menu[aria-expanded="true"] svg rect:nth-child(4) { translate: -2px -2px; rotate: -45deg; }
-  .tn-kop.menu-open { background: hsl(150 12% 94%); border-bottom-color: hsl(160 10% 25% / .1); color: hsl(160 14% 12%); }
-
-  .tn-overzicht { position: fixed; inset: 0; z-index: 99; display: flex; flex-direction: column; padding-top: var(--header-height); background: hsl(150 12% 94%); color: hsl(var(--sw-ink)); opacity: 0; pointer-events: none; transition: opacity .2s; }
-  .tn-overzicht.open { opacity: 1; pointer-events: auto; }
-  .tn-lijst { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 20px 16px calc(32px + env(safe-area-inset-bottom)); }
-  .tn-alle-paginas { display: grid; gap: 20px; }
-  .tn-overzicht .tn-categorie a { opacity: 1; transform: none; font-size: 16px; }
-  .tn-overzicht .tn-klein { margin-top: 4px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .tn-kop *, .tn-alles, .tn-alles *, .tn-overzicht, .tn-overzicht *, .tn-voorbeeld { transition: none !important; animation: none !important; }
-}
-
-/* Link naar de gids onder de prijspakketten (PricingPackages, groene sectie). */
-.pakket-gids-link { color: #fff; font-weight: 600; transition: color 0.2s ease; }
-.pakket-gids-link:hover, .pakket-gids-link:focus-visible { color: hsl(160 70% 60%); }
 
 /* Paginaovergang in het portaal (View Transitions-API, zie src/admin/vloeiend.ts):
    een korte, rustige kruisvervaging. Bewust kort en zonder vervaging (filter):
@@ -1693,51 +931,7 @@ html.tn-vast { overflow: hidden; }
     animation: none;
   }
 }
-
-/* Lopende reviewkolommen (GoogleReviewMuur). De lijst staat er twee keer in, dus
-   een verschuiving van de halve hoogte sluit naadloos. De kaarten lossen over een
-   flinke hoogte op in de achtergrond, zodat er geen harde band ontstaat. */
-@keyframes review-loop {
-  from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(0, -50%, 0); }
-}
-/* Masker en geen kleurvlak erover: de achtergrond is een verloop met stippen, een
-   vlak in één kleur tekent daar een rechthoek op. */
-.review-muur {
-  --review-fade: min(26%, 240px);
-  --review-start: 0px;
-  --review-masker: linear-gradient(
-    to bottom,
-    transparent var(--review-start),
-    #000 calc(var(--review-start) + var(--review-fade)),
-    #000 calc(100% - var(--review-fade)),
-    transparent 100%
-  );
-  overflow: hidden;
-  -webkit-mask-image: var(--review-masker);
-  mask-image: var(--review-masker);
-}
-/* Op desktop loopt de muur onder de vaste header door: daar begint de vervaging pas. */
-@media (min-width: 1024px) {
-  .review-muur { --review-start: var(--header-height); }
-}
-/* Alleen met de kopie eronder (--lus) loopt de kolom; anders sluit het rondje niet. */
-.review-kolom--lus {
-  animation: review-loop 60s linear infinite;
-  will-change: transform;
-}
-.review-kolom--omgekeerd { animation-direction: reverse; }
-/* Stilzetten: met de knop, bij aanwijzen en als de toetsenbordfocus in de muur staat. */
-.review-muur[data-gepauzeerd] .review-kolom--lus,
-.review-muur:hover .review-kolom--lus,
-.review-muur:focus-within .review-kolom--lus { animation-play-state: paused; }
 /* Vijf sterren en de G van Google als achtergrond: geen SVG's per kaart. */
-.review-sterren {
-  display: block;
-  width: 78px;
-  height: 14px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26.6 24'%3E%3Cpath fill='%23FBBC05' d='M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z'/%3E%3C/svg%3E") 0 0 / 15.5px 14px repeat-x;
-}
 .review-g {
   display: block;
   width: 16px;
@@ -1752,7 +946,6 @@ html.tn-vast { overflow: hidden; }
 .stille-link:focus-visible { outline: 2px solid hsl(var(--accent)); outline-offset: 2px; border-radius: 2px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .review-muur { overflow-y: auto; -webkit-mask-image: none; mask-image: none; }
   .review-kolom { animation: none; }
   .review-kolom__kopie { display: none; }
 }

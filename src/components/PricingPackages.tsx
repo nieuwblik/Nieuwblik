@@ -91,7 +91,7 @@ const PricingPackages = () => (
                   <strong className="pr-aanvraag">Op aanvraag</strong>
                 )}
               </p>
-              <p className="hp-zacht">{p.periode}</p>
+              {p.periode !== "op aanvraag" && <p className="hp-zacht">{p.periode}</p>}
             </div>
             <Vinkjes items={p.punten} />
             <div className="hl-pakket__onder">
