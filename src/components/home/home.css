@@ -474,7 +474,8 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
 /* Telefoon: de twee knoppen van de hero naast elkaar, samen precies zo breed als de tekst. De letter schaalt mee met het scherm. */
 @media (min-width: 350px) and (max-width: 559px) {
   :is(.hn-hero, .hn-samen) .hn-acties { flex-wrap: nowrap; gap: .5rem; }
-  :is(.hn-hero, .hn-samen) .hn-cta { flex: 1 1 auto; padding-inline: .5rem; font-size: clamp(.8125rem, 3.75vw, 1rem); letter-spacing: -.015em; }
+  .hl-hero .hn-acties { gap: .5rem; }
+  :is(.hn-hero, .hn-samen, .hl-hero) .hn-cta { flex: 1 1 auto; padding-inline: .5rem; font-size: clamp(.8125rem, 3.75vw, 1rem); letter-spacing: -.015em; }
 }
 @media (max-width: 559px) {
   /* De foto heeft boven de hoofden veel lege ruimte; iets hoger, dan staan de knoppen meteen in beeld. */

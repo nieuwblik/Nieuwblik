@@ -6,7 +6,6 @@
 import { execFileSync } from "node:child_process";
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import { imagetools } from "vite-imagetools";
-import { golfAfstellen } from "./scripts/vite-golf-afstellen";
 
 // Sitemap en robots.txt opnieuw genereren bij elke build, uit de routeboom en
 // de data (scripts/generate-sitemap.ts). Eén keer per build-proces: de
@@ -34,6 +33,11 @@ export default defineConfig({
     define: {
       __NIEUWBLIK_BOUW__: JSON.stringify(Date.now().toString(36)),
     },
+    build: {
+      // Blogomslagen altijd als los bestand: kleine beelden zet Vite anders als data-adres in de code, en dan klopt de
+      // deelafbeelding (og:image en JSON-LD) van dat artikel niet.
+      assetsInlineLimit: (bestand: string) => (/[\\/]assets[\\/]blog[\\/]/.test(bestand) ? false : undefined),
+    },
     ssr: {
       // Supabase publiceert CJS-bestanden die de dev-SSR-resolver niet vindt
       // ("Cannot find module .../postgrest-js/dist/index.cjs"); bundelen lost
@@ -42,10 +46,8 @@ export default defineConfig({
     },
     plugins: [
       sitemapPlugin,
-      // Opslaan vanuit het afstelpaneel van de golf in de homepage-hero (alleen dev).
-      golfAfstellen(),
       // Levert varianten per schermbreedte voor imports met ?w=...&as=srcset
-      // (src/data/projects.ts, src/components/ScrollPortfolio.tsx).
+      // (src/data/projects.ts, src/components/home).
       imagetools(),
       // Geen build-optimalisatie van afbeeldingen: de bronnen zijn al WebP en
       // hercoderen hield de productiebuild langer bezig dan de tijdslimiet.

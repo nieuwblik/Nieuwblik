@@ -1,0 +1,178 @@
+/* Blog: het overzicht (Blog.tsx), een artikel (BlogPost.tsx) en de verwante artikelen eronder (GerelateerdeArtikelen.tsx).
+   Alles hangt onder .hn. De filterknoppen zijn die van het portfolio (.hp-filter in portfolio.css). */
+
+/* Categorie, datum en leestijd op één regel */
+.nb-meta { display: flex; flex-wrap: wrap; gap: .1rem .6rem; font-size: 1rem; line-height: 1.4; }
+.nb-meta > :not(:last-child)::after { content: "·"; margin-left: .6rem; }
+
+/* Overzicht */
+.nb-aantal { margin-left: .3rem; font-size: .9375rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+@media (min-width: 640px) { .nb-overzicht .hp-filter { gap: .4rem; } .nb-overzicht .hp-filter button { padding-inline: .9rem; } }
+.nb-overzicht.hl-sectie { padding-top: clamp(1.75rem, 3.5vw, 3.5rem); }
+.nb-raster { display: grid; gap: clamp(2.25rem, 3.6vw, 4rem) clamp(1.25rem, 2.2vw, 2.75rem); margin-top: clamp(1.75rem, 3vw, 2.75rem); }
+.nb-kaart { display: flex; flex-direction: column; height: 100%; color: inherit; }
+.nb-kaart img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px; background: #fff; }
+.nb-kaart__tekst { display: flex; flex-direction: column; flex: 1; gap: .6rem; margin-top: 1.1rem; }
+.hn .nb-kaart h2 { font-size: clamp(1.25rem, 1.55vw, 1.6rem); font-weight: 650 !important; line-height: 1.18; letter-spacing: -.035em; color: inherit; text-wrap: balance; }
+.nb-kaart .hp-zacht { text-wrap: pretty; }
+.nb-meer { display: flex; align-items: center; gap: .55rem; margin-top: auto; padding-top: .3rem; font-size: 1rem; font-weight: 650; }
+.nb-meer .hn-pijl { width: .85em; height: auto; margin-top: -.15em; transform: rotate(-45deg); transition: translate .35s cubic-bezier(.22, 1, .36, 1); }
+@media (hover: hover) {
+  .nb-kaart:hover :is(h2, .nb-meer) { color: var(--groen-tekst); }
+  .nb-kaart:hover .hn-pijl { translate: .25rem 0; }
+}
+/* Op telefoon een lijst met klein beeld ernaast, anders is het overzicht eindeloos; alleen het eerste artikel is groot. */
+@media (max-width: 639px) {
+  .nb-raster { gap: 1.5rem; }
+  .nb-raster > li + li { padding-top: 1.5rem; border-top: 1px solid var(--lijn); }
+  .nb-raster > li + li .nb-kaart { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); grid-template-rows: auto 1fr; gap: .35rem 1rem; }
+  .nb-raster > li + li .nb-kaart__tekst { display: contents; }
+  .nb-raster > li + li img { grid-row: 1 / 3; aspect-ratio: 4 / 3; }
+  .hn .nb-raster > li + li h2 { font-size: 1.1875rem; }
+  .nb-raster > li + li :is(.hp-zacht, .nb-meer) { display: none; }
+  .nb-raster > li + li .nb-meta { font-size: .9375rem; }
+  .nb-raster > li + li .nb-meta > :first-child { flex-basis: 100%; }
+  .nb-raster > li + li .nb-meta > :first-child::after { content: none; }
+}
+@media (min-width: 640px) { .nb-raster { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .nb-raster { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Het nieuwste artikel over de volle breedte, met het beeld naast de tekst. */
+@media (min-width: 640px) {
+  .nb-raster[data-uitgelicht] > :first-child { grid-column: 1 / -1; padding-bottom: clamp(2.25rem, 3.6vw, 4rem); border-bottom: 1px solid var(--lijn); }
+  .nb-raster[data-uitgelicht] > :first-child .nb-kaart { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: clamp(1.5rem, 4vw, 5rem); }
+  .nb-raster[data-uitgelicht] > :first-child .nb-kaart__tekst { gap: 1rem; margin: 0; }
+  .hn .nb-raster[data-uitgelicht] > :first-child h2 { font-size: clamp(1.6rem, 3.1vw, 3.4rem); line-height: 1.06; letter-spacing: -.045em; }
+}
+.hn :is(.nb-oproep, .nb-tussen) .hp-zacht { color: var(--wit-zacht); }
+.nb-oproep { margin-top: clamp(3rem, 5vw, 5.5rem); }
+@media (prefers-reduced-motion: no-preference) { .nb-raster { animation: hn-op .5s cubic-bezier(.22, 1, .36, 1); } }
+
+/* Smalle telefoon: de knop past anders niet in het vlak. */
+@media (max-width: 379px) { .nb-raster > li + li .nb-kaart { grid-template-columns: 4.75rem minmax(0, 1fr); column-gap: .85rem; } .hn :is(.nb-oproep, .nb-tussen) { padding-inline: 1.15rem; } :is(.nb-oproep, .nb-tussen) .hn-cta { padding-inline: 1.15rem; } .hn .nb-oproep .hn-kop { font-size: 1.7rem; } }
+
+/* Artikel: links de inhoudsopgave, in het midden de tekst, rechts contact. */
+.nb-kop .nb-meta { margin-top: 1.5rem; color: var(--wit-zacht); }
+.nb-kop .hl-kruimels { margin-top: 1rem; }
+.nb-leesbalk { position: fixed; z-index: 102; inset: 0 0 auto; height: 3px; background: hsl(158 62% 46%); transform: scaleX(0); transform-origin: 0 50%; pointer-events: none; }
+.nb-kolommen { display: grid; gap: clamp(2rem, 4vw, 3rem); }
+.nb-kolommen > article { min-width: 0; max-width: 40rem; }
+.nb-omslag { width: 100%; height: auto; border-radius: 4px; background: #fff; }
+
+.nb-inhoud { position: relative; border-block: 1px solid var(--lijn); }
+.hn .nb-inhoud h3 { padding-block: .95rem .8rem; font-size: 1.0625rem; font-weight: 650 !important; line-height: 1.4; letter-spacing: -.02em; color: inherit; }
+/* De knop ligt over de hele regel; op een breed scherm is hij weg en staat de lijst altijd open. */
+.nb-inhoud > button { position: absolute; inset: 0 0 auto; display: flex; align-items: center; justify-content: flex-end; height: 3.25rem; cursor: pointer; }
+.nb-inhoud > button:focus-visible { outline: 2px solid var(--groen-tekst); outline-offset: 2px; }
+.nb-inhoud > button svg { width: 1.3rem; height: 1.3rem; stroke-width: 2.4; transition: rotate .25s cubic-bezier(.22, 1, .36, 1); }
+.nb-inhoud[data-open] > button svg { rotate: 45deg; }
+.nb-inhoud ul { padding-bottom: .75rem; }
+.nb-inhoud:not([data-open]) ul { display: none; }
+.nb-inhoud a { display: block; padding-block: .5rem; font-size: 1rem; line-height: 1.35; color: rgb(29 31 32 / .8); text-wrap: pretty; }
+.nb-inhoud [data-niveau="3"] a { padding-left: 1rem; }
+.nb-inhoud a[aria-current] { font-weight: 650; color: var(--groen-tekst); }
+@media (hover: hover) { .nb-inhoud a:hover { color: var(--groen-tekst); } }
+
+@media (min-width: 900px) {
+  .nb-kolommen { grid-template-columns: minmax(0, 14rem) minmax(0, 40rem); gap: 3.5rem clamp(2.5rem, 5vw, 5rem); }
+  .nb-inhoud { position: sticky; top: calc(var(--header-height) + 1.5rem); align-self: start; max-height: calc(100svh - var(--header-height) - 3rem); overflow-y: auto; overscroll-behavior: contain; border-bottom: 0; scrollbar-width: thin; }
+  .nb-inhoud > button { display: none; }
+  .nb-inhoud:not([data-open]) ul { display: block; }
+  .nb-inhoud a { padding-block: .35rem; }
+  .nb-contact { grid-column: 2; }
+}
+@media (min-width: 1240px) {
+  .nb-kolommen { grid-template-columns: minmax(0, 14.5rem) minmax(0, 40rem) minmax(0, 14.5rem); justify-content: space-between; gap: 2.5rem; }
+  .nb-contact { grid-column: 3; position: sticky; top: calc(var(--header-height) + 1.5rem); align-self: start; }
+  .nb-contact .hn-cta { width: 100%; }
+}
+
+/* De leestekst. 40rem is ongeveer 70 tekens per regel. */
+.nb-tekst { margin-top: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.6; color: rgb(29 31 32 / .88); overflow-wrap: break-word; }
+.nb-tekst > * + * { margin-top: 1.15rem; }
+.nb-tekst p { text-wrap: pretty; }
+/* Sommige alinea's zijn in de bron regels onder elkaar. */
+.nb-tekst > :is(p, blockquote), .nb-onderkop { white-space: pre-line; }
+.nb-tekst strong { font-weight: 700; color: var(--antraciet); }
+.hn .nb-tekst :is(h2, h3) { color: var(--antraciet); text-wrap: balance; scroll-margin-top: calc(var(--header-height) + 1.75rem); }
+.hn .nb-tekst h2 { margin-top: 3rem; font-size: clamp(1.6rem, 2.1vw, 2.1rem); font-weight: 650 !important; line-height: 1.14; letter-spacing: -.04em; }
+.hn .nb-tekst h3 { margin-top: 2.1rem; font-size: clamp(1.25rem, 1.5vw, 1.45rem); font-weight: 650 !important; line-height: 1.22; letter-spacing: -.03em; }
+.nb-tekst > :is(h2, h3) + * { margin-top: .85rem; }
+.nb-tekst > .nb-boven-lijst + ul { margin-top: .6rem; }
+.hn .nb-tekst > h2 + h3 { margin-top: 1.4rem; }
+.nb-tekst > :first-child { margin-top: 0; }
+.nb-onderkop { display: block; margin-top: .6rem; font-size: 1.125rem; font-weight: 400; line-height: 1.6; letter-spacing: -.015em; color: rgb(29 31 32 / .88); text-wrap: pretty; }
+.nb-tekst a:not(.stille-link) { font-weight: 600; color: var(--antraciet); text-decoration: underline; text-decoration-color: var(--groen-tekst); text-decoration-thickness: 2px; text-underline-offset: .22em; }
+@media (hover: hover) { .nb-tekst a:not(.stille-link):hover { color: var(--groen-tekst); } }
+
+.nb-tekst > :is(ul, ol) { display: grid; gap: .5rem; padding-left: 1.35rem; }
+.nb-tekst > ul { list-style: disc; }
+.nb-tekst > ol { list-style: decimal; }
+.nb-tekst li { padding-left: .25rem; text-wrap: pretty; }
+.nb-tekst li::marker { font-weight: 650; color: var(--groen-tekst); }
+.nb-tekst > .nb-tekens { padding: 0; list-style: none; }
+.nb-tekens li { display: flex; gap: .75rem; }
+
+.nb-tekst > blockquote { margin-block: 2rem; padding-block: 1.35rem 1.2rem; border-block: 1px solid var(--lijn); font-size: clamp(1.3125rem, 1.7vw, 1.5rem); font-weight: 600; line-height: 1.42; letter-spacing: -.025em; color: var(--antraciet); text-wrap: pretty; }
+.nb-tekst > hr { margin-block: 2.5rem; border: 0; border-top: 1px solid var(--lijn); }
+
+.nb-tabel { margin-block: 1.75rem; overflow-x: auto; border-block: 1px solid var(--lijn); }
+.nb-tabel table { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.45; }
+.nb-tabel[data-kolommen="4"] table { min-width: 30rem; }
+.nb-tabel :is(th, td) { padding: .8rem 1.25rem .7rem 0; text-align: left; vertical-align: top; overflow-wrap: normal; }
+.nb-tabel :is(th, td):last-child { padding-right: 0; }
+/* Drie kolommen passen zo ook op telefoon; bij vier schuift de tabel opzij. */
+@media (max-width: 559px) { .nb-tabel table { font-size: .9375rem; } .nb-tabel :is(th, td) { padding-right: .75rem; } }
+.nb-tabel th { font-weight: 650; color: var(--antraciet); }
+.nb-tabel tbody tr { border-top: 1px solid var(--lijn); }
+
+.nb-tekst > pre { margin-block: 1.5rem; padding: 1.25rem 1.4rem; overflow-x: auto; border-radius: 4px; color: var(--wit); background: var(--antraciet); font-size: .9375rem; line-height: 1.6; letter-spacing: 0; }
+.nb-tekst pre code { font-family: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; white-space: pre; }
+
+.nb-tekst > figure { margin-block: 2.25rem; }
+.nb-tekst figure img { width: 100%; height: auto; border-radius: 4px; }
+.nb-tekst figcaption { margin-top: .7rem; font-size: 1rem; line-height: 1.4; color: rgb(29 31 32 / .74); text-wrap: pretty; }
+
+/* Een knop die als HTML in het artikel staat, met eigen opmaak: hier de vorm van de knoppen van de site. */
+.nb-html > div { justify-content: flex-start !important; margin: 0 !important; }
+.nb-html a[style] { --snee: 1.05rem; padding: 14px 30px 11px !important; border-radius: 4px !important; box-shadow: none !important; color: #fff !important; background: hsl(160 84% 21%) !important; font-size: 1rem !important; line-height: 1.5rem; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--snee)), calc(100% - var(--snee)) 100%, 0 100%); }
+
+/* Onder de tekst */
+.nb-tussen { margin-top: 3rem; }
+.hn .nb-tussen h3 { font-size: clamp(1.6rem, 2.1vw, 2.1rem); font-weight: 650 !important; line-height: 1.1; letter-spacing: -.04em; color: inherit; text-wrap: balance; }
+.nb-tussen p { margin-block: .9rem 1.6rem; text-wrap: pretty; }
+.nb-samenvatting { margin-top: 2.75rem; padding-top: 1.35rem; border-top: 1px solid var(--lijn); }
+.nb-samenvatting p + p { margin-top: .4rem; text-wrap: pretty; }
+.nb-auteur { display: flex; align-items: center; gap: 1rem; }
+.nb-auteur img { flex: none; width: 3.75rem; height: 3.75rem; border-radius: 4px; object-fit: cover; }
+.nb-auteur p { line-height: 1.35; }
+article > .nb-auteur { margin-top: 1.75rem; padding-top: 1.35rem; border-top: 1px solid var(--lijn); }
+:is(.nb-samenvatting, .nb-auteur) strong { font-weight: 650; }
+
+.nb-contact { max-width: 40rem; padding-top: 1.1rem; border-top: 1px solid var(--lijn); }
+.hn .nb-contact h3 { font-size: 1.25rem; font-weight: 650 !important; line-height: 1.2; letter-spacing: -.035em; color: inherit; }
+.nb-contact > p { margin-block: 1.1rem 1.35rem; font-size: 1.0625rem; text-wrap: pretty; }
+/* Onder het artikel staat Justin er vlak boven al met foto. */
+@media (max-width: 1239px) { .nb-contact .nb-auteur img { display: none; } }
+.nb-contact__knoppen { display: flex; flex-wrap: wrap; gap: .75rem; }
+@media (max-width: 559px) { .nb-contact__knoppen { gap: .5rem; } .nb-contact__knoppen .hn-cta { flex: 1 1 auto; padding-inline: 1rem; } }
+
+/* Verwante artikelen */
+.nb-verder { border-bottom: 1px solid var(--lijn); }
+.nb-verder li { border-top: 1px solid var(--lijn); }
+.nb-verder a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .35rem 1.5rem; align-items: center; padding-block: 1.35rem 1.2rem; color: inherit; }
+.hn .nb-verder h3 { font-size: clamp(1.25rem, 1.7vw, 1.75rem); font-weight: 650 !important; line-height: 1.18; letter-spacing: -.035em; color: inherit; text-wrap: balance; }
+.nb-verder .nb-meta { grid-column: 1; }
+.nb-verder .hn-pijl { grid-area: 1 / 2 / span 2; width: 1.05rem; height: auto; margin-right: .25rem; transform: rotate(-45deg); transition: translate .35s cubic-bezier(.22, 1, .36, 1); }
+@media (min-width: 760px) {
+  .nb-verder a { grid-template-columns: minmax(0, 1fr) 15rem auto; }
+  .nb-verder .nb-meta { grid-column: 2; }
+  .nb-verder .hn-pijl { grid-area: 1 / 3; }
+}
+.nb-terug { display: inline-flex; align-items: center; gap: .6rem; margin-top: 1.75rem; padding-block: .5rem; font-weight: 650; color: inherit; }
+.nb-terug .hn-pijl { width: .9em; height: auto; margin-top: -.15em; transform: rotate(135deg); transition: translate .35s cubic-bezier(.22, 1, .36, 1); }
+@media (hover: hover) {
+  .nb-verder a:hover, .nb-terug:hover { color: var(--groen-tekst); }
+  .nb-verder a:hover .hn-pijl { translate: .25rem 0; }
+  .nb-terug:hover .hn-pijl { translate: -.25rem 0; }
+}
+@media (prefers-reduced-motion: reduce) { :is(.nb-kaart, .nb-verder, .nb-terug) .hn-pijl, .nb-inhoud > button svg { transition: none; } }

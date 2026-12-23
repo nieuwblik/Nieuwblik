@@ -77,7 +77,7 @@
 
 /* Donker vlak in een lichte sectie, met de schuine hoek van de knoppen: hetzelfde vlak als het antwoord bij de vragen. */
 .hl-paneel { --snee: 1.1rem; --lijn: rgb(255 255 255 / .16); --groen-tekst: var(--mint); padding: clamp(1.6rem, 4vw, 3.5rem); border-radius: 4px; color: var(--wit); background: #1d1f20 url("../../assets/home/korrel-fijn.png") 0 0 / 200px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--snee)), calc(100% - var(--snee)) 100%, 0 100%); }
-.hl-paneel .hp-zacht { color: var(--wit-zacht); }
+.hn .hl-paneel .hp-zacht { color: var(--wit-zacht); }
 .hl-paneel .hl-kop { align-items: center; margin: 0; }
 
 /* Prijzen naast elkaar */
@@ -123,9 +123,9 @@
 
 /* Kruimelpad: klein en onder de kop, zodat er niets boven de titel staat. */
 .hl-kruimels { margin-top: 1.75rem; font-size: 1rem; }
-.hl-kruimels ol { display: flex; flex-wrap: wrap; gap: .2rem .6rem; }
-.hl-kruimels li { display: flex; gap: .6rem; }
-.hl-kruimels li + li::before { content: "/"; }
+.hl-kruimels ol { line-height: 1.5; }
+.hl-kruimels li { display: inline; }
+.hl-kruimels li + li::before { content: "/"; margin-inline: .6rem; }
 .hl-kruimels a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em; }
 @media (hover: hover) { .hl-kruimels a:hover { color: var(--mint); } }
 @media (pointer: coarse) { .hl-kruimels a { padding-block: .35rem; } }
