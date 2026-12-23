@@ -1,0 +1,101 @@
+/* De gratis website-analyse, en wat de andere aanvraagpagina's (projectbriefing, bedankt) ervan delen. De velden zelf komen uit
+   contact.css. */
+
+/* Kop met een formulier: de vraag links, het formulier rechts. Smal: het formulier zo hoog mogelijk, dus het kruimelpad en
+   andere bijzaken komen eronder. */
+.hp-kop.hp-kop--form { padding-block: calc(var(--header-height) + clamp(1.5rem, 3.2vw, 3.75rem)) clamp(2.5rem, 4.5vw, 4.5rem); }
+.hp-kop--form > .container { display: grid; grid-template-columns: minmax(0, 1fr); }
+.hp-kop--form .hp-form { position: relative; }
+.hn .hp-kop--form .hp-form h2 { margin-bottom: 1.25rem; font-size: clamp(1.35rem, 1.7vw, 1.75rem); font-weight: 700 !important; line-height: 1.15; letter-spacing: -.04em; color: inherit; }
+.hp-kop--form .hn-google { width: fit-content; margin-top: 1.5rem; }
+.hp-form .hp-form__heel { grid-column: 1 / -1; }
+.hp-form .hp-form__fout { margin-top: .45rem; font-size: 1rem; font-weight: 550; line-height: 1.3; color: #a3161b; }
+.hp-form .hp-form__fout a { font-weight: 650; text-decoration: underline; text-underline-offset: .22em; }
+.hp-form [aria-invalid="true"]:not(:focus-visible) { border-color: #a3161b; }
+.hp-form__klaar { margin-top: 1.4rem; }
+.hp-form__klaar .hn-cta { width: 100%; }
+
+@media (max-width: 899px) {
+  .hp-kop--form .hp-kop__tekst { display: contents; }
+  .hp-kop--form .hn-lead { margin-top: 1rem; }
+  .hp-kop--form .hp-formvak { margin-top: 1.5rem; }
+  .hp-kop--form :is(.hl-kruimels, .hp-kop__later) { order: 1; }
+}
+@media (max-width: 559px) { .hp-kop--form .hn-google { margin-top: 1.1rem; } }
+@media (min-width: 900px) {
+  .hp-kop--form > .container { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 6rem); align-items: center; }
+  .hn .hp-kop.hp-kop--form h1 { font-size: clamp(2.35rem, 4.2vw, 5.25rem); }
+}
+/* Naast de kop is het formulier hier te smal voor twee velden naast elkaar. */
+@media (min-width: 900px) and (max-width: 1179px) { .hp-kop--form .hp-form__velden { grid-template-columns: minmax(0, 1fr); } }
+
+/* De koppen op deze pagina zijn hele zinnen; die lezen beter een maat kleiner en over een langere regel. */
+.hn .ha-zinnen .hn-kop { max-width: 25em; font-size: clamp(1.5rem, 2.35vw, 2.6rem); line-height: 1.16; letter-spacing: -.04em; }
+.ha-zinnen .hl-kop > div { max-width: 62rem; }
+
+/* Hoe het gaat: foto links, de zin met de knop rechts, daaronder vier cijfers op dezelfde lijnen. */
+.ha-werkwijze { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; align-items: center; }
+.ha-werkwijze img { display: block; width: 100%; aspect-ratio: 1.3; object-fit: cover; object-position: 50% 32%; border-radius: 3px; }
+.ha-werkwijze .hn-cta { margin-top: clamp(1.5rem, 2.4vw, 2.25rem); }
+@media (min-width: 560px) and (max-width: 899px) { .ha-werkwijze img { aspect-ratio: 1.9; } }
+@media (min-width: 900px) { .ha-werkwijze { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2.5rem, 5vw, 6rem); } }
+.ha-cijfers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(1.25rem, 3vw, 3.5rem); margin-top: clamp(2.25rem, 4vw, 4rem); }
+.ha-cijfers li { padding-block: 1.35rem 1.5rem; border-top: 1px solid var(--lijn); }
+.ha-cijfers strong { display: block; margin-bottom: .45rem; font-size: clamp(1.45rem, 2.4vw, 2.75rem); font-weight: 700; line-height: 1.1; letter-spacing: -.05em; white-space: nowrap; }
+.ha-cijfers span { display: block; max-width: 16em; line-height: 1.35; text-wrap: balance; }
+@media (min-width: 900px) { .ha-cijfers { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* De vier onderdelen bij een echte website. De foto heeft een witte achtergrond; vermenigvuldigen maakt die gelijk aan de sectie. */
+.ha-onderdelen img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
+.ha-onderdelen ul { margin-top: 1.5rem; }
+.ha-onderdelen li { padding-block: 1.25rem 1.15rem; border-top: 1px solid var(--lijn); }
+.ha-onderdelen li:last-child { border-bottom: 1px solid var(--lijn); }
+.hn .ha-onderdelen h3 { font-size: clamp(1.25rem, 1.6vw, 1.65rem); font-weight: 650 !important; line-height: 1.18; letter-spacing: -.035em; color: inherit; }
+.ha-onderdelen li p { margin-top: .4rem; text-wrap: pretty; }
+@media (min-width: 560px) and (max-width: 999px) {
+  .ha-onderdelen img { max-width: 40rem; margin-inline: auto; }
+  .ha-onderdelen ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2rem; }
+  .ha-onderdelen li:last-child { border-bottom: 0; }
+}
+/* Breed: de punten staan links en rechts van het beeld, met een lijn tot de rand van het toestel. --b is de breedte van het
+   beeld, --diep waar het toestel in dat beeld begint. */
+@media (min-width: 1000px) {
+  .ha-onderdelen { --b: min(56%, 60rem); position: relative; }
+  .ha-onderdelen img { width: var(--b); margin-inline: auto; }
+  .ha-onderdelen ul { position: absolute; inset: 0; margin: 0; }
+  .ha-onderdelen li, .ha-onderdelen li:last-child { position: absolute; inset: var(--hoogte) 0 auto; padding: 0; border: 0; }
+  .ha-onderdelen li > div { width: calc((100% - var(--b)) / 2 - 1.75rem); padding-top: 1rem; }
+  .ha-onderdelen li::before { content: ""; position: absolute; top: 0; left: 0; width: calc((100% - var(--b)) / 2 + var(--b) * var(--diep)); height: 1px; background: hsl(160 84% 24%); }
+  .ha-onderdelen li::after { content: ""; position: absolute; top: -3px; left: calc((100% - var(--b)) / 2 + var(--b) * var(--diep) - 3px); width: 7px; height: 7px; border-radius: 50%; background: hsl(160 84% 24%); }
+  .ha-onderdelen [data-kant="rechts"] > div { margin-left: auto; }
+  .ha-onderdelen [data-kant="rechts"]::before { right: 0; left: auto; }
+  .ha-onderdelen [data-kant="rechts"]::after { right: calc((100% - var(--b)) / 2 + var(--b) * var(--diep) - 3px); left: auto; }
+}
+
+/* De regel boven de knop bij de vragen */
+.ha-vraagtekst { max-width: 26rem; margin-bottom: 1.1rem; text-wrap: pretty; }
+
+/* Smalle telefoon: "Ontvang mijn gratis analyse" past anders niet op één regel. */
+@media (max-width: 379px) { .hn :is(.hp-form__klaar, .ha-werkwijze, .hn-vragen__actie) .hn-cta { padding-inline: .8rem; font-size: clamp(.875rem, 4.5vw, 1rem); } }
+
+/* Bedankpagina's: de tekst links, Justin rechts, met de schuine hoek van de knoppen. */
+.hp-bedankt { display: block; width: min(100%, 34rem); height: auto; margin-bottom: calc(-1 * clamp(2.5rem, 5vw, 5rem)); }
+.hp-kop--bedankt > .container { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+@media (max-width: 899px) { .hp-bedankt { width: min(88%, 22rem); margin-inline: auto; } .hp-kop.hp-kop--bedankt { padding-bottom: clamp(2.5rem, 5vw, 5rem); } }
+/* Telefoon: de twee knoppen naast elkaar, zoals op de homepage. */
+@media (max-width: 559px) {
+  .hp-kop--bedankt .hn-acties { gap: .5rem; }
+  .hp-kop--bedankt .hn-cta { flex: 1 1 auto; padding-inline: .5rem; font-size: clamp(.8125rem, 3.75vw, 1rem); letter-spacing: -.015em; }
+}
+@media (min-width: 900px) {
+  .hp-kop--bedankt > .container { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(2.5rem, 5vw, 6rem); align-items: center; }
+  .hp-bedankt { justify-self: end; align-self: end; }
+  .hn .hp-kop.hp-kop--bedankt h1 { font-size: clamp(2.35rem, 4.2vw, 4.75rem); }
+}
+@media (prefers-reduced-motion: no-preference) { .hp-bedankt { animation: hn-op .6s var(--expo) .2s backwards; } }
+
+/* Twee cases naast elkaar in plaats van drie kolommen met een leeg vak. */
+@media (min-width: 1000px) { .hp-analyse-cases .hn-cases { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Op smalle schermen loopt de golf achter de schouders langs, net als bij Samenwerken. */
+@media (max-width: 899px) { .hp-kop--bedankt .hp-kop__golf--smal { height: min(15rem, 62vw); } }

@@ -1,10 +1,12 @@
 import { useEffect } from "react";
 
-import Footer from "@/components/Footer";
+import PaginaKop from "@/components/nieuw/PaginaKop";
+import PaginaNieuw from "@/components/nieuw/PaginaNieuw";
 import SEOHead from "@/components/SEOHead";
 import { AnimatedButton } from "@/components/ui/animated-button";
 import { meetAanvraag } from "@/lib/consent";
-import justinImage from "@/assets/justin-slok.webp";
+import justinImage from "@/assets/home/justin-bedankt.webp";
+import "@/components/nieuw/analyse.css";
 
 /**
  * Eigen bedankpagina voor de analyse, in de opmaak van /bedankt: de conversie
@@ -23,42 +25,29 @@ const BedanktAnalyse = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-background">
+    <PaginaNieuw>
       <SEOHead
         title="Bedankt voor je aanvraag | Nieuwblik"
         description="We hebben je aanvraag voor de gratis website-analyse ontvangen."
         noIndex={true}
         includeOrganizationSchema={false}
       />
-      <section className="pb-20 pt-32 md:pb-32 md:pt-40">
-        <div className="container mx-auto px-6">
-          <div className="mx-auto max-w-4xl text-center">
-            <img
-              src={justinImage}
-              alt="Justin Slok"
-              width="192"
-              height="192"
-              loading="eager"
-              className="mx-auto mb-8 h-48 w-48 rounded-full object-cover shadow-lg"
-            />
-            <h1 className="text-display mb-6">Bedankt voor je aanvraag</h1>
-            <p className="mx-auto mb-12 max-w-2xl text-xl font-light text-muted-foreground md:text-2xl">
-              We hebben je aanvraag ontvangen. Binnen 1 werkdag krijg je je analyse per mail.
-            </p>
-            <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <AnimatedButton to="/portfolio">
-                Bekijk Portfolio
-              </AnimatedButton>
-              <AnimatedButton to="/" variant="outline">
-                Terug naar Home
-              </AnimatedButton>
-            </div>
-          </div>
+      <PaginaKop
+        className="hp-kop--bedankt"
+        titel="Bedankt voor je"
+        woord="aanvraag"
+        intro="We hebben je aanvraag ontvangen. Binnen 1 werkdag krijg je je analyse per mail."
+        golf
+        beeld={<img src={justinImage} alt="Justin Slok" width="960" height="838" loading="eager" className="hp-bedankt" />}
+      >
+        <div className="hn-acties">
+          <AnimatedButton to="/portfolio">Bekijk Portfolio</AnimatedButton>
+          <AnimatedButton to="/" variant="outline">
+            Terug naar Home
+          </AnimatedButton>
         </div>
-      </section>
-
-      <Footer />
-    </div>
+      </PaginaKop>
+    </PaginaNieuw>
   );
 };
 

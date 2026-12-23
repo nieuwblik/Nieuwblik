@@ -1,6 +1,7 @@
 import { useState } from "react";
-import Footer from "@/components/Footer";
-import { Button } from "@/components/ui/button";
+import PaginaKop from "@/components/nieuw/PaginaKop";
+import PaginaNieuw from "@/components/nieuw/PaginaNieuw";
+import { AnimatedButton } from "@/components/ui/animated-button";
 import { useSearchParams } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -24,56 +25,32 @@ const Afmelden = () => {
     else setStand(data ? "afgemeld" : "onbekend");
   };
 
+  const mail = <a href="mailto:contact@nieuwblik.com?subject=Afmelden">contact@nieuwblik.com</a>;
+  const intro = {
+    klaar: "Wil je geen mails meer ontvangen over nieuwe functies en ander nieuws van Nieuwblik? Klik dan op de knop hieronder.",
+    bezig: "Wil je geen mails meer ontvangen over nieuwe functies en ander nieuws van Nieuwblik? Klik dan op de knop hieronder.",
+    afgemeld: "Je ontvangt geen nieuwsmails meer van ons. Berichten over je eigen website of hosting sturen we je gewoon nog als dat nodig is.",
+    onbekend: <>Deze afmeldlink werkt niet (meer). Mail ons op {mail} en we halen je van de lijst.</>,
+    fout: <>Er ging iets mis. Probeer het later opnieuw of mail ons op {mail}.</>,
+  }[stand];
+
   return (
-    <div className="min-h-screen bg-background">
-      <section className="pt-32 pb-24 md:pt-40 md:pb-32">
-        <div className="container mx-auto max-w-xl px-4 sm:px-6">
-          <h1 className="text-3xl font-bold tracking-tight sw-ink md:text-4xl">
-            {stand === "afgemeld" ? "Je bent afgemeld" : "Afmelden voor mails van Nieuwblik"}
-          </h1>
-
-          {stand === "afgemeld" && (
-            <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-              Je ontvangt geen nieuwsmails meer van ons. Berichten over je eigen website of hosting
-              sturen we je gewoon nog als dat nodig is.
-            </p>
-          )}
-
-          {(stand === "klaar" || stand === "bezig") && (
-            <>
-              <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-                Wil je geen mails meer ontvangen over nieuwe functies en ander nieuws van Nieuwblik?
-                Klik dan op de knop hieronder.
-              </p>
-              <Button className="mt-8 h-12 px-6" onClick={afmelden} disabled={stand === "bezig"}>
-                {stand === "bezig" ? "Bezig…" : "Afmelden"}
-              </Button>
-            </>
-          )}
-
-          {stand === "onbekend" && (
-            <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-              Deze afmeldlink werkt niet (meer). Mail ons op{" "}
-              <a className="underline" href="mailto:contact@nieuwblik.com?subject=Afmelden">
-                contact@nieuwblik.com
-              </a>{" "}
-              en we halen je van de lijst.
-            </p>
-          )}
-
-          {stand === "fout" && (
-            <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-              Er ging iets mis. Probeer het later opnieuw of mail ons op{" "}
-              <a className="underline" href="mailto:contact@nieuwblik.com?subject=Afmelden">
-                contact@nieuwblik.com
-              </a>
-              .
-            </p>
-          )}
-        </div>
-      </section>
-      <Footer />
-    </div>
+    <PaginaNieuw>
+      <PaginaKop
+        golf={false}
+        titel={stand === "afgemeld" ? "Je bent" : "Afmelden voor mails van"}
+        woord={stand === "afgemeld" ? "afgemeld" : "Nieuwblik"}
+        intro={intro}
+      >
+        {(stand === "klaar" || stand === "bezig") && (
+          <div className="hn-acties">
+            <AnimatedButton onClick={() => void afmelden()} disabled={stand === "bezig"}>
+              {stand === "bezig" ? "Bezig…" : "Afmelden"}
+            </AnimatedButton>
+          </div>
+        )}
+      </PaginaKop>
+    </PaginaNieuw>
   );
 };
 

@@ -1,14 +1,17 @@
 import { useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import Footer from "@/components/Footer";
 import Breadcrumb from "@/components/Breadcrumb";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Label } from "@/components/ui/label";
+import Samenwerken from "@/components/home/Samenwerken";
+import PaginaKop from "@/components/nieuw/PaginaKop";
+import PaginaNieuw from "@/components/nieuw/PaginaNieuw";
+import { LichteSectie } from "@/components/nieuw/Sectie";
+import { AnimatedButton } from "@/components/ui/animated-button";
 import { companyInfo } from "@/config/company";
 import { briefingSchema } from "@/lib/briefing";
 import { meetAanvraag } from "@/lib/consent";
+import "@/components/nieuw/contact.css";
+import "@/components/nieuw/analyse.css";
+import "@/components/nieuw/briefing.css";
 
 /** Zet links, vet en tekst om naar React, zonder ruwe HTML. */
 function inline(tekst: string): ReactNode[] {
@@ -20,7 +23,7 @@ function inline(tekst: string): ReactNode[] {
     const pad = link ? link[2] : /^\/[a-z0-9-]/.test(d) ? d : null;
     if (pad && pad.startsWith("/")) {
       return (
-        <a key={i} href={pad} className="text-accent underline underline-offset-2">
+        <a key={i} href={pad}>
           {link ? link[1] : d}
         </a>
       );
@@ -36,7 +39,7 @@ function Briefing({ tekst }: { tekst: string }) {
   const sluitLijst = () => {
     if (lijst.length) {
       blokken.push(
-        <ul key={`l${blokken.length}`} className="list-disc pl-5 space-y-1 text-muted-foreground">
+        <ul key={`l${blokken.length}`} className="hp-zacht">
           {lijst.map((l, i) => <li key={i}>{inline(l)}</li>)}
         </ul>,
       );
@@ -49,13 +52,13 @@ function Briefing({ tekst }: { tekst: string }) {
     sluitLijst();
     if (!t) return;
     if (t.startsWith("#")) {
-      blokken.push(<h2 key={blokken.length} className="text-xl font-bold text-foreground pt-4">{t.replace(/^#+\s*/, "")}</h2>);
+      blokken.push(<h2 key={blokken.length}>{t.replace(/^#+\s*/, "")}</h2>);
     } else {
-      blokken.push(<p key={blokken.length} className="text-muted-foreground leading-relaxed">{inline(t)}</p>);
+      blokken.push(<p key={blokken.length} className="hp-zacht">{inline(t)}</p>);
     }
   });
   sluitLijst();
-  return <div className="space-y-3">{blokken}</div>;
+  return <div className="hb-tekst hl-tekst">{blokken}</div>;
 }
 
 const leeg = { bedrijf: "", plaats: "", doelen: "", huidigeSite: "", functies: "", budget: "", start: "" };
@@ -133,99 +136,107 @@ const Projectbriefing = () => {
   const whatsapp = `${companyInfo.whatsapp}?text=${encodeURIComponent(`Hoi Nieuwblik, ik heb een projectbriefing gemaakt:\n\n${briefing.slice(0, 1500)}`)}`;
 
   return (
-    <div className="min-h-screen bg-background">
-      <section className="pt-32 pb-8">
-        <div className="container mx-auto px-6">
-          <Breadcrumb items={[{ label: "Projectbriefing", path: "/projectbriefing" }]} />
-        </div>
-      </section>
+    <PaginaNieuw>
+      <PaginaKop
+        className="hp-kop--form"
+        titel="Maak in 1 minuut je"
+        woord="projectbriefing"
+        intro="Vertel wat je bedrijf doet en wat je website moet opleveren. Je krijgt direct een heldere briefing met passende diensten, een prijsindicatie en de volgende stap. Gratis en zonder verplichtingen."
+        beeld={
+          <div className="hp-formvak">
+            <form onSubmit={maak} className="hp-form">
+              <div className="hp-form__velden hb-velden">
+                <div>
+                  <label htmlFor="bedrijf">Je bedrijf en branche *</label>
+                  <input id="bedrijf" type="text" value={form.bedrijf} onChange={zet("bedrijf")} maxLength={200} placeholder="Bijv. kapsalon met 3 stoelen" />
+                </div>
+                <div>
+                  <label htmlFor="plaats">Plaats</label>
+                  <input id="plaats" type="text" value={form.plaats} onChange={zet("plaats")} maxLength={80} placeholder="Bijv. Hoorn" />
+                </div>
+                <div className="hp-form__heel">
+                  <label htmlFor="doelen">Wat moet de website voor je doen?&nbsp;*</label>
+                  <textarea id="doelen" value={form.doelen} onChange={zet("doelen")} maxLength={1500} rows={3} placeholder="Bijv. meer afspraken via de site, beter gevonden worden in de regio" />
+                </div>
+                <div className="hp-form__heel">
+                  <label htmlFor="functies">Gewenste functies</label>
+                  <textarea id="functies" value={form.functies} onChange={zet("functies")} maxLength={800} rows={2} placeholder="Bijv. online boeken, webshop, portfolio, meertalig" />
+                </div>
+                <div>
+                  <label htmlFor="huidigeSite">Huidige website</label>
+                  <input id="huidigeSite" type="text" value={form.huidigeSite} onChange={zet("huidigeSite")} maxLength={200} placeholder="Optioneel" />
+                </div>
+                <div>
+                  <label htmlFor="budget">Budgetindicatie</label>
+                  <input id="budget" type="text" value={form.budget} onChange={zet("budget")} maxLength={60} placeholder="Bijv. €1.000 - €2.000" />
+                </div>
+                <div>
+                  <label htmlFor="start">Gewenste start</label>
+                  <input id="start" type="text" value={form.start} onChange={zet("start")} maxLength={60} placeholder="Bijv. binnen een maand" />
+                </div>
+                <div className="hb-knop">
+                  <AnimatedButton type="submit" disabled={bezig}>
+                    {bezig ? "Briefing wordt gemaakt..." : "Maak mijn briefing"}
+                  </AnimatedButton>
+                </div>
+              </div>
+              {fout && (
+                <p role="alert" className="hp-form__fout">
+                  {fout}
+                </p>
+              )}
+            </form>
+          </div>
+        }
+      >
+        <p className="hp-kop__later">
+          Liever eerst de prijzen zien? Bekijk{" "}
+          <Link to="/wat-kost-een-website" className="hp-link">
+            wat een website kost
+          </Link>
+          .
+        </p>
+        <Breadcrumb items={[{ label: "Projectbriefing", path: "/projectbriefing" }]} />
+      </PaginaKop>
 
-      <section className="pb-16">
-        <div className="container mx-auto px-6 max-w-3xl">
-          <h1 className="text-display mb-6">Maak in 1 minuut je projectbriefing</h1>
-          <p className="text-xl text-muted-foreground font-light leading-relaxed mb-10">
-            Vertel wat je bedrijf doet en wat je website moet opleveren. Je krijgt direct een heldere briefing met passende diensten,
-            een prijsindicatie en de volgende stap. Gratis en zonder verplichtingen.
-          </p>
-
-          <form onSubmit={maak} className="space-y-5 rounded-2xl border border-border p-6 md:p-8">
-            <div className="grid sm:grid-cols-2 gap-5">
-              <div className="space-y-2">
-                <Label htmlFor="bedrijf">Je bedrijf en branche *</Label>
-                <Input id="bedrijf" value={form.bedrijf} onChange={zet("bedrijf")} maxLength={200} placeholder="Bijv. kapsalon met 3 stoelen" />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="plaats">Plaats</Label>
-                <Input id="plaats" value={form.plaats} onChange={zet("plaats")} maxLength={80} placeholder="Bijv. Hoorn" />
-              </div>
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="doelen">Wat moet de website voor je doen? *</Label>
-              <Textarea id="doelen" value={form.doelen} onChange={zet("doelen")} maxLength={1500} rows={4} placeholder="Bijv. meer afspraken via de site, beter gevonden worden in de regio" />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="functies">Gewenste functies</Label>
-              <Textarea id="functies" value={form.functies} onChange={zet("functies")} maxLength={800} rows={3} placeholder="Bijv. online boeken, webshop, portfolio, meertalig" />
-            </div>
-            <div className="grid sm:grid-cols-3 gap-5">
-              <div className="space-y-2">
-                <Label htmlFor="huidigeSite">Huidige website</Label>
-                <Input id="huidigeSite" value={form.huidigeSite} onChange={zet("huidigeSite")} maxLength={200} placeholder="Optioneel" />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="budget">Budgetindicatie</Label>
-                <Input id="budget" value={form.budget} onChange={zet("budget")} maxLength={60} placeholder="Bijv. €1.000 - €2.000" />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="start">Gewenste start</Label>
-                <Input id="start" value={form.start} onChange={zet("start")} maxLength={60} placeholder="Bijv. binnen een maand" />
-              </div>
-            </div>
-            <Button type="submit" size="lg" disabled={bezig} className="w-full sm:w-auto">
-              {bezig ? "Briefing wordt gemaakt..." : "Maak mijn briefing"}
-            </Button>
-            {fout && <p role="alert" className="text-destructive text-sm">{fout}</p>}
-          </form>
-
-          {(briefing || bezig) && (
-            <div className="mt-10 rounded-2xl border border-border bg-secondary/40 p-6 md:p-8" aria-live="polite">
-              {briefing ? <Briefing tekst={briefing} /> : <p className="text-muted-foreground">Je briefing wordt opgesteld...</p>}
-            </div>
-          )}
+      {(briefing || bezig) && (
+        <LichteSectie>
+          <div aria-live="polite">{briefing ? <Briefing tekst={briefing} /> : <p className="hp-zacht">Je briefing wordt opgesteld...</p>}</div>
 
           {briefing && !bezig && (
-            <div className="mt-8 rounded-2xl border border-border p-6 md:p-8 space-y-5">
-              <h2 className="text-2xl font-bold">Stuur je briefing naar Nieuwblik</h2>
+            <div className="hb-verstuur">
+              <h2 className="hn-kop">Stuur je briefing naar Nieuwblik</h2>
               {verstuurd === "ok" ? (
-                <p className="text-foreground">Bedankt! We hebben je briefing ontvangen en reageren binnen 24 uur.</p>
+                <p>Bedankt! We hebben je briefing ontvangen en reageren binnen 24 uur.</p>
               ) : (
-                <form onSubmit={verstuur} className="space-y-4">
-                  <div className="grid sm:grid-cols-3 gap-4">
-                    <Input required minLength={2} maxLength={100} placeholder="Naam" aria-label="Naam" value={contact.naam} onChange={(e) => setContact({ ...contact, naam: e.target.value })} />
-                    <Input required type="email" maxLength={255} placeholder="E-mailadres" aria-label="E-mailadres" value={contact.email} onChange={(e) => setContact({ ...contact, email: e.target.value })} />
-                    <Input required pattern="[0-9+\s\-()]{10,20}" placeholder="Telefoonnummer" aria-label="Telefoonnummer" value={contact.telefoon} onChange={(e) => setContact({ ...contact, telefoon: e.target.value })} />
+                <form onSubmit={verstuur} className="hp-form">
+                  <div className="hb-gegevens">
+                    <input type="text" required minLength={2} maxLength={100} placeholder="Naam" aria-label="Naam" value={contact.naam} onChange={(e) => setContact({ ...contact, naam: e.target.value })} />
+                    <input type="email" required maxLength={255} placeholder="E-mailadres" aria-label="E-mailadres" value={contact.email} onChange={(e) => setContact({ ...contact, email: e.target.value })} />
+                    <input type="text" required pattern="[0-9+\s\-()]{10,20}" placeholder="Telefoonnummer" aria-label="Telefoonnummer" value={contact.telefoon} onChange={(e) => setContact({ ...contact, telefoon: e.target.value })} />
                   </div>
-                  <div className="flex flex-wrap gap-3">
-                    <Button type="submit" disabled={verstuurd === "bezig"}>
+                  <div className="hn-acties">
+                    <AnimatedButton type="submit" disabled={verstuurd === "bezig"}>
                       {verstuurd === "bezig" ? "Versturen..." : "Stuur briefing naar Nieuwblik"}
-                    </Button>
-                    <Button asChild variant="outline">
-                      <a href={whatsapp} target="_blank" rel="noopener noreferrer">Bespreek via WhatsApp</a>
-                    </Button>
+                    </AnimatedButton>
+                    <AnimatedButton href={whatsapp} variant="outline">
+                      Bespreek via WhatsApp
+                    </AnimatedButton>
                   </div>
-                  {verstuurd === "fout" && <p role="alert" className="text-destructive text-sm">Versturen lukte niet. Controleer je gegevens of stuur een WhatsApp-bericht.</p>}
+                  {verstuurd === "fout" && (
+                    <p role="alert" className="hp-form__fout">
+                      Versturen lukte niet. Controleer je gegevens of stuur een WhatsApp-bericht.
+                    </p>
+                  )}
                 </form>
               )}
             </div>
           )}
+        </LichteSectie>
+      )}
 
-          <p className="mt-10 text-sm text-muted-foreground">
-            Liever eerst de prijzen zien? Bekijk <Link to="/wat-kost-een-website" className="underline">wat een website kost</Link>.
-          </p>
-        </div>
-      </section>
-      <Footer />
-    </div>
+      <Samenwerken />
+    </PaginaNieuw>
   );
 };
 

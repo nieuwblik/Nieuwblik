@@ -1,0 +1,24 @@
+/* De projectbriefing (Projectbriefing.tsx). De kop met het formulier staat in analyse.css, de velden in contact.css. */
+.hp-kop__later { max-width: 30rem; margin-top: 1.75rem; color: var(--wit-zacht); text-wrap: pretty; }
+.hp-kop__later a { padding-block: .7rem; color: var(--wit); }
+@media (hover: hover) { .hp-kop__later a:hover { color: var(--mint); } }
+/* De linkerkolom is iets breder, zodat het voorbeeld in het eerste veld er helemaal in past. De knop staat naast het laatste
+   veld; dat scheelt een rij. */
+@media (min-width: 1180px), (min-width: 560px) and (max-width: 899px) { .hb-velden { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } }
+.hb-knop { align-self: end; }
+.hb-knop .hn-cta { width: 100%; padding-inline: .75rem; }
+
+/* De gemaakte briefing en daaronder versturen */
+.hb-tekst { max-width: 46rem; }
+.hb-tekst > * + * { margin-top: .8rem; }
+.hn .hb-tekst h2 { font-size: clamp(1.35rem, 1.9vw, 2rem); line-height: 1.15; letter-spacing: -.04em; color: inherit; }
+.hb-tekst > * + h2 { margin-top: 2rem; }
+.hb-tekst li { padding-left: 1.1rem; background: linear-gradient(hsl(160 84% 24%), hsl(160 84% 24%)) 0 .62em / .4rem .4rem no-repeat; }
+.hb-tekst li + li { margin-top: .4rem; }
+.hb-verstuur { margin-top: clamp(2.25rem, 4vw, 3.5rem); padding-top: clamp(1.75rem, 3vw, 2.5rem); border-top: 1px solid rgb(29 31 32 / .16); }
+.hn .hb-verstuur .hn-kop { font-size: clamp(1.6rem, 2.35vw, 2.6rem); }
+.hb-verstuur > * + * { margin-top: 1.4rem; }
+.hb-gegevens { display: grid; gap: .9rem; }
+.hb-verstuur .hn-acties { margin-top: 1.4rem; }
+@media (min-width: 760px) { .hb-gegevens { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 379px) { .hn .hb-verstuur .hn-cta { padding-inline: .8rem; font-size: clamp(.875rem, 4.5vw, 1rem); } }
