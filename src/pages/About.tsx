@@ -88,7 +88,7 @@ const About = () => {
             <img
               src={duo1100}
               srcSet={`${duo700} 700w, ${duo1100} 1100w, ${duo1600} 1600w`}
-              sizes="(max-width: 1099px) min(100vw, 40rem), 50rem"
+              sizes="(max-width: 899px) 100vw, min(48vw, 57rem)"
               width={1600}
               height={1600}
               alt="Justin links en Job rechts, in zwarte shirts met het Nieuwblik-logo"

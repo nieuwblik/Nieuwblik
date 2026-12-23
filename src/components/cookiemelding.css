@@ -27,5 +27,10 @@
 @media (min-width: 700px) { .cookie-balk { bottom: 1.5rem; left: 1.5rem; right: auto; } }
 /* Op een smal scherm ligt de melding over de zwevende knop heen; die wacht dan even. */
 @media (max-width: 699px) { body:has(.cookie-balk:not([data-weg])) .zwevend-rechts { visibility: hidden; } }
+/* Telefoon op zijn kant: tekst links, knoppen rechts, zodat de pagina zichtbaar blijft. */
+@media (max-height: 500px) and (min-width: 560px) {
+  .cookie-balk { bottom: .75rem; right: 1rem; max-width: none; display: grid; grid-template-columns: 1fr 15rem; gap: 0 1.5rem; padding: 1rem 1.25rem; font-size: .9375rem; }
+  .cookie-balk > div { grid-area: 1 / 2 / span 2; align-content: center; margin: 0; }
+}
 @media (max-width: 400px) { .cookie-balk { font-size: .9375rem; padding: 1.1rem 1.1rem 1.25rem; } }
 @media (prefers-reduced-motion: reduce) { .cookie-balk, .cookie-balk[data-weg] { translate: none; transition-duration: .2s; } }
