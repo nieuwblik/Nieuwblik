@@ -12,7 +12,7 @@ const ThankYou = () => {
     <div className="min-h-screen bg-background">
       <SEOHead 
         title="Bedankt voor je Aanvraag | Nieuwblik Enkhuizen"
-        description="Bedankt voor je projectaanvraag! We nemen binnen 48 uur contact met je op. Nieuwblik webdesign bureau Enkhuizen."
+        description="Bedankt voor je projectaanvraag! We nemen binnen 24 uur contact met je op. Nieuwblik webdesign bureau Enkhuizen."
         keywords="bedankt, aanvraag verstuurd, Nieuwblik Enkhuizen, website project"
         noIndex={true}
         includeOrganizationSchema={false}
@@ -54,7 +54,7 @@ const ThankYou = () => {
               className="text-xl md:text-2xl text-muted-foreground mb-12 font-light max-w-2xl mx-auto"
               variants={fadeUp}
             >
-              We hebben je project briefing ontvangen en nemen binnen 48 uur contact met je op.
+              We hebben je project briefing ontvangen en nemen binnen 24 uur contact met je op.
             </motion.p>
             
             <motion.div 
