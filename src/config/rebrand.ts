@@ -4,7 +4,7 @@
  */
 const PAGINAS = ["/", "/over-ons", "/reviews", "/contact", "/privacy", "/cookies", "/algemene-voorwaarden"];
 /** Hiervan doen ook alle pagina's eronder mee, zoals de cases onder /portfolio. */
-const MAPPEN: string[] = [];
+const MAPPEN = ["/portfolio"];
 
 export const isNieuwePagina = (pad: string) => {
   const kaal = pad.length > 1 ? pad.replace(/\/+$/, "") : pad;

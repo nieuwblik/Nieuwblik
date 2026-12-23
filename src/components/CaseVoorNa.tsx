@@ -182,10 +182,10 @@ const CaseVoorNa = ({ toestel, beelden, alt }: { toestel: Toestel; beelden: Voor
               />
             </div>
 
-            <span className="pointer-events-none absolute bottom-5 left-5 rounded-full bg-black/60 px-4 py-1.5 text-lg font-medium text-white backdrop-blur-sm">
+            <span className="pointer-events-none absolute bottom-5 left-5 rounded-[4px] bg-black/60 px-4 pb-1 pt-1.5 text-lg font-medium text-white backdrop-blur-sm">
               {beelden.voorLabel}
             </span>
-            <span className="pointer-events-none absolute bottom-5 right-5 rounded-full bg-black/60 px-4 py-1.5 text-lg font-medium text-white backdrop-blur-sm">
+            <span className="pointer-events-none absolute bottom-5 right-5 rounded-[4px] bg-black/60 px-4 pb-1 pt-1.5 text-lg font-medium text-white backdrop-blur-sm">
               {beelden.naLabel}
             </span>
 
@@ -207,10 +207,10 @@ const CaseVoorNa = ({ toestel, beelden, alt }: { toestel: Toestel; beelden: Voor
               className="absolute inset-0 z-10 h-full w-full cursor-ew-resize"
             />
             <div data-voorna-greep="" className="pointer-events-none absolute inset-y-0 z-0" style={{ left: `${positie}%` }}>
-              <span className="absolute inset-y-0 left-0 w-[3px] -translate-x-1/2 bg-white shadow-[0_0_18px_rgba(0,0,0,0.45)]" />
+              <span className="absolute inset-y-0 left-0 w-[3px] -translate-x-1/2 bg-white" />
               <span
                 data-voorna-knop=""
-                className="absolute left-0 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[hsl(var(--sw-ink))] shadow-[0_8px_30px_rgba(0,0,0,0.35)]"
+                className="absolute left-0 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[hsl(var(--sw-ink))]"
               >
                 <ChevronLeft className="h-6 w-6" strokeWidth={2.25} aria-hidden="true" />
                 <ChevronRight className="-ml-1 h-6 w-6" strokeWidth={2.25} aria-hidden="true" />

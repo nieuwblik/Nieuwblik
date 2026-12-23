@@ -1,452 +1,224 @@
+import { useEffect, type ReactNode } from "react";
 import { SITE_URL } from "@/config/site";
 import { useParams, Link, useNavigate } from "@/lib/router-compat";
-import { useEffect } from "react";
 import puurMobiel2Img from "@/assets/recente-projecten/puurinharmonie-mobiel2.webp";
-import Footer from "@/components/Footer";
-import Breadcrumb from "@/components/Breadcrumb";
-import SEOHead from "@/components/SEOHead";
-import { AnimatedButton } from "@/components/ui/animated-button";
-import { Badge } from "@/components/ui/badge";
-import { projects } from "@/data/projects";
-import CaseMockup from "@/components/CaseMockup";
-import CaseToestel from "@/components/CaseToestel";
-import { toestellen } from "@/data/toestellen";
-import CaseTelefoon from "@/components/CaseTelefoon";
-import CaseVoorNa from "@/components/CaseVoorNa";
 import CaseKernfeiten from "@/components/CaseKernfeiten";
-import KlantQuote from "@/components/KlantQuote";
+import CaseMockup from "@/components/CaseMockup";
+import CaseTelefoon from "@/components/CaseTelefoon";
+import CaseToestel from "@/components/CaseToestel";
+import CaseVoorNa from "@/components/CaseVoorNa";
+import SEOHead from "@/components/SEOHead";
+import Samenwerken from "@/components/home/Samenwerken";
+import CaseKaart from "@/components/nieuw/CaseKaart";
+import PaginaKop from "@/components/nieuw/PaginaKop";
+import PaginaNieuw from "@/components/nieuw/PaginaNieuw";
+import { useDarkNavSection } from "@/components/TabNav";
 import { caseMockups, caseTelefoons, caseVoorNa } from "@/data/caseMockups";
+import { projects, type Project } from "@/data/projects";
+import { toestellen } from "@/data/toestellen";
 import { caseAfbeelding, caseBeschrijving } from "@/lib/caseMeta";
-import { motion } from "framer-motion";
-import { fadeUp, staggerContainer, easings } from "@/lib/motion";
-import { ExternalLink, ArrowLeft, Calendar, Target, Lightbulb } from "lucide-react";
-import type { ReactNode } from "react";
-import type { Project } from "@/data/projects";
+import "@/components/nieuw/portfolio.css";
+import "@/components/nieuw/case.css";
 
 /** Zet de eerste keer dat project.stadLink.tekst voorkomt om in een stille link. */
 function metStadLink(tekst: string, project: Project): ReactNode {
-    const link = project.stadLink;
-    const plek = link ? tekst.indexOf(link.tekst) : -1;
-    if (!link || plek < 0) return tekst;
-    return (
-        <>
-            {tekst.slice(0, plek)}
-            <Link to={link.naar} className="stille-link">{link.tekst}</Link>
-            {tekst.slice(plek + link.tekst.length)}
-        </>
-    );
+  const link = project.stadLink;
+  const plek = link ? tekst.indexOf(link.tekst) : -1;
+  if (!link || plek < 0) return tekst;
+  return (
+    <>
+      {tekst.slice(0, plek)}
+      <Link to={link.naar} className="stille-link">{link.tekst}</Link>
+      {tekst.slice(plek + link.tekst.length)}
+    </>
+  );
 }
 
+/** Een donkere strook; het menu erboven wordt dan licht. */
+const Donker = ({ className, children }: { className: string; children: ReactNode }) => {
+  const ref = useDarkNavSection<HTMLElement>();
+  return (
+    <section ref={ref} className={`hn-sectie ${className}`}>
+      <div className="container">{children}</div>
+    </section>
+  );
+};
+
+/**
+ * Een case, voor elk project in dezelfde vaste opzet: de site beeldvullend in een toestel, de naam met de kernfeiten, de telefoonfoto
+ * naast het hele verhaal, de review van de klant en de volgende case.
+ */
 const PortfolioDetail = () => {
-  // Dark CTA band: invert the fixed header while it's under it.
-    const { slug } = useParams<{ slug: string }>();
-    const navigate = useNavigate();
+  const { slug } = useParams<{ slug: string }>();
+  const navigate = useNavigate();
+  const nummer = projects.findIndex((p) => p.slug === slug);
+  const project = projects[nummer];
 
-    const project = projects.find((p) => p.slug === slug);
-    const mockup = project ? caseMockups[project.slug] : undefined;
-    const telefoon = project ? caseTelefoons[project.slug] : undefined;
-    const voorNa = project ? caseVoorNa[project.slug] : undefined;
-    // Bij de telefoonopzet staan de eerste twee alinea's boven de foto en de rest ernaast.
-    const alineas = (project?.detail?.details ?? "").split("\n\n");
-    const alineasBoven = alineas.slice(0, 2);
-    const overigeAlineas = alineas.slice(2);
+  useEffect(() => {
+    if (project) return undefined;
+    const timeout = setTimeout(() => navigate("/portfolio"), 3000);
+    return () => clearTimeout(timeout);
+  }, [project, navigate]);
 
-    useEffect(() => {
-        if (!project) {
-            // Redirect if project not found, or show 404
-            // For now, let's just go back to portfolio
-            const timeout = setTimeout(() => {
-                if (!project) navigate("/portfolio");
-            }, 3000);
-            return () => clearTimeout(timeout);
-        }
-        return undefined;
-    }, [project, navigate]);
-
-    if (!project) {
-        return (
-            <div className="min-h-screen flex items-center justify-center bg-background">
-                <div className="text-center font-light">
-                    <p>Project niet gevonden...</p>
-                    <p className="text-sm text-muted-foreground mt-2">Je wordt teruggestuurd naar de portfolio.</p>
-                </div>
-            </div>
-        );
-    }
-
+  if (!project) {
     return (
-        <div className="min-h-screen bg-background">
-            <SEOHead
-                title={`${project.title} | Portfolio - Nieuwblik`}
-                description={caseBeschrijving(project)}
-                keywords={project.tags?.join(", ")}
-                canonicalUrl={`${SITE_URL}/portfolio/${project.slug}`}
-                ogImage={caseAfbeelding(project)}
-                structuredData={{
-                    "@context": "https://schema.org",
-                    "@type": "CreativeWork",
-                    name: project.title,
-                    description: project.description,
-                    image: project.image,
-                    url: `${SITE_URL}/portfolio/${project.slug}`,
-                    creator: { "@type": "Organization", name: "Nieuwblik", url: SITE_URL },
-                    ...(project.detail?.year ? { dateCreated: project.detail.year } : {}),
-                }}
-                breadcrumbs={[
-                    { name: "Home", url: SITE_URL },
-                    { name: "Portfolio", url: `${SITE_URL}/portfolio` },
-                    { name: project.title, url: `${SITE_URL}/portfolio/${project.slug}` },
-                ]}
-            />
-
-            {/* Mockup-hero: de site in een monitor of ander toestel, schermvullend (alleen als er een screenshot is) */}
-            {mockup?.toestel && mockup.toestel !== "monitor" ? (
-                <CaseToestel toestel={toestellen[mockup.toestel]} scherm={mockup} alt={project.alts?.hero ?? `Website van ${project.title} op een ${["tablet", "laptop"].includes(toestellen[mockup.toestel].naam) ? toestellen[mockup.toestel].naam : "monitor"}`} />
-            ) : (
-                mockup && <CaseMockup scherm={mockup} alt={project.alts?.hero ?? `Website van ${project.title} op een monitor`} />
-            )}
-
-            {/* Breadcrumb */}
-            <section className={mockup ? "pt-16 pb-0" : "pt-32 pb-0"}>
-                <div className="container mx-auto px-6">
-                    <Breadcrumb
-                        items={[
-                            { label: "Portfolio", path: "/portfolio" },
-                            { label: project.title, path: `/portfolio/${project.slug}` }
-                        ]}
-                    />
-                </div>
-            </section>
-
-            {/* Hero Section */}
-            <motion.section
-                className="pb-20 md:pb-28 pt-8"
-                initial="hidden"
-                animate="visible"
-                variants={staggerContainer}
-            >
-                <div className="container mx-auto px-6">
-                    <div className="max-w-4xl">
-                        <motion.h1
-                            className="text-display mb-6"
-                            variants={fadeUp}
-                        >
-                            {project.title}
-                        </motion.h1>
-                        <motion.p
-                            className="text-xl md:text-2xl text-muted-foreground mb-10 font-light leading-relaxed"
-                            variants={fadeUp}
-                        >
-                            {project.description}
-                        </motion.p>
-
-                        <motion.div variants={fadeUp} className="flex flex-wrap gap-4">
-                            <AnimatedButton to="/contact" size="lg">
-                                Dit wil ik ook
-                            </AnimatedButton>
-                            <AnimatedButton href={project.url} size="lg" variant="outline">
-                                Bekijk live website
-                            </AnimatedButton>
-                        </motion.div>
-                    </div>
-                </div>
-            </motion.section>
-
-            {/* Kernfeiten: klant, branche, plaats, diensten, jaar en live site */}
-            <CaseKernfeiten project={project} />
-
-            {/* Case met telefoonfoto: eerst een stuk tekst, dan links de foto (halve breedte, 110vh) en rechts de rest */}
-            {telefoon && (
-                <motion.section
-                    className="border-t border-border/50 pt-20 pb-20 md:pt-28 md:pb-28"
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true, margin: "-100px" }}
-                    variants={staggerContainer}
-                >
-                    <div className="container mx-auto px-6">
-                        <div className="max-w-3xl space-y-6">
-                            <motion.h2 variants={fadeUp} className="text-3xl md:text-5xl font-bold font-display leading-tight">
-                                Over {project.title}
-                            </motion.h2>
-                            <motion.div variants={fadeUp} className="space-y-6">
-                                {alineasBoven.map((alinea, i) => (
-                                    <p key={i} className="text-lg text-muted-foreground font-light leading-relaxed">
-                                        {alinea ? metStadLink(alinea, project) : "Gegevens volgen nog..."}
-                                    </p>
-                                ))}
-                            </motion.div>
-                        </div>
-                    </div>
-                </motion.section>
-            )}
-            {/* Voor en na: oude en nieuwe site in één scherm, met een schuif ertussen */}
-            {voorNa && (
-                <CaseVoorNa
-                    toestel={toestellen[voorNa.toestel]}
-                    beelden={voorNa}
-                    alt={`De oude en de nieuwe website van ${project.title}`}
-                />
-            )}
-            {telefoon && (
-                <section className="lg:flex">
-                    <CaseTelefoon foto={telefoon} alt={project.alts?.telefoon ?? `Mobiele website van ${project.title} op een iPhone`} />
-
-                    <motion.div
-                        className="w-full lg:w-1/2 px-6 py-20 md:px-12 lg:px-16 lg:py-32 xl:px-24"
-                        initial="hidden"
-                        whileInView="visible"
-                        viewport={{ once: true, margin: "-100px" }}
-                        variants={staggerContainer}
-                    >
-                        <div className="max-w-[620px] space-y-16">
-                            {overigeAlineas.length > 0 && (
-                                <motion.div variants={fadeUp} className="space-y-6">
-                                    {overigeAlineas.map((alinea, i) => (
-                                        <p key={i} className="text-lg text-muted-foreground font-light leading-relaxed">
-                                            {metStadLink(alinea, project)}
-                                        </p>
-                                    ))}
-                                </motion.div>
-                            )}
-
-                            {/* Blokjes met een tussenkop en een interne link (optioneel per case) */}
-                            {project.detail?.secties && project.detail.secties.length > 0 && (
-                                <motion.div variants={fadeUp} className="space-y-10">
-                                    {project.detail.secties.map((sectie) => (
-                                        <div key={sectie.kop} className="space-y-3">
-                                            <h3 className="text-2xl font-bold font-display leading-tight">{sectie.kop}</h3>
-                                            <p className="text-lg text-muted-foreground font-light leading-relaxed">{sectie.tekst}</p>
-                                        </div>
-                                    ))}
-                                    {project.detail.link && (
-                                        <p className="text-lg font-light leading-relaxed">
-                                            {project.detail.link.intro}{" "}
-                                            <Link
-                                                to={project.detail.link.naar}
-                                                className="font-medium text-[hsl(var(--sw-green))] underline underline-offset-4 transition-colors hover:text-foreground"
-                                            >
-                                                {project.detail.link.label}
-                                            </Link>
-                                        </p>
-                                    )}
-                                </motion.div>
-                            )}
-
-                            {project.detail?.goal && (
-                                <motion.div variants={fadeUp} className="space-y-4 border-t border-border/60 pt-12">
-                                    <h3 className="text-2xl font-bold font-display leading-tight">Het doel</h3>
-                                    <p className="text-muted-foreground font-light leading-relaxed whitespace-pre-wrap">{metStadLink(project.detail.goal, project)}</p>
-                                </motion.div>
-                            )}
-
-                            {project.detail?.idea && (
-                                <motion.div variants={fadeUp} className="space-y-4 border-t border-border/60 pt-12">
-                                    <h3 className="text-2xl font-bold font-display leading-tight">Het idee</h3>
-                                    <p className="text-muted-foreground font-light leading-relaxed whitespace-pre-wrap">{project.detail.idea}</p>
-                                </motion.div>
-                            )}
-
-                            {/* Het jaar staat in de kernfeiten; alleen zonder kernfeiten hier nog los. */}
-                            {project.detail?.year && !project.kernfeiten && (
-                                <motion.p variants={fadeUp} className="border-t border-border/60 pt-8 text-muted-foreground font-light">
-                                    Opgeleverd in {project.detail.year}
-                                </motion.p>
-                            )}
-                        </div>
-                    </motion.div>
-                </section>
-            )}
-
-            {/* Case Section */}
-            {!telefoon && (
-            <section className="pb-32 border-t border-border/50 pt-20">
-                <div className="container mx-auto px-6">
-                    <div className="flex flex-col md:flex-row gap-12 lg:gap-24">
-                        {/* Sticky Left Column: Image */}
-                        <div className="w-full md:w-1/2 lg:w-3/5">
-                            <div className="sticky top-32">
-                                <motion.div
-                                    initial={{ opacity: 0, scale: 0.95 }}
-                                    whileInView={{ opacity: 1, scale: 1 }}
-                                    viewport={{ once: true }}
-                                    transition={{ duration: 0.6, ease: easings.easeOutExpo }}
-                                    className="rounded-2xl overflow-hidden bg-secondary"
-                                >
-                                    <img
-                                        src={project.image}
-                                        alt={project.title}
-                                        className="w-full h-auto object-cover"
-                                    />
-                                </motion.div>
-                            </div>
-                        </div>
-
-                        {/* Scrolling Right Column: Details */}
-                        <div className="w-full md:w-1/2 lg:w-2/5 space-y-16">
-                            <div className="space-y-6">
-                                <h2 className="text-3xl font-bold font-display leading-tight">
-                                    Over {project.title}
-                                </h2>
-                                <p className="text-lg text-muted-foreground font-light leading-relaxed whitespace-pre-wrap">
-                                    {project.detail?.details ? metStadLink(project.detail.details, project) : "Gegevens volgen nog..."}
-                                </p>
-                            </div>
-
-                            <div className="grid grid-cols-1 gap-12">
-                                <div className="flex gap-4">
-                                    <div className="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center shrink-0">
-                                        <Calendar className="w-5 h-5 text-accent" />
-                                    </div>
-                                    <div>
-                                        <h4 className="text-lg font-bold mb-2 uppercase text-sm tracking-wide">Jaar</h4>
-                                        <p className="text-muted-foreground font-light">{project.detail?.year || "2024"}</p>
-                                    </div>
-                                </div>
-
-                                <div className="flex gap-4">
-                                    <div className="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center shrink-0">
-                                        <Target className="w-5 h-5 text-accent" />
-                                    </div>
-                                    <div>
-                                        <h4 className="text-lg font-bold mb-2 uppercase text-sm tracking-wide">Het Doel</h4>
-                                        <p className="text-muted-foreground font-light leading-relaxed">
-                                            {project.detail?.goal ? metStadLink(project.detail.goal, project) : "Gegevens volgen nog..."}
-                                        </p>
-                                    </div>
-                                </div>
-
-                                <div className="flex gap-4">
-                                    <div className="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center shrink-0">
-                                        <Lightbulb className="w-5 h-5 text-accent" />
-                                    </div>
-                                    <div>
-                                        <h4 className="text-lg font-bold mb-2 uppercase text-sm tracking-wide">Het Idee</h4>
-                                        <p className="text-muted-foreground font-light leading-relaxed">
-                                            {project.detail?.idea || "Gegevens volgen nog..."}
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-
-                            {/* Specific details could go here */}
-                        </div>
-                    </div>
-                </div>
-            </section>
-            )}
-
-            {/* Gallery Section */}
-            {project.gallery && project.gallery.length > 0 && (
-                <section className="flex flex-col gap-0 pb-20 md:pb-32">
-                    {project.gallery.map((img, index) => (
-                        <motion.div
-                            key={index}
-                            initial={{ opacity: 0 }}
-                            whileInView={{ opacity: 1 }}
-                            viewport={{ once: true, margin: "-100px" }}
-                            transition={{
-                                duration: 1,
-                                ease: easings.easeOutExpo
-                            }}
-                            className="w-full lg:h-screen overflow-hidden"
-                        >
-                            <img
-                                src={img}
-                                alt={project.alts?.gallery?.[index] ?? `${project.title} - ${project.category} case study afbeelding ${index + 1}`}
-                                className="w-full h-auto lg:h-full object-cover object-top"
-                                loading="lazy"
-                            />
-                        </motion.div>
-                    ))}
-                </section>
-            )}
-
-            {/* Techniek achter Puur in Harmonie: één blok, responsief met CSS. Op mobiel
-                staat de tekst los, vanaf md ligt hij naast de telefoonfoto. */}
-            {project.slug === "puur-in-harmonie" && (
-                <section className="w-full bg-secondary/50">
-                    <div className="relative mx-auto max-w-[1920px] overflow-hidden md:min-h-[80vh]">
-                        <img
-                            src={puurMobiel2Img}
-                            alt={project.alts?.extra ?? `${project.title} - mobiele weergave`}
-                            loading="lazy"
-                            className="absolute right-0 top-0 hidden h-full w-auto max-w-[55%] object-contain object-right-bottom pt-16 pr-12 md:block"
-                        />
-                        <motion.div
-                            className="relative z-10 flex items-center py-12 md:min-h-[80vh] md:py-0"
-                            initial="hidden"
-                            whileInView="visible"
-                            viewport={{ once: true, margin: "-100px" }}
-                            variants={staggerContainer}
-                        >
-                            <div className="container mx-auto px-6">
-                                <div className="md:max-w-[40%]">
-                                    <motion.div variants={fadeUp} className="mb-4 flex flex-wrap gap-2 md:mb-6">
-                                        {["Clean Code", "Webshop via Stripe"].map((tag) => (
-                                            <Badge key={tag} variant="outline" className="text-xs font-medium tracking-wide px-3 py-1 border-foreground/20">
-                                                {tag}
-                                            </Badge>
-                                        ))}
-                                    </motion.div>
-                                    <motion.h2 className="mb-4 text-2xl font-bold font-display leading-tight md:mb-6 md:text-3xl lg:text-4xl" variants={fadeUp}>
-                                        Schone code voor een puur merk: de techniek achter Puur in Harmonie
-                                    </motion.h2>
-                                    <motion.p className="text-sm text-muted-foreground font-light leading-relaxed md:text-base lg:text-lg" variants={fadeUp}>
-                                        Net als de visie van het merk, is deze opzet vrij van onnodige toevoegingen: een webshop met Stripe-betalingen op een React-architectuur zonder plugins, overdraagbaar via GitHub.
-                                    </motion.p>
-                                </div>
-                            </div>
-                        </motion.div>
-                    </div>
-                </section>
-            )}
-
-            {/* Klantquote: alleen bij cases met een echte review */}
-            {project.review && <KlantQuote tekst={project.review.tekst} naam={project.review.naam} />}
-
-            {/* Met dank aan / Credits */}
-            {project.credits && (
-                <motion.section
-                    className="py-20 md:py-28 border-t border-border/50"
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true, margin: "-100px" }}
-                    variants={staggerContainer}
-                >
-                    <div className="container mx-auto px-6">
-                        <div className="max-w-3xl mx-auto text-center">
-                            <motion.h2
-                                className="text-3xl md:text-4xl font-bold font-display leading-tight mb-4"
-                                variants={fadeUp}
-                            >
-                                {project.credits.intro} {project.credits.name}
-                            </motion.h2>
-                            <motion.p
-                                className="text-lg text-muted-foreground font-light leading-relaxed mb-8"
-                                variants={fadeUp}
-                            >
-                                Een waardevolle samenwerkingspartner die heeft bijgedragen aan de realisatie van dit project.
-                            </motion.p>
-                            <motion.div variants={fadeUp}>
-                                <a
-                                    href={project.credits.url}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-border hover:border-accent hover:text-accent transition-colors text-sm font-medium"
-                                >
-                                    {project.credits.company}
-                                    <ExternalLink className="w-4 h-4" />
-                                </a>
-                            </motion.div>
-                        </div>
-                    </div>
-                </motion.section>
-            )}
-
-            <Footer />
-        </div>
+      <PaginaNieuw>
+        <PaginaKop titel="Project niet" woord="gevonden." intro="Je wordt teruggestuurd naar de portfolio." />
+      </PaginaNieuw>
     );
+  }
+
+  const { detail, review, credits, alts } = project;
+  const mockup = caseMockups[project.slug];
+  const toestel = mockup?.toestel && mockup.toestel !== "monitor" ? toestellen[mockup.toestel] : undefined;
+  const telefoon = caseTelefoons[project.slug];
+  const voorNa = caseVoorNa[project.slug];
+  const volgende = projects[(nummer + 1) % projects.length]!;
+  // Het laatste woord van de naam komt in het lichte vlak: "Taxi" + "Drechterland".
+  const woorden = project.title.split(" ");
+  const woord = woorden.pop()!;
+
+  return (
+    <PaginaNieuw className="hp-case">
+      <SEOHead
+        title={`${project.title} | Portfolio - Nieuwblik`}
+        description={caseBeschrijving(project)}
+        keywords={project.tags?.join(", ")}
+        canonicalUrl={`${SITE_URL}/portfolio/${project.slug}`}
+        ogImage={caseAfbeelding(project)}
+        structuredData={{
+          "@context": "https://schema.org",
+          "@type": "CreativeWork",
+          name: project.title,
+          description: project.description,
+          image: project.image,
+          url: `${SITE_URL}/portfolio/${project.slug}`,
+          creator: { "@type": "Organization", name: "Nieuwblik", url: SITE_URL },
+          ...(project.detail?.year ? { dateCreated: project.detail.year } : {}),
+        }}
+        breadcrumbs={[
+          { name: "Home", url: SITE_URL },
+          { name: "Portfolio", url: `${SITE_URL}/portfolio` },
+          { name: project.title, url: `${SITE_URL}/portfolio/${project.slug}` },
+        ]}
+      />
+
+      {mockup && toestel && (
+        <CaseToestel toestel={toestel} scherm={mockup} alt={alts?.hero ?? `Website van ${project.title} op een ${["tablet", "laptop"].includes(toestel.naam) ? toestel.naam : "monitor"}`} />
+      )}
+      {mockup && !toestel && <CaseMockup scherm={mockup} alt={alts?.hero ?? `Website van ${project.title} op een monitor`} />}
+
+      <PaginaKop
+        className={`hp-kop--case${mockup ? "" : " hp-kop--bovenaan"}`}
+        titel={woorden.join(" ")}
+        woord={woord}
+        intro={project.description}
+        beeld={<CaseKernfeiten project={project} />}
+      >
+        <div className="hn-acties">
+          <Link to="/contact" className="hn-cta">
+            <span>Dit wil ik ook</span>
+          </Link>
+          <a href={project.url} target="_blank" rel="noopener noreferrer" className="hn-cta hn-cta--lijn">
+            <span>Bekijk live website</span>
+          </a>
+        </div>
+      </PaginaKop>
+
+      <section className="hp-licht hp-case__verhaal">
+        {telefoon ? (
+          <CaseTelefoon foto={telefoon} alt={alts?.telefoon ?? `Mobiele website van ${project.title} op een iPhone`} />
+        ) : (
+          <img className="hp-case__beeld" src={project.image} srcSet={project.imageSet} sizes="(min-width: 1024px) 50vw, 100vw" width={1600} height={1000} alt={project.title} loading="lazy" decoding="async" />
+        )}
+        <div className="hp-case__tekst">
+          <h2 className="hn-kop">Over {project.title}</h2>
+          {detail?.details.split("\n\n").map((alinea) => <p key={alinea}>{metStadLink(alinea, project)}</p>)}
+          {detail?.secties?.map((s) => (
+            <div key={s.kop}>
+              <h3>{s.kop}</h3>
+              <p>{s.tekst}</p>
+            </div>
+          ))}
+          {detail?.link && (
+            <p>
+              {detail.link.intro}{" "}
+              <Link to={detail.link.naar} className="hp-link">
+                {detail.link.label}
+              </Link>
+            </p>
+          )}
+        </div>
+      </section>
+
+      {detail && (
+        <section className="hp-licht hp-case__doel">
+          <div className="container">
+            <div>
+              <h2>Het doel</h2>
+              <p>{metStadLink(detail.goal, project)}</p>
+            </div>
+            <div>
+              <h2>Het idee</h2>
+              <p>{detail.idea}</p>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Voor en na: de oude en de nieuwe site in één scherm, met een schuif ertussen. */}
+      {voorNa && <CaseVoorNa toestel={toestellen[voorNa.toestel]} beelden={voorNa} alt={`De oude en de nieuwe website van ${project.title}`} />}
+
+      {project.slug === "puur-in-harmonie" && (
+        <Donker className="hp-case__techniek">
+          <div>
+            <h2 className="hn-kop">Schone code voor een puur merk: de techniek achter Puur in Harmonie</h2>
+            <p>
+              Net als de visie van het merk, is deze opzet vrij van onnodige toevoegingen: een webshop met Stripe-betalingen op een React-architectuur zonder plugins, overdraagbaar via GitHub.
+            </p>
+            <p>Clean Code, Webshop via Stripe</p>
+          </div>
+          <img src={puurMobiel2Img} alt={alts?.extra ?? `${project.title} - mobiele weergave`} loading="lazy" decoding="async" />
+        </Donker>
+      )}
+
+      {review && (
+        <Donker className="hp-case__quote">
+          <figure>
+            <blockquote>
+              <p>“{review.tekst}”</p>
+            </blockquote>
+            <figcaption>{review.naam}, Google-review</figcaption>
+          </figure>
+        </Donker>
+      )}
+
+      {credits && (
+        <Donker className="hp-case__dank">
+          <h2 className="hn-kop">
+            {credits.intro} {credits.name}
+          </h2>
+          <p>
+            Een waardevolle samenwerkingspartner die heeft bijgedragen aan de realisatie van dit project.{" "}
+            <a href={credits.url} target="_blank" rel="noopener noreferrer" className="hp-link">
+              {credits.company}
+            </a>
+          </p>
+        </Donker>
+      )}
+
+      <section className="hn-sectie hp-licht hp-volgende">
+        <div className="container">
+          <CaseKaart project={volgende} sizes="(max-width: 899px) 92vw, 50vw" />
+          <Link to="/portfolio" className="hn-cta">
+            <span>Alle projecten bekijken</span>
+          </Link>
+        </div>
+      </section>
+
+      <Samenwerken />
+    </PaginaNieuw>
+  );
 };
 
 export default PortfolioDetail;

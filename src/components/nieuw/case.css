@@ -1,0 +1,55 @@
+/* Eén case (PortfolioDetail.tsx). De eerste sectie, het toestel, regelt zichzelf (CaseToestel, CaseMockup). */
+.hp-kop--case { padding-block: clamp(2.5rem, 4.5vw, 4.5rem); }
+.hp-kop--bovenaan { padding-top: calc(var(--header-height) + clamp(2.5rem, 5vw, 5rem)); }
+.hp-kernfeiten { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem 1.25rem; margin-top: clamp(2rem, 3.5vw, 3.25rem); padding-top: 1.5rem; border-top: 1px solid rgb(255 255 255 / .16); font-size: 1rem; line-height: 1.4; }
+.hp-kernfeiten dt { color: var(--wit-zacht); }
+.hp-kernfeiten dd { margin-top: .2rem; font-weight: 650; overflow-wrap: break-word; }
+.hp-kernfeiten > [data-breed] { grid-column: span 2; }
+.hp-kernfeiten a { text-decoration: underline; text-decoration-color: var(--mint); text-decoration-thickness: 2px; text-underline-offset: .22em; }
+@media (hover: hover) { .hp-kernfeiten a:hover { color: var(--mint); } }
+@media (min-width: 1024px) { .hp-kernfeiten { display: flex; justify-content: space-between; gap: 2.5rem; } .hp-kernfeiten > div { flex: 0 1 auto; max-width: 24rem; } .hp-kernfeiten dt { white-space: nowrap; } }
+
+/* De foto links en het hele verhaal rechts; is het verhaal langer, dan blijft de foto staan. */
+.hp-case__verhaal { display: flow-root; }
+.hp-case__beeld { width: 100%; height: auto; }
+.hp-case__tekst { padding: clamp(2.5rem, 5vw, 5rem) var(--hn-rand); }
+.hp-case__tekst > * + * { margin-top: 1.15rem; }
+.hp-case__tekst p { max-width: 40rem; color: rgb(29 31 32 / .86); text-wrap: pretty; }
+.hn .hp-case__tekst h2 { font-size: clamp(1.8rem, 2.6vw, 3rem); }
+.hn .hp-case__tekst h3 { margin-bottom: .45rem; font-size: 1.3rem; line-height: 1.2; letter-spacing: -.03em; }
+.hp-case__tekst .hp-link { color: var(--antraciet); font-weight: 600; text-decoration-color: hsl(160 84% 30%); }
+/* Doel en idee onder de foto en het verhaal, naast elkaar. */
+.hp-case__doel .container { display: grid; gap: 1.75rem; padding-block: clamp(2.25rem, 4vw, 4rem); }
+.hn .hp-case__doel h2 { margin-bottom: .6rem; font-size: clamp(1.4rem, 1.8vw, 2rem); line-height: 1.15; letter-spacing: -.04em; }
+.hp-case__doel p { max-width: 44rem; color: rgb(29 31 32 / .86); text-wrap: pretty; }
+@media (max-width: 1023px) { .hp-case__verhaal .hp-case__tekst { padding-bottom: 0; } }
+@media (min-width: 1024px) {
+  .hp-case__verhaal { display: flex; }
+  .hp-case .case-telefoon-kader { height: min(100svh, var(--foto-h)); }
+  .hp-case__beeld { width: 50%; align-self: center; }
+  .hp-case__tekst { flex: 1; align-self: center; padding-left: clamp(3rem, 5vw, 6rem); }
+}
+@media (min-width: 760px) { .hp-case__doel .container { grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 6vw, 7rem); } }
+
+/* De review, de dank en de techniek: donker, zonder kaders. */
+.hp-case :is(.hp-case__quote, .hp-case__dank, .hp-case__techniek) { padding-block: clamp(3rem, 5.5vw, 5.5rem); }
+.hp-case__quote blockquote { max-width: 34em; font-size: clamp(1.3rem, 2vw, 2.1rem); font-weight: 600; line-height: 1.3; letter-spacing: -.035em; text-indent: -.45em; text-wrap: pretty; }
+.hp-case__quote figcaption { margin-top: 1.1rem; color: var(--wit-zacht); }
+.hp-case__dank p, .hp-case__techniek p { max-width: 38rem; margin-top: 1rem; color: var(--wit-zacht); text-wrap: pretty; }
+.hp-case__techniek > .container { display: grid; gap: 2.5rem; align-items: center; }
+.hp-case__techniek img { width: auto; max-width: 100%; height: auto; max-height: 34rem; justify-self: center; }
+@media (min-width: 900px) { .hp-case__techniek > .container { grid-template-columns: 1.1fr 1fr; } }
+
+/* De volgende case: groot beeld met de naam ernaast. */
+.hp-case .hp-volgende { padding-block: clamp(2.5rem, 5vw, 5rem); border-top: 1px solid var(--lijn); }
+.hp-volgende .container { display: grid; gap: 2rem; justify-items: start; }
+.hp-volgende .hn-case { width: 100%; }
+.hn .hp-volgende .hn-case h2 { font-size: clamp(1.6rem, 3.1vw, 3.4rem); line-height: 1.05; letter-spacing: -.045em; }
+@media (min-width: 900px) {
+  .hp-volgende .hn-case { display: grid; grid-template-columns: 1.15fr 1fr; grid-template-rows: 1fr auto; column-gap: clamp(3rem, 5vw, 6rem); }
+  .hp-volgende .hn-case__beeld { grid-row: span 2; }
+  .hp-volgende .hn-case h2 { align-self: end; margin: 0; }
+  .hp-volgende .hn-case__wat { margin: .5rem 0 0; font-size: 1.125rem; padding-bottom: 5.5rem; }
+  .hp-volgende .container { position: relative; }
+  .hp-volgende .hn-cta { position: absolute; bottom: 0; left: calc(var(--hn-rand) + (100% - 2 * var(--hn-rand) - clamp(3rem, 5vw, 6rem)) * .53488 + clamp(3rem, 5vw, 6rem)); }
+}

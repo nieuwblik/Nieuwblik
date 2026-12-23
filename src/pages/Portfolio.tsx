@@ -1,105 +1,68 @@
+import { useRef, useState } from "react";
 import { SITE_URL } from "@/config/site";
-import Footer from "@/components/Footer";
-import Breadcrumb from "@/components/Breadcrumb";
 import SEOHead from "@/components/SEOHead";
-import PortfolioCard from "@/components/PortfolioCard";
-import { useState, useEffect } from "react";
-import { Dialog, DialogContent } from "@/components/ui/dialog";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { fadeUp, staggerContainer, staggerItem, scaleUp, easings } from "@/lib/motion";
-
-
+import Heuvel from "@/components/home/Heuvel";
+import Samenwerken from "@/components/home/Samenwerken";
+import CaseKaart from "@/components/nieuw/CaseKaart";
+import PaginaKop from "@/components/nieuw/PaginaKop";
+import PaginaNieuw from "@/components/nieuw/PaginaNieuw";
 import { projects } from "@/data/projects";
+import "@/components/nieuw/portfolio.css";
 
-// Merkkleuren voor de filterschakelaar.
-const SW_GREEN = "hsl(160, 84%, 16%)";
-const SW_RULE_16 = "hsla(160, 12%, 8%, 0.16)";
-
-// Import e-commerce listing images
 import kattenbakListingImg from "@/assets/projects/kattenbak-listing.webp";
+import kattenbakListingSet from "@/assets/projects/kattenbak-listing.webp?w=400;800;1400&format=webp&as=srcset";
 import hamburgerPressListingImg from "@/assets/projects/hamburger-press-listing.webp";
+import hamburgerPressListingSet from "@/assets/projects/hamburger-press-listing.webp?w=400;800;1400&format=webp&as=srcset";
 import schoenenWolListingImg from "@/assets/projects/schoenen-wol-listing.webp";
+import schoenenWolListingSet from "@/assets/projects/schoenen-wol-listing.webp?w=400;800;1400&format=webp&as=srcset";
 import pastamachineListingImg from "@/assets/projects/pastamachine-listing.webp";
+import pastamachineListingSet from "@/assets/projects/pastamachine-listing.webp?w=400;800;1400&format=webp&as=srcset";
 import compressorListingImg from "@/assets/projects/compressor-listing.webp";
+import compressorListingSet from "@/assets/projects/compressor-listing.webp?w=400;800;1400&format=webp&as=srcset";
 
+// De bestandsnamen van de drogerballen en de hamburgerpers zijn omgewisseld; de koppeling hieronder klopt.
+const LISTINGS = [
+  { titel: "Kattenbak - Movendo", tekst: "Professionele Amazon product listings voor slimme kattenbakken met complete product features en USP's.", beeld: kattenbakListingImg, set: kattenbakListingSet },
+  { titel: "Q-mate - Drogerballen", tekst: "Aantrekkelijke product listings voor duurzame drogerballen met focus op energiebesparing en kwaliteit.", beeld: hamburgerPressListingImg, set: hamburgerPressListingSet },
+  { titel: "Hamburgerpers - Kitchenz", tekst: "Visueel sterke Amazon listings voor premium hamburgerpers met duidelijke voordelen en gebruiksgemak.", beeld: schoenenWolListingImg, set: schoenenWolListingSet },
+  { titel: "Pastamachine - Kitchenz", tekst: "Complete product story voor premium pastamachines met gedetailleerde USP's en visuele features.", beeld: pastamachineListingImg, set: pastamachineListingSet },
+  { titel: "Compressor - Grobbie", tekst: "Technische product listings voor draagbare compressoren met focus op specificaties en gebruikstoepassingen.", beeld: compressorListingImg, set: compressorListingSet },
+];
+type Listing = (typeof LISTINGS)[number];
+
+const FILTERS = [
+  { id: "all", label: "Alles" },
+  { id: "websites", label: "Websites" },
+  { id: "e-commerce", label: "E-commerce" },
+];
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Portfolio - Nieuwblik",
+  "description": "Bekijk onze portfolio met succesvolle webdesign projecten, e-commerce oplossingen en branding cases.",
+  "url": `${SITE_URL}/portfolio`,
+  "mainEntity": {
+    "@type": "ItemList",
+    "itemListElement": projects.slice(0, 6).map((project, index) => ({
+      "@type": "CreativeWork",
+      "position": index + 1,
+      "name": project.title,
+      "description": project.description,
+      "url": project.url
+    }))
+  }
+};
+
+/** Portfolio: alle cases, drie naast elkaar, met daaronder een smalle strook met de e-commerce listings. */
 const Portfolio = () => {
-  // Dark CTA band: invert the fixed header while it's under it.
-  const [activeFilter, setActiveFilter] = useState<string>("all");
-  const [selectedImage, setSelectedImage] = useState<string | null>(null);
-  const shouldReduceMotion = useReducedMotion();
-  // Removed artificial loading state for instant rendering
-
-  const ecommerceListings = [
-    {
-      title: "Kattenbak - Movendo",
-      category: "E-commerce Listing",
-      description: "Professionele Amazon product listings voor slimme kattenbakken met complete product features en USP's.",
-      tags: ["E-commerce", "Product Listing", "Amazon Marketing"],
-      image: kattenbakListingImg,
-    },
-    {
-      title: "Q-mate - Drogerballen",
-      category: "E-commerce Listing",
-      description: "Aantrekkelijke product listings voor duurzame drogerballen met focus op energiebesparing en kwaliteit.",
-      tags: ["E-commerce", "Product Listing", "Duurzaam"],
-      image: hamburgerPressListingImg,
-    },
-    {
-      title: "Hamburgerpers - Kitchenz",
-      category: "E-commerce Listing",
-      description: "Visueel sterke Amazon listings voor premium hamburgerpers met duidelijke voordelen en gebruiksgemak.",
-      tags: ["E-commerce", "Product Listing", "Keukenartikelen"],
-      image: schoenenWolListingImg,
-    },
-    {
-      title: "Pastamachine - Kitchenz",
-      category: "E-commerce Listing",
-      description: "Complete product story voor premium pastamachines met gedetailleerde USP's en visuele features.",
-      tags: ["E-commerce", "Product Listing", "Premium Keuken"],
-      image: pastamachineListingImg,
-    },
-    {
-      title: "Compressor - Grobbie",
-      category: "E-commerce Listing",
-      description: "Technische product listings voor draagbare compressoren met focus op specificaties en gebruikstoepassingen.",
-      tags: ["E-commerce", "Product Listing", "Technologie"],
-      image: compressorListingImg,
-    }
-  ];
-
-  const filters = [
-    { id: "all", label: "Alles" },
-    { id: "websites", label: "Websites" },
-    { id: "e-commerce", label: "E-commerce" },
-  ];
-
-  const filteredProjects = activeFilter === "all"
-    ? projects
-    : projects.filter(project => project.filterCategory === activeFilter);
-
-  const showEcommerce = activeFilter === "all" || activeFilter === "e-commerce";
-  const showProjects = activeFilter !== "e-commerce";
-
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    "name": "Portfolio - Nieuwblik",
-    "description": "Bekijk onze portfolio met succesvolle webdesign projecten, e-commerce oplossingen en branding cases.",
-    "url": `${SITE_URL}/portfolio`,
-    "mainEntity": {
-      "@type": "ItemList",
-      "itemListElement": projects.slice(0, 6).map((project, index) => ({
-        "@type": "CreativeWork",
-        "position": index + 1,
-        "name": project.title,
-        "description": project.description,
-        "url": project.url
-      }))
-    }
-  };
+  const [filter, setFilter] = useState("all");
+  const [groot, setGroot] = useState<Listing>();
+  const venster = useRef<HTMLDialogElement>(null);
+  const cases = filter === "all" ? projects : projects.filter((p) => p.filterCategory === filter);
 
   return (
-    <div className="min-h-screen bg-background">
+    <PaginaNieuw>
       <SEOHead
         title="Portfolio | Website & Webshop Projecten Enkhuizen - Nieuwblik"
         description="Bekijk onze portfolio: websites en webshops uit West-Friesland. Van MKB tot e-commerce, ontdek wat ons webdesign bureau in Enkhuizen voor jou kan betekenen."
@@ -112,285 +75,63 @@ const Portfolio = () => {
         ]}
       />
 
-      {/* Breadcrumb */}
-      <section className="pt-32 pb-8 md:pb-12">
-        <div className="container mx-auto px-6">
-          <Breadcrumb items={[{ label: "Portfolio", path: "/portfolio" }]} />
+      <PaginaKop titel="Websites en webshops die wij" woord="maakten." intro="Ontdek hoe wij bedrijven helpen hun digitale doelen te bereiken." />
+
+      <Heuvel />
+      <section className="hn-sectie hp-licht hp-werk">
+        <div className="container">
+          <div className="hp-filter" role="group" aria-label="Filter projecten">
+            {FILTERS.map((f) => (
+              <button key={f.id} type="button" aria-pressed={filter === f.id} onClick={() => setFilter(f.id)}>
+                <span>{f.label}</span>
+              </button>
+            ))}
+          </div>
+
+          <ul key={filter} className="hn-cases">
+            {cases.map((p, i) => (
+              <li key={p.slug}>
+                <CaseKaart project={p} voorrang={i < 3} sizes="(max-width: 639px) 92vw, (max-width: 999px) 46vw, 30vw" />
+              </li>
+            ))}
+          </ul>
+
+          {filter !== "websites" && (
+            <div className="hp-listings">
+              <h2 className="hn-kop">E-commerce listings</h2>
+              <p className="hp-zacht">Professionele productpresentaties die verkopen stimuleren</p>
+              <ul>
+                {LISTINGS.map((l) => (
+                  <li key={l.titel}>
+                    <button
+                      type="button"
+                      aria-label={`${l.titel}: afbeelding vergroten`}
+                      onClick={() => {
+                        setGroot(l);
+                        venster.current?.showModal();
+                      }}
+                    >
+                      <img src={l.beeld} srcSet={l.set} sizes="(max-width: 899px) 60vw, 18vw" width={1400} height={788} alt={l.tekst} loading="lazy" decoding="async" />
+                      <span>{l.titel}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       </section>
 
-      {/* Hero Section */}
-      <motion.section
-        className="pb-20 md:pb-28"
-        initial="hidden"
-        animate="visible"
-        variants={staggerContainer}
-      >
-        <div className="container mx-auto px-6">
-          <motion.h1
-            className="text-display mb-6"
-            variants={fadeUp}
-          >
-            Bewezen successen die spreken
-          </motion.h1>
-          <motion.p
-            className="text-xl md:text-2xl text-muted-foreground max-w-3xl font-light"
-            variants={fadeUp}
-          >
-            Elk project vertelt een uniek verhaal van groei, creativiteit en resultaat. Ontdek hoe wij bedrijven helpen hun digitale doelen te bereiken.
-          </motion.p>
-        </div>
-      </motion.section>
+      {/* Een klik ergens in het venster, of Escape, sluit het. */}
+      <dialog ref={venster} className="hp-venster" aria-label={groot?.titel} onClick={() => venster.current?.close()}>
+        {groot && <img src={groot.beeld} width={1400} height={788} alt={groot.tekst} />}
+        <button type="button" className="hn-cta">
+          <span>Sluiten</span>
+        </button>
+      </dialog>
 
-      {/* Filter Section */}
-      <motion.section
-        className="pb-12"
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.5, ease: easings.easeOutExpo }}
-      >
-        <div className="container mx-auto px-6">
-          {/* Rustige schakelaar: één witte houder, de actieve keuze in het
-              donkergroen. Geen schaduw of optillen; kleur via CSS-transities,
-              zodat er na het hoveren geen kleur blijft hangen. */}
-          <div className="flex justify-center">
-            <div
-              role="group"
-              aria-label="Filter projecten"
-              className="inline-flex flex-wrap justify-center gap-1 rounded-full border bg-white p-1"
-              style={{ borderColor: SW_RULE_16 }}
-            >
-              {filters.map((filter) => {
-                const active = activeFilter === filter.id;
-                return (
-                  <button
-                    key={filter.id}
-                    type="button"
-                    onClick={() => setActiveFilter(filter.id)}
-                    aria-pressed={active}
-                    className={`font-epilogue rounded-full px-5 py-2 text-sm font-medium transition-colors duration-200 ${
-                      active ? "text-white" : "text-[hsla(160,14%,7%,0.6)] hover:bg-[hsl(150,14%,97.5%)] hover:text-[hsl(160,14%,7%)]"
-                    }`}
-                    style={active ? { background: SW_GREEN } : undefined}
-                  >
-                    {filter.label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </motion.section>
-
-      {/* Portfolio Grid */}
-      <AnimatePresence mode="popLayout">
-        {showProjects && (
-          <motion.section
-            className="pb-20 md:pb-32"
-            key="projects"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2, ease: [0.25, 0.1, 0.25, 1] }}
-          >
-            <div className="container mx-auto px-6">
-              <motion.div
-                className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-16 md:gap-y-20"
-                layout
-                initial="hidden"
-                animate="visible"
-                variants={{
-                  hidden: { opacity: 0 },
-                  visible: {
-                    opacity: 1,
-                    transition: {
-                      staggerChildren: shouldReduceMotion ? 0 : 0.05,  // Faster stagger for switching
-                      delayChildren: 0
-                    }
-                  }
-                }}
-              >
-                {filteredProjects.map((project, index) => (
-                  <motion.div
-                    key={project.slug}  // Use slug for better key stability
-                    layout
-                    variants={{
-                      hidden: { opacity: 0, scale: shouldReduceMotion ? 1 : 0.95 },
-                      visible: {
-                        opacity: 1,
-                        scale: 1,
-                        transition: {
-                          duration: 0.3,  // Faster for switching
-                          ease: [0.25, 0.1, 0.25, 1]
-                        }
-                      }
-                    }}
-                    exit={{
-                      opacity: 0,
-                      scale: shouldReduceMotion ? 1 : 0.95,
-                      transition: { duration: 0.2 }
-                    }}
-                    style={{ willChange: 'transform, opacity' }}
-                  >
-                    <PortfolioCard
-                      title={project.title}
-                      category={project.category}
-                      description={project.description}
-                      image={project.image}
-                      {...(project.imageSet ? { imageSet: project.imageSet } : {})}
-                      slug={project.slug}
-                      meta={project.tags.slice(0, 2).join(" · ")}
-                      priority={index < 2}
-                    />
-                  </motion.div>
-                ))}
-              </motion.div>
-            </div>
-          </motion.section>
-        )}
-      </AnimatePresence>
-
-      {/* E-commerce Listings Section */}
-      <AnimatePresence mode="popLayout">
-        {showEcommerce && (
-          <motion.section
-            className="pb-20 md:pb-32"
-            key="ecommerce"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-          >
-            <div className="container mx-auto px-6">
-              <motion.div
-                className="mb-12"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 0.5, ease: easings.easeOutExpo }}
-              >
-                <h2 className="text-3xl md:text-4xl font-bold mb-4">E-commerce listings</h2>
-                <p className="text-muted-foreground text-lg font-light">
-                  Professionele productpresentaties die verkopen stimuleren
-                </p>
-              </motion.div>
-              <motion.div
-                className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12"
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: "-50px" }}
-                variants={{
-                  hidden: { opacity: 0 },
-                  visible: {
-                    opacity: 1,
-                    transition: {
-                      staggerChildren: shouldReduceMotion ? 0 : 0.08,
-                      delayChildren: 0.1
-                    }
-                  }
-                }}
-              >
-                {ecommerceListings.map((listing, index) => (
-                  <motion.div
-                    key={listing.title}
-                    className="group cursor-pointer block"
-                    onClick={() => setSelectedImage(listing.image)}
-                    variants={{
-                      hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 30 },
-                      visible: {
-                        opacity: 1,
-                        y: 0,
-                        transition: {
-                          duration: 0.5,
-                          ease: [0.25, 0.1, 0.25, 1]
-                        }
-                      }
-                    }}
-                    style={{ willChange: 'transform, opacity' }}
-                  >
-                    <motion.div
-                      className="aspect-[4/3] bg-secondary rounded-lg mb-6 overflow-hidden relative"
-                      whileHover={shouldReduceMotion ? {} : {
-                        boxShadow: "0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)"
-                      }}
-                      transition={{ duration: 0.3, ease: easings.easeOutExpo }}
-                    >
-                      <motion.img
-                        src={listing.image}
-                        alt={listing.title}
-                        loading="lazy"
-                        decoding="async"
-                        width="800"
-                        height="600"
-                        className="w-full h-full object-cover object-top"
-                        whileHover={shouldReduceMotion ? {} : { scale: 1.08 }}
-                        transition={{ duration: 0.5, ease: easings.easeOutExpo }}
-                      />
-                      <motion.div
-                        className="absolute inset-0 bg-gradient-to-br from-accent/20 to-background/80 flex items-center justify-center"
-                        initial={{ opacity: 0 }}
-                        whileHover={{ opacity: 1 }}
-                        transition={{ duration: 0.3 }}
-                      >
-                        <motion.span
-                          className="text-sm font-medium bg-background px-6 py-3 rounded-full shadow-lg"
-                          initial={{ y: 10, opacity: 0 }}
-                          whileHover={{ y: 0, opacity: 1 }}
-                          transition={{ duration: 0.2, delay: 0.1 }}
-                        >
-                          Klik om te vergroten
-                        </motion.span>
-                      </motion.div>
-                    </motion.div>
-                    <div>
-                      <p className="text-sm text-accent font-light mb-2">{listing.category}</p>
-                      <h3 className="text-2xl font-semibold mb-2 group-hover:text-accent transition-colors">{listing.title}</h3>
-                      <p className="text-muted-foreground mb-4 font-light">{listing.description}</p>
-                      <div className="flex flex-wrap gap-2">
-                        {listing.tags.map((tag, idx) => (
-                          <motion.span
-                            key={idx}
-                            className="text-xs px-3 py-1 bg-secondary rounded-full text-muted-foreground"
-                            whileHover={shouldReduceMotion ? {} : { scale: 1.05 }}
-                            transition={{ duration: 0.2 }}
-                          >
-                            {tag}
-                          </motion.span>
-                        ))}
-                      </div>
-                    </div>
-                  </motion.div>
-                ))}
-              </motion.div>
-            </div>
-          </motion.section>
-        )}
-      </AnimatePresence>
-
-      {/* Image Modal */}
-      <Dialog open={!!selectedImage} onOpenChange={() => setSelectedImage(null)}>
-        <DialogContent className="max-w-7xl w-[95vw] h-[95vh] p-0 overflow-hidden border-0">
-          <AnimatePresence>
-            {selectedImage && (
-              <motion.img
-                src={selectedImage}
-                alt="E-commerce listing"
-                className="w-full h-full object-contain"
-                loading="lazy"
-                decoding="async"
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.3, ease: easings.easeOutExpo }}
-              />
-            )}
-          </AnimatePresence>
-        </DialogContent>
-      </Dialog>
-
-      <Footer />
-    </div>
+      <Samenwerken />
+    </PaginaNieuw>
   );
 };
 
