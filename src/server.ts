@@ -92,7 +92,7 @@ function beschermPortaal(request: Request, response: Response): Response {
   if (!/^\/admin(\/|$)/.test(pad)) {
     if (!/(^|\.)nieuwblik\.com$/.test(url.hostname)) return response;
     const headers = new Headers(response.headers);
-    headers.set("Content-Security-Policy", "frame-ancestors 'self'");
+    headers.set("Content-Security-Policy", "frame-ancestors 'self'; object-src 'none'; base-uri 'self'");
     headers.set("Content-Security-Policy-Report-Only", PUBLIEK_CSP_RAPPORT);
     headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
     return new Response(response.body, {
@@ -103,6 +103,9 @@ function beschermPortaal(request: Request, response: Response): Response {
   }
   const headers = new Headers(response.headers);
   headers.set("Content-Security-Policy", PORTAAL_FRAMES);
+  headers.set("X-Robots-Tag", "noindex, nofollow");
+  headers.set("Cache-Control", "no-store");
+  headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
   return new Response(response.body, {
     status: response.status,
     statusText: response.statusText,

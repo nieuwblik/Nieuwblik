@@ -35,7 +35,7 @@ const IndustryLanding = ({ slug }: { slug: string }) => {
   const extra = getIndustryExtra(industry.slug);
   // De cases die bij deze branche horen eerst, aangevuld tot zes.
   const branchProjects = kiesCases(extra?.relevantCaseSlugs ?? []);
-  const relatedIndustries = getRelatedIndustrySlugs(industry.slug, 3)
+  const relatedIndustries = getRelatedIndustrySlugs(industry.slug, 7)
     .map((s) => getIndustryBySlug(s))
     .filter((i): i is NonNullable<typeof i> => Boolean(i));
   const graphJsonLd = {

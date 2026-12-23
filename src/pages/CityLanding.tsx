@@ -21,7 +21,7 @@ import { ProblemSolutionSection } from "@/components/ProblemSolutionSectionNew";
 import GoogleReviewMuur from "@/components/GoogleReviewMuur";
 import { AnimatedButton } from "@/components/ui/animated-button";
 import { getCityBySlug } from "@/data/cities";
-import { getCityExtra } from "@/data/cityExtras";
+import { buurplaatsen, getCityExtra } from "@/data/cityExtras";
 import { regioVanPlaats } from "@/data/regioLinks";
 import { companyInfo } from "@/config/company";
 
@@ -46,7 +46,7 @@ const CityLanding = ({ slug }: { slug: string }) => {
   const meta = getLandingMeta(city.slug);
   const seoTitle = lokaal?.title ?? meta?.title ?? city.title;
   const seoDescription = lokaal?.metaDescription ?? meta?.metaDescription ?? city.metaDescription;
-  const nearbyCities = (extra?.nearby ?? [])
+  const nearbyCities = buurplaatsen(city.slug)
     .map((s) => getCityBySlug(s))
     .filter((c): c is NonNullable<typeof c> => Boolean(c));
   const regio = regioVanPlaats(city.slug);

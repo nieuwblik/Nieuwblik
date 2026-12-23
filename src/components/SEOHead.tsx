@@ -180,7 +180,7 @@ const SEOHead = ({
     <script
       type="application/ld+json"
       id="structured-data"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(graph).replace(/</g, "\\u003c") }}
     />
   );
 };

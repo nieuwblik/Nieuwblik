@@ -45,6 +45,12 @@ export const Route = createFileRoute("/api/briefing")({
       GET: () => metodeNietToegestaan(),
       HEAD: () => metodeNietToegestaan(),
       POST: async ({ request }) => {
+        // Alleen vanaf onze eigen pagina's: een andere site kan zijn bezoekers de AI-kosten niet laten maken.
+        const herkomst = request.headers.get("sec-fetch-site");
+        if (herkomst && herkomst !== "same-origin") return Response.json({ error: "Geen toegang." }, { status: 403 });
+        if (Number(request.headers.get("content-length") ?? 0) > 16_000) {
+          return Response.json({ error: "Je invoer is te lang." }, { status: 413 });
+        }
         let body: unknown;
         try {
           body = await request.json();
@@ -93,6 +99,7 @@ export const Route = createFileRoute("/api/briefing")({
           messages: [{ role: "user", content: invoer }],
           abortSignal: request.signal,
           maxRetries: 0,
+          maxOutputTokens: 4000,
           providerOptions: {
             openai: {
               forceReasoning: true,

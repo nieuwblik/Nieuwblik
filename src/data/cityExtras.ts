@@ -7,6 +7,8 @@
 // Please double-check both before this ships — a wrong province or a
 // "nearby" town that isn't actually close is a factual claim on a public
 // page. `nearby` only ever references slugs that already exist in cities.ts.
+import { regioVanPlaats } from "@/data/regioLinks";
+
 export interface CityExtra {
   slug: string;
   region: string;
@@ -59,3 +61,15 @@ export const cityExtras: CityExtra[] = [
 
 export const getCityExtra = (slug: string): CityExtra | undefined =>
   cityExtras.find((e) => e.slug === slug);
+
+/**
+ * De plaatsen waar een plaatspagina naar linkt: eerst de buren hierboven, dan plaatsen die deze zelf als buur noemen en daarna
+ * de plaatsen die na deze in dezelfde regio staan, rondlopend. Zo krijgt elke plaats links van meerdere andere.
+ */
+export const buurplaatsen = (slug: string, aantal = 7): string[] => {
+  const regio = regioVanPlaats(slug)?.plaatsen ?? [];
+  const plek = regio.indexOf(slug);
+  const terug = cityExtras.filter((e) => e.nearby.includes(slug)).map((e) => e.slug);
+  const rond = [...regio.slice(plek + 1), ...regio.slice(0, Math.max(0, plek))];
+  return [...new Set([...(getCityExtra(slug)?.nearby ?? []), ...terug, ...rond])].filter((s) => s !== slug).slice(0, aantal);
+};
