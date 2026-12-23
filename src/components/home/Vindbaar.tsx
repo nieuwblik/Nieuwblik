@@ -69,16 +69,20 @@ const Vindbaar = () => {
   return (
     <section className="hn-sectie hn-vindbaar">
       <div className="container hn-vindbaar__tekst">
-        <h2 className="hn-kop">Overal vindbaar, van Google tot AI.</h2>
+        <h2 className="hn-kop">
+          Je klant zoekt je nu op Google of ChatGPT.{" "}
+          <span className="hn-heel">Vindt hij je ook?</span>
+        </h2>
         <p className="hn-lead">
           Klanten zoeken niet meer alleen via Google. Ze vragen ChatGPT, Claude
-          of Gemini om advies. Van klassieke SEO tot GEO voor{" "}
+          of Gemini om advies. Van{" "}
+          <Link to="/seo-noord-holland">klassieke SEO</Link> tot GEO voor{" "}
           <span className="hn-heel">AI-zoekmachines</span>: we bouwen je website
           zo dat elk platform hem begrijpt, indexeert en aanbeveelt.
         </p>
         <div className="hn-acties">
-          <Link to="/seo-noord-holland" className="hn-cta">
-            <span>SEO in Noord-Holland</span>
+          <Link to="/gratis-website-analyse" className="hn-cta">
+            <span>Laat het gratis nakijken</span>
           </Link>
         </div>
       </div>

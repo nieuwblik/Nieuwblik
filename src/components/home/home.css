@@ -106,8 +106,10 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
 /* De tekst staat op een breed scherm boven de rechterkolom van de lijst. */
 .hn-routes__kop { display: grid; gap: 1.1rem; }
 .hn-routes__kop p { max-width: 36rem; color: var(--wit-zacht); text-wrap: pretty; }
-.hn-routes__kop a { color: var(--wit); text-decoration: underline; text-decoration-color: var(--mint); text-decoration-thickness: 2px; text-underline-offset: .22em; }
-@media (hover: hover) { .hn-routes__kop a:hover { color: var(--mint); } }
+.hn-vindbaar .hn-lead a { color: var(--antraciet); }
+.hn-routes__kop a { color: var(--wit); }
+:is(.hn-routes__kop, .hn-vindbaar .hn-lead) a { text-decoration: underline; text-decoration-color: var(--mint); text-decoration-thickness: 2px; text-underline-offset: .22em; }
+@media (hover: hover) { .hn-routes__kop a:hover { color: var(--mint); } .hn-vindbaar .hn-lead a:hover { color: hsl(160 84% 24%); } }
 @media (min-width: 1100px) {
   .hn-routes__kop { grid-template-columns: clamp(1.1rem, 1.5vw, 1.4rem) minmax(0, 1.3fr) minmax(0, 1fr); gap: 0 clamp(1.1rem, 1.8vw, 1.75rem); align-items: end; }
   .hn-routes__kop h2 { grid-column: 1 / 3; }
