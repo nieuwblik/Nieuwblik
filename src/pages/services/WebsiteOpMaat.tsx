@@ -7,8 +7,7 @@ import { Werkwijze } from "@/components/nieuw/DienstDelen";
 import KlantCarousel from "@/components/nieuw/KlantCarousel";
 import PaginaNieuw from "@/components/nieuw/PaginaNieuw";
 import { LichteSectie, SectieKop } from "@/components/nieuw/Sectie";
-import VinkjesLijst from "@/components/nieuw/Vinkjes";
-import { DienstHero } from "@/components/dienst/DienstBlokken";
+import { DienstHero, Inbegrepen } from "@/components/dienst/DienstBlokken";
 import { BeeldSectie, BlokLijst, BlokTekst } from "@/components/dienst/BeeldBlok";
 
 // Tool logos
@@ -114,18 +113,13 @@ const WebsiteOpMaat = () => {
 
       <Werkwijze titel="Het website project stappenplan" intro="Transparant en efficiënt: zo bouwen wij jouw website" stappen={steps} />
 
-      <LichteSectie>
-        <div className="hl-duo dv-inbegrepen">
-          <div>
-            <SectieKop titel="Wat is inbegrepen?" intro={<>Vanaf {euroTeken(PRIJZEN.starter)}, binnen {LEVERTIJD.standaard} live.</>} />
-            <AnimatedButton to="/contact">Ontvang een offerte</AnimatedButton>
-          </div>
-          <div>
-            <VinkjesLijst items={inbegrepen} />
-            <p className="hp-zacht">Ook mogelijk: webshop, AI-chatbot, meerdere talen, CMS of animaties.</p>
-          </div>
-        </div>
-      </LichteSectie>
+      <Inbegrepen
+        titel="Wat is inbegrepen?"
+        intro={<>Vanaf {euroTeken(PRIJZEN.starter)}, binnen {LEVERTIJD.standaard} live.</>}
+        knop="Ontvang een offerte"
+        punten={inbegrepen}
+        ook="Ook mogelijk: webshop, AI-chatbot, meerdere talen, CMS of animaties."
+      />
 
       <LichteSectie className="hp-carouselsectie">
         <SectieKop

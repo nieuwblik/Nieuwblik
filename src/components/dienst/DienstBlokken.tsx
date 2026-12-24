@@ -80,28 +80,20 @@ export const Stappen = ({ items }: { items: { title: string; description: string
   <Rijen items={items.map((s) => ({ titel: s.title, tekst: s.description }))} genummerd />
 );
 
-/** Wat erbij hoort en wat erbij kan. */
-export const Inbegrepen = ({
-  standaardTitel,
-  standaard,
-  extraTitel,
-  extra,
-}: {
-  standaardTitel: string;
-  standaard: string[];
-  extraTitel: string;
-  extra: string[];
-}) => (
-  <div className="hl-twee">
-    <div>
-      <h3>{standaardTitel}</h3>
-      <VinkjesLijst items={standaard} />
+/** Wat erbij hoort: links kop, prijs of termijn en knop, rechts de punten als regels met eronder wat er ook kan. */
+export const Inbegrepen = ({ titel, intro, knop, punten, ook }: { titel: string; intro: ReactNode; knop: string; punten: string[]; ook: string }) => (
+  <LichteSectie>
+    <div className="hl-duo dv-inbegrepen">
+      <div>
+        <SectieKop titel={titel} intro={intro} />
+        <AnimatedButton to="/contact">{knop}</AnimatedButton>
+      </div>
+      <div>
+        <VinkjesLijst items={punten} />
+        <p className="hp-zacht">{ook}</p>
+      </div>
     </div>
-    <div>
-      <h3>{extraTitel}</h3>
-      <VinkjesLijst items={extra} plus />
-    </div>
-  </div>
+  </LichteSectie>
 );
 
 /** Prijs- of offerteblok: een donker vlak met de knop ernaast. */

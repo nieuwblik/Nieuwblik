@@ -6,8 +6,8 @@ import { kiesCases } from "@/lib/cases";
 import Samenwerken from "@/components/home/Samenwerken";
 import { VierCases, VragenMetIntro, Werkwijze } from "@/components/nieuw/DienstDelen";
 import PaginaNieuw from "@/components/nieuw/PaginaNieuw";
-import { LichteSectie, SectieKop } from "@/components/nieuw/Sectie";
-import { DienstHero, GroenPaneel, Inbegrepen, Quote } from "@/components/dienst/DienstBlokken";
+import { LichteSectie } from "@/components/nieuw/Sectie";
+import { DienstHero, Inbegrepen, Quote } from "@/components/dienst/DienstBlokken";
 import { projects } from "@/data/projects";
 import { BeeldSectie, BlokLijst, BlokTekst } from "@/components/dienst/BeeldBlok";
 
@@ -55,24 +55,13 @@ const Webshops = () => {
   }];
 
 
-  const includedStandard = [
-  "Volledig responsive webshop design",
-  "Productcatalogus met varianten",
-  "Veilige checkout met iDEAL & Klarna",
-  "Voorraadbeheer systeem",
-  "Automatische orderbevestigingen",
-  "SEO-geoptimaliseerde productpagina's",
-  "Google Analytics e-commerce tracking",
-  "SSL-certificaat & beveiliging"];
-
-
-  const optionalModules = [
-  "Koppeling met boekhoudpakket",
-  "Dropshipping integratie",
-  "Loyalty programma",
-  "Abandoned cart e-mails",
-  "Product reviews systeem",
-  "Meertalige webshop"];
+  const inbegrepen = [
+  "Ontwerp voor telefoon en computer",
+  "Producten met varianten en voorraad",
+  "Betalen met iDEAL en Klarna",
+  "Automatische bestelbevestigingen",
+  "Goede basis voor Google",
+  "SSL en beveiliging"];
 
 
   const faqs = [
@@ -151,23 +140,15 @@ const Webshops = () => {
 
       <Werkwijze titel="Zo bouwen wij jouw webshop" intro="Van idee tot verkopende webshop in vier stappen" stappen={steps} />
 
-      <LichteSectie>
-        <SectieKop titel="Wat zit er in jouw webshop?" intro="Complete webshop oplossing zonder verborgen kosten" />
-        <Inbegrepen
-          standaardTitel="Standaard inbegrepen"
-          standaard={includedStandard}
-          extraTitel="Optionele uitbreidingen"
-          extra={optionalModules}
-        />
-      </LichteSectie>
-
-      <GroenPaneel
-        titel="Klaar om online te verkopen?"
-        tekst={<>Laten we bespreken hoe jouw webshop eruit moet zien. Webshops vanaf {euroTeken(PRIJZEN.webshopVanaf)}.</>}
-        knop={{ label: "Vraag een offerte aan", to: "/contact" }}
+      <Inbegrepen
+        titel="Wat zit er in jouw webshop?"
+        intro={<>Vanaf {euroTeken(PRIJZEN.webshopVanaf)}, standaard binnen {LEVERTIJD.standaard} live.</>}
+        knop="Vraag een offerte aan"
+        punten={inbegrepen}
+        ook="Ook mogelijk: koppeling met je boekhouding, dropshipping, een spaarprogramma, reviews of meerdere talen."
       />
 
-      <VierCases titel="Recente webshop projecten" intro="Bekijk enkele van onze succesvolle e-commerce projecten" cases={cases} />
+      <VierCases titel="Recente webshop projecten" cases={cases} />
 
       <VragenMetIntro intro="Alles wat je wilt weten over onze webshops" vragen={faqs} />
 

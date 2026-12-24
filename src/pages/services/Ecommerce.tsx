@@ -6,7 +6,7 @@ import Samenwerken from "@/components/home/Samenwerken";
 import { VragenMetIntro, Werkwijze } from "@/components/nieuw/DienstDelen";
 import PaginaNieuw from "@/components/nieuw/PaginaNieuw";
 import { LichteSectie, SectieKop } from "@/components/nieuw/Sectie";
-import { DienstHero, GroenPaneel, Inbegrepen, Quote } from "@/components/dienst/DienstBlokken";
+import { DienstHero, Inbegrepen, Quote } from "@/components/dienst/DienstBlokken";
 import { BeeldSectie, BlokLijst, BlokTekst } from "@/components/dienst/BeeldBlok";
 import "@/components/nieuw/portfolio.css";
 
@@ -63,8 +63,7 @@ const Ecommerce = () => {
     description: "Alle bestanden in de juiste formaten, klaar voor upload of productie."
   }];
 
-  const includedStandard = ["Professionele product listings", "Marketplace-ready afbeeldingen", "Conversiegerichte productbeschrijvingen", "A+ content / Enhanced Brand Content", "Productverpakking design", "E-books en digital downloads", "Print-ready bestanden", "Revisierondes inbegrepen"];
-  const optionalModules = ["3D product visualisaties", "Video productpresentaties", "Lifestyle fotografie", "Meertalige listings", "Brandbook & richtlijnen", "Maandelijkse optimalisatie"];
+  const inbegrepen = ["Teksten en beelden voor Amazon en Bol.com", "A+ content voor Amazon", "Verpakkingen, klaar voor de drukker", "E-books en downloads", "Alle bestanden in het juiste formaat", "3 correctierondes"];
 
   const faqs = [{
     question: "Wat maken jullie precies voor e-commerce?",
@@ -135,7 +134,7 @@ const Ecommerce = () => {
       </BeeldSectie>
 
       <LichteSectie>
-        <SectieKop titel="Onze e-commerce projecten" intro="Professionele listings die daadwerkelijk verkopen" />
+        <SectieKop titel="Onze e-commerce projecten" />
         <div className="hp-listings dv-listings">
           <ul>
             {LISTINGS.map((l) => (
@@ -168,20 +167,12 @@ const Ecommerce = () => {
 
       <Werkwijze titel={<>Onze <span className="whitespace-nowrap">e-commerce</span> aanpak</>} intro="Gestructureerd naar meetbare resultaten" stappen={steps} />
 
-      <LichteSectie>
-        <SectieKop titel="Wat we voor je regelen" intro="Complete e-commerce oplossingen op maat" />
-        <Inbegrepen
-          standaardTitel="Kernonderdelen"
-          standaard={includedStandard}
-          extraTitel="Uitbreidingen"
-          extra={optionalModules}
-        />
-      </LichteSectie>
-
-      <GroenPaneel
-        titel="Klaar om je omzet te verdubbelen?"
-        tekst="Plan een vrijblijvend strategiegesprek en ontdek de groeikansen voor jouw business."
-        knop={{ label: "Plan een strategiegesprek", to: "/contact" }}
+      <Inbegrepen
+        titel="Wat we voor je regelen"
+        intro="Een listing is meestal binnen 1 tot 2 weken klaar."
+        knop="Plan een strategiegesprek"
+        punten={inbegrepen}
+        ook="Ook mogelijk: 3D-beelden, productvideo's, fotografie, meertalige listings of een brandbook."
       />
 
       <VragenMetIntro intro="Antwoorden op de meest voorkomende e-commerce vragen" vragen={faqs} />

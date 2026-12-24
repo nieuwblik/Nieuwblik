@@ -19,9 +19,9 @@ export const Werkwijze = ({ titel, intro, stappen }: { titel: ReactNode; intro: 
 );
 
 /** Vier recente cases naast elkaar, met de knop naar het portfolio. */
-export const VierCases = ({ titel, intro, cases }: { titel: string; intro: string; cases: Project[] }) => (
+export const VierCases = ({ titel, intro, cases }: { titel: string; intro?: string; cases: Project[] }) => (
   <LichteSectie className="dv-vier">
-    <SectieKop titel={titel} intro={intro} actie={<AnimatedButton to="/portfolio">Bekijk alle projecten</AnimatedButton>} />
+    <SectieKop titel={titel} {...(intro && { intro })} actie={<AnimatedButton to="/portfolio">Bekijk alle projecten</AnimatedButton>} />
     <CaseGrid projects={cases} />
   </LichteSectie>
 );
