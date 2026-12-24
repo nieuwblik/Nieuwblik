@@ -53,6 +53,8 @@ export interface BlogPost {
   /** Afmetingen van de omslagfoto: reserveert de ruimte (geen verspringing) en vult og:image. */
   imageWidth?: number;
   imageHeight?: number;
+  /** Dezelfde foto staat al in de tekst: toon de omslag alleen in het overzicht. */
+  omslagStaatInTekst?: boolean;
   seoTitle?: string;
   seoKeywords?: string;
 }
@@ -949,6 +951,7 @@ Twijfel je hoe jouw site ervoor staat? [Stuur je URL door](/gratis-website-analy
     slug: "kevin-mos-nieuwblik-hengelo-roadrace-2026",
     category: "Nieuwblik en projecten",
     image: omslagKevinMosOmslag,
+    omslagStaatInTekst: true,
     imageAlt: "De racemotor van Kevin Mos met het logo van Nieuwblik",
     imageWidth: 1200,
     imageHeight: 675,
@@ -1093,6 +1096,7 @@ Kevin, from everyone at Nieuwblik: thanks for the weekend. We'll be there again 
     slug: "nieuwblik-sponsort-vv-madjoe-heren-1",
     category: "Nieuwblik en projecten",
     image: omslagMadjoeOmslag,
+    omslagStaatInTekst: true,
     imageAlt: "Teamfoto van VV Madjoe Heren 1 met sponsor Nieuwblik",
     imageWidth: 1200,
     imageHeight: 675,

@@ -491,7 +491,7 @@ const BlogPost = () => {
           <Inhoudsopgave key={post.slug} items={koppen} />
 
           <article>
-            {post.image && (
+            {post.image && !post.omslagStaatInTekst && (
               <img
                 src={post.image}
                 alt={post.imageAlt ?? post.title.nl}
