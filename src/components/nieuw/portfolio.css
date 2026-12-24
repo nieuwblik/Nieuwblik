@@ -8,6 +8,7 @@
 @media (min-width: 900px) and (max-width: 1099px) { .hn:has(.hp-werk) .hp-kop h1 { max-width: 15em; } }
 .hp-werk { padding-top: clamp(1.75rem, 3.5vw, 3.5rem); }
 .hp-werk .hn-cases { margin-top: 1.75rem; gap: clamp(2rem, 3vw, 3.25rem) clamp(1rem, 1.5vw, 2.5rem); }
+.hp-werk > .container > .hn-cases:first-child { margin-top: 0; }
 /* Op telefoon twee naast elkaar: anders is de lijst van 24 cases eindeloos. */
 @media (max-width: 639px) {
   .hp-werk .hn-cases { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem .9rem; }
@@ -16,7 +17,7 @@
   .hp-werk .hn-case__pijl { display: none; }
 }
 
-/* Filter: de keuzevlakken van het contactformulier. */
+/* Filter van de blog: de keuzevlakken van het contactformulier. */
 .hp-filter { display: flex; flex-wrap: wrap; gap: .5rem; }
 .hp-filter button { min-height: 2.9rem; padding: .3rem 1.25rem 0; border: 1px solid rgb(29 31 32 / .26); border-radius: 4px; font-size: 1rem; font-weight: 600; letter-spacing: -.015em; cursor: pointer; transition: color .2s, background-color .2s, border-color .2s; }
 .hp-filter button[aria-pressed="true"] { color: #fff; background: hsl(160 84% 21%); border-color: hsl(160 84% 21%); }
@@ -24,7 +25,7 @@
 @media (hover: hover) { .hp-filter button[aria-pressed="false"]:hover { border-color: hsl(160 84% 21%); } }
 @media (max-width: 639px) { .hp-filter button { flex: 1 1 auto; padding-inline: .5rem; } }
 
-/* De listings: een smalle strook, op telefoon opzij te schuiven. */
+/* De listings op de e-commercepagina: een smalle strook, op telefoon opzij te schuiven. */
 .hp-listings { margin-top: clamp(3rem, 5vw, 5rem); padding-top: clamp(2rem, 3.5vw, 3.25rem); border-top: 1px solid var(--lijn); }
 .hn .hp-listings h2 { font-size: clamp(1.6rem, 2.2vw, 2.3rem); }
 .hp-listings p { margin-top: .5rem; }
