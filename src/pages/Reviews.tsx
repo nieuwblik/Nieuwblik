@@ -1,5 +1,4 @@
 import { useRef, useState } from "react";
-import { ArrowRight } from "lucide-react";
 import { SITE_URL } from "@/config/site";
 import { REVIEWS } from "@/config/business";
 import SEOHead from "@/components/SEOHead";
@@ -7,64 +6,21 @@ import { useDarkNavSection } from "@/components/TabNav";
 import Lint from "@/components/home/Lint";
 import { Muur, OpGoogle } from "@/components/home/Reviews";
 import Samenwerken from "@/components/home/Samenwerken";
+import KlantCarousel from "@/components/nieuw/KlantCarousel";
 import PaginaNieuw from "@/components/nieuw/PaginaNieuw";
-import { projects } from "@/data/projects";
-import { Link } from "@/lib/router-compat";
 import { googleReviews, type GoogleReview } from "@/data/googleReviews";
 import "@/components/nieuw/pagina.css";
 import "@/components/nieuw/reviews.css";
 
-/** Vier klanten met een case: hun website met de zin die eronder staat, letterlijk uit de review. */
-const MET_CASE: [naam: string, kern: string, slug: string][] = [
-  ["Trijntje Laan", "Het resultaat is prachtig geworden! Professioneel, stijlvol met mijn eigen handschrift.", "interieur-studio-laan"],
-  ["Niels van Esveld", "heel fijn en direct contact, handelt snel en luistert niet alleen naar je wens maar neemt ook initiatief.", "esveld-installatie"],
-  ["Danique Kwakman", "Er werd echt geluisterd naar mijn wensen en mijn visie is vertaald naar een professionele en mooie website.", "danique-kwakman"],
-  ["Jan Groen", "Nieuwblik heeft echt een hele mooie website in elkaar gezet  echt super blij mee bedankt !", "feigro-dakwerken"],
-];
-
-const zoek = (naam: string) => googleReviews.find((r) => r.naam === naam)!;
-const KLANTEN = MET_CASE.map(([naam, kern, slug]) => ({ review: zoek(naam), kern, project: projects.find((p) => p.slug === slug)! }));
-
-type Open = (review: GoogleReview) => void;
-
-/** De zin, de naam en een pijl die de hele review opent. */
-const Citaat = ({ review, kern, wie, open }: { review: GoogleReview; kern: string; wie?: string; open: Open }) => {
-  const plek = review.tekst.indexOf(kern);
-  const voor = plek > 0 ? review.tekst.slice(0, plek) : "";
-  const na = plek < 0 ? "" : review.tekst.slice(plek + kern.length);
-  return (
-    <>
-      <blockquote>
-        <p>
-          {voor && <span hidden>{voor}</span>}
-          <span className="hp-review__kern">{plek < 0 ? review.tekst : kern}</span>
-          {na && <span hidden>{na}</span>}
-        </p>
-      </blockquote>
-      <div className="hp-review__voet">
-        <p>
-          <strong>{review.naam}</strong>
-          {wie && <span>{wie}</span>}
-        </p>
-        {(voor || na) && (
-          <button type="button" aria-haspopup="dialog" aria-label={`Lees de hele review van ${review.naam}`} onClick={() => open(review)}>
-            <ArrowRight aria-hidden="true" />
-          </button>
-        )}
-      </div>
-    </>
-  );
-};
-
 /**
  * Reviews: de reviewmuur van de homepage als kop van de pagina, met alle Google-reviews uit src/data/googleReviews.ts,
- * letterlijk en server-side in de HTML. Een klik op een kaart opent de hele review. Een review plaatsen gaat via Google zelf.
+ * letterlijk en server-side in de HTML. Een klik op een kaart opent de hele review. Daaronder de klanten met hun website (KlantCarousel.tsx).
  */
 const Reviews = () => {
   const donker = useDarkNavSection<HTMLElement>();
   const [gekozen, setGekozen] = useState<GoogleReview>();
   const venster = useRef<HTMLDialogElement>(null);
-  const open: Open = (review) => {
+  const open = (review: GoogleReview) => {
     setGekozen(review);
     venster.current?.showModal();
   };
@@ -106,18 +62,7 @@ const Reviews = () => {
 
       <section className="hn-sectie hp-licht hp-reviewsectie">
         <div className="container">
-          <ul className="hp-klanten">
-            {KLANTEN.map(({ review, kern, project }) => (
-              <li key={review.naam} className="hp-klant">
-                <Link to={`/portfolio/${project.slug}`} className="hn-case" aria-label={`Bekijk de case van ${project.title}`}>
-                  <span className="hn-case__beeld">
-                    <img src={project.image} srcSet={project.imageSet} sizes="(max-width: 639px) 78vw, (max-width: 1099px) 46vw, 23vw" width={1600} height={1000} alt={`Website van ${project.title}, gemaakt door Nieuwblik`} loading="lazy" decoding="async" />
-                  </span>
-                </Link>
-                <Citaat review={review} kern={kern} wie={project.title === review.naam ? (project.kernfeiten?.branche.label ?? project.category) : project.title} open={open} />
-              </li>
-            ))}
-          </ul>
+          <KlantCarousel />
           <div className="hp-deel">
             <div>
               <h2 className="hn-kop">Deel jouw ervaring.</h2>
