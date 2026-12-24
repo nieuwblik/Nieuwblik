@@ -1,4 +1,20 @@
-/* Reviews (Reviews.tsx): bovenaan vier klanten met hun website, daaronder rustige vakken met één zin per klant. */
+/* Reviews (Reviews.tsx): de reviewmuur van de homepage (home.css) als kop, daaronder vier klanten met hun website. */
+.hp-muurkop { padding-block: 0; }
+.hp-muurkop .hn-bewijs__raster { padding-top: calc(var(--header-height) + 2rem); }
+.hp-muurkop .hn-bewijs__lint { z-index: -1; }
+/* Lange reviews lopen af op zes regels; een klik opent de hele tekst. */
+.hp-muurkop .hn-review { cursor: pointer; }
+.hp-muurkop .hn-review p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; overflow: hidden; }
+.hp-muurkop .hn-review button { position: absolute; inset: 0; pointer-events: none; }
+.hp-muurkop .hn-review button:focus-visible { outline: 2px solid var(--mint); outline-offset: -5px; border-radius: 6px; }
+.hn-muur:has(button:focus-visible) .hn-muur__kolom--lus { animation-play-state: paused; }
+@media (min-width: 1100px) {
+  .hp-muurkop .hn-bewijs__raster { padding-top: 0; }
+  .hp-muurkop .hn-bewijs__kort { padding-top: calc(var(--header-height) + 1.5rem); }
+  .hn .hp-muurkop h1 { font-size: clamp(2.9rem, 4.1vw, 4.75rem); }
+}
+@media (max-width: 1099px) { .hp-muurkop .hn-bewijs__raster { gap: 2.25rem; } }
+
 .hp-reviewsectie { padding-top: clamp(1.75rem, 3.5vw, 3.5rem); }
 .hp-klanten { display: grid; gap: 2.5rem clamp(1rem, 1.5vw, 2rem); }
 .hp-klant { display: flex; flex-direction: column; }
@@ -16,25 +32,12 @@
 .hp-review__voet svg { display: block; width: 1.4rem; height: 1.4rem; stroke-width: 2.4; }
 .hp-review__voet button:focus-visible { outline: 2px solid hsl(160 84% 24%); outline-offset: 5px; border-radius: 3px; }
 
-.hp-reviews { display: grid; gap: clamp(.75rem, 1vw, 1.15rem); margin-top: clamp(2.5rem, 4.5vw, 4.5rem); }
-.hp-review { --snee: 1.1rem; position: relative; display: flex; flex-direction: column; padding: 1.5rem 1.5rem 1.25rem; border-radius: 4px; background: #f5f6f6; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--snee)), calc(100% - var(--snee)) 100%, 0 100%); }
-.hp-review[hidden] { display: none; }
-.hp-review .hp-review__kern { font-size: 1.125rem; font-weight: 500; line-height: 1.42; letter-spacing: -.02em; }
-/* Het hele vak opent de review. */
-.hp-review .hp-review__voet button { position: static; margin-right: .35rem; }
-.hp-review .hp-review__voet button::after { inset: 0; }
-.hp-review:has(button:focus-visible) { background: #fff; }
-@media (hover: hover) {
-  .hp-review__voet button:hover { color: hsl(160 84% 24%); }
-  .hp-review { transition: background-color .2s; }
-  .hp-review:has(button):hover { background: #fff; }
-}
-.hp-reviews__meer { margin-top: clamp(1.5rem, 2.4vw, 2.25rem); }
+@media (hover: hover) { .hp-review__voet button:hover { color: hsl(160 84% 24%); } }
 
-.hp-reviewvenster { width: min(44rem, calc(100vw - 2rem)); max-width: none; max-height: calc(100dvh - 2rem); margin: auto; padding: 0; overflow-y: auto; overscroll-behavior: contain; border-radius: 4px; color: var(--antraciet); background: #f5f6f6; }
+.hp-reviewvenster { width: min(44rem, calc(100vw - 2rem)); max-width: none; max-height: calc(100dvh - 2rem); margin: auto; padding: 0; border: 0; outline: none; overflow-y: auto; overscroll-behavior: contain; border-radius: 4px; color: var(--wit); background: #2a2d2e; }
 .hp-reviewvenster::backdrop { background: rgb(23 25 26 / .82); }
 .hp-reviewvenster > div { padding: clamp(1.5rem, 4vw, 3rem); }
-.hp-reviewvenster p { font-size: clamp(1.0625rem, 1.3vw, 1.25rem); font-weight: 500; line-height: 1.55; letter-spacing: -.015em; text-wrap: pretty; }
+.hp-reviewvenster p { margin-top: 1.25rem; color: var(--wit-zacht); font-size: clamp(1.0625rem, 1.3vw, 1.25rem); font-weight: 500; line-height: 1.55; letter-spacing: -.015em; text-wrap: pretty; }
 .hp-reviewvenster strong { display: block; margin-top: 1.25rem; font-weight: 700; }
 .hp-reviewvenster .hn-cta { margin-top: 1.75rem; }
 @media (prefers-reduced-motion: no-preference) {
@@ -46,12 +49,11 @@
 
 .hp-deel { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.5rem 3rem; margin-top: clamp(3rem, 5vw, 5rem); padding-top: clamp(2rem, 3.5vw, 3.25rem); border-top: 1px solid var(--lijn); }
 .hp-deel p { margin-top: .75rem; text-wrap: balance; }
-@media (min-width: 640px) { .hp-klanten, .hp-reviews { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1100px) { .hp-klanten { grid-template-columns: repeat(4, minmax(0, 1fr)); } .hp-reviews { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-/* Telefoon: klanten opzij te schuiven en eerst vijf vakken, zodat de pagina kort blijft. */
+@media (min-width: 640px) { .hp-klanten { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .hp-klanten { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* Telefoon: de klanten zijn opzij te schuiven, zodat de pagina kort blijft. */
 @media (max-width: 639px) {
   .hp-klanten { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(78vw, 20rem); margin-inline: calc(-1 * var(--hn-rand)); padding: 4px var(--hn-rand); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--hn-rand); scrollbar-width: none; }
   .hp-klanten::-webkit-scrollbar { display: none; }
   .hp-klant { scroll-snap-align: start; }
-  .hp-reviews:not([data-alles]) .hp-review:nth-child(n + 6) { display: none; }
 }

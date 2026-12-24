@@ -18,27 +18,31 @@ const MUUR = [
   "Thom Smit", "Niels van Muijden", "Stefan Harlaar",
 ].flatMap((naam) => googleReviews.filter((r) => r.naam === naam));
 
-/** Ruwe hoogte van een kaart, uitgedrukt in tekens: de tekst plus de vaste regels eromheen. */
-const maat = (r: GoogleReview) => r.tekst.length + 130;
-const som = (k: GoogleReview[]) => k.reduce((n, r) => n + maat(r), 0);
+/** Ruwe hoogte van een kaart, uitgedrukt in tekens: de tekst (op de reviewspagina hooguit zes regels) plus de vaste regels eromheen. */
+const maat = (r: GoogleReview, kort: boolean) => (kort ? Math.min(r.tekst.length, 170) : r.tekst.length) + 130;
+const som = (k: GoogleReview[], kort: boolean) => k.reduce((n, r) => n + maat(r, kort), 0);
 
 /** Elke review in de kortste kolom, zodat de kolommen ongeveer even lang worden. */
-const verdeel = (aantal: number) => {
+const verdeel = (alle: GoogleReview[], aantal: number, kort: boolean) => {
   const kolommen: GoogleReview[][] = Array.from({ length: aantal }, () => []);
-  for (const r of MUUR) kolommen.reduce((kort, k) => (som(k) < som(kort) ? k : kort)).push(r);
+  for (const r of alle) kolommen.reduce((minst, k) => (som(k, kort) < som(minst, kort) ? k : minst)).push(r);
   return kolommen;
 };
 
-const Kaarten = ({ reviews, kopie }: { reviews: GoogleReview[]; kopie?: boolean }) => (
+type Kies = ((review: GoogleReview) => void) | undefined;
+
+const Kaarten = ({ reviews, kopie, kies }: { reviews: GoogleReview[]; kopie?: boolean; kies?: Kies }) => (
   <ul className={kopie ? "review-kolom__kopie" : undefined} aria-hidden={kopie}>
     {reviews.map((r) => (
-      <li key={r.naam} className="hn-review">
+      <li key={r.naam} className="hn-review" onClick={kies && (() => kies(r))}>
         <span className="hn-review__kop">
           <span className="hn-review__sterren" role="img" aria-label="5 sterren op Google" />
           <span className="review-g" aria-hidden="true" />
         </span>
         <p>{r.tekst}</p>
         <strong>{r.naam}</strong>
+        {/* Voor toetsenbord en schermlezer; met muis of vinger werkt de hele kaart. */}
+        {kies && !kopie && <button type="button" aria-haspopup="dialog" aria-label={`Lees de hele review van ${r.naam}`} />}
       </li>
     ))}
   </ul>
@@ -65,8 +69,8 @@ const useGloed = () => {
   };
 };
 
-/** `kop`: de stads-, branche- en dienstpagina's hebben hun eigen kop; de homepage toont het aantal ondernemers. */
-const Reviews = ({ kop }: { kop?: string }) => {
+/** De muur zelf. Met `kies` opent een kaart de hele review (reviewspagina). */
+export const Muur = ({ reviews, kies }: { reviews: GoogleReview[]; kies?: Kies }) => {
   const gloed = useGloed();
   // null: server en eerste weergave. Dan staan er drie kolommen stil; home.css zet ze op een smal scherm onder elkaar.
   const [aantal, setAantal] = useState<number | null>(null);
@@ -95,46 +99,55 @@ const Reviews = ({ kop }: { kop?: string }) => {
   }, []);
 
   return (
-    <div className="container hn-bewijs__raster">
-      <div className="hn-bewijs__kort">
-        {kop ? (
-          <h2 className="hn-kop">{kop}</h2>
-        ) : (
-          <h2 className="hn-cijfer">
-            <span>{ONDERNEMERS_GEHOLPEN}</span> ondernemers geholpen.
-          </h2>
-        )}
-        <div className="hn-acties">
-          <a href={REVIEWS.profielUrl} target="_blank" rel="noopener noreferrer" className="hn-cta">
-            <span>Bekijk op Google</span>
-          </a>
-          <div className="hn-google">
-            <span className="review-g" aria-hidden="true" />
-            <p>
-              <strong>{REVIEWS.scoreLabel} op Google</strong>
-              <span className="hn-review__sterren" aria-hidden="true" />
-              <span className="hn-google__basis">op basis van {REVIEWS.aantalLabel}reviews</span>
-            </p>
+    <div className="hn-muur__vak">
+      <div ref={muur} className="hn-muur" data-in-beeld={inBeeld ? "" : undefined} data-kolommen={aantal ?? undefined} onPointerMove={gloed} onBlur={(e) => (e.currentTarget.scrollTop = 0)}>
+        {verdeel(reviews, aantal ?? 3, !!kies).map((kolom, i) => (
+          <div
+            key={i}
+            className={`hn-muur__kolom${beweging ? " hn-muur__kolom--lus" : ""}`}
+            style={{ animationDuration: `${Math.round((som(kolom, !!kies) / 28) * [1, 1.18, 0.92][i]!)}s`, animationDirection: i === 1 ? "reverse" : undefined }}
+          >
+            <Kaarten reviews={kolom} kies={kies} />
+            {beweging && <Kaarten reviews={kolom} kies={kies} kopie />}
           </div>
-        </div>
-      </div>
-
-      <div className="hn-muur__vak">
-        <div ref={muur} className="hn-muur" data-in-beeld={inBeeld ? "" : undefined} data-kolommen={aantal ?? undefined} onPointerMove={gloed}>
-          {verdeel(aantal ?? 3).map((reviews, i) => (
-            <div
-              key={i}
-              className={`hn-muur__kolom${beweging ? " hn-muur__kolom--lus" : ""}`}
-              style={{ animationDuration: `${Math.round((som(reviews) / 28) * [1, 1.18, 0.92][i]!)}s`, animationDirection: i === 1 ? "reverse" : undefined }}
-            >
-              <Kaarten reviews={reviews} />
-              {beweging && <Kaarten reviews={reviews} kopie />}
-            </div>
-          ))}
-        </div>
+        ))}
       </div>
     </div>
   );
 };
+
+/** De knop naar Google met de score ernaast. */
+export const OpGoogle = ({ knop }: { knop: string }) => (
+  <div className="hn-acties">
+    <a href={REVIEWS.profielUrl} target="_blank" rel="noopener noreferrer" className="hn-cta">
+      <span>{knop}</span>
+    </a>
+    <div className="hn-google">
+      <span className="review-g" aria-hidden="true" />
+      <p>
+        <strong>{REVIEWS.scoreLabel} op Google</strong>
+        <span className="hn-review__sterren" aria-hidden="true" />
+        <span className="hn-google__basis">op basis van {REVIEWS.aantalLabel}reviews</span>
+      </p>
+    </div>
+  </div>
+);
+
+/** `kop`: de stads-, branche- en dienstpagina's hebben hun eigen kop; de homepage toont het aantal ondernemers. */
+const Reviews = ({ kop }: { kop?: string }) => (
+  <div className="container hn-bewijs__raster">
+    <div className="hn-bewijs__kort">
+      {kop ? (
+        <h2 className="hn-kop">{kop}</h2>
+      ) : (
+        <h2 className="hn-cijfer">
+          <span>{ONDERNEMERS_GEHOLPEN}</span> ondernemers geholpen.
+        </h2>
+      )}
+      <OpGoogle knop="Bekijk op Google" />
+    </div>
+    <Muur reviews={MUUR} />
+  </div>
+);
 
 export default Reviews;
