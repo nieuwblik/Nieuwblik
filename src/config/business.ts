@@ -14,8 +14,8 @@ export const REVIEWS = {
   /** Gemiddelde op Google. */
   score: 5,
   scoreLabel: "5,0",
-  /** Aantal Google-reviews volgens het Google Bedrijfsprofiel op 30-11-2026 (gemiddelde 5,0). */
-  aantalLabel: "31 ",
+  /** Aantal Google-reviews volgens het Google Bedrijfsprofiel op 24-12-2026 (gemiddelde 5,0). */
+  aantalLabel: "32 ",
   /**
    * Google Bedrijfsprofiel van Nieuwblik (place 0x47c8a310c36365c7:0x34f95b56393a64b2,
    * CID decimaal). De oude CID 17053451632150536956 was het gebouw De Trompet 18H,

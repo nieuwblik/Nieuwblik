@@ -1,6 +1,7 @@
 /**
  * Google-reviews van Nieuwblik, overgenomen van het openbare Google-profiel op
- * 9 oktober 2026 (19 reviews, allemaal 5 sterren), nieuwste eerst.
+ * 9 oktober 2026 (19 reviews) en 24 december 2026 (5 erbij), allemaal 5 sterren, nieuwste eerst.
+ * Google telt er 32; zonder inloggen toont het profiel ze niet allemaal.
  *
  * Letterlijk, met één bewerking: reviews van vóór de naamswijziging noemen de
  * oude naam Baylab; die is vervangen door Nieuwblik. Verder niets inkorten of
@@ -16,6 +17,31 @@ export interface GoogleReview {
 }
 
 export const googleReviews: GoogleReview[] = [
+  {
+    naam: "Denise Koomen",
+    sterren: 5,
+    tekst: "Hele fijne samenwerking gehad voor mijn nieuwe webshop Rodée Fashion. Het was allemaal erg last minute van mijn kant maar de jongens hebben het geweldig gedaan en alles was optijd ready voor de lancering. Goede communicatie en denken graag met je mee!",
+  },
+  {
+    naam: "JM Artworks",
+    sterren: 5,
+    tekst: "Ik ben erg blij met Nieuwblik!! Ze hebben mijn website supergoed gebouwd en ik ben heel tevreden over het resultaat. De samenwerking verloopt prettig en ze leveren mooi werk. Fijn om met ze samen te werken!!",
+  },
+  {
+    naam: "Rutger Lubbers",
+    sterren: 5,
+    tekst: "Erg tevreden over de samenwerking met Nieuwblik! Ze denken goed mee, communiceren prettig en leveren een mooi en professioneel resultaat. Wat mij vooral opviel, was een uniek detail in het design dat ik nog niet eerder bij andere websites had gezien. Dat gaf de website net dat beetje extra en liet zien dat er echt aandacht is besteed aan de uitstraling en afwerking. Zeker een aanrader voor iedereen die op zoek is naar een moderne, professionele website met oog voor detail! Dankjewel Mannen!",
+  },
+  {
+    naam: "Marco Heeres",
+    sterren: 5,
+    tekst: "Nieuwblik heeft ons geweldig geholpen, zij hebben onze wensen en ideeën omgezet in een prachtige website. Met complimenten over de samenwerking,waarbij ze goed hebben geluisterd naar wat wij belangrijk vinden.",
+  },
+  {
+    naam: "Arina Bonekamp",
+    sterren: 5,
+    tekst: "Nieuwblik heeft de website van Volleybalvereniging Madjoe in een nieuw jasje gestoken. Niet alleen was er veel aandacht voor de voorkant, maar ook voor de achterkant van de website. Als er dingen aangepast moeten worden aan de site, wordt het altijd snel geregeld. Heel blij met onze samenwerking!",
+  },
   {
     naam: "Deniz Cem Toptaş",
     sterren: 5,
