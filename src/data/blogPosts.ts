@@ -1,16 +1,26 @@
 import type { BlogCategory } from "@/data/blogCategories";
-import blogIcon0 from "@/assets/blog/pictogram-bedrijfsprofiel.webp";
-import blogIcon1 from "@/assets/blog/pictogram-ai-vindbaarheid.webp";
-import blogIcon2 from "@/assets/blog/pictogram-toegankelijkheid.webp";
-import blogIcon3 from "@/assets/blog/pictogram-motorsport.webp";
-import blogIcon4 from "@/assets/blog/pictogram-voetbal.webp";
-import blogIcon5 from "@/assets/blog/pictogram-betalingen.webp";
-import blogIcon6 from "@/assets/blog/pictogram-website-case.webp";
-import blogIcon7 from "@/assets/blog/pictogram-merkverhaal.webp";
-import blogIcon10 from "@/assets/blog/pictogram-cloud-editor.webp";
-import blogIcon11 from "@/assets/blog/pictogram-code-cursor.webp";
-import blogIcon12 from "@/assets/blog/pictogram-database.webp";
-import blogIcon13 from "@/assets/blog/pictogram-ai-assistent.webp";
+import omslagZelfOfLatenMaken from "@/assets/blog/zelf-of-laten-maken.webp";
+import omslagWebsiteAanvragen from "@/assets/blog/website-aanvragen.webp";
+import omslagWebsiteOnderhoud from "@/assets/blog/website-onderhoud.webp";
+import omslagZakelijkeMail from "@/assets/blog/zakelijke-mail.webp";
+import omslagWebsiteKostenGesprek from "@/assets/blog/website-kosten-gesprek.webp";
+import omslagWebsiteChecklistTablet from "@/assets/blog/website-checklist-tablet.webp";
+import omslagWebsiteDoorlooptijdBureau from "@/assets/blog/website-doorlooptijd-bureau.webp";
+import omslagWebsiteOudNieuw from "@/assets/blog/website-oud-nieuw.webp";
+import omslagWordpressTraag from "@/assets/blog/wordpress-traag.webp";
+import omslagWebsiteZzpCoach from "@/assets/blog/website-zzp-coach.webp";
+import omslagBedrijfsprofielTelefoon from "@/assets/blog/bedrijfsprofiel-telefoon.webp";
+import omslagAiVindbaarheid from "@/assets/blog/ai-vindbaarheid.webp";
+import omslagToegankelijkheidTelefoon from "@/assets/blog/toegankelijkheid-telefoon.webp";
+import omslagKevinMosOmslag from "@/assets/blog/kevin-mos-omslag.webp";
+import omslagMadjoeOmslag from "@/assets/blog/madjoe-omslag.webp";
+import omslagWebshopBetalen from "@/assets/blog/webshop-betalen.webp";
+import omslagBenotedOmslag from "@/assets/blog/benoted-omslag.webp";
+import omslagMerkverhaalVerpakking from "@/assets/blog/merkverhaal-verpakking.webp";
+import omslagReplitOmslag from "@/assets/blog/replit-omslag.webp";
+import omslagCursorOmslag from "@/assets/blog/cursor-omslag.webp";
+import omslagSupabaseOmslag from "@/assets/blog/supabase-omslag.webp";
+import omslagClaudeOmslag from "@/assets/blog/claude-omslag.webp";
 import madjoeSponsorsImg from "@/assets/blog/nieuwblik-sponsor-madjoe.webp";
 import nieuwblikBenotedPhone from "@/assets/blog/nieuwblik-x-benoted-phone.webp";
 import nieuwblikBenotedMacbook from "@/assets/blog/nieuwblik-x-benoted-macbook.webp";
@@ -20,16 +30,6 @@ import kevinMosPortrait from "@/assets/blog/kevin-mos-nieuwblik-portrait.webp";
 import kevinMosCornering from "@/assets/blog/kevin-mos-cornering.webp";
 import kevinMosRainRace from "@/assets/blog/kevin-mos-rain-race.webp";
 import kevinMosTeamNelon from "@/assets/blog/kevin-mos-team-nelon-racing.webp";
-import websiteKostenImg from "@/assets/blog/website-kosten.webp";
-import websiteChecklistImg from "@/assets/blog/website-checklist.webp";
-import websiteDoorlooptijdImg from "@/assets/blog/website-doorlooptijd.webp";
-import websiteVernieuwenImg from "@/assets/blog/website-vernieuwen.webp";
-import wordpressSnelheidImg from "@/assets/blog/wordpress-snelheid.webp";
-import websiteZzpImg from "@/assets/blog/website-zzp.webp";
-import zelfBouwenImg from "@/assets/blog/pictogram-zelf.webp";
-import conversieImg from "@/assets/blog/pictogram-conversie.webp";
-import onderhoudImg from "@/assets/blog/pictogram-onderhoud.webp";
-import mailImg from "@/assets/blog/pictogram-mail.webp";
 export interface BlogPost {
   slug: string;
   category: BlogCategory;
@@ -61,10 +61,10 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "zelf-website-bouwen-of-laten-maken",
     category: "Website laten maken",
-    image: zelfBouwenImg,
-    imageAlt: "Pictogram van een hand met moersleutel naast een website, kiezen tussen zelf bouwen en laten maken",
-    imageWidth: 768,
-    imageHeight: 432,
+    image: omslagZelfOfLatenMaken,
+    imageAlt: "Job van Nieuwblik denkt na met een vinger op de lippen",
+    imageWidth: 1200,
+    imageHeight: 675,
     seoTitle: "Zelf een website bouwen of laten maken?",
     seoKeywords: "zelf website bouwen, website laten maken, wix of webdesigner, wordpress zelf bouwen, website bouwer, Nieuwblik",
     title: {
@@ -125,10 +125,10 @@ Twijfel je? [Laat je huidige website gratis analyseren](/gratis-website-analyse)
   {
     slug: "website-levert-geen-aanvragen-op",
     category: "Website laten maken",
-    image: conversieImg,
-    imageAlt: "Pictogram van een website met een leeg postvak, een website zonder aanvragen",
-    imageWidth: 768,
-    imageHeight: 432,
+    image: omslagWebsiteAanvragen,
+    imageAlt: "Job en Justin kijken geschrokken naar een beeldscherm",
+    imageWidth: 1200,
+    imageHeight: 675,
     seoTitle: "Website levert geen aanvragen op? 5 fouten",
     seoKeywords: "website levert niets op, geen aanvragen via website, conversie website verbeteren, meer klanten via website, Nieuwblik",
     title: {
@@ -187,10 +187,10 @@ Liever meteen een nieuwe site die wel aanvragen oplevert? Bekijk [onze vaste pri
   {
     slug: "website-onderhoud-hosting-na-oplevering",
     category: "Website laten maken",
-    image: onderhoudImg,
-    imageAlt: "Pictogram van een server met schild en vernieuwingsteken voor hosting en onderhoud",
-    imageWidth: 768,
-    imageHeight: 432,
+    image: omslagWebsiteOnderhoud,
+    imageAlt: "De website van MHB Techniek op een telefoon in een technische ruimte",
+    imageWidth: 1200,
+    imageHeight: 675,
     seoTitle: "Website onderhoud en hosting na oplevering",
     seoKeywords: "website onderhoud, hosting website, website updates, wat na oplevering website, website beheer, Nieuwblik",
     title: {
@@ -248,10 +248,10 @@ Wil je weten wat dat voor jouw site betekent? Bekijk [onze prijzen](/prijzen) of
   {
     slug: "zakelijk-emailadres-aanmaken-eigen-domein",
     category: "Techniek en AI",
-    image: mailImg,
-    imageAlt: "Pictogram van een envelop met apenstaartje en wereldbol voor een zakelijk e-mailadres",
-    imageWidth: 768,
-    imageHeight: 432,
+    image: omslagZakelijkeMail,
+    imageAlt: "Telefoon met een zakelijke website, naast een notitieboek op een bureau",
+    imageWidth: 1200,
+    imageHeight: 675,
     seoTitle: "Zakelijk e-mailadres aanmaken met eigen domein",
     seoKeywords: "zakelijk mailadres aanmaken, zakelijk e-mailadres, e-mail eigen domein, google workspace, microsoft 365, Nieuwblik",
     title: {
@@ -312,10 +312,10 @@ Laat je een website bij ons maken? Dan helpen we je ook met je domeinnaam en het
   {
     slug: "wat-kost-een-website-laten-maken-prijzen-2026",
     category: "Website laten maken",
-    image: websiteKostenImg,
-    imageAlt: "Pictogram van een website met een euromunt voor websitekosten",
-    imageWidth: 768,
-    imageHeight: 432,
+    image: omslagWebsiteKostenGesprek,
+    imageAlt: "Twee mensen bekijken samen een websiteontwerp op een laptop",
+    imageWidth: 1200,
+    imageHeight: 675,
     seoTitle: "Wat kost een website laten maken in 2026?",
     seoKeywords: "wat kost een website, website laten maken kosten, prijs website, website prijzen 2026, vaste prijs website, uurtarief webdesigner, Nieuwblik",
     title: {
@@ -375,10 +375,10 @@ Wil je alles op een rij? Lees onze uitgebreide pagina over [wat een website kost
   {
     slug: "nieuwe-website-laten-maken-checklist-2026",
     category: "Website laten maken",
-    image: websiteChecklistImg,
-    imageAlt: "Pictogram van een checklist met vinkjes voor een nieuwe website",
-    imageWidth: 768,
-    imageHeight: 432,
+    image: omslagWebsiteChecklistTablet,
+    imageAlt: "De website van Feigro Dakwerken op een tablet in twee handen",
+    imageWidth: 1200,
+    imageHeight: 675,
     seoTitle: "Nieuwe website laten maken: checklist 2026",
     seoKeywords: "nieuwe website laten maken, website laten maken checklist, waar op letten website, webbouwer kiezen, website offerte, Nieuwblik",
     title: {
@@ -433,10 +433,10 @@ Benieuwd hoe wij dit aanpakken? Bekijk ons [portfolio](/portfolio) of [neem cont
   {
     slug: "hoe-lang-duurt-website-laten-maken",
     category: "Website laten maken",
-    image: websiteDoorlooptijdImg,
-    imageAlt: "Pictogram van een klok naast een website voor de doorlooptijd",
-    imageWidth: 768,
-    imageHeight: 432,
+    image: omslagWebsiteDoorlooptijdBureau,
+    imageAlt: "De website van VV Madjoe op een beeldscherm op een bureau",
+    imageWidth: 1200,
+    imageHeight: 675,
     seoTitle: "Hoe lang duurt een website laten maken?",
     seoKeywords: "hoe lang duurt website laten maken, doorlooptijd website, website snel live, planning website, webdesign traject, Nieuwblik",
     title: {
@@ -490,10 +490,10 @@ Opent je zaak binnenkort of start het seizoen? Laat het ons weten. Bekijk [onze 
   {
     slug: "website-vernieuwen-wanneer-tijd-voor-redesign",
     category: "Website laten maken",
-    image: websiteVernieuwenImg,
-    imageAlt: "Pictogram van een website met vernieuwingspijlen",
-    imageWidth: 768,
-    imageHeight: 432,
+    image: omslagWebsiteOudNieuw,
+    imageAlt: "Links een verouderde website, rechts dezelfde website in een nieuw ontwerp",
+    imageWidth: 1200,
+    imageHeight: 675,
     seoTitle: "Website vernieuwen: 5 signalen voor een redesign",
     seoKeywords: "website vernieuwen, bestaande website vernieuwen, redesign website, website verouderd, nieuwe website, 301 redirect, Nieuwblik",
     title: {
@@ -542,10 +542,10 @@ Twijfel je of jouw website toe is aan vernieuwing? [Vraag een gratis website-ana
   {
     slug: "waarom-wordpress-website-traag-is",
     category: "Techniek en AI",
-    image: wordpressSnelheidImg,
-    imageAlt: "Pictogram van een snelheidsmeter naast een website",
-    imageWidth: 768,
-    imageHeight: 432,
+    image: omslagWordpressTraag,
+    imageAlt: "Job van Nieuwblik met de hand voor de ogen",
+    imageWidth: 1200,
+    imageHeight: 675,
     seoTitle: "Waarom is mijn WordPress website traag?",
     seoKeywords: "wordpress website traag, wordpress traag, wordpress plugins, elementor traag, wordpress onderhoud, snelle website, Nieuwblik",
     title: {
@@ -599,10 +599,10 @@ Wil je de afweging rustig lezen? Bekijk ons artikel over [WordPress of maatwerk]
   {
     slug: "website-laten-maken-zzp",
     category: "Website laten maken",
-    image: websiteZzpImg,
-    imageAlt: "Pictogram van een aktetas naast een website voor zzp'ers",
-    imageWidth: 768,
-    imageHeight: 432,
+    image: omslagWebsiteZzpCoach,
+    imageAlt: "De website van coach Danique Kwakman op een beeldscherm",
+    imageWidth: 1200,
+    imageHeight: 675,
     seoTitle: "Website laten maken als zzp'er: wat heb je nodig?",
     seoKeywords: "website laten maken zzp, zzp website, website zzp'er, website zelfstandige, goedkope website zzp, Starter website, Nieuwblik",
     title: {
@@ -652,10 +652,10 @@ Bekijk [onze pakketten](/prijzen) of [stuur ons een bericht](/contact). Dan denk
   {
     slug: "google-bedrijfsprofiel-instellingen-2026",
     category: "Vindbaarheid",
-    image: blogIcon0,
-    imageAlt: "Pictogram: een winkel met een locatiepin",
-    imageWidth: 768,
-    imageHeight: 432,
+    image: omslagBedrijfsprofielTelefoon,
+    imageAlt: "De website van Taxi Drechterland op een telefoon",
+    imageWidth: 1200,
+    imageHeight: 675,
     seoTitle: "Google Bedrijfsprofiel 2026: 7 instellingen",
     seoKeywords: "Google Bedrijfsprofiel, Google Bedrijfsprofiel optimaliseren, Google Maps, lokale SEO, lokaal gevonden worden, openingstijden Google, Google reviews, servicegebied, bedrijfscategorie, West-Friesland, Nieuwblik",
     title: {
@@ -760,10 +760,10 @@ Wil je dat we even naar jouw profiel kijken? [Stuur ons een appje](https://wa.me
   {
     slug: "vindbaar-in-chatgpt-geo-west-friesland",
     category: "Vindbaarheid",
-    image: blogIcon1,
-    imageAlt: "Pictogram: een zoekende gesprekswolk voor vindbaarheid in ai",
-    imageWidth: 768,
-    imageHeight: 432,
+    image: omslagAiVindbaarheid,
+    imageAlt: "Lichtstraal met een ster in een donkergroene sterrenhemel",
+    imageWidth: 1200,
+    imageHeight: 675,
     seoTitle: "Vindbaar worden in ChatGPT: GEO voor MKB'ers",
     seoKeywords: "vindbaar in ChatGPT, GEO, generative engine optimization, AEO, answer engine optimization, vindbaar in AI, AI zoekmachines, lokale SEO West-Friesland, gevonden worden in Gemini, Nieuwblik",
     title: {
@@ -848,10 +848,10 @@ Benieuwd of jouw bedrijf nu genoemd wordt? [Stuur ons een appje](https://wa.me/3
   {
     slug: "toegankelijke-website-european-accessibility-act",
     category: "Website laten maken",
-    image: blogIcon2,
-    imageAlt: "Pictogram: een website met een toegankelijkheidssymbool",
-    imageWidth: 768,
-    imageHeight: 432,
+    image: omslagToegankelijkheidTelefoon,
+    imageAlt: "De website van Quantum Rehab op een telefoon in een behandelruimte",
+    imageWidth: 1200,
+    imageHeight: 675,
     seoTitle: "European Accessibility Act: geldt die wet ook voor jouw website?",
     seoKeywords: "European Accessibility Act, EAA, toegankelijke website, digitale toegankelijkheid, WCAG 2.1 AA, toegankelijkheid webshop, ACM toegankelijkheid, website toegankelijk maken, micro-onderneming uitzondering",
     title: {
@@ -948,10 +948,10 @@ Twijfel je hoe jouw site ervoor staat? [Stuur je URL door](/gratis-website-analy
   {
     slug: "kevin-mos-nieuwblik-hengelo-roadrace-2026",
     category: "Nieuwblik en projecten",
-    image: blogIcon3,
-    imageAlt: "Pictogram: een racehelm met een finishvlag",
-    imageWidth: 768,
-    imageHeight: 432,
+    image: omslagKevinMosOmslag,
+    imageAlt: "De racemotor van Kevin Mos met het logo van Nieuwblik",
+    imageWidth: 1200,
+    imageHeight: 675,
     seoTitle: "Sponsoring Kevin Mos, Hengelo Roadrace 2026",
     seoKeywords: "Kevin Mos, Hengelo Roadrace, Nelon Racing, Mobu Tuning, Nieuwblik sponsoring, motorracen Hengelo, straatrace, MKB sponsoring, West-Friesland",
     title: {
@@ -1092,10 +1092,10 @@ Kevin, from everyone at Nieuwblik: thanks for the weekend. We'll be there again 
   {
     slug: "nieuwblik-sponsort-vv-madjoe-heren-1",
     category: "Nieuwblik en projecten",
-    image: blogIcon4,
-    imageAlt: "Pictogram: een voetbal met een vlag",
-    imageWidth: 768,
-    imageHeight: 432,
+    image: omslagMadjoeOmslag,
+    imageAlt: "Teamfoto van VV Madjoe Heren 1 met sponsor Nieuwblik",
+    imageWidth: 1200,
+    imageHeight: 675,
     seoTitle: "Nieuwblik Sponsort VV Madjoe Heren 1 | Volleybal Enkhuizen",
     seoKeywords: "VV Madjoe, sponsoring, volleybal Enkhuizen, Topdivisie, lokaal ondernemen, shirtsponsor, Enza Zaden, Kreeft Autoservice, Toolstra, MKB sponsoring",
     title: {
@@ -1194,10 +1194,10 @@ To the entire VV Madjoe Men's 1st team: **good luck this season!** 🏐💪`
   {
     slug: "stripe-betalingen-webshop-handleiding",
     category: "Webshops",
-    image: blogIcon5,
-    imageAlt: "Pictogram: een betaalkaart met een slot",
-    imageWidth: 768,
-    imageHeight: 432,
+    image: omslagWebshopBetalen,
+    imageAlt: "De webshop van Rodee Fashion op een telefoon",
+    imageWidth: 1200,
+    imageHeight: 675,
     seoTitle: "Stripe Betalingen | De Beste Betaaltool voor Webshops",
     seoKeywords: "stripe, stripe betalen, stripe kosten, online betalen, betaalplatform, webshop betalingen, stripe nederland, stripe vs mollie, stripe dashboard, stripe integratie",
     title: {
@@ -1341,10 +1341,10 @@ Wil jij ook een **webshop met Stripe-integratie** laten bouwen? Of ben je benieu
   {
     slug: "case-study-benoted-snelheid-zichtbaarheid",
     category: "Nieuwblik en projecten",
-    image: blogIcon6,
-    imageAlt: "Pictogram: een beeldscherm met een stijgende grafiek",
-    imageWidth: 768,
-    imageHeight: 432,
+    image: omslagBenotedOmslag,
+    imageAlt: "De website van BeNoted op een telefoon, met stadslichten op de achtergrond",
+    imageWidth: 1200,
+    imageHeight: 675,
     title: {
       nl: "Case Study: Hoe BeNoted.nl de nieuwe standaard zet in snelheid en zichtbaarheid",
       en: "Case Study: How BeNoted.nl sets the new standard in speed and visibility"
@@ -1423,10 +1423,10 @@ At Nieuwblik, we don't just build websites; we build your success. Just like wit
   {
     slug: "brand-storytelling-van-pixel-tot-voordeur",
     category: "Merk en ontwerp",
-    image: blogIcon7,
-    imageAlt: "Pictogram: een open boek met een hart",
-    imageWidth: 768,
-    imageHeight: 432,
+    image: omslagMerkverhaalVerpakking,
+    imageAlt: "Groen met witte verpakkingen in dezelfde huisstijl op een houten tafel",
+    imageWidth: 1200,
+    imageHeight: 675,
     title: {
       nl: "Brand Storytelling: Van je eerste pixel tot hun voordeur",
       en: "Brand Storytelling: From your first pixel to their front door"
@@ -1513,10 +1513,10 @@ Because let's be honest: we all get a little happy from a package that's designe
   {
     slug: "replit-online-code-editor-ai",
     category: "Techniek en AI",
-    image: blogIcon10,
-    imageAlt: "Pictogram: een laptop met code in de cloud",
-    imageWidth: 768,
-    imageHeight: 432,
+    image: omslagReplitOmslag,
+    imageAlt: "Het logo van Replit",
+    imageWidth: 1200,
+    imageHeight: 675,
     title: {
       nl: "Replit: De Complete Gids voor Online Coderen met AI",
       en: "Replit: The Complete Guide to Online Coding with AI"
@@ -1872,10 +1872,10 @@ Bij Nieuwblik combineren we de nieuwste AI-tools met jarenlange expertise om web
   {
     slug: "cursor-ai-code-editor",
     category: "Techniek en AI",
-    image: blogIcon11,
-    imageAlt: "Pictogram: een aanwijzer tussen codehaakjes",
-    imageWidth: 768,
-    imageHeight: 432,
+    image: omslagCursorOmslag,
+    imageAlt: "Het logo van Cursor",
+    imageWidth: 1200,
+    imageHeight: 675,
     title: {
       nl: "Cursor AI: De Slimste Code Editor van 2025",
       en: "Cursor AI: The Smartest Code Editor of 2025"
@@ -2170,10 +2170,10 @@ Bij Nieuwblik combineren we de nieuwste AI-tools met jarenlange expertise om web
   {
     slug: "supabase",
     category: "Techniek en AI",
-    image: blogIcon12,
-    imageAlt: "Pictogram: een database met een bliksemschicht",
-    imageWidth: 768,
-    imageHeight: 432,
+    image: omslagSupabaseOmslag,
+    imageAlt: "Het logo van Supabase",
+    imageWidth: 1200,
+    imageHeight: 675,
     title: {
       nl: "Supabase: de open-source Firebase alternatief die developers verkiezen",
       en: "Supabase: the open-source Firebase alternative developers prefer"
@@ -2534,10 +2534,10 @@ Bij Nieuwblik hebben we uitgebreide ervaring met Supabase en bouwen we schaalbar
   {
     slug: "claude-ai-anthropic-complete-gids",
     category: "Techniek en AI",
-    image: blogIcon13,
-    imageAlt: "Pictogram: een ai-assistent met een gesprekswolk",
-    imageWidth: 768,
-    imageHeight: 432,
+    image: omslagClaudeOmslag,
+    imageAlt: "Het logo van Claude",
+    imageWidth: 1200,
+    imageHeight: 675,
     title: {
       nl: "Claude AI: De complete gids voor Anthropic's AI-assistent",
       en: "Claude AI: The Complete Guide to Anthropic's AI Assistant"
