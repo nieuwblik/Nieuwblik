@@ -2,26 +2,42 @@ import { useRef, useState, type CSSProperties, type MouseEvent } from "react";
 import Pijl from "@/components/home/Pijl";
 import { projects } from "@/data/projects";
 import { Link } from "@/lib/router-compat";
+import esveldInstallatie from "@/assets/cases/klant-esveld-installatie.webp";
+import esveldInstallatieSet from "@/assets/cases/klant-esveld-installatie.webp?w=480;800;1200;1600&format=webp&as=srcset";
+import feigroDakwerken from "@/assets/cases/klant-feigro-dakwerken.webp";
+import feigroDakwerkenSet from "@/assets/cases/klant-feigro-dakwerken.webp?w=480;800;1200;1600&format=webp&as=srcset";
+import vvMadjoe from "@/assets/cases/klant-vv-madjoe.webp";
+import vvMadjoeSet from "@/assets/cases/klant-vv-madjoe.webp?w=480;800;1200;1600&format=webp&as=srcset";
+import interieurStudioLaan from "@/assets/cases/klant-interieur-studio-laan.webp";
+import interieurStudioLaanSet from "@/assets/cases/klant-interieur-studio-laan.webp?w=480;800;1200;1600&format=webp&as=srcset";
+import rrsRoyal from "@/assets/cases/klant-rrs-royal.webp";
+import rrsRoyalSet from "@/assets/cases/klant-rrs-royal.webp?w=480;800;1200;1600&format=webp&as=srcset";
+import bushidoShop from "@/assets/cases/klant-bushido-shop.webp";
+import bushidoShopSet from "@/assets/cases/klant-bushido-shop.webp?w=480;800;1200;1600&format=webp&as=srcset";
+import rodeeFashion from "@/assets/cases/klant-rodee-fashion.webp";
+import rodeeFashionSet from "@/assets/cases/klant-rodee-fashion.webp?w=480;800;1200;1600&format=webp&as=srcset";
+import daniqueKwakman from "@/assets/cases/klant-danique-kwakman.webp";
+import daniqueKwakmanSet from "@/assets/cases/klant-danique-kwakman.webp?w=480;800;1200;1600&format=webp&as=srcset";
 
 /**
  * Klanten met hun website en review. De zin is letterlijk uit de review bij de case (projects.ts).
- * `links`: waar de smalle uitsnede van een kaart buiten focus begint, als deel van de breedte (0 tot 0.5625), zodat de mensen
- * op de website in beeld blijven.
+ * Het beeld is de foto boven aan de casepagina (klant-*.webp: een opname van die hero, bijgesneden op 1600×1000).
+ * `links`: waar de smalle uitsnede van een kaart buiten focus begint, als deel van de breedte (0 tot 0.5625).
  */
 const KLANTEN = (
   [
-    ["esveld-installatie", 0.53, "heel fijn en direct contact, handelt snel en luistert niet alleen naar je wens maar neemt ook initiatief."],
-    ["feigro-dakwerken", 0.5625, "Nieuwblik heeft echt een hele mooie website in elkaar gezet echt super blij mee bedankt !"],
-    ["vv-madjoe", 0.5, "Als er dingen aangepast moeten worden aan de site, wordt het altijd snel geregeld. Heel blij met onze samenwerking!"],
-    ["interieur-studio-laan", 0.04, "Het resultaat is prachtig geworden! Professioneel, stijlvol met mijn eigen handschrift."],
-    ["rrs-royal", 0.25, "Justin is een topper altijd snel en behulpzaam!"],
-    ["bushido-shop", 0.5625, "Wat een fijn bedrijf fantastisch om met deze jongens te mogen samenwerken het resultaat een prachtige website"],
-    ["rodee-fashion", 0.47, "de jongens hebben het geweldig gedaan en alles was optijd ready voor de lancering."],
-    ["danique-kwakman", 0.5625, "Er werd echt geluisterd naar mijn wensen en mijn visie is vertaald naar een professionele en mooie website."],
-  ] as [slug: string, links: number, zin: string][]
-).flatMap(([slug, links, zin]) => {
+    ["esveld-installatie", esveldInstallatie, esveldInstallatieSet, 0.39, "heel fijn en direct contact, handelt snel en luistert niet alleen naar je wens maar neemt ook initiatief."],
+    ["feigro-dakwerken", feigroDakwerken, feigroDakwerkenSet, 0.29, "Nieuwblik heeft echt een hele mooie website in elkaar gezet echt super blij mee bedankt !"],
+    ["vv-madjoe", vvMadjoe, vvMadjoeSet, 0.37, "Als er dingen aangepast moeten worden aan de site, wordt het altijd snel geregeld. Heel blij met onze samenwerking!"],
+    ["interieur-studio-laan", interieurStudioLaan, interieurStudioLaanSet, 0.26, "Het resultaat is prachtig geworden! Professioneel, stijlvol met mijn eigen handschrift."],
+    ["rrs-royal", rrsRoyal, rrsRoyalSet, 0.35, "Justin is een topper altijd snel en behulpzaam!"],
+    ["bushido-shop", bushidoShop, bushidoShopSet, 0.385, "Wat een fijn bedrijf fantastisch om met deze jongens te mogen samenwerken het resultaat een prachtige website"],
+    ["rodee-fashion", rodeeFashion, rodeeFashionSet, 0.27, "de jongens hebben het geweldig gedaan en alles was optijd ready voor de lancering."],
+    ["danique-kwakman", daniqueKwakman, daniqueKwakmanSet, 0.37, "Er werd echt geluisterd naar mijn wensen en mijn visie is vertaald naar een professionele en mooie website."],
+  ] as [slug: string, beeld: string, beeldSet: string, links: number, zin: string][]
+).flatMap(([slug, beeld, beeldSet, links, zin]) => {
   const project = projects.find((p) => p.slug === slug);
-  return project?.review ? [{ project, links, zin, naam: project.review.naam }] : [];
+  return project?.review ? [{ project, beeld, beeldSet, links, zin, naam: project.review.naam }] : [];
 });
 const N = KLANTEN.length;
 
@@ -59,7 +75,7 @@ const KlantCarousel = () => {
           begin.current = null;
         }}
       >
-        {KLANTEN.map(({ project, links }, i) => {
+        {KLANTEN.map(({ project, beeld, beeldSet, links }, i) => {
           const p = plek(i, actief);
           return (
             <Link
@@ -79,12 +95,12 @@ const KlantCarousel = () => {
               }}
             >
               <img
-                src={project.image}
-                srcSet={project.imageSet}
+                src={beeld}
+                srcSet={beeldSet}
                 sizes="(max-width: 699px) 80vw, (max-width: 1099px) 56vw, 46vw"
                 width={1600}
                 height={1000}
-                alt={`Website van ${project.title}, gemaakt door Nieuwblik`}
+                alt={project.alts?.hero ?? `Website van ${project.title}, gemaakt door Nieuwblik`}
                 loading="lazy"
                 decoding="async"
                 draggable={false}
