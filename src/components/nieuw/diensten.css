@@ -47,7 +47,8 @@
 .dv-tools { display: grid; align-self: start; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(1.25rem, 2.5vw, 2.75rem); border-bottom: 1px solid var(--lijn); }
 .dv-tools li { display: flex; align-items: center; gap: .85rem; padding-block: 1.1rem; border-top: 1px solid var(--lijn); font-weight: 600; line-height: 1.2; letter-spacing: -.02em; }
 .dv-tools img { flex: none; width: 2rem; height: 2rem; object-fit: contain; }
-@media (min-width: 560px) { .dv-tools { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 640px) { .dv-tools { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 430px) { .dv-tools { column-gap: .75rem; } .dv-tools li { gap: .6rem; font-size: 1rem; } .dv-tools img { width: 1.75rem; height: 1.75rem; } }
 /* Smalle telefoon: WooCommerce past niet in een halve kolom. */
 @media (max-width: 379px) { .dv-tools { grid-template-columns: minmax(0, 1fr); } .dv-tools li { padding-block: .8rem; } }
 

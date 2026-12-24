@@ -60,7 +60,7 @@ const Reviews = () => {
         </div>
       </section>
 
-      <section className="hn-sectie hp-licht hp-reviewsectie">
+      <section className="hn-sectie hp-licht hp-reviewsectie hp-carouselsectie">
         <div className="container">
           <KlantCarousel />
           <div className="hp-deel">

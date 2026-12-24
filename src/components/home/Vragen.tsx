@@ -57,7 +57,7 @@ const Vragen = ({
         <div className="hn-antwoorden">
           {vragen.map((f, i) => (
             <div key={f.question} id={`${id}vraag-${i}`} role="tabpanel" aria-labelledby={`${id}knop-${i}`} className="hn-antwoord" data-actief={i === actief ? "" : undefined}>
-              <h3>{f.question}</h3>
+              <h3 data-faq-vraag="">{f.question}</h3>
               <p>{f.answer}</p>
             </div>
           ))}

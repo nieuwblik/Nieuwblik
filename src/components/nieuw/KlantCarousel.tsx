@@ -1,6 +1,7 @@
 import { useRef, useState, type CSSProperties, type MouseEvent } from "react";
 import Pijl from "@/components/home/Pijl";
 import GoogleSterren from "@/components/nieuw/GoogleSterren";
+import "@/components/nieuw/klantcarousel.css";
 import { projects } from "@/data/projects";
 import { Link } from "@/lib/router-compat";
 import esveldInstallatie from "@/assets/cases/klant-esveld-installatie.webp";
@@ -45,7 +46,7 @@ const N = KLANTEN.length;
 /** De plek van klant i als klant a in focus staat: 0 is de focus, links ervan -1 en -2, rechts 1. Daarbuiten is een kaart onzichtbaar. */
 const plek = (i: number, a: number) => ((i - a + N + 3) % N) - 3;
 
-/** De case in focus is 30% groter; kaarten en review schuiven tegelijk op. De maten staan in reviews.css. */
+/** De case in focus is 30% groter; kaarten en review schuiven tegelijk op. De maten staan in klantcarousel.css. De sectie eromheen krijgt de class hp-carouselsectie. */
 const KlantCarousel = () => {
   const [actief, setActief] = useState(0);
   const begin = useRef<number | null>(null);

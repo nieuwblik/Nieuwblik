@@ -4,9 +4,10 @@ import SEOHead from "@/components/SEOHead";
 import { kiesCases } from "@/lib/cases";
 import Samenwerken from "@/components/home/Samenwerken";
 import { VierCases, Werkwijze } from "@/components/nieuw/DienstDelen";
+import KlantCarousel from "@/components/nieuw/KlantCarousel";
 import PaginaNieuw from "@/components/nieuw/PaginaNieuw";
 import { LichteSectie, SectieKop } from "@/components/nieuw/Sectie";
-import { DienstHero, GroenPaneel, Inbegrepen, Quote } from "@/components/dienst/DienstBlokken";
+import { DienstHero, GroenPaneel, Inbegrepen } from "@/components/dienst/DienstBlokken";
 import { BeeldSectie, BlokLijst, BlokTekst } from "@/components/dienst/BeeldBlok";
 
 // Zelfde cases als voorheen, nu met het caseraster van de homepage.
@@ -134,11 +135,8 @@ const WebsiteOpMaat = () => {
 
       <VierCases titel="Recente website projecten" intro="Bekijk enkele van onze meest recente succesvolle website projecten" cases={cases} />
 
-      <LichteSectie>
-        <Quote
-          tekst="Nieuwblik heeft onze website binnen een week live gezet. De snelheid en professionaliteit zijn ongekend. We krijgen nu dagelijks nieuwe aanvragen via de site!"
-          naam="Niels van Esveld, Esveld Installatie"
-        />
+      <LichteSectie className="hp-carouselsectie">
+        <KlantCarousel />
       </LichteSectie>
 
       <LichteSectie>
