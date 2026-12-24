@@ -1,17 +1,14 @@
 import { PRIJZEN, LEVERTIJD, euroTeken } from "@/config/business";
 import { SITE_URL } from "@/config/site";
 import SEOHead from "@/components/SEOHead";
-import { kiesCases } from "@/lib/cases";
+import { AnimatedButton } from "@/components/ui/animated-button";
 import Samenwerken from "@/components/home/Samenwerken";
-import { VierCases, Werkwijze } from "@/components/nieuw/DienstDelen";
+import { Werkwijze } from "@/components/nieuw/DienstDelen";
 import KlantCarousel from "@/components/nieuw/KlantCarousel";
 import PaginaNieuw from "@/components/nieuw/PaginaNieuw";
 import { LichteSectie, SectieKop } from "@/components/nieuw/Sectie";
 import { DienstHero, GroenPaneel, Inbegrepen } from "@/components/dienst/DienstBlokken";
 import { BeeldSectie, BlokLijst, BlokTekst } from "@/components/dienst/BeeldBlok";
-
-// Zelfde cases als voorheen, nu met het caseraster van de homepage.
-const cases = kiesCases(["puur-in-harmonie", "interieur-studio-laan", "danique-kwakman", "erica-van-dijk"], 4);
 
 // Tool logos
 import reactLogo from "@/assets/tools/react.svg";
@@ -133,9 +130,12 @@ const WebsiteOpMaat = () => {
         knop={{ label: "Ontvang een offerte", to: "/contact" }}
       />
 
-      <VierCases titel="Recente website projecten" intro="Bekijk enkele van onze meest recente succesvolle website projecten" cases={cases} />
-
       <LichteSectie className="hp-carouselsectie">
+        <SectieKop
+          titel="Recente website projecten"
+          intro="Bekijk enkele van onze meest recente succesvolle website projecten"
+          actie={<AnimatedButton to="/portfolio">Bekijk alle projecten</AnimatedButton>}
+        />
         <KlantCarousel />
       </LichteSectie>
 
