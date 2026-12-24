@@ -49,6 +49,13 @@
 .dv-tools img { flex: none; width: 2rem; height: 2rem; object-fit: contain; }
 @media (min-width: 560px) { .dv-tools { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 379px) { .dv-tools { column-gap: .75rem; } .dv-tools li { gap: .6rem; } }
+@media (min-width: 1000px) { .dv-tools--rij { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+
+/* Wat is inbegrepen: kop, prijs en knop links, de punten als regels ernaast. */
+.dv-inbegrepen .hn-cta { margin-top: 1.75rem; }
+.dv-inbegrepen .hl-vink { gap: 0; }
+.dv-inbegrepen .hl-vink li { padding-block: 1.05rem; border-top: 1px solid var(--lijn); font-weight: 600; line-height: 1.35; letter-spacing: -.02em; }
+.dv-inbegrepen .hl-vink + p { padding-top: 1.25rem; border-top: 1px solid var(--lijn); text-wrap: pretty; }
 
 /* Marktplaatslistings: de strook van het portfolio, met de uitleg eronder. */
 .dv-listings.hp-listings { margin-top: 0; padding-top: 0; border-top: 0; }

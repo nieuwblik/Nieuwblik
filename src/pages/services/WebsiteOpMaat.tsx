@@ -7,7 +7,8 @@ import { Werkwijze } from "@/components/nieuw/DienstDelen";
 import KlantCarousel from "@/components/nieuw/KlantCarousel";
 import PaginaNieuw from "@/components/nieuw/PaginaNieuw";
 import { LichteSectie, SectieKop } from "@/components/nieuw/Sectie";
-import { DienstHero, GroenPaneel, Inbegrepen } from "@/components/dienst/DienstBlokken";
+import VinkjesLijst from "@/components/nieuw/Vinkjes";
+import { DienstHero } from "@/components/dienst/DienstBlokken";
 import { BeeldSectie, BlokLijst, BlokTekst } from "@/components/dienst/BeeldBlok";
 
 // Tool logos
@@ -47,8 +48,7 @@ const WebsiteOpMaat = () => {
     description: "Na de lancering optimaliseren we continu voor prestaties en koppelen we Google Business voor reviews."
   }];
 
-  const includedStandard = ["Responsive & mobile-first design", "Sterk SEO-fundament", "Google Analytics 4 integratie", "Google Business koppeling voor reviews", "SSL-certificaat & beveiliging", "Laadtijd onder 2 seconden", "Contactformulieren met automatisering", "3 revisierondes inbegrepen"];
-  const optionalModules = ["Custom AI chatbot integratie", "E-commerce functionaliteit", "Meertalige website opties", "Premium CMS licenties", "Geavanceerde animaties", "Lead generation funnels"];
+  const inbegrepen = ["Ontwerp voor telefoon en computer", "Goede basis voor Google", "Google Analytics en reviews gekoppeld", "SSL en beveiliging", "Contactformulier", "3 correctierondes"];
 
   const tools = [
   { name: "React", logo: reactLogo },
@@ -115,50 +115,36 @@ const WebsiteOpMaat = () => {
       <Werkwijze titel="Het website project stappenplan" intro="Transparant en efficiënt: zo bouwen wij jouw website" stappen={steps} />
 
       <LichteSectie>
-        <SectieKop titel="Wat is inbegrepen?" intro="Heldere scope en verwachtingen voor jouw project" />
-        <Inbegrepen
-          standaardTitel="Inbegrepen standaard"
-          standaard={includedStandard}
-          extraTitel="Optionele modules"
-          extra={optionalModules}
-        />
+        <div className="hl-duo dv-inbegrepen">
+          <div>
+            <SectieKop titel="Wat is inbegrepen?" intro={<>Vanaf {euroTeken(PRIJZEN.starter)}, binnen {LEVERTIJD.standaard} live.</>} />
+            <AnimatedButton to="/contact">Ontvang een offerte</AnimatedButton>
+          </div>
+          <div>
+            <VinkjesLijst items={inbegrepen} />
+            <p className="hp-zacht">Ook mogelijk: webshop, AI-chatbot, meerdere talen, CMS of animaties.</p>
+          </div>
+        </div>
       </LichteSectie>
-
-      <GroenPaneel
-        titel="Elk project is uniek"
-        tekst={<>Laten we samen de scope bepalen en een offerte op maat maken. Websites vanaf {euroTeken(PRIJZEN.starter)}, binnen {LEVERTIJD.standaard} live.</>}
-        knop={{ label: "Ontvang een offerte", to: "/contact" }}
-      />
 
       <LichteSectie className="hp-carouselsectie">
         <SectieKop
           titel="Recente website projecten"
-          intro="Bekijk enkele van onze meest recente succesvolle website projecten"
           actie={<AnimatedButton to="/portfolio">Bekijk alle projecten</AnimatedButton>}
         />
         <KlantCarousel />
       </LichteSectie>
 
       <LichteSectie>
-        <div className="hl-duo">
-          <div>
-            <SectieKop titel="Gebouwd met de beste tools" intro="We gebruiken moderne technologie voor maximale snelheid en vindbaarheid" />
-            <div className="hl-tekst hl-onder">
-              <p className="hp-zacht">
-                Websites op maat bouwen we in React, met Supabase voor inloggen en gegevens. Werk je liever met WordPress of Shopify, dan
-                kan dat ook. Betalingen lopen via Stripe of Mollie. Wij kiezen de beste oplossing voor jouw specifieke situatie.
-              </p>
-            </div>
-          </div>
-          <ul className="dv-tools">
-            {tools.map((tool) => (
-              <li key={tool.name}>
-                <img src={tool.logo} alt={tool.name} loading="lazy" decoding="async" width="40" height="40" />
-                <span>{tool.name}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <SectieKop titel="Gebouwd met de beste tools" intro="We bouwen in React, WordPress of Shopify, net wat bij je past." />
+        <ul className="dv-tools dv-tools--rij">
+          {tools.map((tool) => (
+            <li key={tool.name}>
+              <img src={tool.logo} alt="" loading="lazy" decoding="async" width="40" height="40" />
+              <span>{tool.name}</span>
+            </li>
+          ))}
+        </ul>
       </LichteSectie>
 
       <Samenwerken />
