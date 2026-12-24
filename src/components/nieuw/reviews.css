@@ -15,14 +15,16 @@
 }
 @media (max-width: 1099px) { .hp-muurkop .hn-bewijs__raster { gap: 2.25rem; } }
 
-.hp-reviewsectie { padding-top: clamp(2.5rem, 4.5vw, 5rem); overflow: hidden; overflow-x: clip; overflow-y: visible; }
+.hp-reviewsectie { padding-top: clamp(3.5rem, 7.5vw, 8.5rem); overflow: hidden; overflow-x: clip; overflow-y: visible; }
 /* De carousel (KlantCarousel.tsx). --b is de breedte van de case in focus; een kaart ernaast is 1,3 keer zo klein en toont
    43,75% van de breedte (--s). Elke kaart is even groot opgemaakt en verschuift alleen met transform en clip-path. */
-.hp-carousel { --g: 1.25rem; --n: 0; --b: 80cqw; --s: calc(var(--b) * .33654); --h: calc(var(--b) / 1.6); --stap: calc(var(--s) + var(--g)); --begin: calc(var(--n) * var(--stap)); --duur: .85s; --soepel: cubic-bezier(.22, 1, .36, 1); position: relative; display: flex; flex-direction: column-reverse; gap: 1.5rem; container-type: inline-size; }
+.hp-carousel { --g: 1.25rem; --n: 0; --b: 80cqw; --s: calc(var(--b) * .33654); --h: calc(var(--b) / 1.6); --stap: calc(var(--s) + var(--g)); --begin: calc(var(--n) * var(--stap)); --rust: .32; --duur: .85s; --soepel: cubic-bezier(.22, 1, .36, 1); position: relative; display: flex; flex-direction: column-reverse; gap: 2.25rem; container-type: inline-size; }
 .hp-carousel__baan { position: relative; height: var(--h); touch-action: pan-y; -webkit-user-select: none; user-select: none; }
 .hp-carousel__baan a { --x: var(--begin); position: absolute; bottom: 0; left: 0; width: var(--b); height: var(--h); transform-origin: 0 100%; transform: translate3d(calc(var(--x) - var(--l) * var(--b) / 1.3), 0, 0) scale(.76923); clip-path: polygon(calc(var(--l) * 100%) 0, calc((var(--l) + .4375) * 100%) 0, calc((var(--l) + .4375) * 100%) 100%, calc((var(--l) + .4375) * 100%) 100%, calc(var(--l) * 100%) 100%); opacity: 0; pointer-events: none; transition: transform var(--duur) var(--soepel), clip-path var(--duur) var(--soepel), opacity .4s; }
 .hp-carousel__baan a[data-plek="0"] { transform: translate3d(var(--x), 0, 0); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 1.6rem), calc(100% - 1.6rem) 100%, 0 100%); border-radius: 4px; }
-.hp-carousel__baan a:is([data-plek="0"], [data-plek="1"]) { opacity: 1; pointer-events: auto; }
+.hp-carousel__baan a[data-plek="0"] { opacity: 1; pointer-events: auto; }
+/* Buiten focus: licht op de achtergrond, bij aanwijzen iets duidelijker. */
+.hp-carousel__baan a[data-plek="1"] { opacity: var(--rust); pointer-events: auto; }
 .hp-carousel__baan a[data-plek="-3"] { --x: calc(var(--begin) - 3 * var(--stap)); }
 .hp-carousel__baan a[data-plek="-2"] { --x: calc(var(--begin) - 2 * var(--stap)); }
 .hp-carousel__baan a[data-plek="-1"] { --x: calc(var(--begin) - var(--stap)); }
@@ -33,19 +35,19 @@
 
 /* Alle reviews liggen op dezelfde plek, dus de hoogte verspringt niet. */
 .hp-carousel__tekst { display: grid; }
-.hp-carousel__tekst li { grid-area: 1 / 1; display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem; opacity: 0; visibility: hidden; transition: opacity .2s, transform var(--duur) var(--soepel), visibility 0s .2s; }
+.hp-carousel__tekst li { grid-area: 1 / 1; display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; opacity: 0; visibility: hidden; transition: opacity .2s, transform var(--duur) var(--soepel), visibility 0s .2s; }
 .hp-carousel__tekst li[data-kant="-1"] { transform: translate3d(-2.5rem, 0, 0); }
 .hp-carousel__tekst li[data-kant="1"] { transform: translate3d(2.5rem, 0, 0); }
 .hp-carousel__tekst li[data-kant="0"] { opacity: 1; visibility: visible; transition: opacity .5s .1s, transform var(--duur) var(--soepel), visibility 0s; }
 .hp-carousel blockquote { max-width: 30em; font-size: clamp(1.375rem, 2.35vw, 2.75rem); font-weight: 650; line-height: 1.22; letter-spacing: -.04em; text-wrap: balance; }
 .hp-carousel blockquote::first-letter { text-transform: uppercase; }
 .hp-carousel__tekst p { min-height: 2.9rem; font-size: 1.0625rem; line-height: 1.35; }
-.hp-carousel__tekst strong { display: block; font-weight: 700; }
+.hp-carousel__tekst strong { display: block; margin-bottom: .2rem; font-weight: 700; }
 .hp-carousel__tekst a { color: hsl(160 84% 21%); font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
 @media (hover: hover) { .hp-carousel__tekst a:hover { color: var(--antraciet); } }
 
 /* De pijlen van de homepage, in vlakken met de schuine hoek van de knoppen. */
-.hp-carousel__knoppen { position: absolute; right: 0; bottom: 0; display: flex; gap: .5rem; }
+.hp-carousel__knoppen { position: absolute; right: 0; bottom: 0; display: flex; gap: .75rem; }
 .hp-carousel__knoppen button { display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border-radius: 4px; color: var(--mint); background: var(--antraciet); clip-path: polygon(0 0, 100% 0, 100% calc(100% - .7rem), calc(100% - .7rem) 100%, 0 100%); cursor: pointer; transition: color .2s, background-color .2s; }
 .hp-carousel__knoppen .hn-pijl { width: 1.05rem; height: auto; transform: rotate(-45deg); transition: translate .35s var(--soepel); }
 .hp-carousel__knoppen button:first-child .hn-pijl { transform: rotate(135deg); }
@@ -56,18 +58,19 @@
   .hp-carousel__knoppen button:first-child:hover .hn-pijl { translate: -.15rem 0; }
 }
 @media (min-width: 700px) {
-  .hp-carousel { --n: 1; --b: calc((100cqw - 2 * var(--g)) / 1.6731); }
-  .hp-carousel__baan a[data-plek="-1"] { opacity: 1; pointer-events: auto; }
+  .hp-carousel { --g: 1.75rem; --n: 1; --b: calc((100cqw - 2 * var(--g)) / 1.6731); }
+  .hp-carousel__baan a[data-plek="-1"] { opacity: var(--rust); pointer-events: auto; }
 }
 /* Breed: de review staat boven de kaarten, met naam en site links naast de case in focus en de pijlen rechts ervan. */
 @media (min-width: 1100px) {
-  .hp-carousel { --n: 2; --b: calc((100cqw - 3 * var(--g)) / 2.0097); --vrij: calc(var(--h) * .23077); display: block; }
+  .hp-carousel { --g: clamp(1.75rem, 2.5vw, 3.25rem); --n: 2; --b: calc((100cqw - 3 * var(--g)) / 2.0097); --vrij: calc(var(--h) * .23077); display: block; }
   .hp-carousel__baan { margin-top: calc(-1 * var(--vrij)); pointer-events: none; }
-  .hp-carousel__baan a[data-plek="-2"] { opacity: 1; pointer-events: auto; }
-  .hp-carousel__tekst li { gap: clamp(1.75rem, 2.4vw, 2.75rem); }
+  .hp-carousel__baan a[data-plek="-2"] { opacity: var(--rust); pointer-events: auto; }
+  .hp-carousel__tekst li { gap: clamp(3rem, 4.75vw, 5.5rem); }
   .hp-carousel__tekst p { width: calc(2 * var(--s) + var(--g)); height: var(--vrij); }
   .hp-carousel__knoppen { right: auto; bottom: calc(var(--h) - 2.9rem); left: calc(var(--begin) + var(--b) + var(--g)); }
 }
+@media (hover: hover) { .hp-carousel__baan a:is([data-plek="-2"], [data-plek="-1"], [data-plek="1"]):hover { --rust: .7; } }
 @media (prefers-reduced-motion: reduce) { .hp-carousel :is(a, li, .hn-pijl) { transition: none !important; } }
 
 .hp-reviewvenster { width: min(44rem, calc(100vw - 2rem)); max-width: none; max-height: calc(100dvh - 2rem); margin: auto; padding: 0; border: 0; outline: none; overflow-y: auto; overscroll-behavior: contain; border-radius: 4px; color: var(--wit); background: #2a2d2e; }
@@ -83,6 +86,6 @@
   @keyframes hp-review-achter { from { opacity: 0; } }
 }
 
-.hp-deel { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.5rem 3rem; margin-top: clamp(3rem, 5vw, 5rem); padding-top: clamp(2rem, 3.5vw, 3.25rem); border-top: 1px solid var(--lijn); }
-.hp-deel p { margin-top: .75rem; text-wrap: balance; }
+.hp-deel { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.75rem 3rem; margin-top: clamp(4rem, 8vw, 9rem); padding-top: clamp(3rem, 5vw, 5.5rem); border-top: 1px solid var(--lijn); }
+.hp-deel p { margin-top: 1rem; text-wrap: balance; }
 
