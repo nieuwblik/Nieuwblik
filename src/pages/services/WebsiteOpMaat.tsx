@@ -14,12 +14,12 @@ import { BeeldSectie, BlokLijst, BlokTekst } from "@/components/dienst/BeeldBlok
 const cases = kiesCases(["puur-in-harmonie", "interieur-studio-laan", "danique-kwakman", "erica-van-dijk"], 4);
 
 // Tool logos
-import lovableLogo from "@/assets/tools/lovable-logo.webp";
-import figmaLogo from "@/assets/tools/figma-logo.webp";
-import geminiLogo from "@/assets/tools/gemini-logo.webp";
+import reactLogo from "@/assets/tools/react.svg";
+import shopifyLogo from "@/assets/tools/shopify.svg";
 import wordpressLogo from "@/assets/tools/wordpress.svg";
-import elementorLogo from "@/assets/tools/elementor.svg";
-import woocommerceLogo from "@/assets/tools/woocommerce.svg";
+import stripeLogo from "@/assets/tools/stripe.svg";
+import supabaseLogo from "@/assets/tools/supabase.svg";
+import mollieLogo from "@/assets/tools/mollie.svg";
 
 const WebsiteOpMaat = () => {
   const usps = [{
@@ -29,7 +29,7 @@ const WebsiteOpMaat = () => {
   }, {
     title: "Technische fundering",
     subtitle: "Snelheid en schone code",
-    description: "Gebouwd met Lovable en moderne technologie voor bliksemsnelle laadtijden en perfecte Google scores."
+    description: "Gebouwd met React en moderne technologie voor bliksemsnelle laadtijden en perfecte Google scores."
   }, {
     title: "AI & automatisering",
     subtitle: "Efficiëntie en funneling",
@@ -44,7 +44,7 @@ const WebsiteOpMaat = () => {
     description: "In Figma creëren we wireframes en het visuele ontwerp dat jouw merk perfect representeert."
   }, {
     title: "Technische development",
-    description: "Met Lovable en Gemini AI bouwen we een ultra-snelle, SEO-geoptimaliseerde website."
+    description: "Met React bouwen we een ultra-snelle, SEO-geoptimaliseerde website."
   }, {
     title: "Livegang & optimalisatie",
     description: "Na de lancering optimaliseren we continu voor prestaties en koppelen we Google Business voor reviews."
@@ -54,12 +54,12 @@ const WebsiteOpMaat = () => {
   const optionalModules = ["Custom AI chatbot integratie", "E-commerce functionaliteit", "Meertalige website opties", "Premium CMS licenties", "Geavanceerde animaties", "Lead generation funnels"];
 
   const tools = [
-  { name: "Lovable", logo: lovableLogo },
-  { name: "Figma", logo: figmaLogo },
-  { name: "Gemini AI", logo: geminiLogo },
+  { name: "React", logo: reactLogo },
+  { name: "Shopify", logo: shopifyLogo },
   { name: "WordPress", logo: wordpressLogo },
-  { name: "Elementor Pro", logo: elementorLogo },
-  { name: "WooCommerce", logo: woocommerceLogo }];
+  { name: "Stripe", logo: stripeLogo },
+  { name: "Supabase", logo: supabaseLogo },
+  { name: "Mollie", logo: mollieLogo }];
 
 
   const structuredData = {
@@ -145,8 +145,8 @@ const WebsiteOpMaat = () => {
             <SectieKop titel="Gebouwd met de beste tools" intro="We gebruiken moderne technologie voor maximale snelheid en vindbaarheid" />
             <div className="hl-tekst hl-onder">
               <p className="hp-zacht">
-                <strong>Ook mogelijk:</strong> Websites bouwen met WordPress en Elementor Pro, of complete webshops met WordPress, Elementor
-                Pro en WooCommerce. Wij kiezen de beste oplossing voor jouw specifieke situatie.
+                Websites op maat bouwen we in React, met Supabase voor inloggen en gegevens. Werk je liever met WordPress of Shopify, dan
+                kan dat ook. Betalingen lopen via Stripe of Mollie. Wij kiezen de beste oplossing voor jouw specifieke situatie.
               </p>
             </div>
           </div>

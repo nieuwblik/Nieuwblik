@@ -29,7 +29,7 @@ const faqItems = [
   { q: "Wat kost onderhoud na de oplevering?", a: `${HOSTING_ZIN} Er is geen apart onderhoudscontract.` },
   { q: "Is een duurdere website beter?", a: `Niet automatisch. Een goede website verdient zichzelf terug door aanvragen op te leveren, niet door zoveel mogelijk te kosten. Daarom adviseren we vaak eerst een compacte site die goed converteert, en later uitbreiden zodra het bedrijf groeit.` },
   { q: "Hoe snel kan ik een website hebben?", a: `Een Starter-pakket staat binnen ${LEVERTIJD.starter} live, een volledige MKB-website binnen ${LEVERTIJD.standaard}. Grote projecten en webshops duren ${LEVERTIJD.complex}.` },
-  { q: "Wat kost een webshop laten maken?", a: `Een webshop bij Nieuwblik start bij ${euroTeken(PRIJZEN.webshopVanaf)}. Daar zit de koppeling met Stripe inbegrepen, plus instructies om zelf te starten met verkopen. Bekijk ook onze pagina over webshops.` },
+  { q: "Wat kost een webshop laten maken?", a: `Een webshop bij Nieuwblik start bij ${euroTeken(PRIJZEN.webshopVanaf)}. Daar zit de koppeling met Stripe of Mollie inbegrepen, plus instructies om zelf te starten met verkopen. Bekijk ook onze pagina over webshops.` },
   { q: "Kan ik ergens anders goedkoper uit zijn?", a: `Met een bouwpakket of een student die het "even probeert" wel, maar daar betaal je later dubbel voor: trage sites, geen Google-vindbaarheid en niemand die je kunt bellen. Wij leveren maatwerk met doorlopende support waar je niet omheen kunt.` },
 ];
 

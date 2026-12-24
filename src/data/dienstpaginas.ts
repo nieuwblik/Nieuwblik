@@ -7,7 +7,7 @@ const standaardPakketten = {
   items: [
     { naam: "Starter", prijs: euroTeken(PRIJZEN.starter), omschrijving: "Kleine site tot 5 pagina's, snel live en goed vindbaar.", levertijd: LEVERTIJD.starter },
     { naam: "Professional", prijs: euroTeken(PRIJZEN.professional), omschrijving: "Complete site tot 10 pagina's met blog en uitgebreide SEO.", levertijd: LEVERTIJD.standaard, uitgelicht: true },
-    { naam: "Webshop", prijs: `vanaf ${euroTeken(PRIJZEN.webshopVanaf)}`, omschrijving: "Verkopen met Stripe, producten en betalingen netjes ingericht.", levertijd: LEVERTIJD.complex },
+    { naam: "Webshop", prijs: `vanaf ${euroTeken(PRIJZEN.webshopVanaf)}`, omschrijving: "Verkopen met Stripe of Mollie, producten en betalingen netjes ingericht.", levertijd: LEVERTIJD.complex },
   ],
 };
 
@@ -92,7 +92,7 @@ export const wordpress: DienstpaginaData = {
   pakketten: standaardPakketten,
   faq: [
     { q: "Verlies ik mijn posities in Google bij een overstap?", a: "Niet als het goed gebeurt. We nemen je bestaande teksten mee en zetten voor elke oude pagina een permanente doorverwijzing." },
-    { q: "Bouwen jullie ook nieuwe WordPress-sites?", a: "Nee, wij bouwen snel maatwerk. Daardoor heb je geen plugins, minder onderhoud en een site die veel sneller laadt." },
+    { q: "Bouwen jullie ook nieuwe WordPress-sites?", a: "Dat kan, als het beter bij je past. Meestal adviseren we maatwerk met React. Daardoor heb je geen plugins, minder onderhoud en een site die veel sneller laadt." },
     { q: "Kan ik daarna nog zelf teksten aanpassen?", a: "Ja, op aanvraag krijg je een eenvoudig beheersysteem. Of je stuurt een berichtje en wij passen het aan." },
     { q: "Wat kost overstappen van WordPress?", a: `Dat hangt af van het aantal pagina's. Een kleine site start bij ${euroTeken(PRIJZEN.starter)}, een complete site bij ${euroTeken(PRIJZEN.professional)}.` },
   ],
@@ -108,7 +108,7 @@ export const wordpress: DienstpaginaData = {
 
 const webshopVragen = (platform: string) => [
   { q: `Is ${platform} geschikt voor mijn webshop?`, a: `${platform} werkt prima voor veel winkels. Of het de beste keuze is, hangt af van je aantal producten, je budget en hoeveel je zelf wilt beheren. We helpen je eerlijk kiezen.` },
-  { q: "Wat kost een webshop bij Nieuwblik?", a: `Een webshop op maat start bij ${euroTeken(PRIJZEN.webshopVanaf)}, inclusief betalingen via Stripe. Je betaalt geen maandelijkse platformkosten of transactietoeslag aan ons.` },
+  { q: "Wat kost een webshop bij Nieuwblik?", a: `Een webshop op maat start bij ${euroTeken(PRIJZEN.webshopVanaf)}, inclusief betalingen via Stripe of Mollie. Je betaalt geen maandelijkse platformkosten of transactietoeslag aan ons.` },
   { q: "Hoe lang duurt het bouwen van een webshop?", a: `Reken op ${LEVERTIJD.complex}, afhankelijk van het aantal producten en koppelingen.` },
   { q: "Regelen jullie ook verzending en voorraad?", a: "Wij bouwen de webshop, de productpagina's en de betalingen. De verkoop, verzending en voorraad doe je zelf. We leggen alles helder uit bij de oplevering." },
 ];
@@ -123,7 +123,7 @@ export const shopify: DienstpaginaData = {
   dienst: "Shopify webshop laten maken",
   titel: "Shopify webshop laten maken,",
   accent: "of slimmer kiezen?",
-  intro: "Shopify is snel opgezet, maar je betaalt elke maand voor het abonnement en voor apps. Wij zetten de keuze eerlijk op een rij en bouwen, als dat beter past, een snelle webshop op maat met Stripe.",
+  intro: "Shopify is snel opgezet, maar je betaalt elke maand voor het abonnement en voor apps. Wij zetten de keuze eerlijk op een rij en bouwen, als dat beter past, een snelle webshop op maat met Stripe of Mollie.",
   secties: [
     {
       titel: "Shopify in het kort",
@@ -138,7 +138,7 @@ export const shopify: DienstpaginaData = {
       titel: "Wanneer maatwerk beter is",
       alineas: [
         "Heb je een overzichtelijk assortiment en wil je een unieke uitstraling, snelle laadtijden en geen maandelijkse platformkosten? Dan is een webshop op maat vaak goedkoper op de lange termijn.",
-        "Betalingen lopen via Stripe met iDEAL, creditcard en Apple Pay. Je betaalt alleen de transactiekosten van Stripe zelf.",
+        "Betalingen lopen via Stripe of Mollie, met iDEAL, creditcard en Apple Pay. Je betaalt alleen hun transactiekosten.",
       ],
     },
   ],
@@ -177,7 +177,7 @@ export const woocommerce: DienstpaginaData = {
       titel: "Waarom ondernemers overstappen naar maatwerk",
       alineas: [
         "Een trage webshop kost omzet. Bezoekers haken af als een productpagina niet binnen een paar seconden laadt.",
-        `Wij bouwen een snelle webshop met betalingen via Stripe en regelen hosting en basisonderhoud vanaf ${euroMetCenten(HOSTING_PER_MAAND)} per maand. Geen plugins om bij te houden.`,
+        `Wij bouwen een snelle webshop met betalingen via Stripe of Mollie en regelen hosting en basisonderhoud vanaf ${euroMetCenten(HOSTING_PER_MAAND)} per maand. Geen plugins om bij te houden.`,
       ],
     },
   ],
