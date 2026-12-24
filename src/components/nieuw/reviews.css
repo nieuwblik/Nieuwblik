@@ -48,12 +48,12 @@
 
 /* De pijlen van de homepage, in vlakken met de schuine hoek van de knoppen. */
 .hp-carousel__knoppen { position: absolute; right: 0; bottom: 0; display: flex; gap: .75rem; }
-.hp-carousel__knoppen button { display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border-radius: 4px; color: var(--mint); background: var(--antraciet); clip-path: polygon(0 0, 100% 0, 100% calc(100% - .7rem), calc(100% - .7rem) 100%, 0 100%); cursor: pointer; transition: color .2s, background-color .2s; }
+.hp-carousel__knoppen button { display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border-radius: 4px; color: #fff; background: hsl(160 84% 24%); clip-path: polygon(0 0, 100% 0, 100% calc(100% - .7rem), calc(100% - .7rem) 100%, 0 100%); cursor: pointer; transition: color .2s, background-color .2s; }
 .hp-carousel__knoppen .hn-pijl { width: 1.05rem; height: auto; transform: rotate(-45deg); transition: translate .35s var(--soepel); }
 .hp-carousel__knoppen button:first-child .hn-pijl { transform: rotate(135deg); }
-.hp-carousel__knoppen button:focus-visible { outline: 3px solid var(--mint); outline-offset: -4px; }
+.hp-carousel__knoppen button:focus-visible { outline: 3px solid #fff; outline-offset: -4px; }
 @media (hover: hover) {
-  .hp-carousel__knoppen button:hover { color: #fff; background: hsl(160 84% 21%); }
+  .hp-carousel__knoppen button:hover { background: hsl(160 84% 16%); }
   .hp-carousel__knoppen button:hover .hn-pijl { translate: .15rem 0; }
   .hp-carousel__knoppen button:first-child:hover .hn-pijl { translate: -.15rem 0; }
 }
@@ -69,6 +69,16 @@
   .hp-carousel__tekst li { gap: clamp(2.5rem, 3.75vw, 4.5rem); }
   .hp-carousel__tekst p { width: calc(2 * var(--s) + var(--g)); height: var(--vrij); }
   .hp-carousel__knoppen { right: auto; bottom: calc(var(--h) - 2.9rem); left: calc(var(--begin) + var(--b) + var(--g)); }
+}
+/* Telefoon: één case over de volle breedte, zonder kaart ernaast, en ruim opgezet. */
+@media (max-width: 699px) {
+  .hp-reviewsectie { padding-top: 4.5rem; }
+  .hp-carousel { --b: 100cqw; gap: 2.75rem; }
+  .hp-carousel__baan a[data-plek="1"] { opacity: 0; pointer-events: none; }
+  .hp-carousel__tekst li { gap: 2.75rem; }
+  .hp-carousel .hp-google { margin-bottom: 1.4rem; }
+  .hp-carousel blockquote { font-size: 1.1875rem; line-height: 1.5; text-wrap: pretty; }
+  .hp-reviewsectie .hp-deel { margin-top: 5rem; padding-top: 4rem; }
 }
 @media (hover: hover) { .hp-carousel__baan a:is([data-plek="-2"], [data-plek="-1"], [data-plek="1"]):hover { --rust: .7; } }
 @media (prefers-reduced-motion: reduce) { .hp-carousel :is(a, li, .hn-pijl) { transition: none !important; } }
