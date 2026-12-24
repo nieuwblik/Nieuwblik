@@ -112,11 +112,6 @@
 .hl-onder { margin-top: clamp(1.75rem, 3vw, 2.75rem); }
 
 /* De lijnknop op een licht vlak: donkere rand, en bij hover vult hij donker. */
-.hp-licht :not(.hl-paneel) > .hn-cta--lijn, .hp-licht .hn-cta--lijn { color: var(--antraciet); }
-.hp-licht .hn-cta--lijn::before { background: rgb(29 31 32 / .55); }
-.hp-licht .hn-cta--lijn::after { background: var(--antraciet); }
-.hp-licht .hn-cta--lijn:is(:focus-visible, :active) { color: var(--wit); }
-@media (hover: hover) { .hp-licht .hn-cta--lijn:hover { color: var(--wit); } }
 .hp-licht .hl-paneel .hn-cta--lijn { color: #fff; }
 .hp-licht .hl-paneel .hn-cta--lijn::before { background: rgb(245 246 246 / .62); }
 

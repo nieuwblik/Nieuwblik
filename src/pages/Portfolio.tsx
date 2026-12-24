@@ -7,6 +7,9 @@ import PaginaNieuw from "@/components/nieuw/PaginaNieuw";
 import { projects } from "@/data/projects";
 import "@/components/nieuw/portfolio.css";
 
+/** Voor nu alleen websites; de webshops (filterCategory "e-commerce") hebben nog wel hun eigen casepagina. */
+const CASES = projects.filter((p) => p.filterCategory === "websites");
+
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
@@ -15,7 +18,7 @@ const structuredData = {
   "url": `${SITE_URL}/portfolio`,
   "mainEntity": {
     "@type": "ItemList",
-    "itemListElement": projects.slice(0, 6).map((project, index) => ({
+    "itemListElement": CASES.slice(0, 6).map((project, index) => ({
       "@type": "CreativeWork",
       "position": index + 1,
       "name": project.title,
@@ -25,7 +28,7 @@ const structuredData = {
   }
 };
 
-/** Portfolio: alle cases, drie naast elkaar. */
+/** Portfolio: de websites, drie naast elkaar. */
 const Portfolio = () => {
   return (
     <PaginaNieuw>
@@ -46,7 +49,7 @@ const Portfolio = () => {
       <section className="hn-sectie hp-licht hp-werk">
         <div className="container">
           <ul className="hn-cases">
-            {projects.map((p, i) => (
+            {CASES.map((p, i) => (
               <li key={p.slug}>
                 <CaseKaart project={p} voorrang={i < 3} sizes="(max-width: 639px) 92vw, (max-width: 999px) 46vw, 30vw" />
               </li>

@@ -31,6 +31,12 @@
 /* Lichte sectie, in de toon van het werk en de prijzen op de homepage. */
 .hp-licht { --lijn: rgb(29 31 32 / .16); color: var(--antraciet); background: #e6e9e9; }
 .hp-licht .hp-zacht { color: rgb(29 31 32 / .8); }
+/* De lijnknop op een lichte achtergrond. */
+.hp-licht .hn-cta--lijn { color: var(--antraciet); }
+.hp-licht .hn-cta--lijn::before { background: rgb(29 31 32 / .55); }
+.hp-licht .hn-cta--lijn::after { background: var(--antraciet); }
+.hp-licht .hn-cta--lijn:is(:focus-visible, :active) { color: var(--wit); }
+@media (hover: hover) { .hp-licht .hn-cta--lijn:hover { color: var(--wit); } }
 
 @media (prefers-reduced-motion: no-preference) {
   .hp-kop { --expo: cubic-bezier(.16, 1, .3, 1); }
