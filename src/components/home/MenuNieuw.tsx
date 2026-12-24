@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
+import { Fragment, useCallback, useEffect, useRef, useState, type RefObject } from "react";
 import type gsapType from "gsap";
 import { ChevronDown } from "lucide-react";
 import { Link } from "@/lib/router-compat";
@@ -14,10 +14,13 @@ import seo from "@/assets/menu/seo.webp";
 import over from "@/assets/menu/over.webp";
 import reviews from "@/assets/menu/reviews.webp";
 import blog from "@/assets/menu/blog.webp";
+import werkgebied from "@/assets/menu/werkgebied.webp";
+import analyse from "@/assets/menu/analyse.webp";
+import wordpress from "@/assets/menu/wordpress.webp";
 
 /**
  * Zwevend menu van de rebrand: links een glazen balk met de N en de hoofdpagina's,
- * rechts los de contactknop. Portfolio, Diensten en Over ons klappen uit naar een
+ * rechts los de contactknop. Portfolio, Diensten, Over ons en Meer klappen uit naar een
  * paneel met beelden. Boven een donkere sectie is alles wit op antraciet glas, boven
  * een lichte sectie antraciet op wit glas (TabNav houdt bij welke sectie eronder zit).
  *
@@ -33,7 +36,8 @@ import blog from "@/assets/menu/blog.webp";
 interface Kaart { titel: string; naar: string; beeld: string }
 interface Groep {
   titel: string;
-  naar: string;
+  /** Meer heeft geen eigen pagina: daar is de hele knop alleen om uit te klappen. */
+  naar?: string;
   intro: string;
   alles: { titel: string; naar: string };
   links: { titel: string; naar: string }[];
@@ -81,13 +85,28 @@ const GROEPEN: Groep[] = [
     intro: "Justin en Job, het webdesignbureau vanuit Enkhuizen.",
     alles: { titel: "Gratis website-analyse", naar: "/gratis-website-analyse" },
     links: [
-      { titel: "Werkgebied", naar: "/werkgebied" },
+      { titel: "Ons werk", naar: "/portfolio" },
       { titel: "Contact", naar: "/contact" },
     ],
     kaarten: [
       { titel: "Over ons", naar: "/over-ons", beeld: over },
       { titel: "Reviews", naar: "/reviews", beeld: reviews },
+      { titel: "Werkgebied", naar: "/werkgebied", beeld: werkgebied },
+    ],
+  },
+  {
+    titel: "Meer",
+    intro: "Tips en uitleg voor als je een website of webshop wilt.",
+    alles: { titel: "Alle artikelen", naar: "/blog" },
+    links: [
+      { titel: "Websites per branche", naar: "/website-laten-maken#branches" },
+      { titel: "Shopify-webshop", naar: "/shopify-webshop-laten-maken" },
+      { titel: "WooCommerce-webshop", naar: "/woocommerce-webshop-laten-maken" },
+    ],
+    kaarten: [
       { titel: "Blog", naar: "/blog", beeld: blog },
+      { titel: "Gratis website-analyse", naar: "/gratis-website-analyse", beeld: analyse },
+      { titel: "Overstappen van WordPress", naar: "/overstappen-van-wordpress", beeld: wordpress },
     ],
   },
 ];
@@ -190,7 +209,7 @@ const MenuNieuw = ({ kopRef, donker }: { kopRef: RefObject<HTMLElement | null>; 
       e.preventDefault();
       (e.shiftKey ? laatste : eerste)?.focus();
     };
-    const breed = window.matchMedia("(min-width: 820px)");
+    const breed = window.matchMedia("(min-width: 900px)");
     const opBreed = () => breed.matches && setMobiel(false);
     window.addEventListener("keydown", opTab);
     breed.addEventListener("change", opBreed);
@@ -338,11 +357,11 @@ const MenuNieuw = ({ kopRef, donker }: { kopRef: RefObject<HTMLElement | null>; 
           <span ref={pilRef} className="mn-pil" aria-hidden="true" />
           {GROEPEN.map((g) => {
             const is = open === g.titel;
-            return (
+            const knop = (
               <div
                 key={g.titel}
                 data-item={g.titel}
-                className="mn-knop"
+                className={g.naar ? "mn-knop" : "mn-knop mn-knop--heel"}
                 data-open={is ? "" : undefined}
                 onPointerEnter={(e) => {
                   if (e.pointerType !== "mouse") return;
@@ -350,10 +369,10 @@ const MenuNieuw = ({ kopRef, donker }: { kopRef: RefObject<HTMLElement | null>; 
                   straks(g.titel, open ? 50 : 110);
                 }}
               >
-                <Link to={g.naar}>{g.titel}</Link>
+                {g.naar && <Link to={g.naar}>{g.titel}</Link>}
                 <button
                   type="button"
-                  aria-label={`${g.titel} ${is ? "inklappen" : "uitklappen"}`}
+                  aria-label={g.naar ? `${g.titel} ${is ? "inklappen" : "uitklappen"}` : undefined}
                   aria-expanded={is}
                   aria-controls={paneelId(g.titel)}
                   onClick={(e) => {
@@ -365,22 +384,30 @@ const MenuNieuw = ({ kopRef, donker }: { kopRef: RefObject<HTMLElement | null>; 
                       window.setTimeout(() => document.getElementById(paneelId(g.titel))?.querySelector<HTMLElement>("a")?.focus({ preventScroll: true }), 60);
                   }}
                 >
+                  {!g.naar && <span>{g.titel}</span>}
                   <ChevronDown aria-hidden="true" />
                 </button>
               </div>
             );
+            return g.naar ? (
+              knop
+            ) : (
+              <Fragment key={g.titel}>
+                <div
+                  data-item="Prijzen"
+                  className="mn-knop mn-knop--los"
+                  onPointerEnter={(e) => {
+                    if (e.pointerType !== "mouse") return;
+                    setOver("Prijzen");
+                    straks(null, 160);
+                  }}
+                >
+                  <Link to="/prijzen">Prijzen</Link>
+                </div>
+                {knop}
+              </Fragment>
+            );
           })}
-          <div
-            data-item="Prijzen"
-            className="mn-knop mn-knop--los"
-            onPointerEnter={(e) => {
-              if (e.pointerType !== "mouse") return;
-              setOver("Prijzen");
-              straks(null, 160);
-            }}
-          >
-            <Link to="/prijzen">Prijzen</Link>
-          </div>
         </nav>
         <button
           ref={mobielKnopRef}
@@ -446,7 +473,7 @@ const MenuNieuw = ({ kopRef, donker }: { kopRef: RefObject<HTMLElement | null>; 
             {GROEPEN.map((g) => {
               const is = regel === g.titel;
               const sub = `${paneelId(g.titel)}-mobiel`;
-              return (
+              const rij = (
                 <li key={g.titel} className="mn-regel">
                   <button type="button" className="mn-regel__kop" aria-expanded={is} aria-controls={sub} onClick={() => setRegel(is ? null : g.titel)}>
                     <span>{g.titel}</span>
@@ -484,13 +511,20 @@ const MenuNieuw = ({ kopRef, donker }: { kopRef: RefObject<HTMLElement | null>; 
                   </div>
                 </li>
               );
+              return g.naar ? (
+                rij
+              ) : (
+                <Fragment key={g.titel}>
+                  <li className="mn-regel">
+                    <Link to="/prijzen" className="mn-regel__kop" onClick={() => setMobiel(false)}>
+                      <span>Prijzen</span>
+                      <Pijl />
+                    </Link>
+                  </li>
+                  {rij}
+                </Fragment>
+              );
             })}
-            <li className="mn-regel">
-              <Link to="/prijzen" className="mn-regel__kop" onClick={() => setMobiel(false)}>
-                <span>Prijzen</span>
-                <Pijl />
-              </Link>
-            </li>
           </ul>
         </nav>
         <div className="mn-acties">

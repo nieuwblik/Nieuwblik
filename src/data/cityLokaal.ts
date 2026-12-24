@@ -449,7 +449,7 @@ export const cityLokaal: Record<string, CityLokaal> = {
         h2: "Maatwerk in plaats van een zware template",
         alineas: [
           "Voor de meeste bedrijfssites bouwen we maatwerk met React. Zo'n site laadt snel en heeft geen plugins die bijgewerkt moeten worden. Ons streven is een PageSpeed-score van 90 of hoger op mobiel.",
-          "Hoeveel snelheid uitmaakt, beschrijven we in onze [case over BeNoted](/blog/case-study-benoted-snelheid-zichtbaarheid), een platform waarbij een razendsnelle gebruikerservaring voorop stond.",
+          "Hoeveel snelheid uitmaakt, lees je in ons artikel over [waarom een WordPress-website traag is](/blog/waarom-wordpress-website-traag-is).",
         ],
       },
       {
@@ -860,7 +860,7 @@ export const cityLokaal: Record<string, CityLokaal> = {
       {
         h2: "Wat we voor anderen bouwden",
         alineas: [
-          "Voor BeNoted bouwden we een platform waarin snelheid voorop stond. Wat dat oplevert, beschrijven we in onze [case over websitesnelheid](/blog/case-study-benoted-snelheid-zichtbaarheid).",
+          "Is je huidige site traag? In ons artikel over [trage WordPress-websites](/blog/waarom-wordpress-website-traag-is) lees je waar dat meestal door komt.",
           "[Een Bundel Geluk](/portfolio/een-bundel-geluk) uit Enkhuizen kreeg een webshop waarin klanten ook via WhatsApp een bestelling kunnen doen. En voor [Kyodai Originals](/portfolio/kyodai-originals) maakten we een digitale galerie waarin vertrouwen en de herkomst van elk stuk centraal staan.",
         ],
       },

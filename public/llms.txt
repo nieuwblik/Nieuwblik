@@ -54,7 +54,6 @@ Nieuwblik bouwt branchespecifieke websites. Elk pad volgt het patroon /website-l
 ## Cases en projecten
 
 - [Taxi Drechterland](https://nieuwblik.com/portfolio/taxi-drechterland): Snelle boekingflow voor een taxibedrijf in West-Friesland.
-- [BeNoted](https://nieuwblik.com/portfolio/benoted): Notitie-app met scherpe laadtijden en hoge zichtbaarheid.
 - [Een Bundel Geluk](https://nieuwblik.com/portfolio/een-bundel-geluk): Donatieplatform met een warme uitstraling.
 - [Aardingsbedrijf West-Friesland](https://nieuwblik.com/portfolio/aardingsbedrijf-west-friesland): Technische dienstverlener met sterke lokale vindbaarheid.
 - [Bushido Shop](https://nieuwblik.com/portfolio/bushido-shop): Webshop met Stripe-betalingen.
@@ -85,7 +84,6 @@ Nieuwblik bouwt branchespecifieke websites. Elk pad volgt het patroon /website-l
 - [Google Bedrijfsprofiel in 2026](https://nieuwblik.com/blog/google-bedrijfsprofiel-instellingen-2026): De zeven instellingen die lokaal het verschil maken, van bedrijfsnaam en categorie tot openingstijden, servicegebied en reviews.
 - [Vindbaar worden in ChatGPT](https://nieuwblik.com/blog/vindbaar-in-chatgpt-geo-west-friesland): Wat GEO is en hoe lokale ondernemers genoemd worden in ChatGPT en Gemini.
 - [Toegankelijke website en de European Accessibility Act](https://nieuwblik.com/blog/toegankelijke-website-european-accessibility-act): Voor wie de EAA geldt, de zes meest voorkomende fouten en hoe je je site zelf checkt.
-- [Case study BeNoted](https://nieuwblik.com/blog/case-study-benoted-snelheid-zichtbaarheid): Hoe snelheid en structuur de zichtbaarheid van BeNoted verbeterden.
 - [Brand storytelling](https://nieuwblik.com/blog/brand-storytelling-van-pixel-tot-voordeur): Van pixel tot voordeur, verhalen die conversie opleveren.
 - [Claude AI complete gids](https://nieuwblik.com/blog/claude-ai-anthropic-complete-gids): Wat Claude van Anthropic kan en wanneer je het inzet.
 - [Cursor AI code editor](https://nieuwblik.com/blog/cursor-ai-code-editor): AI-gedreven programmeren in de praktijk.
