@@ -20,7 +20,7 @@ import daniqueKwakman from "@/assets/cases/klant-danique-kwakman.webp";
 import daniqueKwakmanSet from "@/assets/cases/klant-danique-kwakman.webp?w=480;800;1200;1600&format=webp&as=srcset";
 
 /**
- * Klanten met hun website en review. De zin is letterlijk uit de review bij de case (projects.ts).
+ * Klanten met hun website en review. De zin is letterlijk uit de Google-review bij de case (projects.ts), allemaal met 5 sterren.
  * Het beeld is de foto boven aan de casepagina (klant-*.webp: een opname van die hero, bijgesneden op 1600×1000).
  * `links`: waar de smalle uitsnede van een kaart buiten focus begint, als deel van de breedte (0 tot 0.5625).
  */
@@ -55,7 +55,13 @@ const KlantCarousel = () => {
       <ul className="hp-carousel__tekst">
         {KLANTEN.map(({ project, zin, naam }, i) => (
           <li key={project.slug} data-kant={Math.sign(plek(i, actief))}>
-            <blockquote>{zin}</blockquote>
+            <div>
+              <span className="hp-carousel__google">
+                <span className="hp-carousel__sterren" role="img" aria-label="5 sterren op Google" />
+                <span className="review-g" aria-hidden="true" />
+              </span>
+              <blockquote>{`“${zin.charAt(0).toUpperCase()}${zin.slice(1)}”`}</blockquote>
+            </div>
             <p>
               <strong>{naam}</strong>
               <a href={project.url} target="_blank" rel="noopener noreferrer">

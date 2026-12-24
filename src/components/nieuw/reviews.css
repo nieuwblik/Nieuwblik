@@ -39,8 +39,11 @@
 .hp-carousel__tekst li[data-kant="-1"] { transform: translate3d(-2.5rem, 0, 0); }
 .hp-carousel__tekst li[data-kant="1"] { transform: translate3d(2.5rem, 0, 0); }
 .hp-carousel__tekst li[data-kant="0"] { opacity: 1; visibility: visible; transition: opacity .5s .1s, transform var(--duur) var(--soepel), visibility 0s; }
-.hp-carousel blockquote { max-width: 30em; font-size: clamp(1.375rem, 2.35vw, 2.75rem); font-weight: 650; line-height: 1.22; letter-spacing: -.04em; text-wrap: balance; }
-.hp-carousel blockquote::first-letter { text-transform: uppercase; }
+/* Een review, geen kop: sterren en Google-icoon erboven, aanhalingstekens (de eerste hangt buiten de lijn) en een lichtere letter. */
+.hp-carousel__google { display: flex; align-items: center; gap: .8rem; margin-bottom: clamp(1rem, 1.5vw, 1.6rem); }
+.hp-carousel__google .review-g { width: 1.5rem; height: 1.5rem; }
+.hp-carousel__sterren { width: 7.5rem; height: 1.35rem; background: hsl(160 84% 24%); -webkit-mask: var(--ster) 0 0 / 1.5rem 1.35rem repeat-x; mask: var(--ster) 0 0 / 1.5rem 1.35rem repeat-x; }
+.hp-carousel blockquote { max-width: 34em; font-size: clamp(1.25rem, 1.85vw, 2.125rem); font-weight: 450; line-height: 1.38; letter-spacing: -.025em; text-indent: -.42em; text-wrap: balance; }
 .hp-carousel__tekst p { min-height: 2.9rem; font-size: 1.0625rem; line-height: 1.35; }
 .hp-carousel__tekst strong { display: block; margin-bottom: .2rem; font-weight: 700; }
 .hp-carousel__tekst a { color: hsl(160 84% 21%); font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
@@ -66,7 +69,7 @@
   .hp-carousel { --g: clamp(1.75rem, 2.5vw, 3.25rem); --n: 2; --b: calc((100cqw - 3 * var(--g)) / 2.0097); --vrij: calc(var(--h) * .23077); display: block; }
   .hp-carousel__baan { margin-top: calc(-1 * var(--vrij)); pointer-events: none; }
   .hp-carousel__baan a[data-plek="-2"] { opacity: var(--rust); pointer-events: auto; }
-  .hp-carousel__tekst li { gap: clamp(3rem, 4.75vw, 5.5rem); }
+  .hp-carousel__tekst li { gap: clamp(2.5rem, 3.75vw, 4.5rem); }
   .hp-carousel__tekst p { width: calc(2 * var(--s) + var(--g)); height: var(--vrij); }
   .hp-carousel__knoppen { right: auto; bottom: calc(var(--h) - 2.9rem); left: calc(var(--begin) + var(--b) + var(--g)); }
 }
