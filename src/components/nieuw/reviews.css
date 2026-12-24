@@ -40,9 +40,6 @@
 .hp-carousel__tekst li[data-kant="1"] { transform: translate3d(2.5rem, 0, 0); }
 .hp-carousel__tekst li[data-kant="0"] { opacity: 1; visibility: visible; transition: opacity .5s .1s, transform var(--duur) var(--soepel), visibility 0s; }
 /* Een review, geen kop: sterren en Google-icoon erboven, aanhalingstekens (de eerste hangt buiten de lijn) en een lichtere letter. */
-.hp-carousel__google { display: flex; align-items: center; gap: .8rem; margin-bottom: clamp(1rem, 1.5vw, 1.6rem); }
-.hp-carousel__google .review-g { width: 1.5rem; height: 1.5rem; }
-.hp-carousel__sterren { width: 7.5rem; height: 1.35rem; background: hsl(160 84% 24%); -webkit-mask: var(--ster) 0 0 / 1.5rem 1.35rem repeat-x; mask: var(--ster) 0 0 / 1.5rem 1.35rem repeat-x; }
 .hp-carousel blockquote { max-width: 34em; font-size: clamp(1.25rem, 1.85vw, 2.125rem); font-weight: 450; line-height: 1.38; letter-spacing: -.025em; text-indent: -.42em; text-wrap: balance; }
 .hp-carousel__tekst p { min-height: 2.9rem; font-size: 1.0625rem; line-height: 1.35; }
 .hp-carousel__tekst strong { display: block; margin-bottom: .2rem; font-weight: 700; }

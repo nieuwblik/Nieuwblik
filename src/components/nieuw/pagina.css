@@ -46,3 +46,8 @@
   .hp-kop .hn-lead { animation: hn-op .5s var(--expo) .38s backwards; }
   .hp-kop .hn-acties { animation: hn-op .5s var(--expo) .5s backwards; }
 }
+
+/* Sterren en Google-icoon boven een review (GoogleSterren.tsx). */
+.hp-google { display: flex; align-items: center; gap: .8rem; margin-bottom: clamp(1rem, 1.5vw, 1.6rem); }
+.hp-google .review-g { width: 1.5rem; height: 1.5rem; }
+.hp-google__sterren { width: 7.5rem; height: 1.35rem; background: hsl(160 84% 24%); -webkit-mask: var(--ster) 0 0 / 1.5rem 1.35rem repeat-x; mask: var(--ster) 0 0 / 1.5rem 1.35rem repeat-x; }

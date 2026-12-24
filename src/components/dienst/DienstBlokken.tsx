@@ -1,5 +1,6 @@
 import type { ElementType, ReactNode } from "react";
 import Breadcrumb from "@/components/Breadcrumb";
+import GoogleSterren from "@/components/nieuw/GoogleSterren";
 import LandingHero from "@/components/LandingHero";
 import MeerLinks from "@/components/nieuw/MeerLinks";
 import { LichteSectie, Rijen, SectieKop as Kop } from "@/components/nieuw/Sectie";
@@ -133,9 +134,10 @@ export const Vragen = ({ items }: { items: { question: string; answer: string }[
   </ul>
 );
 
-/** Citaat van een klant. */
-export const Quote = ({ tekst, naam }: { tekst: string; naam: string }) => (
-  <figure className="hl-citaat">
+/** Citaat van een klant. `google`: het is een Google-review met 5 sterren en ziet er ook zo uit. */
+export const Quote = ({ tekst, naam, google }: { tekst: string; naam: string; google?: boolean }) => (
+  <figure className={google ? "hl-citaat hl-citaat--google" : "hl-citaat"}>
+    {google && <GoogleSterren />}
     <blockquote>
       <p>“{tekst}”</p>
     </blockquote>

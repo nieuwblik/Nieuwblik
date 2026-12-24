@@ -8,10 +8,14 @@ import { VierCases, VragenMetIntro, Werkwijze } from "@/components/nieuw/DienstD
 import PaginaNieuw from "@/components/nieuw/PaginaNieuw";
 import { LichteSectie, SectieKop } from "@/components/nieuw/Sectie";
 import { DienstHero, GroenPaneel, Inbegrepen, Quote } from "@/components/dienst/DienstBlokken";
+import { projects } from "@/data/projects";
 import { BeeldSectie, BlokLijst, BlokTekst } from "@/components/dienst/BeeldBlok";
 
 // De webshopcases uit het portfolio, met het caseraster van de homepage.
 const cases = kiesCases(["kyodai-originals", "bushido-shop", "een-bundel-geluk", "puur-in-harmonie"], 4);
+
+/** De letterlijke Google-review van Denise Koomen bij de case van RODÉE. */
+const rodee = projects.find((p) => p.slug === "rodee-fashion")!.review!;
 
 const Webshops = () => {
   const usps = [
@@ -168,10 +172,7 @@ const Webshops = () => {
       <VragenMetIntro intro="Alles wat je wilt weten over onze webshops" vragen={faqs} />
 
       <LichteSectie>
-        <Quote
-          tekst="Onze webshop draait nu volledig automatisch. Orders komen binnen, betalingen worden verwerkt en klanten krijgen automatisch hun verzendinfo. Echt ontzorgd!"
-          naam="Tevreden webshop klant"
-        />
+        <Quote tekst={rodee.tekst} naam={`${rodee.naam}, RODÉE Fashion`} google />
       </LichteSectie>
 
       <Samenwerken />

@@ -1,5 +1,6 @@
 import { useRef, useState, type CSSProperties, type MouseEvent } from "react";
 import Pijl from "@/components/home/Pijl";
+import GoogleSterren from "@/components/nieuw/GoogleSterren";
 import { projects } from "@/data/projects";
 import { Link } from "@/lib/router-compat";
 import esveldInstallatie from "@/assets/cases/klant-esveld-installatie.webp";
@@ -56,10 +57,7 @@ const KlantCarousel = () => {
         {KLANTEN.map(({ project, zin, naam }, i) => (
           <li key={project.slug} data-kant={Math.sign(plek(i, actief))}>
             <div>
-              <span className="hp-carousel__google">
-                <span className="hp-carousel__sterren" role="img" aria-label="5 sterren op Google" />
-                <span className="review-g" aria-hidden="true" />
-              </span>
+              <GoogleSterren />
               <blockquote>{`“${zin.charAt(0).toUpperCase()}${zin.slice(1)}”`}</blockquote>
             </div>
             <p>
