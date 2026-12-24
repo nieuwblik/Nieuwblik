@@ -110,4 +110,11 @@
   .mn-acties { display: grid; gap: .65rem; margin-top: auto; padding-top: 2rem; }
   .mn-acties .hn-cta { width: 100%; }
 }
+/* Drie kaarten naast elkaar op een telefoon: iets kleinere tekst; "Over-stappen" heeft een zacht afbreekstreepje in MenuNieuw.tsx. */
+@media (max-width: 429px) { .mn-sub .mn-kaart span { padding-inline: .5rem; font-size: .92rem; } }
+@media (max-width: 359px) {
+  .mn-sub__kaarten { grid-template-columns: repeat(2, 1fr); }
+  .mn-sub .mn-kaart { aspect-ratio: 4 / 3; }
+  .mn-sub .mn-kaart:nth-child(3) { grid-column: 1 / -1; aspect-ratio: 8 / 3; }
+}
 @media (prefers-reduced-motion: reduce) { .mn * { transition: none !important; } }

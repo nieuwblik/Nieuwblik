@@ -99,6 +99,7 @@ const GROEPEN: Groep[] = [
     intro: "Tips en uitleg voor als je een website of webshop wilt.",
     alles: { titel: "Alle artikelen", naar: "/blog" },
     links: [
+      { titel: "Reviews", naar: "/reviews" },
       { titel: "Websites per branche", naar: "/website-laten-maken#branches" },
       { titel: "Shopify-webshop", naar: "/shopify-webshop-laten-maken" },
       { titel: "WooCommerce-webshop", naar: "/woocommerce-webshop-laten-maken" },
@@ -106,7 +107,7 @@ const GROEPEN: Groep[] = [
     kaarten: [
       { titel: "Blog", naar: "/blog", beeld: blog },
       { titel: "Gratis website-analyse", naar: "/gratis-website-analyse", beeld: analyse },
-      { titel: "Overstappen van WordPress", naar: "/overstappen-van-wordpress", beeld: wordpress },
+      { titel: "Over\u00adstappen van WordPress", naar: "/overstappen-van-wordpress", beeld: wordpress },
     ],
   },
 ];
