@@ -12,20 +12,24 @@ body:has(.hp-kop--contact) .zwevend-rechts { display: none; }
 /* Het formulier in het lichte vlak met de schuine hoek van de knoppen. */
 .hp-formvak { --snee: 1.6rem; padding: clamp(1.35rem, 2.4vw, 2.5rem); border-radius: 4px; color: var(--antraciet); background: linear-gradient(180deg, #f5f6f6, #dfe3e4); clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--snee)), calc(100% - var(--snee)) 100%, 0 100%); }
 .hp-form { --lijn: rgb(29 31 32 / .22); --groen-diep: hsl(160 84% 21%); font-size: 1.0625rem; }
-.hp-form__stap { outline: none; scroll-margin-top: 7rem; }
+.hp-form__stap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; font-size: 1rem; outline: none; scroll-margin-top: 7rem; }
+.hp-form__stap span:first-child { font-weight: 650; }
+.hp-form__stap span:last-child { color: rgb(29 31 32 / .78); }
 .hp-form__balk { height: 3px; margin-top: .6rem; background: rgb(29 31 32 / .14); }
 .hp-form__balk span { display: block; height: 100%; background: var(--groen-diep); transform-origin: 0 50%; transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
-.hp-form__deel { display: grid; gap: 1.3rem; margin-top: 1.3rem; }
-.hp-form :is(legend, .hp-form__deel > div > label, .hp-form__velden label) { display: block; margin-bottom: .5rem; font-weight: 650; letter-spacing: -.02em; }
+/* Eén vraag per keer. De knoppen staan onderaan een vak van vaste hoogte, zodat de pagina niet verspringt tussen de vragen. */
+.hp-form__deel { display: flex; flex-direction: column; gap: 1.3rem; margin-top: 1.4rem; }
+.hp-form .hp-form__vraag { margin-bottom: .9rem; padding: 0; font-size: clamp(1.4rem, 1.9vw, 1.75rem); font-weight: 650; line-height: 1.15; letter-spacing: -.035em; text-wrap: balance; }
+.hp-form .hp-form__hulp--boven { margin: -.4rem 0 .9rem; }
+.hp-form__keuze { margin-bottom: 1rem; color: rgb(29 31 32 / .78); }
+.hp-form :is(legend, .hp-form__deel > div > label, .hp-form__velden label, .hp-form__meer label) { display: block; margin-bottom: .5rem; font-weight: 650; letter-spacing: -.02em; }
 .hp-form fieldset { min-width: 0; }
-.hp-form__keuzes { display: flex; flex-wrap: wrap; gap: .5rem; }
-/* De linkerkolom is iets breder: daar staat het langste antwoord. */
-.hp-form__keuzes--2 { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
-/* Een bedrag breekt nooit af. Past de rij niet, dan komt het laatste antwoord er over de hele breedte onder. */
-.hp-form__keuzes--3 label { flex: 1 1 auto; white-space: nowrap; }
+/* Op de telefoon staan de antwoorden onder elkaar over de hele breedte, voor de duim; vanaf 560 px twee naast elkaar. */
+.hp-form__keuzes { display: grid; gap: .55rem; }
 .hp-form__keuzes label { position: relative; display: flex; cursor: pointer; }
-.hp-form__keuzes input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.hp-form__keuzes span { flex: 1; display: grid; align-items: center; min-height: 3rem; padding: .7rem .8rem .55rem; border: 1px solid var(--lijn); border-radius: 4px; font-size: 1rem; font-weight: 550; line-height: 1.2; letter-spacing: -.015em; transition: color .2s, background-color .2s, border-color .2s; }
+.hp-form__keuzes input { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.hp-form__keuzes span { flex: 1; display: grid; align-items: center; align-content: center; gap: .2rem; min-height: 3.5rem; padding: .75rem .95rem .6rem; border: 1px solid var(--lijn); border-radius: 4px; font-size: 1rem; font-weight: 550; line-height: 1.2; letter-spacing: -.015em; transition: color .2s, background-color .2s, border-color .2s; }
+.hp-form__keuzes small { font-size: .875rem; font-weight: 450; line-height: 1.3; letter-spacing: 0; opacity: .82; }
 .hp-form__keuzes input:checked + span { color: #fff; background: var(--groen-diep); border-color: var(--groen-diep); }
 .hp-form__keuzes input:focus-visible + span { outline: 2px solid var(--groen-diep); outline-offset: 3px; }
 @media (hover: hover) { .hp-form__keuzes input:not(:checked):hover + span { border-color: var(--groen-diep); } }
@@ -41,10 +45,20 @@ body:has(.hp-kop--contact) .zwevend-rechts { display: none; }
 .hp-form .hn-cta:disabled::before { background: rgb(29 31 32 / .55); }
 .hp-form button:focus-visible { outline: 2px solid var(--groen-diep); outline-offset: 4px; border-radius: 4px; }
 .hp-form__velden { display: grid; gap: 1.25rem .9rem; }
-.hp-form__knoppen { display: flex; align-items: center; gap: 1.5rem; }
+.hp-form__knoppen { display: flex; align-items: center; gap: 1.5rem; margin-top: auto; }
+.hp-form__knoppen + .hp-form__hulp { margin-top: -.5rem; }
+.hp-form__meer { display: grid; gap: 1rem; }
+.hp-form__meer summary { width: fit-content; min-height: 2.75rem; align-content: center; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .25em; cursor: pointer; }
+.hp-form__meer summary:focus-visible { outline: 2px solid var(--groen-diep); outline-offset: 4px; border-radius: 4px; }
+.hp-form__meer > div { margin-top: .6rem; }
+.hp-form__meer > div + div { margin-top: 1rem; }
+@media (hover: hover) { .hp-form__meer summary:hover { color: var(--groen-diep); } }
 .hp-form__terug { min-height: 2.75rem; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .25em; cursor: pointer; }
 @media (hover: hover) { .hp-form__terug:hover { color: var(--groen-diep); } }
-@media (min-width: 560px) { .hp-form__velden { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 560px) {
+  .hp-form__velden, .hp-form__keuzes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hp-form__deel { min-height: 22rem; }
+}
 
 /* Eronder: één review en de projectbriefing. */
 .hn .hp-onder { padding-block: clamp(.5rem, 1vw, 1rem) clamp(3rem, 5vw, 5rem); }
@@ -65,11 +79,15 @@ body:has(.hp-kop--contact) .zwevend-rechts { display: none; }
   .hp-direct .hn-cta { flex: 1 1 auto; padding-inline: .5rem; font-size: clamp(.8125rem, 3.75vw, 1rem); letter-spacing: -.015em; }
   .hp-direct .hp-direct__tijd { margin-top: .7rem; }
   .hp-formvak { padding: 1.15rem 1.1rem 1.35rem; }
-  .hp-form__keuzes--2 { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
-  .hp-form__keuzes label { flex: 1 1 auto; }
-  .hp-form__keuzes span { padding-inline: .65rem; }
 }
-@media (max-width: 379px) { .hp-form__keuzes span { padding-inline: .55rem; font-size: .9375rem; } .hp-form__knoppen { gap: 1rem; } .hn .hp-form__knoppen .hn-cta { padding-inline: 1.15rem; } }
+/* Tot de tabletindeling begint het formulier direct onder de kop; bellen en appen staan eronder. */
+@media (max-width: 659px) {
+  .hp-kop--contact > .container { gap: 0; }
+  .hp-kop--contact .hp-kop__tekst { display: contents; }
+  .hp-kop--contact .hp-formvak { margin-top: 1.4rem; }
+  .hp-kop--contact .hp-direct { order: 3; margin-top: 1.9rem; }
+}
+@media (max-width: 379px) { .hp-form__knoppen { gap: 1rem; } .hn .hp-form__knoppen .hn-cta { padding-inline: 1.15rem; } }
 /* Tablet en telefoon op zijn kant: de kop links en het directe contact rechts, het formulier eronder. */
 @media (min-width: 660px) and (max-width: 1099px) {
   .hp-kop.hp-kop--contact { padding-top: calc(var(--header-height) + 2.75rem); }

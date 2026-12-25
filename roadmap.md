@@ -9,3 +9,8 @@
 - [x] Blog over het PHP-lek verwijderd
 - [x] Hulpstuk svgo geinstalleerd voor de bouwcontrole
 - [x] Gepubliceerd naar nieuwblik.com
+
+# Contactformulier
+
+- [x] Eén vraag per keer in vijf stappen, met zoekmachines en AI-modellen als losse extra's
+- [x] Telefoonnummer optioneel, budgetkeuze "Weet ik nog niet"
