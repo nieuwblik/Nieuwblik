@@ -8,6 +8,7 @@ import Heuvel from "@/components/home/Heuvel";
 import Lint from "@/components/home/Lint";
 import Pijl from "@/components/home/Pijl";
 import Reviews from "@/components/home/Reviews";
+import GoogleScore from "@/components/nieuw/GoogleScore";
 import Samenwerken from "@/components/home/Samenwerken";
 import Vindbaar from "@/components/home/Vindbaar";
 import Vragen from "@/components/home/Vragen";
@@ -113,6 +114,7 @@ const HomeNieuw = () => {
                 <span>Gratis website-analyse</span>
               </Link>
             </div>
+            <GoogleScore />
           </div>
         </section>
 
