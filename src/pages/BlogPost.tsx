@@ -104,7 +104,7 @@ const Inhoudsopgave = ({ items }: { items: TocItem[] }) => {
 
   return (
     <nav ref={nav} className="nb-inhoud" aria-labelledby={`${id}kop`} data-open={open ? "" : undefined}>
-      <h3 id={`${id}kop`}>Inhoudsopgave</h3>
+      <h2 id={`${id}kop`}>Inhoudsopgave</h2>
       <button type="button" aria-expanded={open} aria-controls={`${id}lijst`} aria-labelledby={`${id}kop`} onClick={() => setOpen(!open)}>
         <Plus aria-hidden="true" />
       </button>

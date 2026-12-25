@@ -69,7 +69,7 @@ const HomeNieuw = () => {
   const [licht, wacht] = useBinnenkomst<HTMLElement>();
 
   return (
-    <main className="hn">
+    <div className="hn">
       <div ref={boven}>
         <section className="hn-hero">
           <Golf className="hn-golf hn-golf--breed" />
@@ -79,7 +79,7 @@ const HomeNieuw = () => {
               className="hn-duo__foto"
               src={duo1200}
               srcSet={`${duo720} 720w, ${duo1200} 1200w, ${duo1648} 1648w`}
-              sizes="(max-width: 1099px) 34rem, 50vw"
+              sizes="(max-width: 1099px) min(100vw, 34rem), 50vw"
               width={1200}
               height={1500}
               alt="Justin en Job van Nieuwblik, in zwarte shirts met het Nieuwblik-logo"
@@ -215,7 +215,7 @@ const HomeNieuw = () => {
       </section>
 
       <Samenwerken />
-    </main>
+    </div>
   );
 };
 

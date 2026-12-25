@@ -16,6 +16,7 @@ import { AnimatedButton } from "@/components/ui/animated-button";
 import { companyInfo } from "@/config/company";
 import { SITE_URL } from "@/config/site";
 import { projects } from "@/data/projects";
+import { useGereed } from "@/lib/useGereed";
 import { useNavigate } from "@/lib/router-compat";
 import "@/components/nieuw/contact.css";
 import "@/components/nieuw/analyse.css";
@@ -176,6 +177,7 @@ const GratisWebsiteAnalyse = () => {
   useFormInBeeld(formRef);
   // Een ref en geen state: een dubbele tik valt binnen dezelfde render.
   const verstuurt = useRef(false);
+  const gereed = useGereed();
   const [bezig, setBezig] = useState(false);
   const [fouten, setFouten] = useState<Fouten>({});
   const [verzendFout, setVerzendFout] = useState<string | null>(null);
@@ -186,6 +188,14 @@ const GratisWebsiteAnalyse = () => {
     website: "",
     kenmerk: "",
   });
+
+  // Wat iemand al typte voordat React de pagina overnam, staat wel in beeld maar nog niet in de state.
+  useEffect(() => {
+    const form = formRef.current;
+    if (!form) return;
+    const getypt = Object.fromEntries([...new FormData(form)].filter(([, waarde]) => waarde));
+    if (Object.keys(getypt).length) setFormData((prev) => ({ ...prev, ...getypt }));
+  }, []);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -296,7 +306,7 @@ const GratisWebsiteAnalyse = () => {
         ]}
       />
 
-      <main>
+      <>
         <PaginaKop
           className="hp-kop--form"
           golf
@@ -390,7 +400,7 @@ const GratisWebsiteAnalyse = () => {
                 )}
 
                 <div className="hp-form__klaar">
-                  <AnimatedButton type="submit" disabled={bezig}>
+                  <AnimatedButton type={gereed ? "submit" : "button"} disabled={bezig}>
                     {bezig ? "Versturen..." : "Ontvang mijn gratis analyse"}
                   </AnimatedButton>
                 </div>
@@ -403,7 +413,7 @@ const GratisWebsiteAnalyse = () => {
         </PaginaKop>
 
         <Onderkant onKnop={naarFormulier} />
-      </main>
+      </>
     </PaginaNieuw>
   );
 };

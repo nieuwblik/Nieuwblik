@@ -59,7 +59,7 @@
 .nb-omslag { width: 100%; height: auto; border-radius: 4px; background: #fff; }
 
 .nb-inhoud { position: relative; border-block: 1px solid var(--lijn); }
-.hn .nb-inhoud h3 { padding-block: .95rem .8rem; font-size: 1.0625rem; font-weight: 650 !important; line-height: 1.4; letter-spacing: -.02em; color: inherit; }
+.hn .nb-inhoud h2 { padding-block: .95rem .8rem; font-size: 1.0625rem; font-weight: 650 !important; line-height: 1.4; letter-spacing: -.02em; color: inherit; }
 /* De knop ligt over de hele regel; op een breed scherm is hij weg en staat de lijst altijd open. */
 .nb-inhoud > button { position: absolute; inset: 0 0 auto; display: flex; align-items: center; justify-content: flex-end; height: 3.25rem; cursor: pointer; }
 .nb-inhoud > button:focus-visible { outline: 2px solid var(--groen-tekst); outline-offset: 2px; }

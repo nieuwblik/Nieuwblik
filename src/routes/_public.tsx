@@ -1,5 +1,5 @@
 import { ClientOnly, Outlet, createFileRoute } from "@tanstack/react-router";
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, type MouseEvent } from "react";
 
 import ZwevendeKnoppen from "@/components/ZwevendeKnoppen";
 import ContactKlikMeting from "@/components/ContactKlikMeting";
@@ -13,6 +13,12 @@ export const Route = createFileRoute("/_public")({
   component: PublicLayout,
 });
 
+/** Eerste stop met Tab: slaat het menu over. Zelf focussen, zodat #inhoud niet in het webadres komt. */
+const naarInhoud = (e: MouseEvent) => {
+  e.preventDefault();
+  document.getElementById("inhoud")?.focus();
+};
+
 /**
  * De publieke site: nav en de bezoekerswidgets horen hier.
  * Het portaal valt hier bewust buiten — dat draait in zijn eigen brug.
@@ -20,6 +26,9 @@ export const Route = createFileRoute("/_public")({
 function PublicLayout() {
   return (
     <>
+      <a href="#inhoud" className="naar-inhoud" onClick={naarInhoud}>
+        Naar de inhoud
+      </a>
       <ZwevendeKnoppen />
       <ContactKlikMeting />
       <ZachtScrollen />

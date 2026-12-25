@@ -46,6 +46,10 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
 
 /* Knoppen */
 .hn-acties { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1rem; margin-top: 2rem; }
+/* Alleen zichtbaar met het toetsenbord: de eerste Tab op elke pagina. */
+.naar-inhoud { position: fixed; z-index: 200; top: .75rem; left: .75rem; padding: .8rem 1.1rem; border-radius: 4px; background: #fff; color: #1d1f20; font-weight: 600; transform: translateY(-200%); }
+.naar-inhoud:focus { transform: none; outline: 2px solid var(--mint, hsl(158 62% 46%)); outline-offset: 3px; }
+
 .hn :is(a, summary):focus-visible { outline: 2px solid var(--mint); outline-offset: 4px; border-radius: 6px; }
 
 /* De knop, overal op de pagina gelijk: Nieuwblik-groen met één schuine hoek. In rust zit die rechtsonder, bij hover
@@ -555,6 +559,9 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
 @media (pointer: coarse) {
   .hn-voet footer :is(li, address, p) > a { position: relative; }
   .hn-voet footer :is(li, address, p) > a::after { content: ""; position: absolute; inset: -.5rem -.6rem; }
+  /* De linkkolommen: 44px per regel, dat is een vingerbreedte. */
+  .hn-voet .voet-raster li + li { margin-top: 1.35rem; }
+  .hn-voet .voet-raster li > a:not(.inline-block, .grid)::after { inset: -.85rem -.6rem; }
   .hn-trijntje figcaption a { position: relative; }
   .hn-trijntje figcaption a::after { content: ""; position: absolute; inset: -.6rem -.4rem; }
 }

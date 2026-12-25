@@ -12,10 +12,10 @@ import job from "@/assets/home/scan-job.webp";
  * uit echte 3D-modellen (bronnen: D:\Nieuwblik\Foto's Nieuwblik\AI-fotoshoot\*-3d.glb).
  */
 const NietGevonden = () => {
-  const donker = useDarkNavSection<HTMLElement>();
+  const donker = useDarkNavSection<HTMLDivElement>();
   return (
     <>
-      <main ref={donker} className="hn ng">
+      <div ref={donker} className="hn ng">
         <div className="ng-raster">
           <Code404 className="ng-code" />
           <div className="ng-figuur ng-figuur--justin">
@@ -39,7 +39,7 @@ const NietGevonden = () => {
             </div>
           </div>
         </div>
-      </main>
+      </div>
       <VoetNieuw />
     </>
   );

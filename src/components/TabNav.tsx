@@ -87,7 +87,7 @@ export default function TabNav({ children }: { children: ReactNode }) {
   return (
     <>
       <MenuNieuw kopRef={kopRef} donker={donker} />
-      <main className="relative" style={{ overflow: "clip" }}>
+      <main id="inhoud" tabIndex={-1} className="relative outline-none" style={{ overflow: "clip" }}>
         <DarkSectionContext.Provider value={registerDarkSection}>{children}</DarkSectionContext.Provider>
       </main>
     </>

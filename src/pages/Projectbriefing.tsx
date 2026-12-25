@@ -9,6 +9,7 @@ import { AnimatedButton } from "@/components/ui/animated-button";
 import { companyInfo } from "@/config/company";
 import { briefingSchema } from "@/lib/briefing";
 import { meetAanvraag } from "@/lib/consent";
+import { useGereed } from "@/lib/useGereed";
 import "@/components/nieuw/contact.css";
 import "@/components/nieuw/analyse.css";
 import "@/components/nieuw/briefing.css";
@@ -67,6 +68,7 @@ const Projectbriefing = () => {
   const [form, setForm] = useState(leeg);
   const [briefing, setBriefing] = useState("");
   const [fout, setFout] = useState("");
+  const gereed = useGereed();
   const [bezig, setBezig] = useState(false);
   const [contact, setContact] = useState({ naam: "", email: "", telefoon: "" });
   const [verstuurd, setVerstuurd] = useState<"" | "bezig" | "ok" | "fout">("");
@@ -175,7 +177,7 @@ const Projectbriefing = () => {
                   <input id="start" type="text" value={form.start} onChange={zet("start")} maxLength={60} placeholder="Bijv. binnen een maand" />
                 </div>
                 <div className="hb-knop">
-                  <AnimatedButton type="submit" disabled={bezig}>
+                  <AnimatedButton type={gereed ? "submit" : "button"} disabled={bezig}>
                     {bezig ? "Briefing wordt gemaakt..." : "Maak mijn briefing"}
                   </AnimatedButton>
                 </div>
