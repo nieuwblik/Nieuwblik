@@ -1,7 +1,7 @@
 /* Contact (Contact.tsx) en het formulier (ContactForm.tsx): de vraag en het directe contact links, het formulier rechts, in één scherm. */
 /* Bellen, appen en het formulier staan hier al; de zwevende knop zou over de velden liggen. */
 body:has(.hp-kop--contact) .zwevend-rechts { display: none; }
-.hp-kop.hp-kop--contact { padding-block: calc(var(--header-height) + clamp(1.5rem, 2.6vw, 2.75rem)) clamp(2rem, 3vw, 3rem); }
+.hp-kop.hp-kop--contact { padding-block: calc(var(--header-height) + clamp(2.5rem, 5vw, 5rem)) clamp(2rem, 3vw, 3rem); }
 .hp-kop--contact > .container { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
 .hp-direct { margin-top: 2rem; padding-top: 1.75rem; border-top: 1px solid rgb(255 255 255 / .16); }
 .hn .hp-direct h2 { font-size: clamp(1.3rem, 1.8vw, 1.85rem); line-height: 1.15; letter-spacing: -.035em; }
@@ -90,7 +90,6 @@ body:has(.hp-kop--contact) .zwevend-rechts { display: none; }
 @media (max-width: 379px) { .hp-form__knoppen { gap: 1rem; } .hn .hp-form__knoppen .hn-cta { padding-inline: 1.15rem; } }
 /* Tablet en telefoon op zijn kant: de kop links en het directe contact rechts, het formulier eronder. */
 @media (min-width: 660px) and (max-width: 1099px) {
-  .hp-kop.hp-kop--contact { padding-top: calc(var(--header-height) + 2.75rem); }
   .hp-kop--contact .hp-kop__tekst { display: grid; grid-template: auto 1fr / minmax(0, 1.1fr) minmax(0, 1fr); gap: 0 clamp(1.75rem, 5vw, 4rem); max-width: none; }
   .hp-direct { grid-area: 1 / 2 / 3; margin-top: 0; padding-top: 0; border-top: 0; }
   .hp-direct .hn-acties { flex-wrap: nowrap; gap: .6rem; }
