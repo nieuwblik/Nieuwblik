@@ -28,10 +28,10 @@ const projectOptions = [
 
 /** `uitleg` staat klein onder de keuze en gaat tussen haakjes mee in de mail. */
 const extraServiceOptions: { value: string; label: string; uitleg?: string }[] = [
-  { value: "seo", label: "Vindbaar in zoekmachines", uitleg: "Google, Bing, Yahoo, DuckDuckGo en overige" },
-  { value: "ai", label: "Vindbaar in AI-modellen", uitleg: "ChatGPT, Gemini, Claude, Perplexity, Copilot en Le Chat" },
-  { value: "logo", label: "Logo laten ontwerpen" },
-  { value: "social", label: "Social media marketing" },
+  { value: "seo", label: "Vindbaar in zoekmachines" },
+  { value: "ai", label: "Vindbaar in AI-modellen" },
+  { value: "logo", label: "Branding" },
+  { value: "social", label: "AI Chatbot" },
 ];
 
 const budgetOptions = [
