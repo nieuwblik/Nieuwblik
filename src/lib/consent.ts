@@ -1,8 +1,7 @@
 /**
- * De cookiekeuze van de bezoeker. Google Analytics en Google Ads plaatsen alleen
- * na "Accepteren" cookies. Zonder keuze of na "Weigeren" draait het script in
- * Consent Mode op geweigerd: geen cookies, alleen anonieme pings. Het script zelf
- * staat in routes/__root.tsx (GA_SCRIPT) en leest dezelfde sleutel, zodat een
+ * De cookiekeuze van de bezoeker. Google Analytics en Google Ads laden alleen na
+ * "Accepteren". Zonder keuze of na "Weigeren" gaat er niets naar Google. Het script
+ * zelf staat in routes/__root.tsx (GA_SCRIPT) en leest dezelfde sleutel, zodat een
  * eerdere keuze ook bij het eerste laden geldt.
  */
 const SLEUTEL = "cookieConsent";
@@ -13,7 +12,6 @@ export const OPEN_COOKIEKEUZE = "nieuwblik:cookiekeuze";
 
 type GoogleVenster = Window & {
   laadGoogle?: () => void;
-  laadGoogleScript?: () => void;
   gtag?: (...args: unknown[]) => void;
   oaiq?: (...args: unknown[]) => void;
 } & Record<string, unknown>;
@@ -43,9 +41,9 @@ export function accepteerCookies() {
 }
 
 /**
- * Ook voor wie eerder accepteerde: de toestemming gaat terug naar geweigerd, zodat
- * er alleen nog anonieme pings zonder cookies gaan, en de Analytics-cookies gaan
- * weg, op het hoofddomein waar ze zijn gezet.
+ * Ook voor wie eerder accepteerde: Analytics stopt meteen met meten (het script kan
+ * op deze pagina al geladen zijn) en de Analytics-cookies gaan weg, op het
+ * hoofddomein waar ze zijn gezet.
  */
 export function weigerCookies() {
   bewaar("declined");
@@ -56,6 +54,7 @@ export function weigerCookies() {
     ad_personalization: "denied",
     analytics_storage: "denied",
   });
+  venster()[`ga-disable-${GA_ID}`] = true;
   const domein = window.location.hostname.replace(/^www\./, "");
   for (const cookie of document.cookie.split(";")) {
     const naam = cookie.split("=")[0]?.trim();
@@ -66,9 +65,7 @@ export function weigerCookies() {
 }
 
 /**
- * Een aanvraag als conversie. Met toestemming als gewone meting, zonder
- * toestemming als anonieme ping zonder cookies, waarmee Google Ads de gemiste
- * conversies kan schatten.
+ * Een aanvraag als conversie. Alleen gemeten met toestemming.
  */
 export function meetAanvraag(formulier: string) {
   stuurMeting("generate_lead", { formulier });
@@ -90,10 +87,11 @@ export function meetContactKlik(methode: ContactMethode, plek: string) {
 }
 
 function stuurMeting(naam: string, gegevens: Record<string, string>) {
+  // Niet in de wachtrij zetten: die zou bij een latere toestemming alsnog verstuurd worden.
+  if (leesCookiekeuze() !== "accepted") return;
   // Wie snel is, was er eerder dan het uitgestelde script: eerst laden, dan
-  // staat de toestemming (of de weigering) in de wachtrij vóór deze meting.
-  if (leesCookiekeuze() === "accepted") venster().laadGoogle?.();
-  else venster().laadGoogleScript?.();
+  // staat de toestemming in de wachtrij vóór deze meting.
+  venster().laadGoogle?.();
   venster().gtag?.("event", naam, gegevens);
 }
 

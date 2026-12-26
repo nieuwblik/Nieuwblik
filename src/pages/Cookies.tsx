@@ -51,14 +51,14 @@ const SECTIES = [
             Wij gebruiken Google Analytics om bij te houden hoe bezoekers onze website gebruiken. De informatie die hiermee verzameld wordt, wordt gebruikt om rapporten op te stellen over het gebruik van de website. Google kan deze informatie aan derden verschaffen indien Google hiertoe wettelijk wordt verplicht, of voor zover derden de informatie namens Google verwerken.
           </p>
           <p>
-            Analytische cookies plaatsen wij alleen als u daarvoor toestemming geeft. Zonder toestemming stuurt Google Analytics alleen anonieme metingen zonder cookies, zoals een paginabezoek, zonder dat u daarbij herkenbaar bent.
+            Analytische cookies plaatsen wij alleen als u daarvoor toestemming geeft. Zonder toestemming laden wij Google Analytics niet en gaat er geen meting naar Google.
           </p>
         </div>
 
         <div>
           <h3>Advertentiecookies</h3>
           <p>
-            Wij kunnen Google Ads gebruiken om te meten of onze advertenties werken. Ook deze cookies plaatsen wij alleen als u daarvoor toestemming geeft. Zonder toestemming telt Google een aanvraag alleen anoniem mee, zonder cookies.
+            Wij kunnen Google Ads gebruiken om te meten of onze advertenties werken. Ook deze cookies plaatsen wij alleen als u daarvoor toestemming geeft. Zonder toestemming meten wij uw aanvraag niet via Google.
           </p>
         </div>
 

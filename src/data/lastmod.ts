@@ -27,7 +27,7 @@ export const LASTMOD: Record<string, string> = {
   "/blog/zakelijk-emailadres-aanmaken-eigen-domein": "2026-12-24",
   "/blog/zelf-website-bouwen-of-laten-maken": "2026-12-24",
   "/contact": "2026-12-23",
-  "/cookies": "2026-12-23",
+  "/cookies": "2026-12-26",
   "/diensten": "2026-12-26",
   "/diensten/e-commerce": "2026-12-26",
   "/diensten/webshops": "2026-12-26",

@@ -30,24 +30,24 @@ const Sonner = lazy(() => import("@/components/ui/sonner").then((m) => ({ defaul
 // fallback in plaats van halverwege van lettertype te wisselen.
 import epilogueLatin from "../assets/fonts/epilogue-latin.woff2?url";
 
-// Google Analytics, uitgesteld tot de browser niets te doen heeft.
+// Google Analytics, alleen na "Accepteren" en uitgesteld tot de browser niets te
+// doen heeft. Zonder toestemming laadt het script niet en gaat er niets naar Google
+// (keuze van 26-12-2026; daarvoor stuurde het ook zonder toestemming anonieme pings).
+// De keuze staat in localStorage (zie src/lib/consent.ts); de cookiemelding roept
+// window.laadGoogle aan.
 //
-// Uitgebreide Consent Mode: het script laadt voor iedereen, maar Consent Mode
-// staat standaard op geweigerd. Zonder toestemming plaatst Google geen cookies en
-// stuurt het alleen anonieme pings zonder identificatie, zodat Google Ads kan
-// schatten hoeveel conversies het mist. Pas na "Accepteren" gaat de toestemming
-// om (window.laadGoogle); de keuze staat in localStorage (zie src/lib/consent.ts).
-// ads_data_redaction haalt advertentiegegevens uit de pings zolang ad_storage
-// geweigerd is; url_passthrough geeft de klik-id via de URL door als er geen
-// cookie mag zijn. De router voert dit script bij een routewissel opnieuw uit,
-// vandaar de vlaggen: een tweede "default" mag een gegeven toestemming niet
-// terugdraaien en het script laadt maar één keer.
+// gaHerkomst onthoudt in het geheugen van de pagina, dus niet in de browseropslag,
+// met welke campagnecodes iemand binnenkwam. Wie pas op een volgende pagina
+// accepteert, krijgt ze daar terug in het adres en telt zo mee bij de juiste bron.
+// In het adres, want de eerste paginaweergave negeert page_location en
+// send_page_view uit de config (getest 26-12-2026). De router voert dit script bij een
+// routewissel opnieuw uit, vandaar de vlaggen.
 //
 // Niet in het portaal: daar zou het externe script op dezelfde origin draaien
 // als de inlogsessie, en elke portaal-URL (met klant-id's) naar Google gaan.
 // Binnenkomen op /admin laadt het dus niet; wie vanaf de site doorklikt naar
 // het portaal, wordt daar niet gemeten (AdminBridge zet de ga-disable-vlag).
-// Op /afmelden gaat de URL zonder het persoonlijke token mee.
+// Ook niet op /afmelden: daar staat een persoonlijk token in het adres.
 const GA_SCRIPT = `
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
@@ -55,16 +55,19 @@ if (!window.gaStandaardGezet) {
   window.gaStandaardGezet = true;
   gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
   gtag('set', 'ads_data_redaction', true);
-  gtag('set', 'url_passthrough', true);
+  window.gaHerkomst = location.search.slice(1).split('&').filter(function (d) {
+    return /^(utm_[a-z_]+|gclid|gbraid|wbraid|fbclid)=/.test(d);
+  }).join('&');
 }
 function laadScript() {
   if (window.gaLoaded) return;
-  if (/^\\/admin(\\/|$)/.test(location.pathname)) return;
+  if (/^\\/(admin|afmelden)(\\/|$)/.test(location.pathname)) return;
   window.gaLoaded = true;
+  if (window.gaHerkomst && !location.search) {
+    History.prototype.replaceState.call(history, history.state, '', location.pathname + '?' + window.gaHerkomst + location.hash);
+  }
   gtag('js', new Date());
-  gtag('config', 'G-88JYD2S9FS', /^\\/afmelden/.test(location.pathname)
-    ? { send_page_view: true, page_location: location.origin + location.pathname }
-    : { send_page_view: true });
+  gtag('config', 'G-88JYD2S9FS');
   var script = document.createElement('script');
   script.src = 'https://www.googletagmanager.com/gtag/js?id=G-88JYD2S9FS';
   script.async = true;
@@ -73,7 +76,7 @@ function laadScript() {
 // ChatGPT-advertenties (OpenAI Measurement Pixel): alleen na toestemming.
 function laadOpenAI() {
   if (window.oaiqLoaded) return;
-  if (/^\\/admin(\\/|$)/.test(location.pathname)) return;
+  if (/^\\/(admin|afmelden)(\\/|$)/.test(location.pathname)) return;
   window.oaiqLoaded = true;
   if (!window.oaiq) {
     var q = function () { q.q.push(arguments); };
@@ -93,13 +96,11 @@ function geefToestemming() {
   laadScript();
 }
 window.laadGoogle = geefToestemming;
-window.laadGoogleScript = laadScript;
 function heeftToestemming() {
   try { return localStorage.getItem('cookieConsent') === 'accepted'; } catch (e) { return false; }
 }
 function start() {
   if (heeftToestemming()) geefToestemming();
-  else laadScript();
 }
 function whenIdle() {
   if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 5000 });
@@ -168,7 +169,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", type: "image/png", sizes: "48x48", href: "/favicon-48x48.png?v=2" },
       { rel: "icon", type: "image/png", sizes: "32x32", href: "/favicon-32x32.png?v=2" },
       { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png?v=2" },
-      { rel: "dns-prefetch", href: "https://www.googletagmanager.com" },
       { rel: "dns-prefetch", href: "https://i.ytimg.com" },
     ],
     scripts: PREVIEW

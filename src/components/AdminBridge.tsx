@@ -1,3 +1,4 @@
+import { leesCookiekeuze } from "@/lib/consent";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { unstable_HistoryRouter as HistoryRouter, Routes, Route } from "react-router-dom";
 import { createBrowserHistory, type History } from "@remix-run/router";
@@ -46,7 +47,7 @@ const AdminBridge = () => {
     const vlag = "ga-disable-G-88JYD2S9FS";
     (window as unknown as Record<string, boolean>)[vlag] = true;
     return () => {
-      (window as unknown as Record<string, boolean>)[vlag] = false;
+      (window as unknown as Record<string, boolean>)[vlag] = leesCookiekeuze() !== "accepted";
     };
   }, []);
 
