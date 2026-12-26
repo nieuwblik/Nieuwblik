@@ -28,7 +28,7 @@ const Links = () => (
         <h1>
           <Woordmerk className="hk-merk" />
         </h1>
-        <p>Websites en webshops voor ondernemers in heel Nederland.</p>
+        <p>Websites, webshops &amp; branding voor ondernemers in heel Nederland.</p>
         <nav aria-label="Links">
           <ul>
             {LINKS.map(({ titel, naar }) => (

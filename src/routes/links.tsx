@@ -11,7 +11,7 @@ export const Route = createFileRoute("/links")({
   head: () =>
     buildHead({
       title: "Nieuwblik | Links",
-      description: "Websites en webshops voor ondernemers in heel Nederland.",
+      description: "Websites, webshops & branding voor ondernemers in heel Nederland.",
       noIndex: true,
     }),
   component: Links,
