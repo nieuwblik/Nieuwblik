@@ -49,7 +49,7 @@ const GROEPEN: Groep[] = [
     titel: "Portfolio",
     naar: "/portfolio",
     intro: "Websites en webshops voor ondernemers in heel Nederland.",
-    alles: { titel: "Alle projecten", naar: "/portfolio" },
+    alles: { titel: "Portfolio", naar: "/portfolio" },
     links: [
       { titel: "Feigro Dakwerken", naar: "/portfolio/feigro-dakwerken" },
       { titel: "Taxi Drechterland", naar: "/portfolio/taxi-drechterland" },
