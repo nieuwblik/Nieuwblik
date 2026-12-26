@@ -1,5 +1,5 @@
 import type { ElementType, ReactNode } from "react";
-import Breadcrumb from "@/components/Breadcrumb";
+import type { Kruimel } from "@/lib/kruimels";
 import GoogleSterren from "@/components/nieuw/GoogleSterren";
 import LandingHero from "@/components/LandingHero";
 import MeerLinks from "@/components/nieuw/MeerLinks";
@@ -23,7 +23,8 @@ export function DienstHero({
   knop,
   tweedeKnop,
 }: {
-  kruimels: { label: string; path: string }[];
+  /** Alleen op pagina's die onder een andere vallen. */
+  kruimels?: Kruimel[];
   /** Eerste deel van de kop. */
   titel: string;
   /** Laatste deel van de kop (optioneel). */
@@ -39,7 +40,7 @@ export function DienstHero({
     <LandingHero
       h1={accent ? `${titel} ${accent}` : titel}
       subtitle={intro}
-      kruimels={<Breadcrumb items={kruimels} />}
+      kruimels={kruimels}
       onderIntro={kader ? <div className="hl-tekst">{kader}</div> : undefined}
       knoppen={
         <>

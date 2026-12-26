@@ -1,8 +1,8 @@
 /* De gratis website-analyse, en wat de andere aanvraagpagina's (projectbriefing, bedankt) ervan delen. De velden zelf komen uit
    contact.css. */
 
-/* Kop met een formulier: de vraag links, het formulier rechts. Smal: het formulier zo hoog mogelijk, dus het kruimelpad en
-   andere bijzaken komen eronder. */
+/* Kop met een formulier: de vraag links, het formulier rechts. Smal: het formulier zo hoog mogelijk, dus
+   bijzaken komen eronder. */
 .hp-kop.hp-kop--form { padding-block: calc(var(--header-height) + clamp(1.5rem, 3.2vw, 3.75rem)) clamp(2.5rem, 4.5vw, 4.5rem); }
 .hp-kop--form > .container { display: grid; grid-template-columns: minmax(0, 1fr); }
 .hp-kop--form .hp-form { position: relative; }
@@ -19,7 +19,7 @@
   .hp-kop--form .hp-kop__tekst { display: contents; }
   .hp-kop--form .hn-lead { margin-top: 1rem; }
   .hp-kop--form .hp-formvak { margin-top: 1.5rem; }
-  .hp-kop--form :is(.hl-kruimels, .hp-kop__later) { order: 1; }
+  .hp-kop--form .hp-kop__later { order: 1; }
 }
 @media (max-width: 559px) { .hp-kop--form .hn-google { margin-top: 1.1rem; } }
 @media (min-width: 900px) {

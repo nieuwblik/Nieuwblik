@@ -1,6 +1,5 @@
 import { SITE_URL } from "@/config/site";
 import { useState } from "react";
-import Breadcrumb from "@/components/Breadcrumb";
 import SEOHead from "@/components/SEOHead";
 import { splitsKop } from "@/components/LandingHero";
 import Pijl from "@/components/home/Pijl";
@@ -46,9 +45,7 @@ const Blog = () => {
       <PaginaKop
         {...splitsKop("Inzichten voor digitale groei")}
         intro="Waardevolle tips, strategieën en inzichten om jouw digitale aanwezigheid naar een hoger niveau te tillen."
-      >
-        <Breadcrumb items={[{ label: "Blog", path: "/blog" }]} />
-      </PaginaKop>
+      />
 
       <LichteSectie className="nb-overzicht">
         <div className="hp-filter" role="group" aria-label="Blogcategorieën">

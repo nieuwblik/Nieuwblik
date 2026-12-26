@@ -14,6 +14,17 @@
   .hp-kop:has(> .hp-kop__golf) { padding-bottom: 7rem; }
 }
 .hp-kop__tekst { max-width: 58rem; }
+/* Kruimelpad: boven de titel, met de huidige pagina helder en de pagina's erboven zachter. Altijd één regel;
+   een lange titel wordt aan het eind afgekapt. */
+.hp-kruimels { margin-bottom: clamp(1.35rem, 2.2vw, 2.25rem); font-size: 1rem; line-height: 1.5; color: rgb(255 255 255 / .62); }
+.hp-kruimels [aria-current] { color: var(--wit); }
+.hp-kruimels ol { display: flex; }
+.hp-kruimels li { flex: none; }
+.hp-kruimels li:last-child { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hp-kruimels li + li::before { content: "/"; margin-inline: .55rem; }
+@media (max-width: 559px) { .hp-kruimels { font-size: .9375rem; } .hp-kruimels li + li::before { margin-inline: .4rem; } }
+@media (hover: hover) { .hp-kruimels a:hover { color: var(--mint); } }
+@media (pointer: coarse) { .hp-kruimels a { padding-block: .6rem; } }
 .hn .hp-kop h1 { margin: 0; font-size: clamp(2.35rem, 4.7vw, 5.25rem); font-weight: 800 !important; line-height: 1.02; letter-spacing: -.055em; color: var(--wit); text-wrap: balance; }
 @media (max-width: 559px) { .hn .hp-kop h1 { font-size: min(9.6vw, 2.6rem); } }
 /* Zelfde vlak als "Enkhuizen." op de homepage. Het blijft altijd op één regel. Chrome en Safari leggen de basislijn van een

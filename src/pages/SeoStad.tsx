@@ -1,3 +1,4 @@
+import { DIENSTEN, kruimelSchema } from "@/lib/kruimels";
 import { SITE_URL } from "@/config/site";
 import { Link } from "@/lib/router-compat";
 import Samenwerken from "@/components/home/Samenwerken";
@@ -33,6 +34,7 @@ export type SeoStadData = {
 
 const SeoStad = ({ data }: { data: SeoStadData }) => {
   const url = `${SITE_URL}/${data.slug}`;
+  const kruimels = [DIENSTEN, { label: `SEO ${data.stad}`, path: `/${data.slug}` }];
   const graphJsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -48,13 +50,6 @@ const SeoStad = ({ data }: { data: SeoStadData }) => {
         ],
         provider: { "@type": "Organization", name: companyInfo.name, url: companyInfo.url },
         offers: { "@type": "Offer", price: "750", priceCurrency: "EUR", availability: "https://schema.org/InStock", url },
-      },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-          { "@type": "ListItem", position: 2, name: `SEO ${data.stad}`, item: url },
-        ],
       },
       {
         "@type": "FAQPage",
@@ -78,9 +73,10 @@ const SeoStad = ({ data }: { data: SeoStadData }) => {
 
   return (
     <PaginaNieuw>
-      <SEOHead title={data.title} description={data.description} keywords={data.keywords} canonicalUrl={url} structuredData={graphJsonLd} includeLocalBusinessSchema={true} />
+      <SEOHead title={data.title} description={data.description} keywords={data.keywords} canonicalUrl={url} structuredData={graphJsonLd} breadcrumbs={kruimelSchema(kruimels)} includeLocalBusinessSchema={true} />
 
       <LandingHero
+        kruimels={kruimels}
         h1={data.h1}
         subtitle={data.intro}
         knoppen={

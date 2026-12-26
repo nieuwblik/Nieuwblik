@@ -1,5 +1,4 @@
 import { SITE_URL } from "@/config/site";
-import Breadcrumb from "@/components/Breadcrumb";
 import LandingHero from "@/components/LandingHero";
 import SEOHead from "@/components/SEOHead";
 import Samenwerken from "@/components/home/Samenwerken";
@@ -89,7 +88,6 @@ const Services = () => {
       <LandingHero
         h1="Complete digitale oplossingen die groeien met jouw ambities"
         subtitle="Wij specialiseren ons in het creëren van premium digitale ervaringen die jouw merk naar een hoger niveau tillen en meetbare resultaten opleveren."
-        kruimels={<Breadcrumb items={[{ label: "Diensten", path: "/diensten" }]} />}
       />
 
       <LichteSectie>

@@ -21,7 +21,6 @@ const Prijzen = () => (
     />
 
     <DienstHero
-      kruimels={[{ label: "Prijzen", path: "/prijzen" }]}
       titel="Heldere prijzen,"
       accent="zonder verrassingen"
       intro={

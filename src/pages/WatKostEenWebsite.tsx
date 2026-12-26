@@ -1,3 +1,4 @@
+import { kruimelSchema } from "@/lib/kruimels";
 import { PRIJZEN, PAKKETTEN, LEVERTIJD, REVIEWS, euroTeken, HOSTING_PER_MAAND, euroMetCenten, HOSTING_ZIN } from "@/config/business";
 import { SITE_URL } from "@/config/site";
 import Samenwerken from "@/components/home/Samenwerken";
@@ -78,6 +79,8 @@ const jsonLd = {
   ],
 };
 
+const KRUIMELS = [{ label: "Prijzen", path: "/prijzen" }, { label: "Wat kost een website", path: "/wat-kost-een-website" }];
+
 const WatKostEenWebsite = () => {
   return (
     <PaginaNieuw>
@@ -88,14 +91,11 @@ const WatKostEenWebsite = () => {
         canonicalUrl={url}
         structuredData={jsonLd}
         includeLocalBusinessSchema={true}
-        breadcrumbs={[
-          { name: "Home", url: companyInfo.url },
-          { name: "Wat kost een website", url },
-        ]}
+        breadcrumbs={kruimelSchema(KRUIMELS)}
       />
 
       <DienstHero
-        kruimels={[{ label: "Wat kost een website", path: "/wat-kost-een-website" }]}
+        kruimels={KRUIMELS}
         titel="Wat kost een website laten maken"
         accent="in 2026?"
         intro={

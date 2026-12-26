@@ -52,7 +52,6 @@
 
 /* Artikel: links de inhoudsopgave, in het midden de tekst, rechts contact. */
 .nb-kop .nb-meta { margin-top: 1.5rem; color: var(--wit-zacht); }
-.nb-kop .hl-kruimels { margin-top: 1rem; }
 .nb-leesbalk { position: fixed; z-index: 102; inset: 0 0 auto; height: 3px; background: hsl(158 62% 46%); transform: scaleX(0); transform-origin: 0 50%; pointer-events: none; }
 .nb-kolommen { display: grid; gap: clamp(2rem, 4vw, 3rem); }
 .nb-kolommen > article { min-width: 0; max-width: 40rem; }

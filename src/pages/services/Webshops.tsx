@@ -1,3 +1,4 @@
+import { DIENSTEN, kruimelSchema } from "@/lib/kruimels";
 import { PRIJZEN, LEVERTIJD, euroTeken } from "@/config/business";
 import { faqPage } from "@/lib/structured-data";
 import { SITE_URL } from "@/config/site";
@@ -16,6 +17,8 @@ const cases = kiesCases(["kyodai-originals", "bushido-shop", "een-bundel-geluk",
 
 /** De letterlijke Google-review van Denise Koomen bij de case van RODÉE. */
 const rodee = projects.find((p) => p.slug === "rodee-fashion")!.review!;
+
+const KRUIMELS = [DIENSTEN, { label: "Webshops", path: "/diensten/webshops" }];
 
 const Webshops = () => {
   const usps = [
@@ -111,17 +114,10 @@ const Webshops = () => {
         keywords="webshop laten maken Enkhuizen, e-commerce West-Friesland, online winkel, webshop bouwen, WooCommerce, Shopify, webshop Enkhuizen"
         canonicalUrl={`${SITE_URL}/diensten/webshops`}
         structuredData={[structuredData, faqPage(faqs.map((f) => ({ q: f.question, a: f.answer })))]}
-        breadcrumbs={[
-        { name: "Home", url: SITE_URL },
-        { name: "Diensten", url: `${SITE_URL}/diensten` },
-        { name: "Webshops", url: `${SITE_URL}/diensten/webshops` }]
-        } />
+        breadcrumbs={kruimelSchema(KRUIMELS)} />
 
       <DienstHero
-        kruimels={[
-          { label: "Diensten", path: "/diensten" },
-          { label: "Webshops", path: "/diensten/webshops" },
-        ]}
+        kruimels={KRUIMELS}
         titel="Webshops"
         accent="die verkopen terwijl jij slaapt"
         intro={<>

@@ -1,3 +1,4 @@
+import { kruimelSchema, WEBSITE_LATEN_MAKEN } from "@/lib/kruimels";
 import { kiesCases, overigeCases } from "@/lib/cases";
 import CaseVermelding from "@/components/CaseVermelding";
 import { Link } from "@/lib/router-compat";
@@ -33,6 +34,7 @@ const CityLanding = ({ slug }: { slug: string }) => {
   if (!city) return <NotFound />;
 
   const url = `${companyInfo.url}/website-laten-maken-${city.slug}`;
+  const kruimels = [WEBSITE_LATEN_MAKEN, { label: city.name, path: `/website-laten-maken-${city.slug}` }];
   // Handgeschreven tekst per stad (src/data/cityLokaal.ts) gaat voor op de
   // gegenereerde data in cities.ts. Staat een stad daar nog niet in, dan blijft
   // alles precies zoals het was.
@@ -79,10 +81,11 @@ const CityLanding = ({ slug }: { slug: string }) => {
         description={seoDescription}
         canonicalUrl={url}
         structuredData={webPageJsonLd}
+        breadcrumbs={kruimelSchema(kruimels)}
         includeLocalBusinessSchema={true}
       />
 
-      <LandingHero h1={lokaal?.h1 ?? meta?.h1 ?? city.h1} subtitle={lokaal?.intro ?? city.heroSubtitle} />
+      <LandingHero kruimels={kruimels} h1={lokaal?.h1 ?? meta?.h1 ?? city.h1} subtitle={lokaal?.intro ?? city.heroSubtitle} />
 
       {/* Lokaal blok: handgeschreven per stad, anders de gegenereerde intro. section1.body wordt bewust niet getoond: die is
           woord voor woord gelijk aan city.intro. */}

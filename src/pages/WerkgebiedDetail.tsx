@@ -1,3 +1,4 @@
+import { kruimelSchema, WERKGEBIED } from "@/lib/kruimels";
 import { kiesCases } from "@/lib/cases";
 import BenefitList from "@/components/BenefitList";
 import { LEVERTIJD, PRIJZEN } from "@/config/business";
@@ -6,7 +7,6 @@ import Samenwerken from "@/components/home/Samenwerken";
 import MeerLinks from "@/components/nieuw/MeerLinks";
 import PaginaNieuw from "@/components/nieuw/PaginaNieuw";
 import { LichteSectie, SectieKop } from "@/components/nieuw/Sectie";
-import Breadcrumb from "@/components/Breadcrumb";
 import { AnimatedButton } from "@/components/ui/animated-button";
 import { getWerkgebiedRegionBySlug } from "@/data/regions";
 import { cityLinks } from "@/data/cityLinks";
@@ -64,6 +64,8 @@ const WerkgebiedDetail = () => {
   const pageDescription = isHoorn
     ? `Website laten maken in Hoorn? Vanaf €${PRIJZEN.starter}, binnen ${LEVERTIJD.standaard} live en persoonlijk contact vanuit Enkhuizen. Vraag vrijblijvend een offerte aan.`
     : `Website laten maken in ${region.name} vanaf €${PRIJZEN.starter}. Persoonlijk, vindbaar en binnen ${LEVERTIJD.standaard} live. Vraag vrijblijvend een offerte aan.`;
+
+  const kruimels = [WERKGEBIED, { label: region.name, path: `/werkgebied/${region.slug}` }];
 
   const getIntroText = () => {
     if (isHoorn) {
@@ -137,24 +139,13 @@ const WerkgebiedDetail = () => {
           `webdesign ${region.name}, website laten maken ${region.name}, webshop ${region.name}`
         }
         canonicalUrl={`${companyInfo.url}/werkgebied/${region.slug}`}
-        breadcrumbs={[
-          { name: "Home", url: companyInfo.url },
-          { name: "Werkgebied", url: `${companyInfo.url}/werkgebied` },
-          { name: region.name, url: `${companyInfo.url}/werkgebied/${region.slug}` },
-        ]}
+        breadcrumbs={kruimelSchema(kruimels)}
       />
 
       <LandingHero
         h1={`Website laten maken in ${region.name} vanaf €${PRIJZEN.starter}`}
         subtitle={lokaal?.intro ?? getIntroText()}
-        kruimels={
-          <Breadcrumb
-            items={[
-              { label: "Werkgebied", path: "/werkgebied" },
-              { label: region.name, path: `/werkgebied/${region.slug}` },
-            ]}
-          />
-        }
+        kruimels={kruimels}
         knoppen={
           <>
             <AnimatedButton to="/contact">Gratis kennismaken</AnimatedButton>

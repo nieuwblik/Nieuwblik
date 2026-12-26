@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import type { Kruimel } from "@/lib/kruimels";
 import PaginaKop from "@/components/nieuw/PaginaKop";
 import GoogleScore from "@/components/nieuw/GoogleScore";
 import { AnimatedButton } from "@/components/ui/animated-button";
@@ -7,8 +8,8 @@ import "@/components/nieuw/landing.css";
 interface LandingHeroProps {
   h1: string;
   subtitle: ReactNode;
-  /** Kruimelpad, onder de knoppen. */
-  kruimels?: ReactNode;
+  /** Kruimelpad boven de titel. */
+  kruimels?: Kruimel[] | undefined;
   /** Eigen knoppen in plaats van "Start nu" en "Ontdek portfolio". */
   knoppen?: ReactNode;
   /** Optioneel blokje tussen de intro en de knoppen. */
@@ -24,7 +25,7 @@ export const splitsKop = (kop: string) => {
 
 /** De kop van de stads-, branche-, dienst- en regiopagina's: PaginaKop met de golf, twee knoppen en de score op Google. */
 const LandingHero = ({ h1, subtitle, kruimels, knoppen, onderIntro }: LandingHeroProps) => (
-  <PaginaKop {...splitsKop(h1)} intro={subtitle} className={`hl-hero${h1.length > 42 ? " hl-hero--lang" : ""}`}>
+  <PaginaKop {...splitsKop(h1)} intro={subtitle} kruimels={kruimels} className={`hl-hero${h1.length > 42 ? " hl-hero--lang" : ""}`}>
     {onderIntro && <div className="hl-hero__extra">{onderIntro}</div>}
     <div className="hn-acties">
       {knoppen ?? (
@@ -37,7 +38,6 @@ const LandingHero = ({ h1, subtitle, kruimels, knoppen, onderIntro }: LandingHer
       )}
     </div>
     <GoogleScore />
-    {kruimels}
   </PaginaKop>
 );
 

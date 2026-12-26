@@ -1,3 +1,4 @@
+import { kruimelSchema, WEBSITE_LATEN_MAKEN } from "@/lib/kruimels";
 import { PRIJZEN } from "@/config/business";
 import { SITE_URL } from "@/config/site";
 import { Link } from "@/lib/router-compat";
@@ -121,6 +122,8 @@ const localCores = [
   "Enkhuizen", "Bovenkarspel", "Grootebroek", "Andijk", "Wervershoof", "Medemblik",
 ];
 
+const KRUIMELS = [WEBSITE_LATEN_MAKEN, { label: "Taxibedrijf", path: "/taxi-website-laten-maken" }];
+
 const TaxiWebsite = () => (
   <PaginaNieuw>
     <SEOHead
@@ -132,14 +135,11 @@ const TaxiWebsite = () => (
       articleModifiedTime="2026-07-15T00:00:00+02:00"
       articleAuthor={companyInfo.name}
       structuredData={graphJsonLd}
-      breadcrumbs={[
-        { name: "Home", url: companyInfo.url },
-        { name: "Portfolio", url: `${companyInfo.url}/portfolio` },
-        { name: "Taxi website laten maken", url },
-      ]}
+      breadcrumbs={kruimelSchema(KRUIMELS)}
     />
 
     <LandingHero
+      kruimels={KRUIMELS}
       h1="Taxi website laten maken die ritten oplevert"
       subtitle="Van boekingsformulier tot luchthaven-SEO. Zo bouwde Nieuwblik voor Taxi Drechterland een razendsnelle website die klanten uit West-Friesland en heel Noord-Holland naar de juiste chauffeur brengt."
       knoppen={

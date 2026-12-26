@@ -124,14 +124,6 @@
 .hn .hp-kop.hl-hero--lang h1 { font-size: clamp(2.1rem, 4vw, 4.4rem); }
 @media (max-width: 559px) { .hn .hp-kop.hl-hero--lang h1 { font-size: min(8.8vw, 2.35rem); } }
 
-/* Kruimelpad: klein en onder de kop, zodat er niets boven de titel staat. */
-.hl-kruimels { margin-top: 1.75rem; font-size: 1rem; }
-.hl-kruimels ol { line-height: 1.5; }
-.hl-kruimels li { display: inline; }
-.hl-kruimels li + li::before { content: "/"; margin-inline: .6rem; }
-.hl-kruimels a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em; }
-@media (hover: hover) { .hl-kruimels a:hover { color: var(--mint); } }
-@media (pointer: coarse) { .hl-kruimels a { padding-block: .35rem; } }
 
 /* Reviews met een eigen kop */
 .hn-bewijs .hl-kop { margin: 0 0 .5rem; }

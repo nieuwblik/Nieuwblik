@@ -1,3 +1,4 @@
+import { kruimelSchema, type Kruimel } from "@/lib/kruimels";
 import { SITE_URL } from "@/config/site";
 import SEOHead from "@/components/SEOHead";
 import CaseGrid from "@/components/CaseGrid";
@@ -24,6 +25,9 @@ export type DienstpaginaData = {
   description: string;
   keywords: string;
   dienst: string;
+  /** Waar de pagina onder valt, en de korte naam erachter. */
+  kruimels: Kruimel[];
+  kruimel: string;
   titel: string;
   accent?: string;
   intro: string;
@@ -44,6 +48,7 @@ export type DienstpaginaData = {
 
 const Dienstpagina = ({ data }: { data: DienstpaginaData }) => {
   const url = `${SITE_URL}/${data.slug}`;
+  const kruimels = [...data.kruimels, { label: data.kruimel, path: `/${data.slug}` }];
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -57,13 +62,6 @@ const Dienstpagina = ({ data }: { data: DienstpaginaData }) => {
         offers: { "@type": "Offer", price: String(data.prijsVanaf), priceCurrency: "EUR", availability: "https://schema.org/InStock", url },
       },
       {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-          { "@type": "ListItem", position: 2, name: data.dienst, item: url },
-        ],
-      },
-      {
         "@type": "FAQPage",
         mainEntity: data.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
       },
@@ -72,10 +70,10 @@ const Dienstpagina = ({ data }: { data: DienstpaginaData }) => {
 
   return (
     <PaginaNieuw>
-      <SEOHead title={data.title} description={data.description} keywords={data.keywords} canonicalUrl={url} structuredData={jsonLd} includeLocalBusinessSchema={true} />
+      <SEOHead title={data.title} description={data.description} keywords={data.keywords} canonicalUrl={url} structuredData={jsonLd} breadcrumbs={kruimelSchema(kruimels)} includeLocalBusinessSchema={true} />
 
       <DienstHero
-        kruimels={[{ label: data.dienst, path: `/${data.slug}` }]}
+        kruimels={kruimels}
         titel={data.accent ? `${data.titel} ${data.accent}` : data.titel}
         intro={data.intro}
         knop={{ label: "Gratis website-analyse", to: "/gratis-website-analyse" }}

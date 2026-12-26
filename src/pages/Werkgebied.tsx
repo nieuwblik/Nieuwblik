@@ -26,7 +26,6 @@ const Werkgebied = () => {
       />
 
       <DienstHero
-        kruimels={[{ label: "Werkgebied", path: "/werkgebied" }]}
         titel="Landelijke dekking,"
         accent="lokale service"
         intro={

@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { useDarkNavSection } from "@/components/TabNav";
+import Breadcrumb from "@/components/Breadcrumb";
 import Golf, { boog } from "@/components/home/Golf";
+import type { Kruimel } from "@/lib/kruimels";
 import "@/components/home/home.css";
 import "@/components/nieuw/pagina.css";
 
@@ -13,6 +15,8 @@ interface PaginaKopProps {
   titel?: string | undefined;
   woord: string;
   intro?: ReactNode;
+  /** Kruimelpad boven de titel, alleen op pagina's die onder een andere vallen (zie src/lib/kruimels.ts). */
+  kruimels?: Kruimel[] | undefined;
   /** Knoppen of andere acties onder de tekst. */
   children?: ReactNode;
   /** Beeld aan de rechterkant. Zonder beeld loopt daar de groene golf; allebei tegelijk is te druk. */
@@ -23,7 +27,7 @@ interface PaginaKopProps {
 }
 
 /** De kop van elke pagina in de nieuwe stijl: de hero van de homepage, maar compact, zodat de inhoud eronder meteen in beeld komt. */
-const PaginaKop = ({ titel, woord, intro, children, beeld, golf = !beeld, className }: PaginaKopProps) => {
+const PaginaKop = ({ titel, woord, intro, kruimels, children, beeld, golf = !beeld, className }: PaginaKopProps) => {
   const donker = useDarkNavSection<HTMLElement>();
   return (
     <section ref={donker} className={`hp-kop${className ? ` ${className}` : ""}`}>
@@ -35,6 +39,7 @@ const PaginaKop = ({ titel, woord, intro, children, beeld, golf = !beeld, classN
       )}
       <div className="container">
         <div className="hp-kop__tekst">
+          {kruimels && <Breadcrumb items={kruimels} />}
           <h1>
             {titel && `${titel} `}
             <span className={`hp-kop__blok${/[gjpqy,]/.test(woord) ? " hp-kop__blok--staart" : ""}`}>

@@ -1,3 +1,4 @@
+import { DIENSTEN, WEBSITE_LATEN_MAKEN } from "@/lib/kruimels";
 import type { DienstpaginaData } from "@/pages/Dienstpagina";
 import { PRIJZEN, LEVERTIJD, HOSTING_PER_MAAND, euroTeken, euroMetCenten } from "@/config/business";
 
@@ -17,6 +18,8 @@ export const installateur: DienstpaginaData = {
   description: `Website voor installateurs: meer offerteaanvragen voor cv, warmtepompen en zonnepanelen. Vanaf €${PRIJZEN.starter}, binnen ${LEVERTIJD.standaard} live.`,
   keywords: "website laten maken installateur, website installatiebedrijf, website installateur, webdesign installateur, website warmtepomp installateur",
   dienst: "Website laten maken installateur",
+  kruimels: [WEBSITE_LATEN_MAKEN],
+  kruimel: "Installateur",
   titel: "Een website voor installateurs die",
   accent: "offertes oplevert",
   intro: "Klanten zoeken op 'warmtepomp laten installeren' of 'cv-ketel vervangen' in hun eigen plaats. Wij bouwen een snelle site die jouw installatiebedrijf daar laat zien en bezoekers direct een offerte laat aanvragen.",
@@ -65,6 +68,8 @@ export const wordpress: DienstpaginaData = {
   description: `WordPress traag, onveilig of duur in onderhoud? Wij zetten je site over naar snel maatwerk, zonder verlies in Google. Vanaf €${PRIJZEN.starter}.`,
   keywords: "overstappen van wordpress, wordpress website laten maken, wordpress onderhoud, wordpress traag, wordpress alternatief, wordpress specialist",
   dienst: "Overstappen van WordPress",
+  kruimels: [DIENSTEN],
+  kruimel: "Overstappen van WordPress",
   titel: "Klaar met WordPress?",
   accent: "Stap over zonder gedoe",
   intro: "Plugins die elke week een update willen, een trage site en een hosting die steeds duurder wordt. Wij bouwen je site opnieuw op als snel maatwerk en zetten alles over, inclusief je posities in Google.",
@@ -121,6 +126,8 @@ export const shopify: DienstpaginaData = {
   description: `Shopify webshop laten maken? Vergelijk maandkosten, transactiekosten en vrijheid met een webshop op maat. Maatwerk vanaf €${PRIJZEN.webshopVanaf}.`,
   keywords: "shopify webshop laten maken, shopify laten bouwen, shopify specialist, shopify of maatwerk, shopify kosten",
   dienst: "Shopify webshop laten maken",
+  kruimels: [DIENSTEN, { label: "Webshops", path: "/diensten/webshops" }],
+  kruimel: "Shopify",
   titel: "Shopify webshop laten maken,",
   accent: "of slimmer kiezen?",
   intro: "Shopify is snel opgezet, maar je betaalt elke maand voor het abonnement en voor apps. Wij zetten de keuze eerlijk op een rij en bouwen, als dat beter past, een snelle webshop op maat met Stripe of Mollie.",
@@ -160,6 +167,8 @@ export const woocommerce: DienstpaginaData = {
   description: `WooCommerce webshop laten maken? Vergelijk onderhoud, snelheid en kosten met een webshop op maat met Stripe. Maatwerk vanaf €${PRIJZEN.webshopVanaf}.`,
   keywords: "woocommerce webshop laten maken, woocommerce laten bouwen, woocommerce specialist, woocommerce of shopify, woocommerce traag",
   dienst: "WooCommerce webshop laten maken",
+  kruimels: [DIENSTEN, { label: "Webshops", path: "/diensten/webshops" }],
+  kruimel: "WooCommerce",
   titel: "WooCommerce webshop laten maken,",
   accent: "of sneller verkopen?",
   intro: "WooCommerce draait op WordPress. Dat geeft veel vrijheid, maar ook veel plugins, updates en een webshop die snel traag wordt. Wij laten zien wanneer een webshop op maat de betere keuze is.",

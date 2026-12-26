@@ -2,7 +2,6 @@ import { memo, useCallback, useEffect, useRef, useState, type RefObject } from "
 
 import AnalyseOnderdelen from "@/components/AnalyseOnderdelen";
 import AnalyseWerkwijze from "@/components/AnalyseWerkwijze";
-import Breadcrumb from "@/components/Breadcrumb";
 import CaseGrid from "@/components/CaseGrid";
 import FAQSection from "@/components/FAQSection";
 import GoogleReviewMuur from "@/components/GoogleReviewMuur";
@@ -409,7 +408,6 @@ const GratisWebsiteAnalyse = () => {
           }
         >
           <GoogleScore />
-          <Breadcrumb items={[{ label: "Gratis website-analyse", path: "/gratis-website-analyse" }]} />
         </PaginaKop>
 
         <Onderkant onKnop={naarFormulier} />

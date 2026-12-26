@@ -1,3 +1,4 @@
+import { DIENSTEN, kruimelSchema } from "@/lib/kruimels";
 import { PRIJZEN, LEVERTIJD, euroTeken } from "@/config/business";
 import { SITE_URL } from "@/config/site";
 import SEOHead from "@/components/SEOHead";
@@ -17,6 +18,8 @@ import wordpressLogo from "@/assets/tools/wordpress.svg";
 import stripeLogo from "@/assets/tools/stripe.svg";
 import supabaseLogo from "@/assets/tools/supabase.svg";
 import mollieLogo from "@/assets/tools/mollie.svg";
+
+const KRUIMELS = [DIENSTEN, { label: "Website op maat", path: "/diensten/website-op-maat" }];
 
 const WebsiteOpMaat = () => {
   const usps = [{
@@ -84,17 +87,10 @@ const WebsiteOpMaat = () => {
         keywords="website op maat, website op maat laten maken, maatwerk website, SEO website, snelle website"
         canonicalUrl={`${SITE_URL}/diensten/website-op-maat`}
         structuredData={structuredData}
-        breadcrumbs={[
-        { name: "Home", url: SITE_URL },
-        { name: "Diensten", url: `${SITE_URL}/diensten` },
-        { name: "Website op maat", url: `${SITE_URL}/diensten/website-op-maat` }]
-        } />
+        breadcrumbs={kruimelSchema(KRUIMELS)} />
 
       <DienstHero
-        kruimels={[
-          { label: "Diensten", path: "/diensten" },
-          { label: "Website op Maat", path: "/diensten/website-op-maat" },
-        ]}
+        kruimels={KRUIMELS}
         titel="Luxe websites & digitale architectuur"
         accent="op maat"
         intro={<>

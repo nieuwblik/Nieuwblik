@@ -1,3 +1,4 @@
+import { kruimelSchema } from "@/lib/kruimels";
 import { useEffect, type ReactNode } from "react";
 import { SITE_URL } from "@/config/site";
 import { useParams, Link, useNavigate } from "@/lib/router-compat";
@@ -69,6 +70,10 @@ const PortfolioDetail = () => {
   }
 
   const { detail, review, credits, alts } = project;
+  const kruimels = [
+    { label: "Portfolio", path: "/portfolio" },
+    { label: project.title, path: `/portfolio/${project.slug}` },
+  ];
   const mockup = caseMockups[project.slug];
   const toestel = mockup?.toestel && mockup.toestel !== "monitor" ? toestellen[mockup.toestel] : undefined;
   const telefoon = caseTelefoons[project.slug];
@@ -96,11 +101,7 @@ const PortfolioDetail = () => {
           creator: { "@type": "Organization", name: "Nieuwblik", url: SITE_URL },
           ...(project.detail?.year ? { dateCreated: project.detail.year } : {}),
         }}
-        breadcrumbs={[
-          { name: "Home", url: SITE_URL },
-          { name: "Portfolio", url: `${SITE_URL}/portfolio` },
-          { name: project.title, url: `${SITE_URL}/portfolio/${project.slug}` },
-        ]}
+        breadcrumbs={kruimelSchema(kruimels)}
       />
 
       {mockup && toestel && (
@@ -113,6 +114,7 @@ const PortfolioDetail = () => {
         titel={woorden.join(" ")}
         woord={woord}
         intro={project.description}
+        kruimels={kruimels}
         beeld={<CaseKernfeiten project={project} />}
       >
         <div className="hn-acties">

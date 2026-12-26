@@ -1,3 +1,4 @@
+import { kruimelSchema, WEBSITE_LATEN_MAKEN } from "@/lib/kruimels";
 import { kiesCases } from "@/lib/cases";
 import { PRIJZEN } from "@/config/business";
 import { getLandingMeta } from "@/data/landingMeta";
@@ -26,6 +27,7 @@ const IndustryLanding = ({ slug }: { slug: string }) => {
   if (!industry) return <NotFound />;
 
   const url = `${companyInfo.url}/website-laten-maken-${industry.slug}`;
+  const kruimels = [WEBSITE_LATEN_MAKEN, { label: industry.name, path: `/website-laten-maken-${industry.slug}` }];
   // Hand-authored per branche in industries.ts — unique per record, unlike the
   // old rotating 3-template generator (which caused ~14/30 industry pages to
   // share a near-identical meta description).
@@ -91,10 +93,11 @@ const IndustryLanding = ({ slug }: { slug: string }) => {
         description={seoDescription}
         canonicalUrl={url}
         structuredData={graphJsonLd}
+        breadcrumbs={kruimelSchema(kruimels)}
         includeLocalBusinessSchema={true}
       />
 
-      <LandingHero h1={industry.h1} subtitle={industry.heroSubtitle} />
+      <LandingHero kruimels={kruimels} h1={industry.h1} subtitle={industry.heroSubtitle} />
 
       {/* section1.body wordt bewust niet getoond: die is woord voor woord gelijk aan industry.intro. */}
       <LichteSectie>

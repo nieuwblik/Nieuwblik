@@ -1,3 +1,4 @@
+import { DIENSTEN, kruimelSchema } from "@/lib/kruimels";
 import SeoPortfolio from "@/components/SeoPortfolio";
 import { SITE_URL } from "@/config/site";
 import { Link } from "@/lib/router-compat";
@@ -82,6 +83,8 @@ const graphJsonLd = {
   ],
 };
 
+const KRUIMELS = [DIENSTEN, { label: "SEO Enkhuizen", path: "/seo-enkhuizen" }];
+
 const SeoEnkhuizen = () => {
   return (
     <PaginaNieuw>
@@ -91,10 +94,12 @@ const SeoEnkhuizen = () => {
         keywords="seo enkhuizen, lokale seo enkhuizen, seo specialist enkhuizen, google enkhuizen, vindbaarheid enkhuizen"
         canonicalUrl={url}
         structuredData={graphJsonLd}
+        breadcrumbs={kruimelSchema(KRUIMELS)}
         includeLocalBusinessSchema={true}
       />
 
       <LandingHero
+        kruimels={KRUIMELS}
         h1="SEO bureau Enkhuizen, lokaal en persoonlijk"
         subtitle="Nieuwblik is jouw lokale SEO partner in Enkhuizen. Wij zorgen dat klanten uit Enkhuizen, Bovenkarspel en de rest van West-Friesland jouw bedrijf vinden via Google, in plaats van de concurrent een straat verderop."
         knoppen={

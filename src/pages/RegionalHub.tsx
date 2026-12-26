@@ -1,3 +1,4 @@
+import { kruimelSchema, WERKGEBIED } from "@/lib/kruimels";
 import { kiesCases } from "@/lib/cases";
 import BenefitList from "@/components/BenefitList";
 import { PRIJZEN, LEVERTIJD } from "@/config/business";
@@ -189,6 +190,7 @@ const RegionalHub = () => {
   if (!hub) return <NotFound />;
 
   const url = `${SITE_URL}/regio/${hub.slug}`;
+  const kruimels = [WERKGEBIED, { label: hub.name, path: `/regio/${hub.slug}` }];
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -229,13 +231,10 @@ const RegionalHub = () => {
         canonicalUrl={url}
         structuredData={jsonLd}
         includeLocalBusinessSchema={true}
-        breadcrumbs={[
-          { name: "Home", url: companyInfo.url },
-          { name: hub.name, url },
-        ]}
+        breadcrumbs={kruimelSchema(kruimels)}
       />
 
-      <LandingHero h1={hub.h1} subtitle={hub.intro} knoppen={<AnimatedButton to="/contact">Vraag een offerte aan</AnimatedButton>} />
+      <LandingHero kruimels={kruimels} h1={hub.h1} subtitle={hub.intro} knoppen={<AnimatedButton to="/contact">Vraag een offerte aan</AnimatedButton>} />
 
       <BenefitList
         h2={`Waarom ondernemers in ${hub.name} voor Nieuwblik kiezen`}

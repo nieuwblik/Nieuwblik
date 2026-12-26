@@ -90,7 +90,6 @@ const WebsiteLatenMaken = () => {
       />
 
       <DienstHero
-        kruimels={[{ label: "Website laten maken", path: "/website-laten-maken" }]}
         titel="Website laten maken"
         accent="die klanten oplevert"
         intro={

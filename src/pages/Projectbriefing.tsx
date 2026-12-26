@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import Breadcrumb from "@/components/Breadcrumb";
 import Samenwerken from "@/components/home/Samenwerken";
+import SEOHead from "@/components/SEOHead";
 import PaginaKop from "@/components/nieuw/PaginaKop";
 import PaginaNieuw from "@/components/nieuw/PaginaNieuw";
 import { LichteSectie } from "@/components/nieuw/Sectie";
@@ -139,6 +139,12 @@ const Projectbriefing = () => {
 
   return (
     <PaginaNieuw>
+      <SEOHead
+        title="Gratis projectbriefing voor je website | Nieuwblik"
+        description="Beschrijf je project en doelen en krijg direct een heldere briefing met passende diensten, prijsindicatie en planning. Gratis en vrijblijvend."
+        keywords="projectbriefing website, website briefing maken, website laten maken offerte"
+        canonicalUrl={`${companyInfo.url}/projectbriefing`}
+      />
       <PaginaKop
         className="hp-kop--form"
         titel="Maak in 1 minuut je"
@@ -198,7 +204,6 @@ const Projectbriefing = () => {
           </Link>
           .
         </p>
-        <Breadcrumb items={[{ label: "Projectbriefing", path: "/projectbriefing" }]} />
       </PaginaKop>
 
       {(briefing || bezig) && (

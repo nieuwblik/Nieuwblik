@@ -1,3 +1,4 @@
+import { DIENSTEN, kruimelSchema } from "@/lib/kruimels";
 import { useRef, useState } from "react";
 import { faqPage } from "@/lib/structured-data";
 import { SITE_URL } from "@/config/site";
@@ -30,6 +31,8 @@ const LISTINGS = [
   { title: "Compressor - Grobbie", description: "Technische product listing met focus op specificaties en toepassingen.", image: compressorListingImg, set: compressorListingSet },
 ];
 type Listing = (typeof LISTINGS)[number];
+
+const KRUIMELS = [DIENSTEN, { label: "E-commerce", path: "/diensten/e-commerce" }];
 
 const Ecommerce = () => {
   const [groot, setGroot] = useState<Listing>();
@@ -101,18 +104,11 @@ const Ecommerce = () => {
         keywords="e-commerce Enkhuizen, Amazon listings, Bol.com verkopen, product fotografie, verpakkingsdesign, conversie optimalisatie West-Friesland"
         canonicalUrl={`${SITE_URL}/diensten/e-commerce`}
         structuredData={[structuredData, faqPage(faqs.map((f) => ({ q: f.question, a: f.answer })))]}
-        breadcrumbs={[
-          { name: "Home", url: SITE_URL },
-          { name: "Diensten", url: `${SITE_URL}/diensten` },
-          { name: "E-commerce", url: `${SITE_URL}/diensten/e-commerce` }
-        ]}
+        breadcrumbs={kruimelSchema(KRUIMELS)}
       />
 
       <DienstHero
-        kruimels={[
-          { label: "Diensten", path: "/diensten" },
-          { label: "E-commerce", path: "/diensten/e-commerce" },
-        ]}
+        kruimels={KRUIMELS}
         titel="E-commerce"
         accent="die echt groeit"
         intro={<>

@@ -1,3 +1,4 @@
+import { kruimelSchema } from "@/lib/kruimels";
 import { SITE_URL } from "@/config/site";
 import { Fragment, memo, useEffect, useId, useMemo, useRef, useState, type JSX, type MouseEvent } from "react";
 import { createPortal, flushSync } from "react-dom";
@@ -5,7 +6,6 @@ import DOMPurify from "dompurify";
 import { Plus } from "lucide-react";
 import { useParams, Navigate } from "@/lib/router-compat";
 import GerelateerdeArtikelen from "@/components/GerelateerdeArtikelen";
-import Breadcrumb from "@/components/Breadcrumb";
 import SEOHead from "@/components/SEOHead";
 import { splitsKop } from "@/components/LandingHero";
 import Samenwerken from "@/components/home/Samenwerken";
@@ -446,6 +446,10 @@ const BlogPost = () => {
     return <Navigate to="/blog" replace />;
   }
 
+  const kruimels = [
+    { label: "Blog", path: "/blog" },
+    { label: post.title.nl, path: `/blog/${slug}` },
+  ];
   const overMerk = slug === "brand-storytelling-van-pixel-tot-voordeur";
 
   return (
@@ -461,14 +465,10 @@ const BlogPost = () => {
         articleModifiedTime={laatstGewijzigd(`/blog/${post.slug}`, post.date)}
         articleAuthor="Justin Slok"
         {...(structuredData ? { structuredData } : {})}
-        breadcrumbs={[
-          { name: "Home", url: SITE_URL },
-          { name: "Blog", url: `${SITE_URL}/blog` },
-          { name: post.title.nl, url: `${SITE_URL}/blog/${slug}` }
-        ]}
+        breadcrumbs={kruimelSchema(kruimels)}
       />
 
-      <PaginaKop {...splitsKop(post.title.nl)} intro={post.excerpt.nl} className="hl-hero hl-hero--lang nb-kop">
+      <PaginaKop {...splitsKop(post.title.nl)} intro={post.excerpt.nl} kruimels={kruimels} className="hl-hero hl-hero--lang nb-kop">
         <p className="nb-meta">
           <span>{post.category}</span>
           <time dateTime={post.date}>
@@ -476,12 +476,6 @@ const BlogPost = () => {
           </time>
           <span>{post.readingTime} min leestijd</span>
         </p>
-        <Breadcrumb
-          items={[
-            { label: "Blog", path: "/blog" },
-            { label: post.title.nl, path: `/blog/${slug}` },
-          ]}
-        />
       </PaginaKop>
 
       <Leesbalk />
