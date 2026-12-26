@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
 
 import ContactKlikMeting from "@/components/ContactKlikMeting";
-import NMerk from "@/components/home/NMerk";
 import Pijl from "@/components/home/Pijl";
+import Woordmerk from "@/components/home/Woordmerk";
 import { companyInfo } from "@/config/company";
 import duo750 from "@/assets/home/links-duo-750.webp";
 import duo1500 from "@/assets/home/links-duo-1500.webp";
@@ -23,11 +23,10 @@ const Links = () => (
   <div className="hn hk">
     <ContactKlikMeting />
     <main className="hk-kolom">
-      <img className="hk-foto" src={duo750} srcSet={`${duo750} 750w, ${duo1500} 1500w`} sizes="(min-width: 560px) 32rem, 100vw" width={1500} height={1290} alt="Job denkt na en Justin wijst lachend naar je" fetchPriority="high" />
+      <img className="hk-foto" src={duo750} srcSet={`${duo750} 750w, ${duo1500} 1500w`} sizes="(min-width: 560px) 32rem, 100vw" width={1500} height={1320} alt="Job denkt na en Justin wijst lachend naar je" fetchPriority="high" />
       <div className="hk-inhoud">
         <h1>
-          <NMerk className="hk-merk" />
-          Nieuwblik
+          <Woordmerk className="hk-merk" />
         </h1>
         <p>Websites en webshops voor ondernemers in heel Nederland.</p>
         <nav aria-label="Links">

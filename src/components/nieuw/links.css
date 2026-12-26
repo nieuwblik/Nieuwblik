@@ -1,16 +1,21 @@
 /* De linkpagina (/links). Knoppen, letter en kleuren komen uit home.css; hier alleen de opbouw. */
 .hk { min-height: 100svh; }
 .hk-kolom { display: block; width: 100%; max-width: 32rem; margin-inline: auto; padding-top: max(1rem, env(safe-area-inset-top)); }
-/* De foto loopt onderaan uit in het antraciet; de naam staat al in dat uitlopende deel. */
-.hk-foto { display: block; width: 100%; height: auto; -webkit-mask-image: linear-gradient(#000 48%, rgb(0 0 0 / .72) 64%, rgb(0 0 0 / .24) 82%, transparent 97%); mask-image: linear-gradient(#000 48%, rgb(0 0 0 / .72) 64%, rgb(0 0 0 / .24) 82%, transparent 97%); }
-.hk-inhoud { position: relative; margin-top: -19%; padding: 0 1.25rem max(2rem, env(safe-area-inset-bottom)); }
-.hk h1 { display: flex; align-items: center; justify-content: center; gap: .32em; margin: 0; font-size: 2.25rem; font-weight: 750 !important; line-height: 1; letter-spacing: -.055em; color: var(--wit); }
-.hk-merk { width: .74em; height: auto; margin-top: -.14em; }
-.hk-inhoud > p { max-width: 20rem; margin: .7rem auto 0; font-size: 1.0625rem; line-height: 1.35; text-align: center; text-wrap: balance; color: var(--wit-zacht); }
-.hk ul { display: grid; gap: .625rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+/* Zacht licht achter Job en Justin, zoals bij "Wil je ook samenwerken?", zodat de donkere shirts loskomen van het antraciet.
+   De foto loopt pas onder de armen uit; daaronder staat het logo. */
+.hk-foto { display: block; width: 100%; height: auto; -webkit-mask-image: linear-gradient(#000 88%, rgb(0 0 0 / .6) 94.5%, transparent); mask-image: linear-gradient(#000 88%, rgb(0 0 0 / .6) 94.5%, transparent); }
+.hk-kolom { position: relative; isolation: isolate; }
+.hk-kolom::before { content: ""; position: absolute; z-index: -1; top: 0; left: 50%; width: min(100vw, 60rem); aspect-ratio: 1 / 1; max-height: 34rem; transform: translateX(-50%); background: radial-gradient(50% 46% at 50% 54%, rgb(255 255 255 / .15), rgb(255 255 255 / .07) 50%, transparent); pointer-events: none; }
+/* Tweede licht, laag achter de romp van Job: daar is het shirt het smalst en valt het anders weg. */
+.hk-kolom::after { content: ""; position: absolute; z-index: -1; top: 0; left: -50%; width: 200%; aspect-ratio: 2 / 1; background: radial-gradient(23% 30% at 36% 70%, rgb(255 255 255 / .13), rgb(255 255 255 / .055) 50%, transparent); pointer-events: none; }
+.hk-inhoud { position: relative; margin-top: -.75rem; padding: 0 1.25rem max(1.75rem, env(safe-area-inset-bottom)); }
+.hk h1 { margin: 0; line-height: 0; }
+.hk-merk { display: block; width: 12.5rem; height: auto; margin-inline: auto; }
+.hk-inhoud > p { max-width: 20rem; margin: .8rem auto 0; font-size: 1.0625rem; line-height: 1.35; text-align: center; text-wrap: balance; color: var(--wit-zacht); }
+.hk ul { display: grid; gap: .5rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
 
 /* Elke link is de knop van de site (.hn-cta), over de volle breedte en met de tekst links. De eerste blijft groen. */
-.hk .hk-link { display: flex; justify-content: space-between; gap: 1rem; min-height: 3.5rem; padding: .25rem 1.35rem .25rem 1.25rem; font-size: 1.125rem; font-weight: 600; letter-spacing: -.02em; }
+.hk .hk-link { display: flex; justify-content: space-between; gap: 1rem; min-height: 3.25rem; padding: .25rem 1.35rem .25rem 1.25rem; font-size: 1.125rem; font-weight: 600; letter-spacing: -.02em; }
 .hk li:not(:first-child) .hk-link::before { background: #34383a; }
 .hk-link .hn-pijl { flex: none; width: .9rem; height: .9rem; color: var(--mint); transition: transform .3s cubic-bezier(.22, 1, .36, 1); }
 .hk li:first-child .hn-pijl { color: #fff; }
