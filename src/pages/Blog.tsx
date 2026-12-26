@@ -8,6 +8,7 @@ import PaginaKop from "@/components/nieuw/PaginaKop";
 import PaginaNieuw from "@/components/nieuw/PaginaNieuw";
 import { LichteSectie, SectieKop } from "@/components/nieuw/Sectie";
 import { AnimatedButton } from "@/components/ui/animated-button";
+import { datumTekst } from "@/lib/datum";
 import { Link } from "@/lib/router-compat";
 import { blogPosts } from "@/data/blogPosts";
 import { blogCategories, type BlogCategory } from "@/data/blogCategories";
@@ -80,7 +81,7 @@ const Blog = () => {
                   <p className="nb-meta">
                     <span>{post.category}</span>
                     <time dateTime={post.date}>
-                      {new Date(post.date).toLocaleDateString("nl-NL", { year: "numeric", month: "short", day: "numeric" })}
+                      {datumTekst(post.date, "short")}
                     </time>
                     <span>{post.readingTime} min</span>
                   </p>

@@ -1,7 +1,7 @@
 /* 404 (NietGevonden.tsx): de cijfers en de tekst in het midden, Justin en Job aan weerszijden. NotFound.tsx
    zet dit bestand in de kop van de pagina; de basis van de homepage gaat daarom mee. */
 @import "./home.css";
-.hn.ng { display: grid; min-height: 100svh; padding: 6.5rem var(--hn-rand) 3rem; background: radial-gradient(50% 60% at 50% 45%, rgb(255 255 255 / .09), transparent 75%), var(--antraciet) url("../../assets/home/korrel-fijn.png") 0 0 / 200px; }
+.hn.ng { display: grid; min-height: 100svh; padding: 6.5rem var(--hn-rand) 3rem; background: radial-gradient(50% 60% at 50% 45%, rgb(255 255 255 / .09), transparent 75%), var(--antraciet) url("../../assets/home/korrel-fijn.webp") 0 0 / 200px; }
 .ng-raster { display: grid; grid: "justin code job" auto "justin tekst job" auto / minmax(0, 1fr) minmax(0, 2.1fr) minmax(0, 1fr); align-content: center; column-gap: 1rem; width: 100%; max-width: 110rem; margin-inline: auto; }
 .ng-code { grid-area: code; justify-self: center; width: min(100%, 72svh); aspect-ratio: 1.45; }
 .ng-figuur { position: relative; display: flex; align-items: flex-end; justify-content: center; height: min(74svh, 46rem); align-self: center; }

@@ -35,7 +35,7 @@ export const LASTMOD: Record<string, string> = {
   "/gratis-website-analyse": "2026-12-26",
   "/over-ons": "2026-12-23",
   "/overstappen-van-wordpress": "2026-12-26",
-  "/portfolio": "2026-12-24",
+  "/portfolio": "2026-12-26",
   "/portfolio/aardingsbedrijf-west-friesland": "2026-11-30",
   "/portfolio/bushido-shop": "2026-11-30",
   "/portfolio/carbon6": "2026-11-30",

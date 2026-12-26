@@ -87,7 +87,7 @@
   .mn-mobiel {
     position: fixed; inset: 0; display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain;
     padding: calc(var(--mn-hoog) + 1.75rem) var(--hn-rand) calc(1.25rem + env(safe-area-inset-bottom));
-    background: #1d1f20 url("../../assets/home/korrel-fijn.png") 0 0 / 200px;
+    background: #1d1f20 url("../../assets/home/korrel-fijn.webp") 0 0 / 200px;
     visibility: hidden;
   }
   .mn-mobiel[data-open] { visibility: visible; }

@@ -14,6 +14,7 @@ import PaginaNieuw from "@/components/nieuw/PaginaNieuw";
 import { LichteSectie } from "@/components/nieuw/Sectie";
 import { AnimatedButton } from "@/components/ui/animated-button";
 import { blogPosts } from "@/data/blogPosts";
+import { datumTekst } from "@/lib/datum";
 import { blogTitel } from "@/lib/blogTitel";
 import { laatstGewijzigd } from "@/lib/lastmod";
 import justinImg from "@/assets/justin-slok.webp";
@@ -472,7 +473,7 @@ const BlogPost = () => {
         <p className="nb-meta">
           <span>{post.category}</span>
           <time dateTime={post.date}>
-            {new Date(post.date).toLocaleDateString("nl-NL", { year: "numeric", month: "long", day: "numeric" })}
+            {datumTekst(post.date)}
           </time>
           <span>{post.readingTime} min leestijd</span>
         </p>

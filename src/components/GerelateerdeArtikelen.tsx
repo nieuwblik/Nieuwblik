@@ -1,3 +1,4 @@
+import { datumTekst } from "@/lib/datum";
 import { Link } from "@/lib/router-compat";
 import { blogPosts, type BlogPost } from "@/data/blogPosts";
 import Pijl from "@/components/home/Pijl";
@@ -44,13 +45,6 @@ const woorden = (p: BlogPost) =>
       .filter((w) => w.length > 2 && !STOPWOORDEN.has(w)),
   );
 
-const fmtDate = (d: string) =>
-  new Date(d).toLocaleDateString("nl-NL", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
-
 function kiesGerelateerd(slug: string, aantal = 3): BlogPost[] {
   const huidig = blogPosts.find((p) => p.slug === slug);
   if (!huidig) return [];
@@ -84,7 +78,7 @@ export default function GerelateerdeArtikelen({ slug }: { slug: string }) {
             <Link to={`/blog/${post.slug}`}>
               <h3>{post.title.nl}</h3>
               <span className="nb-meta">
-                <time dateTime={post.date}>{fmtDate(post.date)}</time>
+                <time dateTime={post.date}>{datumTekst(post.date)}</time>
                 <span>{post.readingTime} min</span>
               </span>
               <Pijl />

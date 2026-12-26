@@ -81,7 +81,7 @@
 @media (min-width: 900px) { .hl-twee { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* Donker vlak in een lichte sectie, met de schuine hoek van de knoppen: hetzelfde vlak als het antwoord bij de vragen. */
-.hl-paneel { --snee: 1.1rem; --lijn: rgb(255 255 255 / .16); --groen-tekst: var(--mint); padding: clamp(1.6rem, 4vw, 3.5rem); border-radius: 4px; color: var(--wit); background: #1d1f20 url("../../assets/home/korrel-fijn.png") 0 0 / 200px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--snee)), calc(100% - var(--snee)) 100%, 0 100%); }
+.hl-paneel { --snee: 1.1rem; --lijn: rgb(255 255 255 / .16); --groen-tekst: var(--mint); padding: clamp(1.6rem, 4vw, 3.5rem); border-radius: 4px; color: var(--wit); background: #1d1f20 url("../../assets/home/korrel-fijn.webp") 0 0 / 200px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--snee)), calc(100% - var(--snee)) 100%, 0 100%); }
 .hn .hl-paneel .hp-zacht { color: var(--wit-zacht); }
 .hl-paneel .hl-kop { align-items: center; margin: 0; }
 

@@ -51,7 +51,7 @@ const Portfolio = () => {
           <ul className="hn-cases">
             {CASES.map((p, i) => (
               <li key={p.slug}>
-                <CaseKaart project={p} voorrang={i < 3} sizes="(max-width: 639px) 92vw, (max-width: 999px) 46vw, 30vw" />
+                <CaseKaart project={p} voorrang={i < 3} sizes="(max-width: 999px) 46vw, 30vw" />
               </li>
             ))}
           </ul>

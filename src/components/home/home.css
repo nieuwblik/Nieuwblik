@@ -15,7 +15,7 @@
   position: relative;
   overflow: clip;
   color: var(--wit);
-  background: var(--antraciet) url("../../assets/home/korrel-fijn.png") 0 0 / 200px;
+  background: var(--antraciet) url("../../assets/home/korrel-fijn.webp") 0 0 / 200px;
   font-family: "Epilogue Merk", "Epilogue Fallback", "Segoe UI", sans-serif;
   font-size: 1.125rem;
   line-height: 1.45;
@@ -312,7 +312,7 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
    met een masker schijnt het groen door de tekst. */
 .hn-bewijs__kort { position: relative; z-index: 2; }
 .hn-muur__vak { --uit: 8rem; --dicht: .5rem; position: relative; height: 38rem; }
-.hn-muur__vak::before, .hn-muur__vak::after { content: ""; position: absolute; z-index: 1; inset: 0 -100vw auto; height: calc(var(--uit) + var(--dicht)); background: var(--antraciet) url("../../assets/home/korrel-fijn.png") 0 0 / 200px; -webkit-mask-image: linear-gradient(#000 var(--dicht), transparent); mask-image: linear-gradient(#000 var(--dicht), transparent); -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; pointer-events: none; }
+.hn-muur__vak::before, .hn-muur__vak::after { content: ""; position: absolute; z-index: 1; inset: 0 -100vw auto; height: calc(var(--uit) + var(--dicht)); background: var(--antraciet) url("../../assets/home/korrel-fijn.webp") 0 0 / 200px; -webkit-mask-image: linear-gradient(#000 var(--dicht), transparent); mask-image: linear-gradient(#000 var(--dicht), transparent); -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; pointer-events: none; }
 .hn-muur__vak::after { inset: auto -100vw 0; height: var(--uit); -webkit-mask-image: linear-gradient(transparent, #000 calc(100% - .5rem)); mask-image: linear-gradient(transparent, #000 calc(100% - .5rem)); }
 /* De buitenste 2 px blijft leeg: bij schermvergroting valt de laag op een halve pixel en kiert er anders tekst langs. */
 .hn-muur { display: grid; align-items: start; gap: 0 1rem; height: 100%; overflow: hidden; clip-path: inset(2px 0); }
@@ -358,7 +358,7 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
 /* Nog een vraag? (Vragen.tsx) De lijst en het glijdende vlak van Fouten, donker op licht. Alle antwoorden liggen op elkaar in
    één vak, zo hoog als het langste: een andere vraag kiezen verschuift niets. */
 .hn-vragen { display: grid; grid-template-columns: minmax(0, 1fr); }
-.hn-vragen__vak { --snee: 1.1rem; position: relative; isolation: isolate; margin-top: 1.75rem; padding: clamp(1.35rem, 3vw, 2.25rem); border-radius: 4px; color: var(--wit); background: #1d1f20 url("../../assets/home/korrel-fijn.png") 0 0 / 200px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--snee)), calc(100% - var(--snee)) 100%, 0 100%); }
+.hn-vragen__vak { --snee: 1.1rem; position: relative; isolation: isolate; margin-top: 1.75rem; padding: clamp(1.35rem, 3vw, 2.25rem); border-radius: 4px; color: var(--wit); background: #1d1f20 url("../../assets/home/korrel-fijn.webp") 0 0 / 200px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--snee)), calc(100% - var(--snee)) 100%, 0 100%); }
 .hn .hn-vragen__vak h3 { margin-bottom: .6em; font-size: clamp(1.25rem, 1.4vw, 1.5rem); font-weight: 700 !important; line-height: 1.2; letter-spacing: -.03em; color: var(--wit); text-wrap: balance; }
 .hn-vragen__vak .hn-antwoord p { max-width: 38em; font-size: clamp(1.0625rem, 1vw, 1.2rem); line-height: 1.45; }
 .hn-vragen__lijst [role="tablist"] { border-bottom: 1px solid var(--lijn); }
@@ -371,7 +371,7 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
 .hn-vragen__lijst [role="tablist"]:has(> [aria-selected="true"]:last-child) { border-bottom-color: transparent; }
 .hn-vragen__lijst button:focus { outline: none; }
 .hn-vragen__lijst button:focus-visible { outline: 2px solid hsl(160 84% 24%); outline-offset: 4px; border-radius: 4px; }
-.hn-licht-vlak--donker { color: var(--wit); background: #1d1f20 url("../../assets/home/korrel-fijn.png") 0 0 / 200px; }
+.hn-licht-vlak--donker { color: var(--wit); background: #1d1f20 url("../../assets/home/korrel-fijn.webp") 0 0 / 200px; }
 .hn-licht-vlak--donker .hn-pijl { color: var(--mint); transform: rotate(-45deg); }
 @media (max-width: 1099px) { .hn-licht-vlak--donker .hn-pijl { transform: rotate(-135deg); } }
 /* Breed: links de kop en de keuze, rechts de inhoud. Zo staan prijzen en vragen in dezelfde twee kolommen. */
@@ -442,7 +442,7 @@ body:has(.hn) :is(.hn, .hn-voet) .container { width: 100%; max-width: 160rem; ma
 .hn-voet { position: relative; isolation: isolate; overflow: hidden; padding-top: clamp(2.25rem, 3.8vw, 4.25rem); background: var(--antraciet-diep); }
 .hn-voet > footer { background: none !important; }
 /* Onderin een zachte gloed van twee groene vlekken met de korrel van de golf erover; bovenin blijft het antraciet. */
-.hn-voet__gloed { position: absolute; z-index: -1; inset: 0; pointer-events: none; background: url("../../assets/home/korrel-fijn.png") 0 0 / 200px, radial-gradient(48% 58% at 20% 108%, hsl(160 84% 19% / .72), transparent), radial-gradient(44% 66% at 80% 112%, hsl(158 62% 34% / .5), transparent), linear-gradient(180deg, transparent 30%, hsl(160 8% 16%)); }
+.hn-voet__gloed { position: absolute; z-index: -1; inset: 0; pointer-events: none; background: url("../../assets/home/korrel-fijn.webp") 0 0 / 200px, radial-gradient(48% 58% at 20% 108%, hsl(160 84% 19% / .72), transparent), radial-gradient(44% 66% at 80% 112%, hsl(158 62% 34% / .5), transparent), linear-gradient(180deg, transparent 30%, hsl(160 8% 16%)); }
 .hn-voet__n { display: block; width: auto; height: clamp(4.75rem, 5.8vw, 7.25rem); }
 .hn-voet .voet-raster { border-top: 1px solid rgb(255 255 255 / .12); padding-block: clamp(2.5rem, 3.6vw, 4rem) clamp(3rem, 5vw, 5.5rem); }
 .hn-voet .voet-raster h2 { color: var(--wit) !important; font-weight: 600 !important; }

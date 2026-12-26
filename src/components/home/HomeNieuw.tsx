@@ -16,7 +16,7 @@ import { useBinnenkomst } from "@/components/home/useBinnenkomst";
 import Trijntje from "@/components/home/Trijntje";
 import "@/components/home/home.css";
 
-import duo720 from "@/assets/home/duo-720.webp";
+import duo840 from "@/assets/home/duo-840.webp";
 import duo1200 from "@/assets/home/duo-1200.webp";
 import duo1648 from "@/assets/home/duo-1648.webp";
 import rodee from "@/assets/home/werk-rodee-fashion.webp";
@@ -79,7 +79,7 @@ const HomeNieuw = () => {
             <img
               className="hn-duo__foto"
               src={duo1200}
-              srcSet={`${duo720} 720w, ${duo1200} 1200w, ${duo1648} 1648w`}
+              srcSet={`${duo840} 840w, ${duo1200} 1200w, ${duo1648} 1648w`}
               sizes="(max-width: 1099px) min(100vw, 34rem), 50vw"
               width={1200}
               height={1500}

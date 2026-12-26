@@ -3,7 +3,7 @@ import { ScrollBlob, useSchermScroll } from "@/components/SchermScroll";
 import type { ToestelNaam } from "@/data/toestellen";
 import liggend from "@/assets/mockup/monitor-liggend.webp";
 import liggendSet from "@/assets/mockup/monitor-liggend.webp?w=1280;1920;2880;3840&format=webp&as=srcset";
-import staandSet from "@/assets/mockup/monitor-staand.webp?w=720;1080;1440;1932&format=webp&as=srcset";
+import staandSet from "@/assets/mockup/monitor-staand.webp?w=864;1080;1440;1932&format=webp&as=srcset";
 
 /*
  * Mockupfoto's (Higgsfield, zwart-wit studio): een monitor met een leeg,
@@ -209,6 +209,7 @@ const CaseMockup = ({ scherm, alt }: { scherm: MockupScherm; alt: string }) => {
               ref={gloedRef}
               src={scherm.src}
               srcSet={scherm.srcSet}
+              fetchPriority="low"
               sizes="10vw"
               alt=""
               draggable={false}
@@ -229,6 +230,7 @@ const CaseMockup = ({ scherm, alt }: { scherm: MockupScherm; alt: string }) => {
               ref={siteRef}
               src={scherm.src}
               srcSet={scherm.srcSet}
+              fetchPriority="low"
               sizes="(orientation: portrait) 88vw, 46vw"
               width={scherm.breedte}
               height={scherm.hoogte}

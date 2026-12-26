@@ -150,7 +150,8 @@ const CaseToestel = ({ toestel, scherm, alt }: { toestel: Toestel; scherm: Mocku
         }}
       >
         <picture>
-          <source media="(orientation: portrait)" srcSet={toestel.srcSetStaand} sizes="100vw" />
+          {/* 115vw: op een telefoon vult de foto de hoogte en loopt hij links en rechts iets buiten beeld. Geen svh: de browser kent de hoogte dan nog niet en haalt ook de grootste op. */}
+          <source media="(orientation: portrait)" srcSet={toestel.srcSetStaand} sizes="115vw" />
           <img
             src={toestel.src}
             srcSet={toestel.srcSet}
@@ -175,6 +176,7 @@ const CaseToestel = ({ toestel, scherm, alt }: { toestel: Toestel; scherm: Mocku
                 ref={siteRef}
                 src={scherm.src}
                 srcSet={scherm.srcSet}
+                fetchPriority="low"
                 sizes={`(orientation: portrait) ${schermBreedte(staand)}vw, ${schermBreedte(liggend)}vw`}
                 width={scherm.breedte}
                 height={scherm.hoogte}

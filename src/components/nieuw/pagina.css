@@ -51,10 +51,13 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .hp-kop { --expo: cubic-bezier(.16, 1, .3, 1); }
-  .hp-kop h1 { animation: hn-op .6s var(--expo) .04s backwards; }
+  /* De titel en de intro schuiven alleen en zijn vanaf het eerste beeld leesbaar: vanuit onzichtbaar telt de browser ze pas
+     als geladen wanneer de animatie begint (LCP 5,5 s in plaats van 1,5 s op een trage telefoon). */
+  .hp-kop h1 { animation: hp-schuif .6s var(--expo) .04s backwards; }
   .hp-kop__blok { animation: hn-venster .55s var(--expo) .28s backwards; }
   .hp-kop__blok > span { animation: hn-tegen .55s var(--expo) .28s backwards; }
-  .hp-kop .hn-lead { animation: hn-op .5s var(--expo) .38s backwards; }
+  .hp-kop .hn-lead { animation: hp-schuif .6s var(--expo) .04s backwards; }
+  @keyframes hp-schuif { from { transform: translateY(12px); } }
   .hp-kop .hn-acties { animation: hn-op .5s var(--expo) .5s backwards; }
 }
 
