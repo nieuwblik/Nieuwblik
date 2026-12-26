@@ -24,3 +24,8 @@
   .hk-link:hover .hn-pijl { transform: translate(.18rem, .18rem); }
 }
 @media (prefers-reduced-motion: reduce) { .hk-link .hn-pijl { transition: none; } }
+/* Het icoon hoort bij het woord; de pijl blijft rechts, op dezelfde lijn als bij de andere knoppen. */
+.hk-link > svg:not(.hn-pijl) { flex: none; width: 1.3rem; height: 1.3rem; margin: 0 auto 0 -.4rem; }
+.hk .hn-google { width: fit-content; margin: .9rem auto 0; }
+/* Telefoon: de foto iets kleiner, zodat de score erbij past en de links hoog blijven staan. */
+@media (max-width: 559px) { .hk-foto { width: 88%; margin-inline: auto; } }

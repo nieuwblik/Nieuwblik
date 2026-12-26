@@ -11,7 +11,7 @@ const KNOP =
 // Zachte curve voor het openklappen: snel op gang, lang uitlopend.
 const VLOEIEND = "cubic-bezier(0.22, 1, 0.36, 1)";
 
-const WhatsAppIcoon = () => (
+export const WhatsAppIcoon = () => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 24 24"
