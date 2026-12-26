@@ -90,8 +90,13 @@ function beschermPortaal(request: Request, response: Response): Response {
   const url = new URL(request.url);
   const pad = url.pathname;
   if (!/^\/admin(\/|$)/.test(pad)) {
-    if (!/(^|\.)nieuwblik\.com$/.test(url.hostname)) return response;
+    // De linkpagina voor social hoort niet in zoekmachines.
+    const linkpagina = pad === "/links";
+    const echtDomein = /(^|\.)nieuwblik\.com$/.test(url.hostname);
+    if (!echtDomein && !linkpagina) return response;
     const headers = new Headers(response.headers);
+    if (linkpagina) headers.set("X-Robots-Tag", "noindex, nofollow");
+    if (!echtDomein) return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
     headers.set("Content-Security-Policy", "frame-ancestors 'self'; object-src 'none'; base-uri 'self'");
     headers.set("Content-Security-Policy-Report-Only", PUBLIEK_CSP_RAPPORT);
     headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");

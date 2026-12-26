@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as PublicRouteImport } from './routes/_public'
+import { Route as LinksRouteImport } from './routes/links'
 import { Route as PublicIndexRouteImport } from './routes/_public/index'
 import { Route as PublicSplatRouteImport } from './routes/_public/$'
 import { Route as PublicLandingPathRouteImport } from './routes/_public/$landingPath'
@@ -60,6 +61,11 @@ import { Route as PublicWerkgebiedSlugRouteImport } from './routes/_public/werkg
 
 const PublicRoute = PublicRouteImport.update({
   id: '/_public',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LinksRoute = LinksRouteImport.update({
+  id: '/links',
+  path: '/links',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PublicIndexRoute = PublicIndexRouteImport.update({
@@ -308,6 +314,7 @@ const PublicWerkgebiedSlugRoute = PublicWerkgebiedSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof PublicIndexRoute
+  '/links': typeof LinksRoute
   '/$': typeof PublicSplatRoute
   '/$landingPath': typeof PublicLandingPathRoute
   '/afmelden': typeof PublicAfmeldenRoute
@@ -356,6 +363,7 @@ export interface FileRoutesByFullPath {
   '/werkgebied/': typeof PublicWerkgebiedIndexRoute
 }
 export interface FileRoutesByTo {
+  '/links': typeof LinksRoute
   '/$': typeof PublicSplatRoute
   '/$landingPath': typeof PublicLandingPathRoute
   '/afmelden': typeof PublicAfmeldenRoute
@@ -407,6 +415,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_public': typeof PublicRouteWithChildren
+  '/links': typeof LinksRoute
   '/_public/$': typeof PublicSplatRoute
   '/_public/$landingPath': typeof PublicLandingPathRoute
   '/_public/afmelden': typeof PublicAfmeldenRoute
@@ -459,6 +468,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/links'
     | '/$'
     | '/$landingPath'
     | '/afmelden'
@@ -507,6 +517,7 @@ export interface FileRouteTypes {
     | '/werkgebied/'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/links'
     | '/$'
     | '/$landingPath'
     | '/afmelden'
@@ -557,6 +568,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/_public'
+    | '/links'
     | '/_public/$'
     | '/_public/$landingPath'
     | '/_public/afmelden'
@@ -608,6 +620,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   PublicRoute: typeof PublicRouteWithChildren
+  LinksRoute: typeof LinksRoute
   AdminSplatRoute: typeof AdminSplatRoute
   ApiBriefingRoute: typeof ApiBriefingRoute
   AdminIndexRoute: typeof AdminIndexRoute
@@ -620,6 +633,13 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof PublicRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/links': {
+      id: '/links'
+      path: '/links'
+      fullPath: '/links'
+      preLoaderRoute: typeof LinksRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_public/': {
@@ -1055,6 +1075,7 @@ const PublicRouteWithChildren =
 
 const rootRouteChildren: RootRouteChildren = {
   PublicRoute: PublicRouteWithChildren,
+  LinksRoute: LinksRoute,
   AdminSplatRoute: AdminSplatRoute,
   ApiBriefingRoute: ApiBriefingRoute,
   AdminIndexRoute: AdminIndexRoute,

@@ -78,6 +78,9 @@ export function buildHead(seo: HeadSeo): { meta: MetaEntry[]; links: LinkEntry[]
     if (seo.articleAuthor) meta.push({ property: "article:author", content: seo.articleAuthor });
   }
 
+  // __root.tsx zet voor elke pagina googlebot op index; hier ook die regel omzetten, anders spreken ze elkaar tegen.
+  if (noIndex) meta.push({ name: "googlebot", content: "noindex, nofollow" });
+
   if (seo.keywords) {
     meta.push({ name: "keywords", content: seo.keywords });
   }
