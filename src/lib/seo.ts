@@ -35,9 +35,16 @@ type MetaEntry =
 type LinkEntry = { rel: string; href: string; hrefLang?: string };
 
 export function buildHead(seo: HeadSeo): { meta: MetaEntry[]; links: LinkEntry[] } {
-  const ogImage = seo.ogImage ?? `${companyInfo.url}/og-image.jpg`;
+  const ogImage = seo.ogImage ?? `${companyInfo.url}/og-image-v2.jpg`;
   const noIndex = PREVIEW || seo.noIndex;
   const canonical = PREVIEW ? undefined : seo.canonical;
+  const ogImageType = /\.png($|\?)/i.test(ogImage)
+    ? "image/png"
+    : /\.webp($|\?)/i.test(ogImage)
+      ? "image/webp"
+      : /\.jpe?g($|\?)/i.test(ogImage)
+        ? "image/jpeg"
+        : undefined;
 
   const meta: MetaEntry[] = [
     { title: seo.title },
@@ -53,9 +60,14 @@ export function buildHead(seo: HeadSeo): { meta: MetaEntry[]; links: LinkEntry[]
     { property: "og:image", content: ogImage },
     { property: "og:image:alt", content: seo.title },
     { property: "og:type", content: seo.ogType ?? "website" },
+    { name: "twitter:card", content: "summary_large_image" },
   ];
 
-  // Gemeten afmetingen van public/og-image.jpg (1200×630). Een eigen beeld met
+  if (ogImageType) {
+    meta.push({ property: "og:image:type", content: ogImageType });
+  }
+
+  // Gemeten afmetingen van public/og-image-v2.jpg (1200×630). Een eigen beeld met
   // verkeerde afmetingen wordt door sommige platforms scheef bijgesneden, dus
   // dan liever geen afmetingen dan foute.
   const imgWidth = seo.ogImage ? seo.ogImageWidth : 1200;

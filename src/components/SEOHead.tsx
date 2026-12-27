@@ -28,7 +28,7 @@ const SEOHead = ({
   description, 
   keywords,
   canonicalUrl,
-  ogImage = `${companyInfo.url}/og-image.jpg`,
+  ogImage = `${companyInfo.url}/og-image-v2.jpg`,
   ogType = "website",
   structuredData,
   breadcrumbs,
@@ -79,9 +79,18 @@ const SEOHead = ({
     updateMetaTag('og:description', description, true);
     updateMetaTag('og:image', ogImage, true);
     updateMetaTag('og:image:alt', title, true);
+    const ogImageType = /\.png($|\?)/i.test(ogImage)
+      ? 'image/png'
+      : /\.webp($|\?)/i.test(ogImage)
+        ? 'image/webp'
+        : /\.jpe?g($|\?)/i.test(ogImage)
+          ? 'image/jpeg'
+          : null;
+    if (ogImageType) updateMetaTag('og:image:type', ogImageType, true);
     updateMetaTag('og:type', ogType, true);
     updateMetaTag('og:site_name', companyInfo.name, true);
     updateMetaTag('og:locale', 'nl_NL', true);
+    updateMetaTag('twitter:card', 'summary_large_image');
     if (!noIndex) updateMetaTag('og:url', resolvedCanonicalUrl, true);
     
     // Article-specific OG tags

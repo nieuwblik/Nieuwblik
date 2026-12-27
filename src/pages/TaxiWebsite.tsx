@@ -50,7 +50,7 @@ const graphJsonLd = {
       "@id": `${url}#article`,
       headline: "Taxi website laten maken, de case van Taxi Drechterland",
       description: "Hoe Nieuwblik voor Taxi Drechterland een razendsnelle taxi website bouwde met WhatsApp-boekingsformulier, luchthaven-SEO en lokale zichtbaarheid in West-Friesland.",
-      image: `${companyInfo.url}/og-image.jpg`,
+      image: `${companyInfo.url}/og-image-v2.jpg`,
       author: { "@type": "Organization", name: companyInfo.name, url: companyInfo.url },
       publisher: { "@type": "Organization", name: companyInfo.name, url: companyInfo.url },
       datePublished: "2026-07-15",

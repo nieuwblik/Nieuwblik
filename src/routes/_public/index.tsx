@@ -29,7 +29,7 @@ export const Route = createFileRoute("/_public/")({
       // Met slash: dat is de URL die de homepage echt serveert en die in de sitemap staat.
       canonical: `${companyInfo.url}/`,
       // De eigen voorbeeldafbeelding van de site: Justin en Job met de nieuwe stijl.
-      ogImage: `${companyInfo.url}/og-image.jpg`,
+      ogImage: `${companyInfo.url}/og-image-v2.jpg`,
       ogImageWidth: 1200,
       ogImageHeight: 630,
     });

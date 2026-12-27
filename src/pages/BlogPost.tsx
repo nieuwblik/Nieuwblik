@@ -418,7 +418,7 @@ const BlogPost = () => {
     // als afbeelding van het artikel herkend.
     "image": post.image
       ? (post.image.startsWith('http') ? post.image : `${SITE_URL}${post.image}`)
-      : `${SITE_URL}/og-image.jpg`,
+      : `${SITE_URL}/og-image-v2.jpg`,
     "inLanguage": "nl-NL",
     ...(post.seoKeywords ? { "keywords": post.seoKeywords } : {}),
     "datePublished": post.date,
@@ -460,7 +460,7 @@ const BlogPost = () => {
         description={post.excerpt.nl}
         keywords={post.seoKeywords || "webdesign, SEO, conversie, digitale marketing, website optimalisatie"}
         canonicalUrl={`${SITE_URL}/blog/${slug}`}
-        ogImage={post.image ? (typeof post.image === 'string' && post.image.startsWith('http') ? post.image : `${SITE_URL}${post.image}`) : `${SITE_URL}/og-image.jpg`}
+        ogImage={post.image ? (typeof post.image === 'string' && post.image.startsWith('http') ? post.image : `${SITE_URL}${post.image}`) : `${SITE_URL}/og-image-v2.jpg`}
         ogType="article"
         articlePublishedTime={post.date}
         articleModifiedTime={laatstGewijzigd(`/blog/${post.slug}`, post.date)}

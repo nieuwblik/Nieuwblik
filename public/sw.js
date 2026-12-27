@@ -1,12 +1,12 @@
 // Service Worker for caching and offline support
 // NOTE: Keep caching conservative to avoid serving stale JS bundles (can break React hooks).
 
-const CACHE_VERSION = "v4";
+const CACHE_VERSION = "v5";
 const CACHE_NAME = `nieuwblik-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `nieuwblik-runtime-${CACHE_VERSION}`;
 
 // Assets to cache on install (keep this list small + always available)
-const PRECACHE_ASSETS = ["/", "/index.html", "/favicon.png", "/og-image.jpg", "/robots.txt", "/sitemap.xml"];
+const PRECACHE_ASSETS = ["/", "/index.html", "/favicon.png", "/og-image-v2.jpg", "/robots.txt", "/sitemap.xml"];
 
 // De start-URL van de geïnstalleerde app moet offline een antwoord geven,
 // anders biedt de browser hem niet aan als installeerbaar.
