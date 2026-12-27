@@ -28,7 +28,7 @@ const SEOHead = ({
   description, 
   keywords,
   canonicalUrl,
-  ogImage = `${companyInfo.url}/og-image.webp`,
+  ogImage = `${companyInfo.url}/og-image.jpg`,
   ogType = "website",
   structuredData,
   breadcrumbs,
@@ -98,20 +98,12 @@ const SEOHead = ({
       updateMetaTag('article:publisher', companyInfo.url, true);
     }
     
-    // Twitter Card tags
-    updateMetaTag('twitter:card', 'summary_large_image');
-    if (!noIndex) updateMetaTag('twitter:url', resolvedCanonicalUrl);
-    updateMetaTag('twitter:title', title);
-    updateMetaTag('twitter:description', description);
-    updateMetaTag('twitter:image', ogImage);
-    updateMetaTag('twitter:image:alt', title);
-    
     // Een noindex-pagina (zoals de 404) krijgt geen canonical, og:url of
     // hreflang. Weghalen in plaats van overslaan: na client-side navigatie
     // staan die van de vorige pagina nog in de <head>.
     if (noIndex) {
       document
-        .querySelectorAll('link[rel="canonical"], link[rel="alternate"][hreflang], meta[property="og:url"], meta[name="twitter:url"]')
+        .querySelectorAll('link[rel="canonical"], link[rel="alternate"][hreflang], meta[property="og:url"]')
         .forEach((el) => el.remove());
       return;
     }

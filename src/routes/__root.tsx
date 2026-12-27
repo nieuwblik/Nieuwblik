@@ -154,9 +154,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "Nieuwblik" },
       { property: "og:locale", content: "nl_NL" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@justin_slok" },
-      { name: "twitter:creator", content: "@justin_slok" },
     ],
     links: [
       { rel: "preload", href: epilogueLatin, as: "font", type: "font/woff2", crossOrigin: "anonymous" },

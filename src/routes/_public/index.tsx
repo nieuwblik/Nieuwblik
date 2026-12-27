@@ -28,11 +28,9 @@ export const Route = createFileRoute("/_public/")({
       description: companyInfo.description,
       // Met slash: dat is de URL die de homepage echt serveert en die in de sitemap staat.
       canonical: `${companyInfo.url}/`,
-      // De social-afbeelding die deelplatforms al kenden uit de oude index.html.
-      ogImage:
-        "https://storage.googleapis.com/gpt-engineer-file-uploads/3EEbbwIN3rTrzVglyQtstmL7FqT2/social-images/social-1769766174004-meta%20image%20nieuwblik.jpg",
-      // Gemeten; stond eerder op het standaard 1200×630, wat voor dit beeld niet klopte.
-      ogImageWidth: 1024,
+      // De eigen voorbeeldafbeelding van de site: Justin en Job met de nieuwe stijl.
+      ogImage: `${companyInfo.url}/og-image.jpg`,
+      ogImageWidth: 1200,
       ogImageHeight: 630,
     });
   },

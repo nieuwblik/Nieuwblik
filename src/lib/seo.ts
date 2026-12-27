@@ -5,7 +5,7 @@ import { PREVIEW } from "@/config/preview";
  * Server-side kop-metadata per route.
  *
  * Spiegelt exact wat SEOHead client-side zet (titel, description, robots,
- * Open Graph, Twitter, canonical, hreflang) zodat crawlers dezelfde waarden
+ * Open Graph, canonical, hreflang) zodat crawlers dezelfde waarden
  * in de HTML zien. SEOHead blijft daarnaast client-side draaien voor de
  * JSON-LD-blokken per pagina, precies zoals voor de migratie.
  */
@@ -35,7 +35,7 @@ type MetaEntry =
 type LinkEntry = { rel: string; href: string; hrefLang?: string };
 
 export function buildHead(seo: HeadSeo): { meta: MetaEntry[]; links: LinkEntry[] } {
-  const ogImage = seo.ogImage ?? `${companyInfo.url}/og-image.webp`;
+  const ogImage = seo.ogImage ?? `${companyInfo.url}/og-image.jpg`;
   const noIndex = PREVIEW || seo.noIndex;
   const canonical = PREVIEW ? undefined : seo.canonical;
 
@@ -53,19 +53,13 @@ export function buildHead(seo: HeadSeo): { meta: MetaEntry[]; links: LinkEntry[]
     { property: "og:image", content: ogImage },
     { property: "og:image:alt", content: seo.title },
     { property: "og:type", content: seo.ogType ?? "website" },
-    { name: "twitter:card", content: "summary_large_image" },
-    { name: "twitter:title", content: seo.title },
-    { name: "twitter:description", content: seo.description },
-    { name: "twitter:image", content: ogImage },
-    { name: "twitter:image:alt", content: seo.title },
   ];
 
-  // Gemeten afmetingen van public/og-image.webp (1200×739; hier stond eerder
-  // 1200×630, wat niet klopte). Een eigen beeld met verkeerde afmetingen wordt
-  // door sommige platforms scheef bijgesneden, dus dan liever geen afmetingen
-  // dan foute.
+  // Gemeten afmetingen van public/og-image.jpg (1200×630). Een eigen beeld met
+  // verkeerde afmetingen wordt door sommige platforms scheef bijgesneden, dus
+  // dan liever geen afmetingen dan foute.
   const imgWidth = seo.ogImage ? seo.ogImageWidth : 1200;
-  const imgHeight = seo.ogImage ? seo.ogImageHeight : 739;
+  const imgHeight = seo.ogImage ? seo.ogImageHeight : 630;
   if (imgWidth && imgHeight) {
     meta.push({ property: "og:image:width", content: String(imgWidth) });
     meta.push({ property: "og:image:height", content: String(imgHeight) });
@@ -86,7 +80,6 @@ export function buildHead(seo: HeadSeo): { meta: MetaEntry[]; links: LinkEntry[]
   }
   if (canonical) {
     meta.push({ property: "og:url", content: canonical });
-    meta.push({ name: "twitter:url", content: canonical });
   }
 
   const links: LinkEntry[] = [];

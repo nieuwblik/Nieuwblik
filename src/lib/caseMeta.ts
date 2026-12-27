@@ -28,7 +28,7 @@ export function caseBeschrijving(project: Project): string {
   return `${kort.slice(0, MAX - 1).replace(/\s+\S*$/, "")}…`;
 }
 
-/** Absolute URL van de projectafbeelding, voor og:image en twitter:image. */
+/** Absolute URL van de projectafbeelding, voor og:image. */
 export function caseAfbeelding(project: Project): string {
   return project.image.startsWith("http") ? project.image : `${SITE_URL}${project.image}`;
 }
